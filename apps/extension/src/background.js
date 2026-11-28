@@ -1077,6 +1077,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     AITrVideoFile.openTikTok(message.tabId).catch((err) => console.warn('[Huaci] TikTok video:', err?.message));
     return false;
   }
+  // 视频翻译右下角卡片上的点击与 ×（content/video-notice.js）：用一次性消息，后台闲置停掉后也能唤醒（见 lib/video-notice.js）
+  if (type === 'video-notice-act' && sender.id === chrome.runtime.id && sender.tab?.id != null && (sender.frameId ?? 0) === 0
+    && ['open', 'dismiss'].includes(message.action)) {
+    AITrVideoNotice.act(message.action, String(message.id || '')).catch(() => {});
+    sendResponse({ ok: true });
+    return false;
+  }
   // 浮动按钮（content/tiktok.js）只能翻它所在的那个标签页：标签页与地址都取浏览器给的 sender，只认顶层框架
   const tiktokButton = sender.id === chrome.runtime.id && sender.tab?.id != null && (sender.frameId ?? 0) === 0 && globalThis.AITrTikTok?.isPage(sender.url);
   if (type === 'video-file-tiktok-ready' && tiktokButton) {

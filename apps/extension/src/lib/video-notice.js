@@ -9,7 +9,11 @@
  *   受保护的页面（新标签页、扩展商店）注入不了提示，角标兜底。
  *
  * 提示只用这里传过去的文字（标题、状态），网页拿不到任务的网址；无痕窗口的任务只在无痕窗口里提示，反之亦然。
- * 不自己注册扩展事件：由后台的 onConnect、tabs / windows 事件转来。
+ * 不自己注册扩展事件：由后台的 onConnect、onMessage、tabs / windows 事件转来。
+ *
+ * service worker 翻完后闲置约 30 秒就会被浏览器停掉，网页上的卡片还在、长连接却已经没人接（2026-11 实测）。所以：
+ * 翻好、失败的卡片存进 storage.session（停掉再启动时恢复，关掉浏览器清空）；卡片上的点击和 × 用一次性消息
+ * （act，能唤醒后台）而不走长连接，× 在网页上先收起，不等后台。
  */
 (() => {
   const t = (...args) => AITrI18n.t(...args);
@@ -19,6 +23,8 @@
   /** 翻好、失败的卡片最多留这么久（用户一直没看）。 */
   const KEEP_MS = 30 * 60_000;
   const COLORS = { work: '#4a4fc0', done: '#16a34a', fail: '#dc2626', ask: '#d97706' };
+  /** storage.session 里存翻好、失败的卡片（进度、选语言的任务随后台停掉就没了，不存）。 */
+  const STORE_KEY = 'videoNotices';
 
   /** id → { id, tone: 'work' | 'done' | 'fail' | 'ask', title, heading, detail, progress, incognito, muted, at } */
   const items = new Map();
@@ -27,6 +33,37 @@
   /** 视频旁的浮层开在哪个标签页（由 video-file.js 提供）：那里不重复显示进度。 */
   let overlayTab = () => null;
   let expiry = 0;
+  let restored = false;
+
+  const ended = (item) => item.tone === 'done' || item.tone === 'fail';
+  const session = () => chrome.storage?.session;
+
+  /** 后台重新启动：恢复还没看过的卡片。 */
+  const ready = (async () => {
+    try {
+      const stored = (await session()?.get(STORE_KEY))?.[STORE_KEY];
+      const now = Date.now();
+      for (const item of Array.isArray(stored) ? stored : []) {
+        if (!item || typeof item.id !== 'string' || !['done', 'fail'].includes(item.tone) || !(item.at + KEEP_MS > now) || items.has(item.id)) continue;
+        items.set(item.id, {
+          id: item.id, tone: item.tone, title: String(item.title || ''), heading: String(item.heading || ''), detail: String(item.detail || ''),
+          progress: null, incognito: item.incognito === true, muted: false, at: item.at,
+        });
+      }
+    } catch {
+      /* 读不到就当没有 */
+    }
+    restored = true;
+    if (items.size) { badge(); scheduleExpiry(); }
+  })();
+
+  function persist() {
+    try {
+      session()?.set({ [STORE_KEY]: [...items.values()].filter(ended) })?.catch?.(() => {});
+    } catch {
+      /* 存不了就只留在内存里 */
+    }
+  }
 
   function init(options = {}) {
     if (typeof options.overlayTab === 'function') overlayTab = options.overlayTab;
@@ -97,6 +134,7 @@
   function broadcast() {
     for (const [port, info] of ports) send(port, info);
     badge();
+    persist();
   }
 
   /** 扩展图标的角标：所有窗口共用，所以只显示个数与进度，不显示标题。 */
@@ -126,6 +164,7 @@
 
   /** 在当前窗口正在看的网页注入提示（已经注入过、连着的就不再注入）。受保护的页面注入不了，靠角标。 */
   async function showInActiveTab() {
+    await ready;
     if (!items.size) return;
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true }).catch(() => []);
     if (tab?.id == null) return;
@@ -218,21 +257,28 @@
     }
     const info = { tabId: tab.id, incognito: tab.incognito === true };
     ports.set(port, info);
-    port.onMessage.addListener((message) => {
-      const item = items.get(String(message?.id || ''));
-      if (message?.type === 'open') {
-        AITrVideoFile.openViewer(item && item.tone !== 'fail' ? item.id : '').catch(() => {});
-        if (item && (item.tone === 'done' || item.tone === 'fail')) remove(item.id);
-      } else if (message?.type === 'dismiss' && item) {
-        // 进度、选语言的提示只收起（翻好后照样提醒）；翻好、失败的卡片关掉就算看过了
-        if (item.tone === 'work' || item.tone === 'ask') { item.muted = true; broadcast(); } else remove(item.id);
-      }
-    });
+    port.onMessage.addListener((message) => act(message?.type, message?.id));
     port.onDisconnect.addListener(() => {
       void chrome.runtime.lastError;
       ports.delete(port);
     });
-    send(port, info);
+    if (restored) send(port, info);
+    else ready.then(() => { if (ports.has(port)) send(port, info); });
+  }
+
+  /**
+   * 卡片上的操作（content/video-notice.js 经 runtime.sendMessage 发来，后台核对过是扩展自己的内容脚本）：
+   * open 打开「视频翻译」页，dismiss 是 ×。进度、选语言的提示只收起（翻好后照样提醒）；翻好、失败的卡片点开或关掉就算看过了。
+   */
+  async function act(type, id) {
+    await ready;
+    const item = items.get(String(id || ''));
+    if (type === 'open') {
+      AITrVideoFile.openViewer(item && item.tone !== 'fail' ? item.id : '').catch(() => {});
+      if (item && ended(item)) remove(item.id);
+    } else if (type === 'dismiss' && item) {
+      if (item.tone === 'work' || item.tone === 'ask') { item.muted = true; broadcast(); } else remove(item.id);
+    }
   }
 
   /** 视频所在那一页的浮层接上、断开时：重新决定各页显示什么（浮层关了，当前页就要显示进度）。 */
@@ -242,7 +288,7 @@
   }
 
   globalThis.AITrVideoNotice = {
-    init, start, progress, finish, remove, refresh, onConnect, onTabActivated, onTabUpdated, onWindowFocused: showInActiveTab, progressOf, PORT_NAME,
+    init, start, progress, finish, remove, refresh, onConnect, act, ready, onTabActivated, onTabUpdated, onWindowFocused: showInActiveTab, progressOf, PORT_NAME,
     /** 测试用 */
     items: () => [...items.values()].map((item) => ({ ...item })),
   };

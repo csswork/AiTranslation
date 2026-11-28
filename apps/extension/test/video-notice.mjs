@@ -30,7 +30,11 @@ globalThis.chrome = {
     sendMessage: async (message) => { state.offscreen.push(message); return true; },
     getPlatformInfo: async () => { state.platformCalls += 1; return {}; },
   },
-  storage: { local: { get: async () => ({}), set: async () => {} } },
+  storage: {
+    local: { get: async () => ({}), set: async () => {} },
+    // 后台闲置停掉再启动时，翻好的卡片从这里恢复
+    session: { data: {}, get: async (key) => ({ [key]: chrome.storage.session.data[key] }), set: async (patch) => { Object.assign(chrome.storage.session.data, patch); } },
+  },
   tabs: {
     get: async (id) => { if (!state.tabs.has(id)) throw new Error('No tab'); return state.tabs.get(id); },
     query: async () => [activeTab()].filter(Boolean),
@@ -99,6 +103,7 @@ assert.equal(state.badge.at(-1), '46%');
 
 // × 收起进度提示：之后不再显示进度，但翻好照样提醒
 there.page.postMessage({ type: 'dismiss', id: jobId });
+await settle();
 assert.deepEqual(shown(there), [], '收起进度提示');
 
 /* ---- 3. 翻完：卡片跨标签页提醒，点开打开「视频翻译」页并算看过 ---- */
@@ -118,11 +123,16 @@ N.onTabActivated(3);
 await settle();
 assert.ok(state.injected.some((d) => d.target.tabId === 3), '换标签页后卡片跟过去');
 const third = noticeIn(3);
+await settle();
 assert.equal(shown(third)[0]?.tone, 'done');
+assert.equal(chrome.storage.session.data.videoNotices?.[0]?.id, jobId, '翻好的卡片存进 storage.session');
 // 无痕窗口里看不到普通窗口的任务
 state.tabs.set(4, { id: 4, active: false, incognito: true, windowId: 2 });
-assert.deepEqual(shown(noticeIn(4)), [], '无痕窗口不显示普通窗口的任务');
+const privateTab = noticeIn(4);
+await settle();
+assert.deepEqual(shown(privateTab), [], '无痕窗口不显示普通窗口的任务');
 third.page.postMessage({ type: 'open', id: jobId });
+await settle();
 await settle();
 assert.ok(state.created.at(-1).url.endsWith(`videos.html#${jobId}`), '点开就是视频翻译页的那一条');
 assert.deepEqual(shown(third), [], '看过就收起');
@@ -165,5 +175,30 @@ console.log('✓ 关掉视频所在的标签页翻译不停；进度提示与完
   assert.deepEqual(N.items(), [], '取消后提示收起');
   assert.ok(state.offscreen.some((m) => m.type === 'video-file-stop' && m.jobId === id));
   console.log('✓ 取消后提示一起收起');
+}
+
+/* ---- 6. 后台闲置停掉再启动：翻好的卡片恢复，网页上的 × 经一次性消息照样关得掉 ---- */
+{
+  const at = Date.now();
+  chrome.storage.session.data.videoNotices = [
+    { id: 'job-r', tone: 'done', title: '标题', heading: '视频字幕已准备好', detail: '点击观看', incognito: false, at },
+    { id: 'job-old', tone: 'done', title: '旧的', heading: 'x', detail: '', incognito: false, at: at - 31 * 60_000 },
+    { id: 'job-w', tone: 'work', title: '进度', heading: 'x', detail: '', incognito: false, at },
+  ];
+  delete globalThis.AITrVideoNotice;
+  load('src/lib/video-notice.js');
+  const N2 = globalThis.AITrVideoNotice;
+  await N2.ready;
+  assert.deepEqual(N2.items().map((x) => x.id), ['job-r'], '只恢复没过期的翻好、失败卡片（进度随后台停掉就没了）');
+  assert.equal(state.badge.at(-1), '✓', '角标跟着恢复');
+  const [bg, page] = portPair(N2.PORT_NAME, { id: 'test', frameId: 0, tab: state.tabs.get(5) });
+  N2.onConnect(bg);
+  await settle();
+  assert.equal(bg.sent.at(-1).items[0]?.id, 'job-r', '重新连上的网页拿到恢复的卡片');
+  await N2.act('dismiss', 'job-r');
+  assert.deepEqual(N2.items(), [], '× 关掉');
+  assert.deepEqual(chrome.storage.session.data.videoNotices, [], '存的也清掉');
+  assert.deepEqual(bg.sent.at(-1).items, []);
+  console.log('✓ 后台闲置停掉再启动：翻好的卡片恢复，× 照样关得掉');
 }
 process.exit(0);

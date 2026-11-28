@@ -321,6 +321,15 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
   assert.equal((await chrome.storage.local.get('settings')).settings.tiktokButton, false);
   delete chrome.offscreen;
   assert.deepEqual(await reply({ type: 'video-file-tiktok-ready' }, tiktok), { ok: false }, '没有 offscreen（Firefox）时按钮不出现');
+  // 右下角卡片的点击与 ×：一次性消息，只认扩展自己顶层框架的内容脚本
+  const acts = [];
+  AITrVideoNotice.act = async (action, id) => { acts.push([action, id]); };
+  const page = { id: 'test-extension', tab: { id: 8 }, frameId: 0, url: 'https://example.com/' };
+  assert.deepEqual(await reply({ type: 'video-notice-act', action: 'dismiss', id: 'j1' }, page), { ok: true });
+  assert.equal(await reply({ type: 'video-notice-act', action: 'dismiss', id: 'j1' }, { ...page, frameId: 2 }), undefined, '子框架不处理');
+  assert.equal(await reply({ type: 'video-notice-act', action: 'dismiss', id: 'j1' }, { ...page, id: 'other' }), undefined);
+  assert.equal(await reply({ type: 'video-notice-act', action: 'cancel', id: 'j1' }, page), undefined, '只有打开和关闭');
+  assert.deepEqual(acts, [['dismiss', 'j1']]);
   console.log('✓ TikTok 浮动按钮只能翻它所在的标签页，只认 TikTok 顶层框架');
 }
 

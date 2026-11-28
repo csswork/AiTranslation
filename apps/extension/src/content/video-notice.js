@@ -2,7 +2,9 @@
  * 整份视频翻译的右下角提示（由 service worker 的 lib/video-notice.js 注入到用户正在看的网页顶层框架）。
  * 正在翻时显示进度，翻好、失败或要选语言时显示卡片；点一条打开「视频翻译」页，× 收起。
  * 只显示后台传来的文字（closed shadow root，textContent 写入），不读网页内容，也不向后台提交任何网址。
- * 长连接断了（扩展更新、后台重启）就整个收起。重复注入时只在断开后重新连回去。
+ * 点击和 × 用一次性消息（能唤醒闲置停掉的后台），× 先在这里收起，不等后台回话。
+ * 长连接断了：扩展更新或停用就整个收起；后台闲置停掉（翻完约 30 秒）只收起进度，翻好、失败的卡片留着，照样能点、能关。
+ * 重复注入时只在断开后重新连回去。
  */
 (() => {
   const PORT_NAME = 'ai-video-notice';
@@ -14,6 +16,10 @@
 
   let port = null;
   let ui = null;
+  let last = { items: [], labels: {} };
+  /** 在这里关掉过的「任务 + 状态」：后台还没回话前又收到旧状态时不再画出来（同一任务翻好后的卡片照样显示）。 */
+  const closed = new Set();
+  const ended = (item) => item.tone === 'done' || item.tone === 'fail';
 
   function build() {
     const host = document.createElement('div');
@@ -64,8 +70,16 @@
     return { host, stack, cards: new Map() };
   }
 
-  function post(message) {
-    try { port?.postMessage(message); } catch { /* 已断开 */ }
+  function act(action, item) {
+    if (action === 'dismiss' || ended(item)) {
+      closed.add(`${item.id}|${item.tone}`);
+      render(last);
+    }
+    try {
+      chrome.runtime.sendMessage({ type: 'video-notice-act', action, id: item.id })?.catch?.(() => {});
+    } catch {
+      /* 扩展已更新：卡片已经收起 */
+    }
   }
 
   function line(tag, cls) {
@@ -103,11 +117,12 @@
       fill.className = 'fill';
       bar.append(fill);
       box.append(body, close, bar);
-      body.addEventListener('click', () => post({ type: 'open', id: item.id }));
-      close.addEventListener('click', () => post({ type: 'dismiss', id: item.id }));
-      entry = { box, heading, title, detail, close, bar, fill };
+      entry = { box, heading, title, detail, close, bar, fill, item };
+      body.addEventListener('click', () => act('open', entry.item));
+      close.addEventListener('click', () => act('dismiss', entry.item));
       ui.cards.set(item.id, entry);
     }
+    entry.item = item;
     entry.box.className = `card ${item.tone}`;
     entry.heading.textContent = item.heading || '';
     entry.title.textContent = item.title || '';
@@ -121,7 +136,10 @@
     return entry.box;
   }
 
-  function render({ items = [], labels = {} }) {
+  function render(next) {
+    last = { items: next.items || [], labels: next.labels || {} };
+    const { labels } = last;
+    const items = last.items.filter((item) => !closed.has(`${item.id}|${item.tone}`));
     if (!items.length) {
       ui?.host.remove();
       ui = null;
@@ -147,7 +165,9 @@
     port.onDisconnect.addListener(() => {
       void chrome.runtime.lastError;
       port = null;
-      render({});
+      let alive = false;
+      try { alive = Boolean(chrome.runtime?.id); } catch { /* 扩展已更新 */ }
+      render(alive ? { ...last, items: last.items.filter(ended) } : {});
     });
   }
 
