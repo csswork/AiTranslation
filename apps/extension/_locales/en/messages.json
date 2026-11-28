@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\"."
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again."
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "Edited"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "Restore original translation"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "Play from $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "Translation of sentence $arg1$ (editable)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

@@ -803,5 +803,12 @@
   "不再显示（可在扩展设置里重新打开）": "Non mostrare più (puoi riattivarlo nelle impostazioni dell'estensione)",
   "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Pulsante di traduzione nascosto. Puoi riattivarlo in \"Traduzione video\" nelle impostazioni dell'estensione",
   "TikTok 页面上的翻译按钮": "Pulsante di traduzione sulle pagine TikTok",
-  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocca il clic destro sui video, quindi un pulsante \"Traduci video\" viene posizionato nell'angolo in alto a destra del video in riproduzione. Se lo disattivi, puoi comunque fare clic sull'icona dell'estensione e tradurre dal popup."
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocca il clic destro sui video, quindi un pulsante \"Traduci video\" viene posizionato nell'angolo in alto a destra del video in riproduzione. Se lo disattivi, puoi comunque fare clic sull'icona dell'estensione e tradurre dal popup.",
+  "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "Nessun video tradotto. Fai clic con il tasto destro su un video in una pagina web e seleziona \"Traduci questo video\".",
+  "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Fai clic su una traduzione per modificarla. Le modifiche vengono salvate automaticamente e i sottotitoli modificati saranno usati quando rivedrai questo video sul web.",
+  "$1 个": "$1",
+  "已修改": "Modificato",
+  "恢复原译文": "Ripristina traduzione originale",
+  "从 $1 开始播放": "Riproduci da $1",
+  "第 $1 句译文（可修改）": "Traduzione della frase $1 (modificabile)"
 }

@@ -804,7 +804,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "es": {
     "跟随浏览器": "Follow browser",
@@ -1611,7 +1618,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "pt": {
     "跟随浏览器": "Follow browser",
@@ -2418,7 +2432,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "fr": {
     "跟随浏览器": "Follow browser",
@@ -3225,7 +3246,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "de": {
     "跟随浏览器": "Follow browser",
@@ -4032,7 +4060,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "it": {
     "跟随浏览器": "Follow browser",
@@ -4839,7 +4874,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "nl": {
     "跟随浏览器": "Follow browser",
@@ -5646,7 +5688,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "ru": {
     "跟随浏览器": "Follow browser",
@@ -6453,7 +6502,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "uk": {
     "跟随浏览器": "Follow browser",
@@ -7260,7 +7316,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "pl": {
     "跟随浏览器": "Follow browser",
@@ -8067,7 +8130,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "tr": {
     "跟随浏览器": "Follow browser",
@@ -8874,7 +8944,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "ar": {
     "跟随浏览器": "Follow browser",
@@ -9681,7 +9758,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "he": {
     "跟随浏览器": "Follow browser",
@@ -10488,7 +10572,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "fa": {
     "跟随浏览器": "Follow browser",
@@ -11295,7 +11386,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "hi": {
     "跟随浏览器": "Follow browser",
@@ -12102,7 +12200,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "bn": {
     "跟随浏览器": "Follow browser",
@@ -12909,7 +13014,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "ur": {
     "跟随浏览器": "Follow browser",
@@ -13716,7 +13828,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "id": {
     "跟随浏览器": "Follow browser",
@@ -14523,7 +14642,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "vi": {
     "跟随浏览器": "Follow browser",
@@ -15330,7 +15456,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "th": {
     "跟随浏览器": "Follow browser",
@@ -16137,7 +16270,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "ja": {
     "跟随浏览器": "Follow browser",
@@ -16944,7 +17084,14 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   },
   "ko": {
     "跟随浏览器": "Follow browser",
@@ -17751,6 +17898,13 @@
     "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
     "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
     "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+    "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+    "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+    "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+    "$1 个": "$1",
+    "已修改": "Edited",
+    "恢复原译文": "Restore original translation",
+    "从 $1 开始播放": "Play from $1",
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
   }
 }

@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok chặn nhấp chuột phải trên video, nên nút \"Dịch video\" được đặt ở góc trên bên phải của video đang phát. Nếu tắt tính năng này, bạn vẫn có thể nhấp vào biểu tượng tiện ích và dịch từ cửa sổ bật lên."
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "Chưa có video nào được dịch. Nhấp chuột phải vào video trên trang web và chọn \"Dịch video này\"."
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "Nhấp vào bản dịch để chỉnh sửa, thay đổi được lưu tự động và phụ đề đã sửa sẽ được dùng khi bạn xem lại video này trên web."
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "Đã chỉnh sửa"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "Khôi phục bản dịch gốc"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "Phát từ $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "Bản dịch câu $arg1$ (có thể chỉnh sửa)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

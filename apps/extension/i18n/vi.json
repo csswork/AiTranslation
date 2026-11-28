@@ -803,5 +803,12 @@
   "不再显示（可在扩展设置里重新打开）": "Không hiển thị lại (có thể bật lại trong cài đặt tiện ích)",
   "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Đã ẩn nút dịch. Bạn có thể bật lại trong \"Dịch video\" trong cài đặt tiện ích",
   "TikTok 页面上的翻译按钮": "Nút dịch trên trang TikTok",
-  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok chặn nhấp chuột phải trên video, nên nút \"Dịch video\" được đặt ở góc trên bên phải của video đang phát. Nếu tắt tính năng này, bạn vẫn có thể nhấp vào biểu tượng tiện ích và dịch từ cửa sổ bật lên."
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok chặn nhấp chuột phải trên video, nên nút \"Dịch video\" được đặt ở góc trên bên phải của video đang phát. Nếu tắt tính năng này, bạn vẫn có thể nhấp vào biểu tượng tiện ích và dịch từ cửa sổ bật lên.",
+  "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "Chưa có video nào được dịch. Nhấp chuột phải vào video trên trang web và chọn \"Dịch video này\".",
+  "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Nhấp vào bản dịch để chỉnh sửa, thay đổi được lưu tự động và phụ đề đã sửa sẽ được dùng khi bạn xem lại video này trên web.",
+  "$1 个": "$1",
+  "已修改": "Đã chỉnh sửa",
+  "恢复原译文": "Khôi phục bản dịch gốc",
+  "从 $1 开始播放": "Phát từ $1",
+  "第 $1 句译文（可修改）": "Bản dịch câu $1 (có thể chỉnh sửa)"
 }

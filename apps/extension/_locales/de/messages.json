@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok blockiert das Rechtsklickmenü auf Videos, daher wird oben rechts im laufenden Video eine Schaltfläche „Video übersetzen“ eingeblendet. Wenn du dies deaktivierst, kannst du weiterhin auf das Erweiterungssymbol klicken und im Popup übersetzen."
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "Noch keine übersetzten Videos. Klicke mit der rechten Maustaste auf ein Video auf einer Webseite und wähle „Dieses Video übersetzen“."
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "Klicke auf eine Übersetzung, um sie zu bearbeiten. Änderungen werden automatisch gespeichert, und die bearbeiteten Untertitel werden verwendet, wenn du dieses Video erneut im Web ansiehst."
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "Bearbeitet"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "Originalübersetzung wiederherstellen"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "Ab $arg1$ abspielen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "Übersetzung von Satz $arg1$ (bearbeitbar)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

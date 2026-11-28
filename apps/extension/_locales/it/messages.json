@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok blocca il clic destro sui video, quindi un pulsante \"Traduci video\" viene posizionato nell'angolo in alto a destra del video in riproduzione. Se lo disattivi, puoi comunque fare clic sull'icona dell'estensione e tradurre dal popup."
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "Nessun video tradotto. Fai clic con il tasto destro su un video in una pagina web e seleziona \"Traduci questo video\"."
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "Fai clic su una traduzione per modificarla. Le modifiche vengono salvate automaticamente e i sottotitoli modificati saranno usati quando rivedrai questo video sul web."
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "Modificato"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "Ripristina traduzione originale"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "Riproduci da $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "Traduzione della frase $arg1$ (modificabile)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },

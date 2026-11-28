@@ -804,7 +804,14 @@ globalThis.AITrMessageIds = {
   "不再显示（可在扩展设置里重新打开）": "m_9c3c2b38916a7a74",
   "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "m_6720b0864c5d1e18",
   "TikTok 页面上的翻译按钮": "m_b9d946ddcf9d4fb9",
-  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "m_b56a334bc13d44d0"
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "m_b56a334bc13d44d0",
+  "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "m_e3376cd3577c0a8d",
+  "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "m_5d87eb2fe252c019",
+  "$1 个": "m_89899151d65968bf",
+  "已修改": "m_682d211b7142758a",
+  "恢复原译文": "m_373b5d167d4d4a3c",
+  "从 $1 开始播放": "m_5beafd0fa70c66a2",
+  "第 $1 句译文（可修改）": "m_ed443deeb691fedf"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1611,5 +1618,12 @@ globalThis.AITrEnglish = {
   "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
   "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
   "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
-  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup.",
+  "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "No translated videos yet. Right-click a video on a web page and select \"Translate this video\".",
+  "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Click a translation to edit it. Changes are saved automatically, and the edited subtitles will be used when you watch this video on the web again.",
+  "$1 个": "$1",
+  "已修改": "Edited",
+  "恢复原译文": "Restore original translation",
+  "从 $1 开始播放": "Play from $1",
+  "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
 };

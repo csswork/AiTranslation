@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok memblokir klik kanan pada video, jadi tombol \"Terjemahkan video\" ditempatkan di pojok kanan atas video yang sedang diputar. Jika Anda mematikan ini, Anda tetap dapat mengklik ikon ekstensi dan menerjemahkan dari popup."
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "Belum ada video yang diterjemahkan. Klik kanan pada video di halaman web, lalu pilih \"Terjemahkan video ini\"."
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "Klik terjemahan untuk mengeditnya. Perubahan disimpan otomatis, dan subtitle yang telah diedit akan digunakan saat Anda menonton video ini lagi di web."
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "Diedit"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "Pulihkan terjemahan asli"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "Putar dari $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "Terjemahan kalimat $arg1$ (dapat diedit)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok blokuje menu kontekstowe na filmach, dlatego w prawym górnym rogu odtwarzanego filmu umieszczany jest przycisk „Przetłumacz wideo”. Jeśli go wyłączysz, nadal możesz kliknąć ikonę rozszerzenia i przetłumaczyć z okna podręcznego."
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "Nie ma jeszcze przetłumaczonych filmów. Kliknij film prawym przyciskiem myszy na stronie internetowej i wybierz „Przetłumacz ten film”."
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "Kliknij tłumaczenie, aby je edytować. Zmiany są zapisywane automatycznie, a edytowane napisy będą używane przy ponownym oglądaniu tego filmu w internecie."
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "Edytowano"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "Przywróć oryginalne tłumaczenie"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "Odtwórz od $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "Tłumaczenie zdania $arg1$ (edytowalne)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

@@ -803,5 +803,12 @@
   "不再显示（可在扩展设置里重新打开）": "Nicht mehr anzeigen (kann in den Erweiterungseinstellungen wieder aktiviert werden)",
   "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Übersetzungsschaltfläche ausgeblendet. Du kannst sie in den Erweiterungseinstellungen unter „Videoübersetzung“ wieder aktivieren",
   "TikTok 页面上的翻译按钮": "Übersetzungsschaltfläche auf TikTok-Seiten",
-  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blockiert das Rechtsklickmenü auf Videos, daher wird oben rechts im laufenden Video eine Schaltfläche „Video übersetzen“ eingeblendet. Wenn du dies deaktivierst, kannst du weiterhin auf das Erweiterungssymbol klicken und im Popup übersetzen."
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blockiert das Rechtsklickmenü auf Videos, daher wird oben rechts im laufenden Video eine Schaltfläche „Video übersetzen“ eingeblendet. Wenn du dies deaktivierst, kannst du weiterhin auf das Erweiterungssymbol klicken und im Popup übersetzen.",
+  "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "Noch keine übersetzten Videos. Klicke mit der rechten Maustaste auf ein Video auf einer Webseite und wähle „Dieses Video übersetzen“.",
+  "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Klicke auf eine Übersetzung, um sie zu bearbeiten. Änderungen werden automatisch gespeichert, und die bearbeiteten Untertitel werden verwendet, wenn du dieses Video erneut im Web ansiehst.",
+  "$1 个": "$1",
+  "已修改": "Bearbeitet",
+  "恢复原译文": "Originalübersetzung wiederherstellen",
+  "从 $1 开始播放": "Ab $1 abspielen",
+  "第 $1 句译文（可修改）": "Übersetzung von Satz $1 (bearbeitbar)"
 }

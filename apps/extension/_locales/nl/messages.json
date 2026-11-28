@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok blokkeert rechtsklikken op video's, daarom staat er een knop \"Video vertalen\" in de rechterbovenhoek van de spelende video. Als je dit uitschakelt, kun je nog steeds op het extensiepictogram klikken en vertalen vanuit de pop-up."
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "Nog geen vertaalde video's. Klik met de rechtermuisknop op een video op een webpagina en selecteer \"Deze video vertalen\"."
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "Klik op een vertaling om deze te bewerken. Wijzigingen worden automatisch opgeslagen en de bewerkte ondertitels worden gebruikt wanneer je deze video opnieuw op het web bekijkt."
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "Bewerkt"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "Oorspronkelijke vertaling herstellen"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "Afspelen vanaf $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "Vertaling van zin $arg1$ (bewerkbaar)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

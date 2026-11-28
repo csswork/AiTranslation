@@ -803,5 +803,12 @@
   "不再显示（可在扩展设置里重新打开）": "Niet meer weergeven (opnieuw in te schakelen in de extensie-instellingen)",
   "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Vertaalknop verborgen. Je kunt deze opnieuw inschakelen bij \"Videovertaling\" in de extensie-instellingen",
   "TikTok 页面上的翻译按钮": "Vertaalknop op TikTok-pagina's",
-  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blokkeert rechtsklikken op video's, daarom staat er een knop \"Video vertalen\" in de rechterbovenhoek van de spelende video. Als je dit uitschakelt, kun je nog steeds op het extensiepictogram klikken en vertalen vanuit de pop-up."
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blokkeert rechtsklikken op video's, daarom staat er een knop \"Video vertalen\" in de rechterbovenhoek van de spelende video. Als je dit uitschakelt, kun je nog steeds op het extensiepictogram klikken en vertalen vanuit de pop-up.",
+  "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "Nog geen vertaalde video's. Klik met de rechtermuisknop op een video op een webpagina en selecteer \"Deze video vertalen\".",
+  "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Klik op een vertaling om deze te bewerken. Wijzigingen worden automatisch opgeslagen en de bewerkte ondertitels worden gebruikt wanneer je deze video opnieuw op het web bekijkt.",
+  "$1 个": "$1",
+  "已修改": "Bewerkt",
+  "恢复原译文": "Oorspronkelijke vertaling herstellen",
+  "从 $1 开始播放": "Afspelen vanaf $1",
+  "第 $1 句译文（可修改）": "Vertaling van zin $1 (bewerkbaar)"
 }

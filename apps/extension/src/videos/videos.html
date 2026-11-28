@@ -1,55 +1,69 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-palette="paper" data-scheme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>视频翻译 · 划词</title>
+    <link rel="stylesheet" href="../reader/theme.css" />
     <link rel="stylesheet" href="videos.css" />
   </head>
   <body>
-    <header class="top">
-      <h1>视频翻译</h1>
-      <p class="sub">在网页视频上右键，选「翻译这个视频」。翻好的视频和字幕只存在这个浏览器里，不上传，最多留最近 30 个。</p>
+    <header class="bar" id="bar">
+      <span class="brand">
+        <img class="mark" src="../../icons/icon48.png" alt="" />
+        <span class="site">视频翻译</span>
+      </span>
+      <p class="status">在网页视频上右键，选「翻译这个视频」。翻好的视频和字幕只存在这个浏览器里，不上传，最多留最近 30 个。</p>
+      <div class="tools">
+        <button id="schemeButton" class="icon-btn" type="button" title="外观：跟随系统" aria-label="外观：跟随系统">
+          <svg class="ic-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" /><path d="M12 4.5v15a7.5 7.5 0 0 0 0-15z" class="fill" /></svg>
+          <svg class="ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+          <svg class="ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" /></svg>
+        </button>
+        <a class="btn" href="../options/options.html#video" target="_blank">翻译设置</a>
+      </div>
     </header>
 
-    <main class="layout">
+    <div class="layout">
       <aside class="side" aria-label="视频列表">
         <section id="runningWrap" hidden>
-          <h2>正在翻译</h2>
-          <ul class="items" id="running"></ul>
+          <header class="side-head"><h2>正在翻译</h2></header>
+          <ul class="list" id="running"></ul>
         </section>
         <section>
-          <h2>翻好的视频</h2>
-          <ul class="items" id="list"></ul>
-          <p class="empty" id="empty" hidden>还没有翻好的视频。</p>
+          <header class="side-head"><h2>翻好的视频</h2><span class="total" id="total"></span></header>
+          <ul class="list" id="list"></ul>
+          <p class="side-empty" id="empty" hidden>还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。</p>
         </section>
       </aside>
 
-      <section class="detail" id="detail" hidden>
-        <div class="stage" id="stage">
-          <div class="player">
-            <video id="video" controls playsinline></video>
-            <div class="caption" id="caption" hidden><div class="ctr" id="captionTr"></div><div class="corig" id="captionOrig"></div></div>
+      <main class="main">
+        <section class="detail" id="detail" hidden>
+          <div class="stage" id="stage">
+            <div class="player">
+              <video id="video" controls playsinline></video>
+              <div class="caption" id="caption" hidden><div class="ctr" id="captionTr"></div><div class="corig" id="captionOrig"></div></div>
+            </div>
           </div>
-        </div>
-        <div class="meta">
-          <h2 id="title" dir="auto"></h2>
-          <p class="title-orig" id="titleOrig" dir="auto" hidden></p>
-          <p class="info"><span id="info"></span> <a id="source" target="_blank" rel="noopener noreferrer" hidden>打开原网页</a></p>
+          <header class="head">
+            <p class="meta"><span id="info"></span><a id="source" target="_blank" rel="noopener noreferrer" hidden>打开原网页</a></p>
+            <h1 id="title" dir="auto"></h1>
+            <p class="title-orig" id="titleOrig" dir="auto" hidden></p>
+          </header>
           <p class="warn" id="warning" hidden></p>
           <p class="note" id="fileNote" hidden>没有存下视频文件，正在从原网址播放；原网址失效时就播不了了。</p>
-          <div class="actions">
-            <button class="btn ghost" id="remove" type="button">删除</button>
+          <div class="cues-head">
+            <h2>全部字幕</h2>
+            <span class="hint">点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕</span>
           </div>
-        </div>
-        <h3>全部字幕</h3>
-        <ol class="cues" id="cues"></ol>
-      </section>
+          <ol class="cues" id="cues"></ol>
+        </section>
 
-      <section class="detail placeholder" id="placeholder">
-        <p>在左边选一个视频观看。</p>
-      </section>
-    </main>
+        <section class="placeholder" id="placeholder">
+          <p>在左边选一个视频观看。</p>
+        </section>
+      </main>
+    </div>
 
     <script src="../lib/languages.js"></script>
     <script src="../lib/messages.js"></script>

@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "O TikTok bloqueia o clique com o botão direito nos vídeos, então um botão \"Traduzir vídeo\" é exibido no canto superior direito do vídeo em reprodução. Se você desativar isso, ainda poderá clicar no ícone da extensão e traduzir pelo popup."
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "Ainda não há vídeos traduzidos. Clique com o botão direito em um vídeo na página e selecione \"Traduzir este vídeo\"."
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "Clique em uma tradução para editá-la. As alterações são salvas automaticamente, e as legendas editadas serão usadas quando você assistir a este vídeo na web novamente."
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "Editado"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "Restaurar tradução original"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "Reproduzir a partir de $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "Tradução da frase $arg1$ (editável)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

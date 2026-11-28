@@ -803,5 +803,12 @@
   "不再显示（可在扩展设置里重新打开）": "Jangan tampilkan lagi (dapat diaktifkan kembali di pengaturan ekstensi)",
   "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Tombol terjemahan disembunyikan. Anda dapat mengaktifkannya kembali di \"Terjemahan video\" pada pengaturan ekstensi",
   "TikTok 页面上的翻译按钮": "Tombol terjemahan di halaman TikTok",
-  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok memblokir klik kanan pada video, jadi tombol \"Terjemahkan video\" ditempatkan di pojok kanan atas video yang sedang diputar. Jika Anda mematikan ini, Anda tetap dapat mengklik ikon ekstensi dan menerjemahkan dari popup."
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok memblokir klik kanan pada video, jadi tombol \"Terjemahkan video\" ditempatkan di pojok kanan atas video yang sedang diputar. Jika Anda mematikan ini, Anda tetap dapat mengklik ikon ekstensi dan menerjemahkan dari popup.",
+  "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。": "Belum ada video yang diterjemahkan. Klik kanan pada video di halaman web, lalu pilih \"Terjemahkan video ini\".",
+  "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕": "Klik terjemahan untuk mengeditnya. Perubahan disimpan otomatis, dan subtitle yang telah diedit akan digunakan saat Anda menonton video ini lagi di web.",
+  "$1 个": "$1",
+  "已修改": "Diedit",
+  "恢复原译文": "Pulihkan terjemahan asli",
+  "从 $1 开始播放": "Putar dari $1",
+  "第 $1 句译文（可修改）": "Terjemahan kalimat $1 (dapat diedit)"
 }

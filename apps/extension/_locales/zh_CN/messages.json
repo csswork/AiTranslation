@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。"
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "还没有翻好的视频。在网页视频上右键，选「翻译这个视频」。"
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "点译文就能修改，改动自动保存，网页上再看这个视频也用改过的字幕"
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$ 个",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "已修改"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "恢复原译文"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "从 $arg1$ 开始播放",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "第 $arg1$ 句译文（可修改）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "划词 – AI 翻译与双语阅读"
   },

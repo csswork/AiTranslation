@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok 封鎖了影片上的右鍵選單，因此在播放中的影片右上角放置一個「翻譯影片」按鈕。關閉後仍可點擊擴充功能圖示，在彈出視窗中翻譯。"
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "還沒有翻譯好的影片。在網頁影片上按右鍵，選「翻譯這部影片」。"
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "點譯文就能修改，變更會自動儲存，之後在網頁上看這部影片也會使用修改過的字幕"
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$ 個",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "已修改"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "還原原始譯文"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "從 $arg1$ 開始播放",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "第 $arg1$ 句譯文（可修改）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "劃詞 – AI 翻譯與雙語閱讀"
   },

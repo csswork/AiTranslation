@@ -3360,6 +3360,42 @@
   "m_b56a334bc13d44d0": {
     "message": "TikTok bloque le clic droit sur les vidéos, donc un bouton « Traduire la vidéo » est placé dans le coin supérieur droit de la vidéo en cours de lecture. Si vous désactivez cette option, vous pouvez toujours cliquer sur l'icône de l'extension et traduire depuis la fenêtre contextuelle."
   },
+  "m_e3376cd3577c0a8d": {
+    "message": "Aucune vidéo traduite pour le moment. Faites un clic droit sur une vidéo dans une page web et sélectionnez « Traduire cette vidéo »."
+  },
+  "m_5d87eb2fe252c019": {
+    "message": "Cliquez sur une traduction pour la modifier. Les modifications sont enregistrées automatiquement, et les sous-titres modifiés seront utilisés lorsque vous regarderez à nouveau cette vidéo sur le web."
+  },
+  "m_89899151d65968bf": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_682d211b7142758a": {
+    "message": "Modifié"
+  },
+  "m_373b5d167d4d4a3c": {
+    "message": "Restaurer la traduction d'origine"
+  },
+  "m_5beafd0fa70c66a2": {
+    "message": "Lire à partir de $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ed443deeb691fedf": {
+    "message": "Traduction de la phrase $arg1$ (modifiable)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },
