@@ -811,7 +811,15 @@ globalThis.AITrMessageIds = {
   "已修改": "m_682d211b7142758a",
   "恢复原译文": "m_373b5d167d4d4a3c",
   "从 $1 开始播放": "m_5beafd0fa70c66a2",
-  "第 $1 句译文（可修改）": "m_ed443deeb691fedf"
+  "第 $1 句译文（可修改）": "m_ed443deeb691fedf",
+  "设置目录": "m_00e39820c993a36a",
+  "语言": "m_9f6fee1aba17a565",
+  "图片与视频": "m_d8b38415c114771a",
+  "其他": "m_d2909f1647e7c891",
+  "开发工具": "m_373febf03109b098",
+  "选中网页上的文字后怎么翻译、译文怎么显示。": "m_1df834f7f5bc2b2a",
+  "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "m_7bd852472611d9f0",
+  "实时字幕": "m_fbced4f1fe2fd5b9"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1625,5 +1633,13 @@ globalThis.AITrEnglish = {
   "已修改": "Edited",
   "恢复原译文": "Restore original translation",
   "从 $1 开始播放": "Play from $1",
-  "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+  "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+  "设置目录": "Settings directory",
+  "语言": "Language",
+  "图片与视频": "Images and videos",
+  "其他": "Other",
+  "开发工具": "Developer tools",
+  "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+  "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+  "实时字幕": "Live subtitles"
 };

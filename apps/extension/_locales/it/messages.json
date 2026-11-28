@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Cartella delle impostazioni"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Lingua"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Immagini e video"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Altro"
+  },
+  "m_373febf03109b098": {
+    "message": "Strumenti per sviluppatori"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Come viene tradotto il testo selezionato sulle pagine web e come vengono mostrate le traduzioni."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "I video e i sottotitoli bilingui sono memorizzati solo in questo browser, non vengono mai caricati e vengono conservati solo i 30 più recenti."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Sottotitoli in tempo reale"
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },

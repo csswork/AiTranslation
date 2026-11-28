@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Ayarlar dizini"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Dil"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Resimler ve videolar"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Diğer"
+  },
+  "m_373febf03109b098": {
+    "message": "Geliştirici araçları"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Web sayfalarında seçilen metnin nasıl çevrileceği ve çevirilerin nasıl görüntüleneceği."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Videolar ve iki dilli altyazılar yalnızca bu tarayıcıda saklanır, hiçbir zaman yüklenmez ve yalnızca en son 30 tanesi tutulur."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Canlı altyazılar"
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

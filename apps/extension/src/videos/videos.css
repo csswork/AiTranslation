@@ -26,6 +26,7 @@ button, select, input { font: inherit; color: inherit; }
   min-height: 56px; padding: 8px 20px;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 9px; flex: none; color: var(--text); }
 .brand .mark { width: 22px; height: 22px; flex: none; border-radius: 5px; }

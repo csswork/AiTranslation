@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Instellingenmap"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Taal"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Afbeeldingen en video's"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Overig"
+  },
+  "m_373febf03109b098": {
+    "message": "Ontwikkelaarstools"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Hoe tekst die je op webpagina's selecteert wordt vertaald en hoe vertalingen worden weergegeven."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Video's en tweetalige ondertitels worden alleen in deze browser opgeslagen, nooit geüpload, en alleen de 30 meest recente worden bewaard."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Live ondertiteling"
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

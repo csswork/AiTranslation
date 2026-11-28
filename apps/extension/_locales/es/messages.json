@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Directorio de configuración"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Idioma"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Imágenes y videos"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Otros"
+  },
+  "m_373febf03109b098": {
+    "message": "Herramientas de desarrollo"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Cómo se traduce el texto seleccionado en las páginas web y cómo se muestra la traducción."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Los videos y los subtítulos bilingües solo se guardan en este navegador, nunca se suben y solo se conservan los 30 más recientes."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Subtítulos en tiempo real"
+  },
   "extensionName": {
     "message": "Huaci – Traductor de IA y lector bilingüe"
   },

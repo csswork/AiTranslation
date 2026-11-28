@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Diretório de configurações"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Idioma"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Imagens e vídeos"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Outros"
+  },
+  "m_373febf03109b098": {
+    "message": "Ferramentas de desenvolvedor"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Como o texto selecionado nas páginas da web é traduzido e como as traduções são exibidas."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Vídeos e legendas bilíngues são armazenados apenas neste navegador, nunca são enviados e apenas os 30 mais recentes são mantidos."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Legendas em tempo real"
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

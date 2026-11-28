@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Einstellungsverzeichnis"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Sprache"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Bilder und Videos"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Sonstiges"
+  },
+  "m_373febf03109b098": {
+    "message": "Entwicklertools"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Wie auf Webseiten ausgewählter Text übersetzt und wie Übersetzungen angezeigt werden."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Videos und zweisprachige Untertitel werden nur in diesem Browser gespeichert, nie hochgeladen, und es werden nur die letzten 30 behalten."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Live-Untertitel"
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

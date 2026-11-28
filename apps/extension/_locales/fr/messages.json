@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Répertoire des paramètres"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Langue"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Images et vidéos"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Autre"
+  },
+  "m_373febf03109b098": {
+    "message": "Outils de développement"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Comment le texte sélectionné sur les pages web est traduit et comment les traductions sont affichées."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Les vidéos et les sous-titres bilingues sont stockés uniquement dans ce navigateur, jamais téléversés, et seuls les 30 plus récents sont conservés."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Sous-titres en direct"
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },

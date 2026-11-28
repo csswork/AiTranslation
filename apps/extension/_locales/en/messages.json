@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Settings directory"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Language"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Images and videos"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Other"
+  },
+  "m_373febf03109b098": {
+    "message": "Developer tools"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "How text selected on web pages is translated and how translations are displayed."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Live subtitles"
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

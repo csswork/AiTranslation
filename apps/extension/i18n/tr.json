@@ -810,5 +810,13 @@
   "已修改": "Düzenlendi",
   "恢复原译文": "Orijinal çeviriyi geri yükle",
   "从 $1 开始播放": "$1 konumundan oynat",
-  "第 $1 句译文（可修改）": "$1. cümlenin çevirisi (düzenlenebilir)"
+  "第 $1 句译文（可修改）": "$1. cümlenin çevirisi (düzenlenebilir)",
+  "设置目录": "Ayarlar dizini",
+  "语言": "Dil",
+  "图片与视频": "Resimler ve videolar",
+  "其他": "Diğer",
+  "开发工具": "Geliştirici araçları",
+  "选中网页上的文字后怎么翻译、译文怎么显示。": "Web sayfalarında seçilen metnin nasıl çevrileceği ve çevirilerin nasıl görüntüleneceği.",
+  "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videolar ve iki dilli altyazılar yalnızca bu tarayıcıda saklanır, hiçbir zaman yüklenmez ve yalnızca en son 30 tanesi tutulur.",
+  "实时字幕": "Canlı altyazılar"
 }

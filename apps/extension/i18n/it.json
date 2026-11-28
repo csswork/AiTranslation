@@ -810,5 +810,13 @@
   "已修改": "Modificato",
   "恢复原译文": "Ripristina traduzione originale",
   "从 $1 开始播放": "Riproduci da $1",
-  "第 $1 句译文（可修改）": "Traduzione della frase $1 (modificabile)"
+  "第 $1 句译文（可修改）": "Traduzione della frase $1 (modificabile)",
+  "设置目录": "Cartella delle impostazioni",
+  "语言": "Lingua",
+  "图片与视频": "Immagini e video",
+  "其他": "Altro",
+  "开发工具": "Strumenti per sviluppatori",
+  "选中网页上的文字后怎么翻译、译文怎么显示。": "Come viene tradotto il testo selezionato sulle pagine web e come vengono mostrate le traduzioni.",
+  "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "I video e i sottotitoli bilingui sono memorizzati solo in questo browser, non vengono mai caricati e vengono conservati solo i 30 più recenti.",
+  "实时字幕": "Sottotitoli in tempo reale"
 }

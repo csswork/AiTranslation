@@ -811,7 +811,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "es": {
     "跟随浏览器": "Follow browser",
@@ -1625,7 +1633,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "pt": {
     "跟随浏览器": "Follow browser",
@@ -2439,7 +2455,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "fr": {
     "跟随浏览器": "Follow browser",
@@ -3253,7 +3277,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "de": {
     "跟随浏览器": "Follow browser",
@@ -4067,7 +4099,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "it": {
     "跟随浏览器": "Follow browser",
@@ -4881,7 +4921,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "nl": {
     "跟随浏览器": "Follow browser",
@@ -5695,7 +5743,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "ru": {
     "跟随浏览器": "Follow browser",
@@ -6509,7 +6565,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "uk": {
     "跟随浏览器": "Follow browser",
@@ -7323,7 +7387,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "pl": {
     "跟随浏览器": "Follow browser",
@@ -8137,7 +8209,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "tr": {
     "跟随浏览器": "Follow browser",
@@ -8951,7 +9031,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "ar": {
     "跟随浏览器": "Follow browser",
@@ -9765,7 +9853,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "he": {
     "跟随浏览器": "Follow browser",
@@ -10579,7 +10675,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "fa": {
     "跟随浏览器": "Follow browser",
@@ -11393,7 +11497,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "hi": {
     "跟随浏览器": "Follow browser",
@@ -12207,7 +12319,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "bn": {
     "跟随浏览器": "Follow browser",
@@ -13021,7 +13141,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "ur": {
     "跟随浏览器": "Follow browser",
@@ -13835,7 +13963,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "id": {
     "跟随浏览器": "Follow browser",
@@ -14649,7 +14785,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "vi": {
     "跟随浏览器": "Follow browser",
@@ -15463,7 +15607,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "th": {
     "跟随浏览器": "Follow browser",
@@ -16277,7 +16429,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "ja": {
     "跟随浏览器": "Follow browser",
@@ -17091,7 +17251,15 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   },
   "ko": {
     "跟随浏览器": "Follow browser",
@@ -17905,6 +18073,14 @@
     "已修改": "Edited",
     "恢复原译文": "Restore original translation",
     "从 $1 开始播放": "Play from $1",
-    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)"
+    "第 $1 句译文（可修改）": "Translation of sentence $1 (editable)",
+    "设置目录": "Settings directory",
+    "语言": "Language",
+    "图片与视频": "Images and videos",
+    "其他": "Other",
+    "开发工具": "Developer tools",
+    "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
+    "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
+    "实时字幕": "Live subtitles"
   }
 }

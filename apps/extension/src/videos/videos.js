@@ -2,7 +2,7 @@
  * 「视频翻译」页（见 docs/extension/video-file-translation.md）：翻好的视频列表、播放器和整篇双语字幕，
  * 以及正在翻的视频与进度。记录来自 lib/video-library.js（本机 IndexedDB），进度问后台（video-file-jobs）。
  * 地址里的 #id 选中那一条（右下角卡片、浮层的「新页面看」都这样打开）。
- * 外观跟双语阅读页一致：配色与明暗读 chrome.storage.local 的 readerStyle（两页共用，见 reader/theme.css）。
+ * 外观跟双语阅读页一致：配色与明暗读阅读页的 readerStyle（lib/look.js，颜色在 reader/theme.css）。
  * 列表粘在左侧，每行可以删除（原位置留几秒「撤销」）；字幕列表里的译文可以直接改，改动存回记录（editCue）。
  */
 (() => {
@@ -55,46 +55,10 @@
     return item;
   };
 
-  /* ---------------------------------------------------------------- 外观（与阅读页共用 readerStyle） */
+  /* ---------------------------------------------------------------- 外观（与阅读页共用 readerStyle，见 lib/look.js） */
 
-  const STYLE_KEY = 'readerStyle';
-  const PALETTES = ['paper', 'white', 'sepia', 'green'];
-  const SCHEMES = ['system', 'light', 'dark'];
-  const systemDark = matchMedia('(prefers-color-scheme: dark)');
-  let look = { palette: 'paper', scheme: 'system' };
-
-  function applyLook() {
-    const root = document.documentElement;
-    root.dataset.palette = look.palette;
-    root.dataset.scheme = look.scheme === 'system' ? (systemDark.matches ? 'dark' : 'light') : look.scheme;
-    const label = { system: t("外观：跟随系统"), light: t("外观：浅色"), dark: t("外观：深色") }[look.scheme];
-    el.schemeButton.dataset.scheme = look.scheme;
-    el.schemeButton.title = label;
-    el.schemeButton.setAttribute('aria-label', label);
-  }
-  async function storedStyle() {
-    try { return (await chrome.storage.local.get(STYLE_KEY))[STYLE_KEY] || {}; } catch { return {}; }
-  }
-  function readLook(value) {
-    // 阅读页旧版只有一个「主题」：auto、night 是明暗，其余是配色
-    if (value?.theme && !value.palette && !value.scheme) {
-      value = { palette: ['white', 'sepia', 'green'].includes(value.theme) ? value.theme : 'paper',
-        scheme: value.theme === 'auto' ? 'system' : value.theme === 'night' ? 'dark' : 'light' };
-    }
-    look = { palette: PALETTES.includes(value?.palette) ? value.palette : 'paper', scheme: SCHEMES.includes(value?.scheme) ? value.scheme : 'system' };
-    applyLook();
-  }
-  applyLook();
-  storedStyle().then(readLook);
-  systemDark.addEventListener('change', applyLook);
-  chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes[STYLE_KEY]) readLook(changes[STYLE_KEY].newValue); });
-  el.schemeButton.addEventListener('click', async () => {
-    const scheme = SCHEMES[(SCHEMES.indexOf(look.scheme) + 1) % SCHEMES.length];
-    look = { ...look, scheme };
-    applyLook();
-    const stored = await storedStyle();
-    chrome.storage.local.set({ [STYLE_KEY]: { ...stored, palette: look.palette, scheme } }).catch(() => {});
-  });
+  const schemeLabel = (scheme) => ({ system: t("外观：跟随系统"), light: t("外观：浅色"), dark: t("外观：深色") }[scheme]);
+  const renderScheme = AITrLook.bindButton(el.schemeButton, schemeLabel);
 
   // 顶栏与粘住的播放器有多高：左侧列表、播放器贴在顶栏下面，字幕列表滚到当前句时留出这两段
   const rootStyle = document.documentElement.style;
@@ -472,7 +436,7 @@
 
   AITrI18n.ready.then(async () => {
     baseTitle = document.title;
-    applyLook();
+    renderScheme();
     await load();
     await pollRunning();
     setInterval(pollRunning, 1000);

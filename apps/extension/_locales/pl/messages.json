@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Katalog ustawień"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Język"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Obrazy i filmy"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Inne"
+  },
+  "m_373febf03109b098": {
+    "message": "Narzędzia deweloperskie"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Jak tłumaczony jest tekst zaznaczony na stronach internetowych i jak wyświetlane są tłumaczenia."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Filmy i napisy dwujęzyczne są przechowywane tylko w tej przeglądarce, nigdy nie są przesyłane i zachowywane jest tylko 30 najnowszych."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Napisy na żywo"
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

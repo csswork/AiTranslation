@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Direktori pengaturan"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Bahasa"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Gambar dan video"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Lainnya"
+  },
+  "m_373febf03109b098": {
+    "message": "Alat pengembang"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Cara teks yang dipilih di halaman web diterjemahkan dan cara terjemahannya ditampilkan."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Video dan subtitel bilingual hanya disimpan di browser ini, tidak diunggah, dan hanya 30 yang terbaru yang disimpan."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Subtitel langsung"
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

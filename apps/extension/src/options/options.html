@@ -1,378 +1,429 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-palette="paper" data-scheme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>设置 · 划词</title>
+    <link rel="stylesheet" href="../reader/theme.css" />
     <link rel="stylesheet" href="options.css" />
     <link rel="stylesheet" href="../lib/auth-ui.css" />
   </head>
   <body>
-    <main class="page">
-      <header class="head">
-        <img class="mark" src="../../icons/icon128.png" alt="" />
-        <div>
-          <h1>划词 – AI 翻译与双语阅读</h1>
-          <p class="sub">双语阅读整篇文章，翻译选中的文字、图片与 PDF：用你选择的平台，或免 Key 的点数翻译。</p>
-        </div>
-      </header>
-
-      <!-- 账户：注册引导 / 未登录 / 已登录三种状态由 options.js 按账户状态切换 -->
-      <section class="card account" id="account">
-        <div class="welcome" id="welcome" hidden>
-          <h2>开始使用</h2>
-          <p class="desc">两种方式任选其一，之后随时可以切换。</p>
-          <div class="paths">
-            <div class="path primary">
-              <span class="path-badge">推荐</span>
-              <b>免费试用</b>
-              <p>不用注册，领取免费点数就能翻译，不需要 API Key。点数用完后注册可再得更多点数。</p>
-              <button class="btn" type="button" data-guest>开始免费试用</button>
-              <button class="link" type="button" data-login>已有账户？登录</button>
-            </div>
-            <div class="path">
-              <b>使用自己的 API Key</b>
-              <p>选择 ChatGPT、DeepSeek 或 DeepL，填入 Key 后直接连接，费用由平台按用量收取。</p>
-              <button class="btn ghost" type="button" id="useOwnKey">去配置</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="account-out" id="accountOut" hidden>
-          <div>
-            <h2>账户</h2>
-            <p class="desc">登录后可以使用点数翻译，并查看点数与订阅状态。</p>
-          </div>
-          <button class="btn" type="button" data-login>登录 / 注册</button>
-        </div>
-
-        <div class="account-in" id="accountIn" hidden>
-          <span class="avatar" id="accountAvatar" aria-hidden="true"></span>
-          <div class="who">
-            <b id="accountName"></b>
-            <span class="badges"><span class="badge" id="trialBadge"></span><span class="badge" id="planBadge"></span></span>
-          </div>
-          <div class="balance">
-            <b id="accountCredits"></b>
-            <span id="accountCreditsLabel">剩余点数</span>
-          </div>
-        </div>
-        <div class="account-actions" id="accountActions" hidden>
-          <button class="btn small" type="button" id="register" data-login></button>
-          <button class="btn ghost small" type="button" id="manageAccount">管理账户</button>
-          <button class="btn ghost small" type="button" id="viewPlans"></button>
-          <button class="btn ghost small" type="button" id="logout">退出登录</button>
-          <span class="help" id="accountUpdated"></span>
-        </div>
-        <p class="test-result err account-error" id="accountError" role="alert" hidden></p>
-      </section>
-
-      <section class="card" id="providerSection">
-        <h2>翻译平台</h2>
-        <p class="desc">选一个作为默认平台，弹窗里也能随时切换。</p>
-        <div class="providers" id="providerCards"></div>
-      </section>
-
-      <section class="card hosted-config" id="hostedConfig" hidden>
-        <h2>点数翻译</h2>
-        <p class="desc">由划词的服务完成翻译，不需要 API Key：使用赠送的点数，或订阅后无限使用。</p>
-        <div class="hosted-state" id="hostedState"></div>
-        <ul class="hosted-notes">
-          <li id="hostedRate"></li>
-          <li>支持划词、区域翻译、翻译面板和图片翻译，无需填写 API Key。</li>
-          <li>原文会经我们的服务器发送给模型服务商（目前是 DeepSeek）完成翻译；我们不保存原文和译文。</li>
-        </ul>
-        <div class="actions" id="hostedActions"></div>
-      </section>
-
-      <section class="card hosted-config" id="localConfig" hidden>
-        <h2>本机翻译</h2>
-        <p class="desc">用浏览器内置的翻译模型在本机完成翻译：免费，不需要 API Key，原文不会发送到任何服务器。</p>
-        <ul class="hosted-notes">
-          <li>翻译时自动识别原文语言。每个语言对要先下载一次语言包，之后断网也能用。</li>
-          <li>翻译时遇到还没下载的语言包，会提示到这里下载；翻译面板、PDF 和双语阅读页的语言下拉只列出已下载的语言。</li>
-          <li>只能翻译文字：用本机翻译时，图片翻译和点词换说法不会出现。长段落和专业内容的译文质量不如大模型。</li>
-        </ul>
-        <div class="fields">
-          <div class="field">
-            <span class="label">下载语言包</span>
-            <span class="key-row local-pair">
-              <select id="localSource" aria-label="原文语言"></select>
-              <span aria-hidden="true">→</span>
-              <select id="localTarget" aria-label="翻译成"></select>
-              <button id="localDownload" class="btn" type="button">下载</button>
-            </span>
-            <span class="help" id="localStatus" role="status"></span>
-            <span class="help" id="localInstalled"></span>
-          </div>
-        </div>
-      </section>
-
-      <section class="card" id="providerConfig">
-        <h2>接口配置</h2>
-        <p class="desc">API Key 只保存在本机，不同步；仅用于向你选择的平台鉴权。</p>
-        <div class="fields">
-          <label class="field">
-            <span class="label">API Key</span>
-            <span class="key-row">
-              <input dir="ltr" id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..." />
-              <button id="toggleKey" class="btn ghost small" type="button">显示</button>
-            </span>
-            <span class="help">在 <a id="keyLink" href="#" target="_blank" rel="noreferrer">平台控制台</a> 创建。</span>
-          </label>
-
-          <label class="field" id="modelField">
-            <span class="label">模型</span>
-            <input dir="ltr" id="model" list="modelList" autocomplete="off" spellcheck="false" />
-            <datalist id="modelList"></datalist>
-            <span class="help" id="modelHelp"></span>
-          </label>
-
-          <details class="advanced" id="advanced">
-            <summary>高级：自定义接口地址</summary>
-            <label class="field">
-              <span class="label">Base URL</span>
-              <input dir="ltr" id="baseUrl" type="url" autocomplete="off" spellcheck="false" />
-              <span class="help" id="baseUrlHelp"></span>
-            </label>
-          </details>
-        </div>
-        <p class="vision-note" id="visionNote" hidden></p>
-        <div class="actions">
-          <button id="test" class="btn" type="button">测试连接</button>
-          <span id="testResult" class="test-result"></span>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>翻译行为</h2>
-        <p class="desc">界面语言和翻译目标语言可以分别选择。</p>
-        <div class="fields">
-          <label class="field"><span class="label">界面语言</span><select id="uiLanguage"></select></label>
-          <label class="field">
-            <span class="label">默认翻译目标语言</span>
-            <select id="target"></select>
-            <span class="help" id="targetPreview"></span>
-          </label>
-          <label class="switch">
-            <input id="stream" type="checkbox" />
-            <span>
-              <b>流式输出</b>
-              <i id="streamHelp">译文逐字显示，等待感更低。</i>
-            </span>
-          </label>
-          <label class="switch">
-            <input id="showOriginal" type="checkbox" />
-            <span>
-              <b>弹窗内保留原文</b>
-              <i>在译文下方折叠显示选中的原文，方便对照。</i>
-            </span>
-          </label>
-          <label class="switch">
-            <input id="cache" type="checkbox" />
-            <span>
-              <b>本机缓存译文</b>
-              <i>用自己的 API Key（ChatGPT、DeepSeek、DeepL）翻译时，译文加密保存在这个浏览器里；同样的内容再翻译时直接显示，不再消耗用量。点数翻译和本机翻译不使用。</i>
-            </span>
-          </label>
-          <!-- 与快捷键那一行同样缩进到开关文字下方 -->
-          <div class="shortcut-row">
-            <span id="cacheCount"></span>
-            <button id="cacheClear" class="btn ghost small" type="button" hidden>清除缓存</button>
-          </div>
-          <label class="switch">
-            <input id="floating" type="checkbox" />
-            <span>
-              <b>划词浮动按钮</b>
-              <i>选中文字后，在选区旁显示翻译按钮。</i>
-            </span>
-          </label>
-          <label class="switch">
-            <input id="shortcut" type="checkbox" />
-            <span>
-              <b>快捷键翻译</b>
-              <i>选中文字后按快捷键，直接翻译并弹出译文，不用走右键菜单。</i>
-            </span>
-          </label>
-          <!-- 按钮放在 label 外面：label 里嵌按钮会让点击语义变得含糊 -->
-          <div class="shortcut-row">
-            <span class="shortcut-label">当前快捷键</span>
-            <kbd dir="ltr" id="shortcutKey">读取中…</kbd>
-            <button id="editShortcut" class="btn ghost small" type="button">修改</button>
-          </div>
-          <p class="shortcut-hint" id="shortcutHint" hidden></p>
-        </div>
-      </section>
-
-      <section class="card" id="siteSection">
-        <h2>整站翻译</h2>
-        <p class="desc">
-          在网页空白处右键，选「翻译这个网站」，这个网站的页面都会自动翻译成目标语言，直到再次点它取消勾选。
-          只翻译滚动到的内容，相同的文字只翻译一次。
-        </p>
-        <div class="fields">
-          <label class="field">
-            <span class="label">整站翻译使用的平台</span>
-            <select id="siteProvider"></select>
-            <span class="help">网页文字多，用点数或自己的 API Key 会消耗较多用量；本机翻译免费，文字也不离开本机。</span>
-          </label>
-        </div>
-        <ul class="terms" id="siteList"></ul>
-        <div class="actions">
-          <span class="test-result" id="siteCount"></span>
-          <button id="siteClear" class="btn ghost small" type="button" hidden>全部移除</button>
-        </div>
-      </section>
-
-      <section class="card" id="termsSection">
-        <h2>用词偏好</h2>
-        <p class="desc">
-          在译文里点一个词换了说法后，会记住这个词的译法；之后翻译含有同一原文词语的文字时优先使用。
-          只保存在这个浏览器里，翻译时随请求发给所选平台。
-        </p>
-        <ul class="terms" id="termList"></ul>
-        <div class="actions">
-          <span class="test-result" id="termCount"></span>
-          <button id="termClear" class="btn ghost small" type="button" hidden>全部清除</button>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>图片翻译</h2>
-        <p class="desc">在网页图片上右键，选「翻译图片里的文字」；也可以在扩展图标里打开「图片翻译」页。</p>
-        <div class="fields">
-          <label class="field">
-            <span class="label">右键翻译图片时</span>
-            <select id="imageMode">
-              <option value="auto">自动识别并翻译整张图</option>
-              <option value="select">先框选要翻译的区域</option>
-            </select>
-            <span class="help">两种方式在弹窗里都能互相切换：自动翻译后可以再框选；框选时一个不框直接确认，就翻译整张图。</span>
-          </label>
-          <label class="switch">
-            <input id="imageSfx" type="checkbox" />
-            <span>
-              <b>翻译音效字</b>
-              <i>漫画里画在画面上的拟声词也一起翻译：原来的字保留，译文用小字标在旁边。</i>
-            </span>
-          </label>
-          <label class="switch">
-            <input id="imageDirect" type="checkbox" />
-            <span>
-              <b>直接翻译</b>
-              <i>自动识别后直接翻译。取消勾选时先在图上画出找到的文字，可以移动、删除、修改或新增形状，点「翻译」后再翻译。弹窗里也能切换。</i>
-            </span>
-          </label>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>元素翻译规则</h2>
-        <p class="desc">
-          在网页上右键某个区域，选「为这个区域添加翻译按钮」，即可记住该网站的这个区域；
-          下次访问时，鼠标移到这类区域上就会出现翻译按钮。
-        </p>
-        <div class="actions">
-          <button id="manage" class="btn ghost" type="button">管理规则</button>
-          <span class="test-result" id="ruleCount"></span>
-        </div>
-      </section>
-
-      <section class="card" id="usageShareSection">
-        <h2>帮助改进</h2>
-        <p class="desc">
-          用自己的 API Key 或本机翻译时，文字不经过我们的服务器，我们看不到哪些功能有人在用。你可以选择分享这部分的使用次数，帮助我们决定先改进什么。
-        </p>
-        <div class="fields">
-          <label class="switch">
-            <input id="shareUsage" type="checkbox" />
-            <span>
-              <b>分享功能使用情况（不含翻译内容）</b>
-              <i>每天发送一次前几天的汇总，与你的账户关联：日期、功能（如划词翻译、双语阅读）、平台（ChatGPT、DeepSeek、DeepL 或本机翻译）、调用次数和失败次数。不发送原文、译文、网址、语言或模型，无痕窗口里的使用不计。关闭后清空尚未发送的记录。</i>
-            </span>
-          </label>
-          <div class="shortcut-row">
-            <span id="usagePendingCount"></span>
-            <button id="usagePendingToggle" class="btn ghost small" type="button" hidden>查看待发送的内容</button>
-            <button id="usageShared" class="btn ghost small" type="button">查看或删除已分享的记录</button>
-          </div>
-          <ul class="terms" id="usagePendingList" hidden></ul>
-        </div>
-      </section>
-
-      <section class="card" id="video">
-        <h2>视频翻译</h2>
-        <p class="desc">
-          在网页视频上右键，选「翻译这个视频」：扩展把整个视频文件取下来识别语音，再整篇翻成双语字幕，跟着播放显示。
-          只支持能直接下载的短视频文件（10 分钟、100 MB 以内，如 9GAG）；YouTube 这类分段串流播放的视频没法整份取下。
-        </p>
-        <div class="fields">
-          <p class="desc" id="videoEngine"></p>
-          <div class="actions">
-            <a class="btn ghost" id="openVideos" href="../videos/videos.html" target="_blank">查看翻好的视频</a>
-          </div>
-          <label class="switch">
-            <input id="tiktokButton" type="checkbox" />
-            <span>
-              <b>TikTok 页面上的翻译按钮</b>
-              <i>TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。</i>
-            </span>
-          </label>
-          <label class="field">
-            <span class="label">离线语言包</span>
-            <select id="packLang"></select>
-            <span class="help">本机识别前，扩展先用已下载语言包的几种语言试听，看视频说的是哪一种（先试网页的语言）；听不出来时请你选。视频常说哪种语言，就在这里选它，下载语言包。</span>
-          </label>
-          <div class="actions">
-            <button id="installLang" class="btn" type="button" hidden>下载离线语言包</button>
-            <span class="test-result" id="langState"></span>
-          </div>
-          <p class="desc" id="packList"></p>
-          <label class="switch">
-            <input id="videoEnabled" type="checkbox" />
-            <span>
-              <b>视频实时字幕 <span class="tag">实验</span></b>
-              <i class="warn">截取标签页的声音边播边识别，用于没法整份取下的视频。实验功能，完成度很低：语音识别、断句和译文都可能出错，也可能出现字幕长时间不出、页面卡顿或视频声音异常。默认关闭；开启后，右键这类视频选「翻译这个视频」会改用实时字幕，扩展图标里也会出现入口。谨慎开启。</i>
-            </span>
-          </label>
-          <!-- 实时字幕关着时整块收起：videoOptions 里只是实时字幕的设置 -->
-          <div class="fields" id="videoOptions" hidden>
-            <p class="desc">
-              播放器拦掉了右键的话，点扩展图标里的「视频实时字幕」。
-            </p>
-            <label class="field">
-              <span class="label">实时字幕的识别语言</span>
-              <select id="videoLang"></select>
-              <span class="help">视频里说的语言，不是字幕要翻成的语言。「自动」按网页的语言选。</span>
-            </label>
-            <label class="switch">
-              <input id="videoTranslate" type="checkbox" />
-              <span>
-                <b>翻译字幕</b>
-                <i id="videoTarget"></i>
-              </span>
-            </label>
-            <label class="switch">
-              <input id="videoCloud" type="checkbox" />
-              <span>
-                <b>实时字幕改用云端识别</b>
-                <i>不用下载语言包，但视频的声音会发给浏览器的语音识别服务：Chrome 使用 Google，Microsoft Edge 使用 Microsoft Azure。只影响实时字幕。</i>
-              </span>
-            </label>
-          </div>
-        </div>
-      </section>
-
-      <!-- 开发工具：只在开发版由 dev-tools.js 填充并显示 -->
-      <section class="card dev-tools" id="devTools" hidden></section>
-
-      <footer class="foot">
+    <!-- 顶栏与双语阅读页、「视频翻译」页同一样式；保存提示放在这里，改了哪一项都看得见 -->
+    <header class="bar" id="bar">
+      <span class="brand">
+        <img class="mark" src="../../icons/icon48.png" alt="" />
+        <span class="site">划词</span>
+        <span class="crumb">设置</span>
+      </span>
+      <div class="tools">
         <span id="status" class="status" role="status" aria-live="polite"></span>
         <span class="tip">修改会自动保存</span>
         <span class="env-badge" id="envBadge" hidden></span>
-        <a class="foot-link" id="privacyLink" href="https://huaci.app/privacy.html" target="_blank" rel="noopener">隐私政策</a>
-      </footer>
-    </main>
+        <button id="schemeButton" class="icon-btn" type="button" title="外观：跟随系统" aria-label="外观：跟随系统">
+          <svg class="ic-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" /><path d="M12 4.5v15a7.5 7.5 0 0 0 0-15z" class="fill" /></svg>
+          <svg class="ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+          <svg class="ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 左侧目录：粘在顶栏下，滚动时高亮当前分组（nav.js）；对应分组隐藏时目录里也隐藏 -->
+      <nav class="nav" id="nav" aria-label="设置目录">
+        <a href="#account">账户</a>
+        <a href="#providerSection">翻译平台</a>
+        <p class="nav-group">翻译</p>
+        <a href="#general">语言</a>
+        <a href="#selection">划词翻译</a>
+        <a href="#termsSection">用词偏好</a>
+        <a href="#siteSection">整站翻译</a>
+        <a href="#rules">元素翻译规则</a>
+        <p class="nav-group">图片与视频</p>
+        <a href="#image">图片翻译</a>
+        <a href="#video">视频翻译</a>
+        <p class="nav-group">其他</p>
+        <a href="#usageShareSection">帮助改进</a>
+        <a href="#devTools">开发工具</a>
+        <a class="nav-foot" id="privacyLink" href="https://huaci.app/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+      </nav>
+
+      <main class="page">
+        <!-- 账户：注册引导 / 未登录 / 已登录三种状态由 options.js 按账户状态切换 -->
+        <section class="card account" id="account">
+          <div class="welcome" id="welcome" hidden>
+            <h2>开始使用</h2>
+            <p class="desc">两种方式任选其一，之后随时可以切换。</p>
+            <div class="paths">
+              <div class="path primary">
+                <span class="path-badge">推荐</span>
+                <b>免费试用</b>
+                <p>不用注册，领取免费点数就能翻译，不需要 API Key。点数用完后注册可再得更多点数。</p>
+                <button class="btn" type="button" data-guest>开始免费试用</button>
+                <button class="link" type="button" data-login>已有账户？登录</button>
+              </div>
+              <div class="path">
+                <b>使用自己的 API Key</b>
+                <p>选择 ChatGPT、DeepSeek 或 DeepL，填入 Key 后直接连接，费用由平台按用量收取。</p>
+                <button class="btn ghost" type="button" id="useOwnKey">去配置</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="account-out" id="accountOut" hidden>
+            <div>
+              <h2>账户</h2>
+              <p class="desc">登录后可以使用点数翻译，并查看点数与订阅状态。</p>
+            </div>
+            <button class="btn" type="button" data-login>登录 / 注册</button>
+          </div>
+
+          <div class="account-in" id="accountIn" hidden>
+            <span class="avatar" id="accountAvatar" aria-hidden="true"></span>
+            <div class="who">
+              <b id="accountName"></b>
+              <span class="badges"><span class="badge" id="trialBadge"></span><span class="badge" id="planBadge"></span></span>
+            </div>
+            <div class="balance">
+              <b id="accountCredits"></b>
+              <span id="accountCreditsLabel">剩余点数</span>
+            </div>
+          </div>
+          <div class="account-actions" id="accountActions" hidden>
+            <button class="btn small" type="button" id="register" data-login></button>
+            <button class="btn ghost small" type="button" id="manageAccount">管理账户</button>
+            <button class="btn ghost small" type="button" id="viewPlans"></button>
+            <button class="btn ghost small" type="button" id="logout">退出登录</button>
+            <span class="help" id="accountUpdated"></span>
+          </div>
+          <p class="test-result err account-error" id="accountError" role="alert" hidden></p>
+        </section>
+
+        <!-- 选平台与它的配置放在同一张卡片里：点了哪个平台，下面就是那个平台要填的东西 -->
+        <section class="card" id="providerSection">
+          <h2>翻译平台</h2>
+          <p class="desc">选一个作为默认平台，弹窗里也能随时切换。</p>
+          <div class="providers" id="providerCards"></div>
+
+          <section class="sub hosted-config" id="hostedConfig" hidden>
+            <h3>点数翻译</h3>
+            <p class="desc">由划词的服务完成翻译，不需要 API Key：使用赠送的点数，或订阅后无限使用。</p>
+            <div class="hosted-state" id="hostedState"></div>
+            <ul class="hosted-notes">
+              <li id="hostedRate"></li>
+              <li>支持划词、区域翻译、翻译面板和图片翻译，无需填写 API Key。</li>
+              <li>原文会经我们的服务器发送给模型服务商（目前是 DeepSeek）完成翻译；我们不保存原文和译文。</li>
+            </ul>
+            <div class="actions" id="hostedActions"></div>
+          </section>
+
+          <section class="sub hosted-config" id="localConfig" hidden>
+            <h3>本机翻译</h3>
+            <p class="desc">用浏览器内置的翻译模型在本机完成翻译：免费，不需要 API Key，原文不会发送到任何服务器。</p>
+            <ul class="hosted-notes">
+              <li>翻译时自动识别原文语言。每个语言对要先下载一次语言包，之后断网也能用。</li>
+              <li>翻译时遇到还没下载的语言包，会提示到这里下载；翻译面板、PDF 和双语阅读页的语言下拉只列出已下载的语言。</li>
+              <li>只能翻译文字：用本机翻译时，图片翻译和点词换说法不会出现。长段落和专业内容的译文质量不如大模型。</li>
+            </ul>
+            <div class="fields">
+              <div class="field stack">
+                <span class="label">下载语言包</span>
+                <span class="key-row local-pair">
+                  <select id="localSource" aria-label="原文语言"></select>
+                  <span aria-hidden="true">→</span>
+                  <select id="localTarget" aria-label="翻译成"></select>
+                  <button id="localDownload" class="btn" type="button">下载</button>
+                </span>
+                <span class="help" id="localStatus" role="status"></span>
+                <span class="help" id="localInstalled"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="sub" id="providerConfig">
+            <h3>接口配置</h3>
+            <p class="desc">API Key 只保存在本机，不同步；仅用于向你选择的平台鉴权。</p>
+            <div class="fields">
+              <label class="field stack">
+                <span class="label">API Key</span>
+                <span class="key-row">
+                  <input dir="ltr" id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..." />
+                  <button id="toggleKey" class="btn ghost small" type="button">显示</button>
+                </span>
+                <span class="help">在 <a id="keyLink" href="#" target="_blank" rel="noreferrer">平台控制台</a> 创建。</span>
+              </label>
+
+              <label class="field stack" id="modelField">
+                <span class="label">模型</span>
+                <input dir="ltr" id="model" list="modelList" autocomplete="off" spellcheck="false" />
+                <datalist id="modelList"></datalist>
+                <span class="help" id="modelHelp"></span>
+              </label>
+
+              <details class="advanced" id="advanced">
+                <summary>高级：自定义接口地址</summary>
+                <label class="field stack">
+                  <span class="label">Base URL</span>
+                  <input dir="ltr" id="baseUrl" type="url" autocomplete="off" spellcheck="false" />
+                  <span class="help" id="baseUrlHelp"></span>
+                </label>
+              </details>
+            </div>
+            <p class="vision-note" id="visionNote" hidden></p>
+            <div class="actions">
+              <button id="test" class="btn" type="button">测试连接</button>
+              <span id="testResult" class="test-result"></span>
+            </div>
+            <!-- 本机缓存只对自带 Key 的平台生效，所以放在接口配置里 -->
+            <div class="fields">
+              <label class="switch">
+                <input id="cache" type="checkbox" />
+                <span>
+                  <b>本机缓存译文</b>
+                  <i>用自己的 API Key（ChatGPT、DeepSeek、DeepL）翻译时，译文加密保存在这个浏览器里；同样的内容再翻译时直接显示，不再消耗用量。点数翻译和本机翻译不使用。</i>
+                </span>
+              </label>
+              <div class="shortcut-row">
+                <span id="cacheCount"></span>
+                <button id="cacheClear" class="btn ghost small" type="button" hidden>清除缓存</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <p class="group-label">翻译</p>
+
+        <section class="card" id="general">
+          <h2>语言</h2>
+          <p class="desc">界面语言和翻译目标语言可以分别选择。</p>
+          <div class="fields">
+            <label class="field"><span class="label">界面语言</span><select id="uiLanguage"></select></label>
+            <label class="field">
+              <span class="label">默认翻译目标语言</span>
+              <select id="target"></select>
+              <span class="help" id="targetPreview"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="card" id="selection">
+          <h2>划词翻译</h2>
+          <p class="desc">选中网页上的文字后怎么翻译、译文怎么显示。</p>
+          <div class="fields">
+            <label class="switch">
+              <input id="floating" type="checkbox" />
+              <span>
+                <b>划词浮动按钮</b>
+                <i>选中文字后，在选区旁显示翻译按钮。</i>
+              </span>
+            </label>
+            <label class="switch">
+              <input id="shortcut" type="checkbox" />
+              <span>
+                <b>快捷键翻译</b>
+                <i>选中文字后按快捷键，直接翻译并弹出译文，不用走右键菜单。</i>
+              </span>
+            </label>
+            <!-- 按钮放在 label 外面：label 里嵌按钮会让点击语义变得含糊 -->
+            <div class="shortcut-row">
+              <span class="shortcut-label">当前快捷键</span>
+              <kbd dir="ltr" id="shortcutKey">读取中…</kbd>
+              <button id="editShortcut" class="btn ghost small" type="button">修改</button>
+            </div>
+            <p class="shortcut-hint" id="shortcutHint" hidden></p>
+            <label class="switch">
+              <input id="showOriginal" type="checkbox" />
+              <span>
+                <b>弹窗内保留原文</b>
+                <i>在译文下方折叠显示选中的原文，方便对照。</i>
+              </span>
+            </label>
+            <label class="switch">
+              <input id="stream" type="checkbox" />
+              <span>
+                <b>流式输出</b>
+                <i id="streamHelp">译文逐字显示，等待感更低。</i>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="card" id="termsSection">
+          <h2>用词偏好</h2>
+          <p class="desc">
+            在译文里点一个词换了说法后，会记住这个词的译法；之后翻译含有同一原文词语的文字时优先使用。
+            只保存在这个浏览器里，翻译时随请求发给所选平台。
+          </p>
+          <ul class="terms" id="termList"></ul>
+          <div class="actions">
+            <span class="test-result" id="termCount"></span>
+            <button id="termClear" class="btn ghost small" type="button" hidden>全部清除</button>
+          </div>
+        </section>
+
+        <section class="card" id="siteSection">
+          <h2>整站翻译</h2>
+          <p class="desc">
+            在网页空白处右键，选「翻译这个网站」，这个网站的页面都会自动翻译成目标语言，直到再次点它取消勾选。
+            只翻译滚动到的内容，相同的文字只翻译一次。
+          </p>
+          <div class="fields">
+            <label class="field">
+              <span class="label">整站翻译使用的平台</span>
+              <select id="siteProvider"></select>
+              <span class="help">网页文字多，用点数或自己的 API Key 会消耗较多用量；本机翻译免费，文字也不离开本机。</span>
+            </label>
+          </div>
+          <ul class="terms" id="siteList"></ul>
+          <div class="actions">
+            <span class="test-result" id="siteCount"></span>
+            <button id="siteClear" class="btn ghost small" type="button" hidden>全部移除</button>
+          </div>
+        </section>
+
+        <section class="card" id="rules">
+          <h2>元素翻译规则</h2>
+          <p class="desc">
+            在网页上右键某个区域，选「为这个区域添加翻译按钮」，即可记住该网站的这个区域；
+            下次访问时，鼠标移到这类区域上就会出现翻译按钮。
+          </p>
+          <div class="actions">
+            <button id="manage" class="btn ghost" type="button">管理规则</button>
+            <span class="test-result" id="ruleCount"></span>
+          </div>
+        </section>
+
+        <p class="group-label">图片与视频</p>
+
+        <section class="card" id="image">
+          <h2>图片翻译</h2>
+          <p class="desc">在网页图片上右键，选「翻译图片里的文字」；也可以在扩展图标里打开「图片翻译」页。</p>
+          <div class="fields">
+            <label class="field">
+              <span class="label">右键翻译图片时</span>
+              <select id="imageMode">
+                <option value="auto">自动识别并翻译整张图</option>
+                <option value="select">先框选要翻译的区域</option>
+              </select>
+              <span class="help">两种方式在弹窗里都能互相切换：自动翻译后可以再框选；框选时一个不框直接确认，就翻译整张图。</span>
+            </label>
+            <label class="switch">
+              <input id="imageDirect" type="checkbox" />
+              <span>
+                <b>直接翻译</b>
+                <i>自动识别后直接翻译。取消勾选时先在图上画出找到的文字，可以移动、删除、修改或新增形状，点「翻译」后再翻译。弹窗里也能切换。</i>
+              </span>
+            </label>
+            <label class="switch">
+              <input id="imageSfx" type="checkbox" />
+              <span>
+                <b>翻译音效字</b>
+                <i>漫画里画在画面上的拟声词也一起翻译：原来的字保留，译文用小字标在旁边。</i>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="card" id="video">
+          <h2>视频翻译</h2>
+          <p class="desc">
+            在网页视频上右键，选「翻译这个视频」：扩展把整个视频文件取下来识别语音，再整篇翻成双语字幕，跟着播放显示。
+            只支持能直接下载的短视频文件（10 分钟、100 MB 以内，如 9GAG）；YouTube 这类分段串流播放的视频没法整份取下。
+          </p>
+          <p class="desc" id="videoEngine"></p>
+          <div class="fields">
+            <div class="field">
+              <span class="label">翻好的视频</span>
+              <a class="btn ghost" id="openVideos" href="../videos/videos.html" target="_blank">查看翻好的视频</a>
+              <span class="help">视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。</span>
+            </div>
+            <label class="switch">
+              <input id="tiktokButton" type="checkbox" />
+              <span>
+                <b>TikTok 页面上的翻译按钮</b>
+                <i>TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。</i>
+              </span>
+            </label>
+            <label class="field">
+              <span class="label">离线语言包</span>
+              <select id="packLang"></select>
+              <span class="help">本机识别前，扩展先用已下载语言包的几种语言试听，看视频说的是哪一种（先试网页的语言）；听不出来时请你选。视频常说哪种语言，就在这里选它，下载语言包。</span>
+            </label>
+            <div class="actions">
+              <button id="installLang" class="btn" type="button" hidden>下载离线语言包</button>
+              <span class="test-result" id="langState"></span>
+            </div>
+            <p class="help" id="packList"></p>
+          </div>
+
+          <!-- 实时字幕是另一条路，单独成一块；不能放进嵌套 section（Firefox 按 videoEnabled 所在的 section 隐藏整个视频卡片） -->
+          <div class="sub">
+            <h3>实时字幕 <span class="tag">实验</span></h3>
+            <div class="fields">
+              <label class="switch">
+                <input id="videoEnabled" type="checkbox" />
+                <span>
+                  <b>视频实时字幕</b>
+                  <i class="warn">截取标签页的声音边播边识别，用于没法整份取下的视频。实验功能，完成度很低：语音识别、断句和译文都可能出错，也可能出现字幕长时间不出、页面卡顿或视频声音异常。默认关闭；开启后，右键这类视频选「翻译这个视频」会改用实时字幕，扩展图标里也会出现入口。谨慎开启。</i>
+                </span>
+              </label>
+              <!-- 实时字幕关着时整块收起：videoOptions 里只是实时字幕的设置 -->
+              <div class="fields" id="videoOptions" hidden>
+                <p class="desc">
+                  播放器拦掉了右键的话，点扩展图标里的「视频实时字幕」。
+                </p>
+                <label class="field">
+                  <span class="label">实时字幕的识别语言</span>
+                  <select id="videoLang"></select>
+                  <span class="help">视频里说的语言，不是字幕要翻成的语言。「自动」按网页的语言选。</span>
+                </label>
+                <label class="switch">
+                  <input id="videoTranslate" type="checkbox" />
+                  <span>
+                    <b>翻译字幕</b>
+                    <i id="videoTarget"></i>
+                  </span>
+                </label>
+                <label class="switch">
+                  <input id="videoCloud" type="checkbox" />
+                  <span>
+                    <b>实时字幕改用云端识别</b>
+                    <i>不用下载语言包，但视频的声音会发给浏览器的语音识别服务：Chrome 使用 Google，Microsoft Edge 使用 Microsoft Azure。只影响实时字幕。</i>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p class="group-label">其他</p>
+
+        <section class="card" id="usageShareSection">
+          <h2>帮助改进</h2>
+          <p class="desc">
+            用自己的 API Key 或本机翻译时，文字不经过我们的服务器，我们看不到哪些功能有人在用。你可以选择分享这部分的使用次数，帮助我们决定先改进什么。
+          </p>
+          <div class="fields">
+            <label class="switch">
+              <input id="shareUsage" type="checkbox" />
+              <span>
+                <b>分享功能使用情况（不含翻译内容）</b>
+                <i>每天发送一次前几天的汇总，与你的账户关联：日期、功能（如划词翻译、双语阅读）、平台（ChatGPT、DeepSeek、DeepL 或本机翻译）、调用次数和失败次数。不发送原文、译文、网址、语言或模型，无痕窗口里的使用不计。关闭后清空尚未发送的记录。</i>
+              </span>
+            </label>
+            <div class="shortcut-row">
+              <span id="usagePendingCount"></span>
+              <button id="usagePendingToggle" class="btn ghost small" type="button" hidden>查看待发送的内容</button>
+              <button id="usageShared" class="btn ghost small" type="button">查看或删除已分享的记录</button>
+            </div>
+            <ul class="terms" id="usagePendingList" hidden></ul>
+          </div>
+        </section>
+
+        <!-- 开发工具：只在开发版由 dev-tools.js 填充并显示 -->
+        <section class="card dev-tools" id="devTools" hidden></section>
+      </main>
+    </div>
 
     <!-- 商店评价邀请：只对长期在用自带 API Key 的用户出现，条件见 lib/review.js -->
     <dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewTitle">
@@ -388,6 +439,7 @@
     <script src="../lib/languages.js"></script>
     <script src="../lib/messages.js"></script>
     <script src="../lib/i18n.js"></script>
+    <script src="../lib/look.js"></script>
     <script src="../lib/env.js"></script>
     <script src="../lib/credits.js"></script>
     <script src="../lib/rules.js"></script>
@@ -400,6 +452,7 @@
     <script src="../lib/auth-ui.js"></script>
     <script src="../lib/review.js"></script>
     <script src="options.js"></script>
+    <script src="nav.js"></script>
     <script src="dev-tools.js"></script>
   </body>
 </html>

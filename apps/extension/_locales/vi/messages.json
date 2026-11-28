@@ -3396,6 +3396,30 @@
       }
     }
   },
+  "m_00e39820c993a36a": {
+    "message": "Thư mục cài đặt"
+  },
+  "m_9f6fee1aba17a565": {
+    "message": "Ngôn ngữ"
+  },
+  "m_d8b38415c114771a": {
+    "message": "Hình ảnh và video"
+  },
+  "m_d2909f1647e7c891": {
+    "message": "Khác"
+  },
+  "m_373febf03109b098": {
+    "message": "Công cụ dành cho nhà phát triển"
+  },
+  "m_1df834f7f5bc2b2a": {
+    "message": "Cách dịch văn bản được chọn trên trang web và cách hiển thị bản dịch."
+  },
+  "m_7bd852472611d9f0": {
+    "message": "Video và phụ đề song ngữ chỉ được lưu trong trình duyệt này, không tải lên, và chỉ giữ tối đa 30 mục gần nhất."
+  },
+  "m_fbced4f1fe2fd5b9": {
+    "message": "Phụ đề trực tiếp"
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

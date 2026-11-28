@@ -810,5 +810,13 @@
   "已修改": "Diedit",
   "恢复原译文": "Pulihkan terjemahan asli",
   "从 $1 开始播放": "Putar dari $1",
-  "第 $1 句译文（可修改）": "Terjemahan kalimat $1 (dapat diedit)"
+  "第 $1 句译文（可修改）": "Terjemahan kalimat $1 (dapat diedit)",
+  "设置目录": "Direktori pengaturan",
+  "语言": "Bahasa",
+  "图片与视频": "Gambar dan video",
+  "其他": "Lainnya",
+  "开发工具": "Alat pengembang",
+  "选中网页上的文字后怎么翻译、译文怎么显示。": "Cara teks yang dipilih di halaman web diterjemahkan dan cara terjemahannya ditampilkan.",
+  "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Video dan subtitel bilingual hanya disimpan di browser ini, tidak diunggah, dan hanya 30 yang terbaru yang disimpan.",
+  "实时字幕": "Subtitel langsung"
 }
