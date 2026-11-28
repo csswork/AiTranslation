@@ -129,15 +129,16 @@
    * srcUrl 用来认「是不是同一个视频」，fileUrl 是实际去取的文件（默认就是 srcUrl；TikTok 的直链带签名会过期，
    * 所以 srcUrl 用视频详情页的固定地址，见 openTikTok）。error 给了就只在浮层里说明为什么翻不了。
    * fromPage：文件由那一页的脚本用页面自己的身份取（只有 TikTok，它的直链要带自己的 Cookie 和 Referer）。
+   * corner：进度显示在视频右上角（TikTok 的「翻译视频」按钮在那里，点了按钮就在原处看到已经开始）。
    */
-  async function open({ tabId, frameId = 0, srcUrl = '', fileUrl = '', title = '', pageUrl = '', incognito = false, error = '', fromPage = false }) {
+  async function open({ tabId, frameId = 0, srcUrl = '', fileUrl = '', title = '', pageUrl = '', incognito = false, error = '', fromPage = false, corner = false }) {
     try {
       await chrome.scripting.executeScript({ target: { tabId, frameIds: [frameId] }, files: CONTENT_FILES });
     } catch (err) {
       console.warn("[Huaci] Could not show video translation:", err?.message);
       return false;
     }
-    const send = (payload) => chrome.tabs.sendMessage(tabId, { type: 'video-file-open', srcUrl, ...payload }, { frameId })
+    const send = (payload) => chrome.tabs.sendMessage(tabId, { type: 'video-file-open', srcUrl, corner: corner === true, ...payload }, { frameId })
       .then(() => true, (err) => { console.warn("[Huaci] Could not reach the video overlay:", err?.message); return false; });
 
     if (error) return send({ jobId: '', error });
@@ -187,7 +188,7 @@
     }
     const id = typeof found?.id === 'string' && /^\d{6,25}$/.test(found.id) && (!fromUrl || found.id === fromUrl) ? found.id : '';
     const canonical = id ? T.canonicalUrl(id, typeof found.author === 'string' ? found.author : '') : '';
-    const base = { tabId, frameId: 0, srcUrl: canonical, pageUrl: canonical, incognito: tab.incognito === true };
+    const base = { tabId, frameId: 0, srcUrl: canonical, pageUrl: canonical, incognito: tab.incognito === true, corner: true };
     if (!id) return open({ ...base, error: t("没找到正在播放的 TikTok 视频：先让要翻译的视频播放起来，或打开它的详情页") });
     const url = typeof found.url === 'string' ? found.url : '';
     const title = typeof found.title === 'string' ? found.title.replace(/\s+/g, ' ').trim().slice(0, 300) : '';

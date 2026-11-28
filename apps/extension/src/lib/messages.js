@@ -800,7 +800,11 @@ globalThis.AITrMessageIds = {
   "整份翻译正在播放的 TikTok 视频": "m_c31325b1b6d94a26",
   "翻译视频": "m_d5bf3304c2d239ca",
   "整份翻译正在播放的视频，字幕显示在视频上": "m_07bb9d8647294059",
-  "在这个标签页里隐藏": "m_efd72d9ffeee0aca"
+  "在这个标签页里隐藏": "m_efd72d9ffeee0aca",
+  "不再显示（可在扩展设置里重新打开）": "m_9c3c2b38916a7a74",
+  "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "m_6720b0864c5d1e18",
+  "TikTok 页面上的翻译按钮": "m_b9d946ddcf9d4fb9",
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "m_b56a334bc13d44d0"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1603,5 +1607,9 @@ globalThis.AITrEnglish = {
   "整份翻译正在播放的 TikTok 视频": "Translate the entire playing TikTok video",
   "翻译视频": "Translate video",
   "整份翻译正在播放的视频，字幕显示在视频上": "Translate the entire video being played, with subtitles displayed on the video",
-  "在这个标签页里隐藏": "Hide on this tab"
+  "在这个标签页里隐藏": "Hide on this tab",
+  "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
+  "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
+  "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
 };

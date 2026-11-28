@@ -3348,6 +3348,18 @@
   "m_efd72d9ffeee0aca": {
     "message": "Bu sekmede gizle"
   },
+  "m_9c3c2b38916a7a74": {
+    "message": "Artık gösterme (uzantı ayarlarından yeniden açılabilir)"
+  },
+  "m_6720b0864c5d1e18": {
+    "message": "Çeviri düğmesi gizlendi. Uzantı ayarlarındaki \"Video çevirisi\" bölümünden yeniden açabilirsiniz"
+  },
+  "m_b9d946ddcf9d4fb9": {
+    "message": "TikTok sayfalarındaki çeviri düğmesi"
+  },
+  "m_b56a334bc13d44d0": {
+    "message": "TikTok videolarda sağ tıklamayı engellediği için oynatılan videonun sağ üst köşesine bir \"Videoyu çevir\" düğmesi yerleştirilir. Bunu kapatırsanız yine de uzantı simgesine tıklayıp açılır pencereden çeviri yapabilirsiniz."
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

@@ -3348,6 +3348,18 @@
   "m_efd72d9ffeee0aca": {
     "message": "Verbergen op dit tabblad"
   },
+  "m_9c3c2b38916a7a74": {
+    "message": "Niet meer weergeven (opnieuw in te schakelen in de extensie-instellingen)"
+  },
+  "m_6720b0864c5d1e18": {
+    "message": "Vertaalknop verborgen. Je kunt deze opnieuw inschakelen bij \"Videovertaling\" in de extensie-instellingen"
+  },
+  "m_b9d946ddcf9d4fb9": {
+    "message": "Vertaalknop op TikTok-pagina's"
+  },
+  "m_b56a334bc13d44d0": {
+    "message": "TikTok blokkeert rechtsklikken op video's, daarom staat er een knop \"Video vertalen\" in de rechterbovenhoek van de spelende video. Als je dit uitschakelt, kun je nog steeds op het extensiepictogram klikken en vertalen vanuit de pop-up."
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

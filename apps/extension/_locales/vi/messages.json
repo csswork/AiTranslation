@@ -3348,6 +3348,18 @@
   "m_efd72d9ffeee0aca": {
     "message": "Ẩn trên tab này"
   },
+  "m_9c3c2b38916a7a74": {
+    "message": "Không hiển thị lại (có thể bật lại trong cài đặt tiện ích)"
+  },
+  "m_6720b0864c5d1e18": {
+    "message": "Đã ẩn nút dịch. Bạn có thể bật lại trong \"Dịch video\" trong cài đặt tiện ích"
+  },
+  "m_b9d946ddcf9d4fb9": {
+    "message": "Nút dịch trên trang TikTok"
+  },
+  "m_b56a334bc13d44d0": {
+    "message": "TikTok chặn nhấp chuột phải trên video, nên nút \"Dịch video\" được đặt ở góc trên bên phải của video đang phát. Nếu tắt tính năng này, bạn vẫn có thể nhấp vào biểu tượng tiện ích và dịch từ cửa sổ bật lên."
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

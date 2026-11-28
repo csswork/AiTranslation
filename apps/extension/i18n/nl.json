@@ -799,5 +799,9 @@
   "整份翻译正在播放的 TikTok 视频": "Vertaal de volledige spelende TikTok-video",
   "翻译视频": "Video vertalen",
   "整份翻译正在播放的视频，字幕显示在视频上": "De hele video die wordt afgespeeld vertalen, met ondertitels op de video",
-  "在这个标签页里隐藏": "Verbergen op dit tabblad"
+  "在这个标签页里隐藏": "Verbergen op dit tabblad",
+  "不再显示（可在扩展设置里重新打开）": "Niet meer weergeven (opnieuw in te schakelen in de extensie-instellingen)",
+  "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Vertaalknop verborgen. Je kunt deze opnieuw inschakelen bij \"Videovertaling\" in de extensie-instellingen",
+  "TikTok 页面上的翻译按钮": "Vertaalknop op TikTok-pagina's",
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blokkeert rechtsklikken op video's, daarom staat er een knop \"Video vertalen\" in de rechterbovenhoek van de spelende video. Als je dit uitschakelt, kun je nog steeds op het extensiepictogram klikken en vertalen vanuit de pop-up."
 }

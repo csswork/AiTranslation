@@ -3348,6 +3348,18 @@
   "m_efd72d9ffeee0aca": {
     "message": "Hide on this tab"
   },
+  "m_9c3c2b38916a7a74": {
+    "message": "Don't show again (can be re-enabled in extension settings)"
+  },
+  "m_6720b0864c5d1e18": {
+    "message": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings"
+  },
+  "m_b9d946ddcf9d4fb9": {
+    "message": "Translation button on TikTok pages"
+  },
+  "m_b56a334bc13d44d0": {
+    "message": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

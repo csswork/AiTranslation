@@ -799,5 +799,9 @@
   "整份翻译正在播放的 TikTok 视频": "Przetłumacz cały odtwarzany film TikTok",
   "翻译视频": "Tłumacz wideo",
   "整份翻译正在播放的视频，字幕显示在视频上": "Przetłumacz całe odtwarzane wideo, z napisami wyświetlanymi na wideo",
-  "在这个标签页里隐藏": "Ukryj na tej karcie"
+  "在这个标签页里隐藏": "Ukryj na tej karcie",
+  "不再显示（可在扩展设置里重新打开）": "Nie pokazuj ponownie (można włączyć w ustawieniach rozszerzenia)",
+  "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Przycisk tłumaczenia został ukryty. Możesz go ponownie włączyć w sekcji „Tłumaczenie wideo” w ustawieniach rozszerzenia",
+  "TikTok 页面上的翻译按钮": "Przycisk tłumaczenia na stronach TikTok",
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blokuje menu kontekstowe na filmach, dlatego w prawym górnym rogu odtwarzanego filmu umieszczany jest przycisk „Przetłumacz wideo”. Jeśli go wyłączysz, nadal możesz kliknąć ikonę rozszerzenia i przetłumaczyć z okna podręcznego."
 }

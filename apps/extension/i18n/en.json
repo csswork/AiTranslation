@@ -799,5 +799,9 @@
   "整份翻译正在播放的 TikTok 视频": "Translate the entire playing TikTok video",
   "翻译视频": "Translate video",
   "整份翻译正在播放的视频，字幕显示在视频上": "Translate the entire video being played, with subtitles displayed on the video",
-  "在这个标签页里隐藏": "Hide on this tab"
+  "在这个标签页里隐藏": "Hide on this tab",
+  "不再显示（可在扩展设置里重新打开）": "Don't show again (can be re-enabled in extension settings)",
+  "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Translation button hidden. You can re-enable it in \"Video translation\" in the extension settings",
+  "TikTok 页面上的翻译按钮": "Translation button on TikTok pages",
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok blocks right-click on videos, so a \"Translate video\" button is placed in the top-right corner of the playing video. If you turn this off, you can still click the extension icon and translate from the popup."
 }

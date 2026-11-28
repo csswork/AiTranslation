@@ -799,5 +799,9 @@
   "整份翻译正在播放的 TikTok 视频": "Oynatılan TikTok videosunun tamamını çevir",
   "翻译视频": "Videoyu çevir",
   "整份翻译正在播放的视频，字幕显示在视频上": "Oynatılan videonun tamamını çevir, altyazılar videoda gösterilir",
-  "在这个标签页里隐藏": "Bu sekmede gizle"
+  "在这个标签页里隐藏": "Bu sekmede gizle",
+  "不再显示（可在扩展设置里重新打开）": "Artık gösterme (uzantı ayarlarından yeniden açılabilir)",
+  "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Çeviri düğmesi gizlendi. Uzantı ayarlarındaki \"Video çevirisi\" bölümünden yeniden açabilirsiniz",
+  "TikTok 页面上的翻译按钮": "TikTok sayfalarındaki çeviri düğmesi",
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok videolarda sağ tıklamayı engellediği için oynatılan videonun sağ üst köşesine bir \"Videoyu çevir\" düğmesi yerleştirilir. Bunu kapatırsanız yine de uzantı simgesine tıklayıp açılır pencereden çeviri yapabilirsiniz."
 }

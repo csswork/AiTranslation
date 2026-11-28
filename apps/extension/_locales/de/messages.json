@@ -3348,6 +3348,18 @@
   "m_efd72d9ffeee0aca": {
     "message": "In diesem Tab ausblenden"
   },
+  "m_9c3c2b38916a7a74": {
+    "message": "Nicht mehr anzeigen (kann in den Erweiterungseinstellungen wieder aktiviert werden)"
+  },
+  "m_6720b0864c5d1e18": {
+    "message": "Übersetzungsschaltfläche ausgeblendet. Du kannst sie in den Erweiterungseinstellungen unter „Videoübersetzung“ wieder aktivieren"
+  },
+  "m_b9d946ddcf9d4fb9": {
+    "message": "Übersetzungsschaltfläche auf TikTok-Seiten"
+  },
+  "m_b56a334bc13d44d0": {
+    "message": "TikTok blockiert das Rechtsklickmenü auf Videos, daher wird oben rechts im laufenden Video eine Schaltfläche „Video übersetzen“ eingeblendet. Wenn du dies deaktivierst, kannst du weiterhin auf das Erweiterungssymbol klicken und im Popup übersetzen."
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

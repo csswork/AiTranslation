@@ -799,5 +799,9 @@
   "整份翻译正在播放的 TikTok 视频": "Traduire toute la vidéo TikTok en cours de lecture",
   "翻译视频": "Traduire la vidéo",
   "整份翻译正在播放的视频，字幕显示在视频上": "Traduire toute la vidéo en cours de lecture, avec les sous-titres affichés sur la vidéo",
-  "在这个标签页里隐藏": "Masquer dans cet onglet"
+  "在这个标签页里隐藏": "Masquer dans cet onglet",
+  "不再显示（可在扩展设置里重新打开）": "Ne plus afficher (peut être réactivé dans les paramètres de l'extension)",
+  "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Bouton de traduction masqué. Vous pouvez le réactiver dans « Traduction vidéo » des paramètres de l'extension",
+  "TikTok 页面上的翻译按钮": "Bouton de traduction sur les pages TikTok",
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok bloque le clic droit sur les vidéos, donc un bouton « Traduire la vidéo » est placé dans le coin supérieur droit de la vidéo en cours de lecture. Si vous désactivez cette option, vous pouvez toujours cliquer sur l'icône de l'extension et traduire depuis la fenêtre contextuelle."
 }

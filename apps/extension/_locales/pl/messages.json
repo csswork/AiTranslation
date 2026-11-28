@@ -3348,6 +3348,18 @@
   "m_efd72d9ffeee0aca": {
     "message": "Ukryj na tej karcie"
   },
+  "m_9c3c2b38916a7a74": {
+    "message": "Nie pokazuj ponownie (można włączyć w ustawieniach rozszerzenia)"
+  },
+  "m_6720b0864c5d1e18": {
+    "message": "Przycisk tłumaczenia został ukryty. Możesz go ponownie włączyć w sekcji „Tłumaczenie wideo” w ustawieniach rozszerzenia"
+  },
+  "m_b9d946ddcf9d4fb9": {
+    "message": "Przycisk tłumaczenia na stronach TikTok"
+  },
+  "m_b56a334bc13d44d0": {
+    "message": "TikTok blokuje menu kontekstowe na filmach, dlatego w prawym górnym rogu odtwarzanego filmu umieszczany jest przycisk „Przetłumacz wideo”. Jeśli go wyłączysz, nadal możesz kliknąć ikonę rozszerzenia i przetłumaczyć z okna podręcznego."
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

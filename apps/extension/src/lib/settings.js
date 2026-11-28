@@ -145,6 +145,8 @@
     // 视频字幕默认在本机识别；主动打开后声音发给浏览器云端服务（Chrome: Google；Edge: Azure）
     videoCloud: false,
     videoTranslate: true, // 把识别出的每一句翻译成目标语言，显示双语字幕
+    // TikTok 页面上贴在视频右上角的「翻译视频」按钮（content/tiktok.js）；按钮上的 × 也会关掉它
+    tiktokButton: true,
     // 图片译文的背景：默认取文字周围的相近色；也可固定深色半透明、白、黑或自定义颜色
     imageFill: 'auto',
     imageFillColor: '#ffffff',
@@ -188,6 +190,7 @@
       videoLang: input.videoLang === 'auto' || VIDEO_LANGS[input.videoLang] ? input.videoLang : langFor(input.videoLang)?.id || DEFAULTS.videoLang,
       videoCloud: input.videoCloud === true,
       videoTranslate: input.videoTranslate !== false,
+      tiktokButton: input.tiktokButton !== false,
       imageFill: IMAGE_FILLS.includes(input.imageFill) ? input.imageFill : DEFAULTS.imageFill,
       imageFillColor: /^#[0-9a-f]{6}$/i.test(input.imageFillColor) ? input.imageFillColor.toLowerCase() : DEFAULTS.imageFillColor,
       imageMode: input.imageMode === 'select' ? 'select' : 'auto',

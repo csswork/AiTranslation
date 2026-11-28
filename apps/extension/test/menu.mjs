@@ -314,6 +314,11 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
   assert.equal(await reply({ type: 'video-file-tiktok-page' }, { ...tiktok, url: 'https://example.com/' }), undefined, '别的网站发来的不处理');
   assert.equal(await reply({ type: 'video-file-tiktok-page' }, { ...tiktok, id: 'other-extension' }), undefined);
   assert.deepEqual(opened, [21]);
+  // 按钮上的 ×：关掉设置项，所有 TikTok 标签页一起隐藏
+  assert.equal(await reply({ type: 'video-file-tiktok-hide' }, { ...tiktok, url: 'https://example.com/' }), undefined);
+  assert.notEqual((await chrome.storage.local.get('settings')).settings?.tiktokButton, false);
+  assert.deepEqual(await reply({ type: 'video-file-tiktok-hide' }, tiktok), { ok: true });
+  assert.equal((await chrome.storage.local.get('settings')).settings.tiktokButton, false);
   delete chrome.offscreen;
   assert.deepEqual(await reply({ type: 'video-file-tiktok-ready' }, tiktok), { ok: false }, '没有 offscreen（Firefox）时按钮不出现');
   console.log('✓ TikTok 浮动按钮只能翻它所在的标签页，只认 TikTok 顶层框架');

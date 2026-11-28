@@ -1083,6 +1083,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     sendResponse({ ok: Boolean(chrome.offscreen) });
     return false;
   }
+  // 按钮上的 ×：关掉设置里的「TikTok 页面上的翻译按钮」，所有 TikTok 标签页都不再显示（设置页可重新打开）
+  if (type === 'video-file-tiktok-hide' && tiktokButton) {
+    AITrSettings.patchSettings({ tiktokButton: false }).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
+    return true;
+  }
   if (type === 'video-file-tiktok-page' && tiktokButton) {
     AITrVideoFile.openTikTok(sender.tab.id).catch((err) => console.warn('[Huaci] TikTok video:', err?.message));
     sendResponse({ ok: true });

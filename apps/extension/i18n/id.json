@@ -799,5 +799,9 @@
   "整份翻译正在播放的 TikTok 视频": "Terjemahkan seluruh video TikTok yang sedang diputar",
   "翻译视频": "Terjemahkan video",
   "整份翻译正在播放的视频，字幕显示在视频上": "Terjemahkan seluruh video yang sedang diputar, dengan subtitle ditampilkan pada video",
-  "在这个标签页里隐藏": "Sembunyikan di tab ini"
+  "在这个标签页里隐藏": "Sembunyikan di tab ini",
+  "不再显示（可在扩展设置里重新打开）": "Jangan tampilkan lagi (dapat diaktifkan kembali di pengaturan ekstensi)",
+  "已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开": "Tombol terjemahan disembunyikan. Anda dapat mengaktifkannya kembali di \"Terjemahan video\" pada pengaturan ekstensi",
+  "TikTok 页面上的翻译按钮": "Tombol terjemahan di halaman TikTok",
+  "TikTok 拦掉了视频上的右键，所以在正在播放的视频右上角放一个「翻译视频」按钮。关掉后也可以点扩展图标，在弹窗里翻译。": "TikTok memblokir klik kanan pada video, jadi tombol \"Terjemahkan video\" ditempatkan di pojok kanan atas video yang sedang diputar. Jika Anda mematikan ini, Anda tetap dapat mengklik ikon ekstensi dan menerjemahkan dari popup."
 }

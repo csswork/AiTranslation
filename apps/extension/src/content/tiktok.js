@@ -4,20 +4,32 @@
  * 之后和右键菜单一样，进度与字幕显示在视频上（见 lib/tiktok.js、lib/video-file.js）。
  * 按钮贴在正在播放的视频右上角，跟着视频滚动：TikTok 的播放器铺到窗口右边，页面右下角是它自己的倍速、字幕、
  * 全屏按钮和点赞分享一栏，放那里会挡住（2026-11 在 1200、1440 宽的窗口里实测），视频右上角是空的。
- * 按钮只发「翻译这一页的视频」，不带任何网址；有露出来的视频时才出现；× 收起后这个标签页里不再出现。
+ * 按钮只发「翻译这一页的视频」，不带任何网址；有露出来的视频时才出现。设置项 tiktokButton 控制显示：
+ * 按钮上的 × 请后台关掉它（所有 TikTok 标签页一起隐藏），设置页「视频翻译」里可以重新打开。
+ * 点了按钮：按钮马上消失，后台打开的进度浮层就显示在按钮原来的位置（content/video-file.js 的 corner）；
+ * 浮层开着的那个视频上不再出现按钮（浮层在同一隔离环境里登记 __aitrVideoOverlay），关掉浮层后按钮回来。
  */
 (() => {
   if (globalThis.__aitrTikTokButton) return;
   globalThis.__aitrTikTokButton = true;
   const t = (...args) => AITrI18n.t(...args);
-  const HIDDEN_KEY = 'aitr-tiktok-button-hidden';
   const life = globalThis.AITrLifecycle;
   let ui = null;
   let timer = 0;
+  let enabled = false; // 读到设置之前不显示
+  let note = null; // 点 × 后短暂显示的「去设置里打开」提示
+  let clicked = null; // 刚点过的视频：浮层出来之前（最多 CLICK_WAIT_MS）也不再显示按钮
+  const CLICK_WAIT_MS = 20000;
 
-  const hiddenByUser = () => {
-    try { return sessionStorage.getItem(HIDDEN_KEY) === '1'; } catch { return false; }
-  };
+  function readSetting() {
+    try {
+      return chrome.storage.local.get('settings')
+        .then((stored) => { enabled = stored?.settings?.tiktokButton !== false; place(); })
+        .catch(() => {});
+    } catch {
+      return Promise.resolve(); // 扩展已更新
+    }
+  }
 
   function send(message) {
     try {
@@ -45,7 +57,9 @@
       .go svg { width: 16px; height: 16px; flex: none; }
       .x { all: unset; position: absolute; top: -7px; right: -7px; width: 18px; height: 18px; display: none; place-items: center;
         border-radius: 50%; background: #26251f; color: #fff; font: 13px/1 sans-serif; cursor: pointer; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
-      .wrap:hover .x, .x:focus-visible { display: grid; }`;
+      .wrap:hover .x, .x:focus-visible { display: grid; }
+      .note { max-width: 260px; padding: 8px 12px; border-radius: 10px; background: rgba(38, 37, 31, 0.92); color: #fff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }`;
     const wrap = document.createElement('div');
     wrap.className = 'wrap';
     const go = document.createElement('button');
@@ -60,17 +74,26 @@
     close.type = 'button';
     close.className = 'x';
     close.textContent = '×';
-    close.title = t("在这个标签页里隐藏");
+    close.title = t("不再显示（可在扩展设置里重新打开）");
     close.setAttribute('aria-label', close.title);
     wrap.append(go, close);
     root.append(style, wrap);
     go.addEventListener('click', () => {
       if (life && !life.check()) return;
+      clicked = { video: current, until: Date.now() + CLICK_WAIT_MS };
+      remove();
       send({ type: 'video-file-tiktok-page' });
     });
     close.addEventListener('click', () => {
-      try { sessionStorage.setItem(HIDDEN_KEY, '1'); } catch { /* 存不了就只收起这一次 */ }
-      remove();
+      if (life && !life.check()) return;
+      enabled = false;
+      send({ type: 'video-file-tiktok-hide' });
+      // 按钮换成一句提示，几秒后消失：告诉用户去哪里重新打开
+      note = document.createElement('div');
+      note.className = 'note';
+      note.textContent = t("已隐藏翻译按钮，可在扩展设置的「视频翻译」里重新打开");
+      wrap.replaceChildren(note);
+      setTimeout(() => { note = null; readSetting(); }, 4000);
     });
     (document.body || document.documentElement).appendChild(host);
     return { host, wrap };
@@ -81,9 +104,15 @@
     ui = null;
   }
 
-  /** 要贴的视频：正在播放、露出最多的那个（与后台取视频的规则一致）；露出太少就不显示。 */
+  let current = null; // 按钮现在贴着的视频
+
+  /**
+   * 要贴的视频：正在播放、露出最多的那个（与后台取视频的规则一致）；露出太少就不显示。
+   * 这个视频已经开着翻译浮层、或刚点过按钮，就不显示（不改贴到别的视频上：后台翻的也是这一个）。
+   */
   function target() {
     let best = null;
+    let bestRect = null;
     let bestScore = 0;
     for (const video of document.querySelectorAll('video')) {
       const r = video.getBoundingClientRect();
@@ -91,15 +120,19 @@
       const w = Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left));
       if (w < 160 || h < 160) continue;
       const score = w * h + (video.paused ? 0 : 1e9);
-      if (score > bestScore) { best = r; bestScore = score; }
+      if (score > bestScore) { best = video; bestRect = r; bestScore = score; }
     }
-    return best;
+    const overlay = globalThis.__aitrVideoOverlay;
+    if (overlay || (clicked && Date.now() > clicked.until)) clicked = null; // 浮层出来了（或等太久）就不再按「刚点过」算
+    if (!best || best === overlay || best === clicked?.video) return null;
+    current = best;
+    return bestRect;
   }
 
   /** 贴在视频露出部分的右上角（视频上端滚出窗口时贴窗口上沿），全屏时不挡画面。 */
   function place() {
     if (life && life.signal.aborted) return;
-    const rect = !hiddenByUser() && !document.fullscreenElement ? target() : null;
+    const rect = (enabled || note) && !document.fullscreenElement ? target() : null;
     if (!rect) { if (ui) remove(); return; }
     if (!ui) ui = build();
     const width = ui.wrap.offsetWidth || 110;
@@ -113,7 +146,13 @@
     // Firefox 没有 offscreen 文档，做不了整份视频翻译
     const ready = await send({ type: 'video-file-tiktok-ready' });
     if (!ready?.ok) return;
-    place();
+    await readSetting();
+    // 设置页开关、别的标签页点了 ×：跟着改
+    try {
+      const onChanged = (changes, area) => { if (area === 'local' && changes.settings && !note) readSetting(); };
+      chrome.storage.onChanged.addListener(onChanged);
+      life?.onRetire(() => chrome.storage.onChanged.removeListener(onChanged));
+    } catch { /* 扩展已更新 */ }
     // 推荐流换视频、页面滚动、窗口变化时跟着视频走；另外每秒对一次（TikTok 换视频不一定触发滚动）
     let frame = 0;
     const soon = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; place(); }); };

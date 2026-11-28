@@ -3348,6 +3348,18 @@
   "m_efd72d9ffeee0aca": {
     "message": "Ocultar nesta aba"
   },
+  "m_9c3c2b38916a7a74": {
+    "message": "Não mostrar novamente (pode ser reativado nas configurações da extensão)"
+  },
+  "m_6720b0864c5d1e18": {
+    "message": "Botão de tradução oculto. Você pode reativá-lo em \"Tradução de vídeo\" nas configurações da extensão"
+  },
+  "m_b9d946ddcf9d4fb9": {
+    "message": "Botão de tradução nas páginas do TikTok"
+  },
+  "m_b56a334bc13d44d0": {
+    "message": "O TikTok bloqueia o clique com o botão direito nos vídeos, então um botão \"Traduzir vídeo\" é exibido no canto superior direito do vídeo em reprodução. Se você desativar isso, ainda poderá clicar no ícone da extensão e traduzir pelo popup."
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

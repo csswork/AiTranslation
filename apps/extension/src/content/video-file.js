@@ -35,6 +35,8 @@
     text-transform: none; white-space: normal; overflow-wrap: anywhere;
     pointer-events: auto;
   }
+  /* TikTok 的「翻译视频」按钮点了以后，进度贴在按钮原来的位置（视频右上角），用户一眼看到已经开始；字幕出来后回到下方 */
+  .box.corner { left: auto; right: 12px; bottom: auto; top: 12px; transform: none; max-width: min(360px, calc(100% - 24px)); }
   .orig { font-size: 0.7em; font-weight: 400; opacity: 0.78; margin-top: 0.1em; }
   .status {
     display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 7px;
@@ -137,6 +139,13 @@
   let state = null;
   let port = null;
   let video = null;
+  let corner = false; // 进度显示在视频右上角（TikTok 按钮）
+  /**
+   * 浮层打开时视频放的是哪个文件。有的网站换视频时不换 <video> 元素，只换它的地址（TikTok 推荐流只有两个
+   * <video>，翻到下一个视频就把其中一个挪进新的容器、换上新的 blob 地址，2026-11 实测）。地址一变就关掉浮层，
+   * 否则上一个视频的字幕会接着显示在下一个视频上。翻译在后台照常继续，翻好后右下角提示。
+   */
+  let videoSrc = '';
   let raf = 0;
 
   function send(message) {
@@ -365,6 +374,7 @@
     const label = state.error || state.status || state.warning || notice;
     ui.status.hidden = !label;
     ui.box.classList.toggle('has-status', Boolean(label));
+    ui.box.classList.toggle('corner', corner && !cue);
     ui.status.className = `status ${state.error ? 'error' : state.status ? 'busy' : 'notice'}`;
     ui.label.textContent = label;
     ui.act.hidden = !((state.error && state.action) || (!state.error && !state.status && state.warning && state.warningAction) || state.needLang);
@@ -396,6 +406,11 @@
   function follow() {
     raf = requestAnimationFrame(follow);
     if (video && !video.isConnected) { close(); return; } // 视频被页面换掉了（无限滚动回收等）
+    if (video) {
+      const src = video.currentSrc || video.src || '';
+      if (src && videoSrc && src !== videoSrc) { close(); return; } // 同一个 <video> 换放了别的视频
+      if (src && !videoSrc) videoSrc = src; // 打开时还没加载：以第一次读到的地址为准
+    }
     // 全屏时只渲染全屏元素的子树，浮层要跟着搬进去。全屏的是 <video> 本身时没法叠加，只能留在原处
     const full = document.fullscreenElement;
     const parent = full && full.tagName !== 'VIDEO' ? full : document.body || document.documentElement;
@@ -422,6 +437,8 @@
     ui = null;
     state = null;
     video = null;
+    videoSrc = '';
+    globalThis.__aitrVideoOverlay = null;
   }
 
   function close() {
@@ -510,10 +527,14 @@
     render();
   }
 
-  async function open({ jobId, srcUrl, error, resultKey, cues, libraryId, warning }) {
+  async function open({ jobId, srcUrl, error, resultKey, cues, libraryId, warning, corner: inCorner }) {
     close(); // 同一个框架只保留一路
     await AITrI18n.ready;
     video = findVideo(srcUrl);
+    videoSrc = video ? video.currentSrc || video.src || '' : '';
+    corner = inCorner === true;
+    // 同一隔离环境里的 TikTok 按钮（content/tiktok.js）据此不在这个视频上再出现
+    globalThis.__aitrVideoOverlay = video;
     state = {
       cacheKey: `${resultKey}\n${srcUrl}`,
       cues: null,

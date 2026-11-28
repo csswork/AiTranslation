@@ -77,6 +77,7 @@
     langState: $('langState'),
     videoCloud: $('videoCloud'),
     videoTranslate: $('videoTranslate'),
+    tiktokButton: $('tiktokButton'),
     videoTarget: $('videoTarget'),
     welcome: $('welcome'),
     useOwnKey: $('useOwnKey'),
@@ -561,6 +562,7 @@
     }
     el.videoCloud.checked = settings.videoCloud;
     el.videoTranslate.checked = settings.videoTranslate;
+    el.tiktokButton.checked = settings.tiktokButton;
     el.videoTarget.textContent = t('字幕翻译成 $1，每行调用一次翻译接口。关闭后只显示原文。', [S.targetMenu(settings)]);
   }
 
@@ -793,6 +795,7 @@
   el.packLang.addEventListener('change', () => renderLangState());
 
   el.videoTranslate.addEventListener('change', () => save({ videoTranslate: el.videoTranslate.checked }));
+  el.tiktokButton.addEventListener('change', () => save({ tiktokButton: el.tiktokButton.checked }));
 
   el.videoCloud.addEventListener('change', async () => {
     await save({ videoCloud: el.videoCloud.checked });

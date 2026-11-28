@@ -104,6 +104,7 @@ S.loadSettings = async () => S.normalize({ provider: 'deepseek', deepseek: { api
   assert.equal(opened.type, 'video-file-open');
   assert.ok(opened.jobId, '登记了任务');
   assert.equal(opened.srcUrl, PAGE, '用详情页的固定地址认视频（直链会过期）');
+  assert.equal(opened.corner, true, '进度显示在视频右上角（按钮原来的位置）');
   assert.equal(V.running().length, 0, '浮层认领前还没开始');
 
   // 页面数据被改成别的网站：不翻
@@ -115,6 +116,7 @@ S.loadSettings = async () => S.normalize({ provider: 'deepseek', deepseek: { api
   state.found = { id: '7707162841757027604', url: '', title: 'photos' };
   await V.openTikTok(7);
   assert.match(state.sent.at(-1).error, /图片帖/);
+  assert.equal(state.sent.at(-1).corner, true, '出错也在右上角说明');
   // 详情页上页面给的 ID 与地址里的不一致：不翻
   state.found = { id: '1234567890', url: CDN };
   await V.openTikTok(7);

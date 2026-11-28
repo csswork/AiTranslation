@@ -3348,6 +3348,18 @@
   "m_efd72d9ffeee0aca": {
     "message": "Sembunyikan di tab ini"
   },
+  "m_9c3c2b38916a7a74": {
+    "message": "Jangan tampilkan lagi (dapat diaktifkan kembali di pengaturan ekstensi)"
+  },
+  "m_6720b0864c5d1e18": {
+    "message": "Tombol terjemahan disembunyikan. Anda dapat mengaktifkannya kembali di \"Terjemahan video\" pada pengaturan ekstensi"
+  },
+  "m_b9d946ddcf9d4fb9": {
+    "message": "Tombol terjemahan di halaman TikTok"
+  },
+  "m_b56a334bc13d44d0": {
+    "message": "TikTok memblokir klik kanan pada video, jadi tombol \"Terjemahkan video\" ditempatkan di pojok kanan atas video yang sedang diputar. Jika Anda mematikan ini, Anda tetap dapat mengklik ikon ekstensi dan menerjemahkan dari popup."
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

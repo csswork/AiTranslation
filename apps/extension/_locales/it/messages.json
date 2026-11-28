@@ -3348,6 +3348,18 @@
   "m_efd72d9ffeee0aca": {
     "message": "Nascondi in questa scheda"
   },
+  "m_9c3c2b38916a7a74": {
+    "message": "Non mostrare più (puoi riattivarlo nelle impostazioni dell'estensione)"
+  },
+  "m_6720b0864c5d1e18": {
+    "message": "Pulsante di traduzione nascosto. Puoi riattivarlo in \"Traduzione video\" nelle impostazioni dell'estensione"
+  },
+  "m_b9d946ddcf9d4fb9": {
+    "message": "Pulsante di traduzione sulle pagine TikTok"
+  },
+  "m_b56a334bc13d44d0": {
+    "message": "TikTok blocca il clic destro sui video, quindi un pulsante \"Traduci video\" viene posizionato nell'angolo in alto a destra del video in riproduzione. Se lo disattivi, puoi comunque fare clic sull'icona dell'estensione e tradurre dal popup."
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },
