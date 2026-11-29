@@ -62,7 +62,7 @@
 
   // 顶栏与粘住的播放器有多高：左侧列表、播放器贴在顶栏下面，字幕列表滚到当前句时留出这两段
   const rootStyle = document.documentElement.style;
-  new ResizeObserver(() => rootStyle.setProperty('--bar-h', `${el.bar.offsetHeight}px`)).observe(el.bar);
+  AITrLook.observeBar(el.bar);
   new ResizeObserver(() => rootStyle.setProperty('--stage-h', `${Math.round(el.stage.getBoundingClientRect().height)}px`)).observe(el.stage);
 
   /* ---------------------------------------------------------------- 列表 */

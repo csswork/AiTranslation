@@ -1,123 +1,63 @@
-/* 管理页样式。自带一份配色变量，不与其他页面共用文件，避免牵动已有页面。 */
+/*
+ * 元素翻译规则页。通用部件（顶栏、按钮）在 ../lib/page.css，配色在 ../reader/theme.css；
+ * 这里只有本页的版面：按网站分组的规则卡片与编辑态。
+ */
 
-:root {
-  --bg: #f6f7f9;
-  --card: #fff;
-  --text: #0f172a;
-  --muted: rgba(15, 23, 42, 0.55);
-  --faint: rgba(15, 23, 42, 0.38);
-  --line: rgba(15, 23, 42, 0.1);
-  --accent: #4f46e5;
-  --accent-soft: rgba(79, 70, 229, 0.08);
-  --err: #b42318;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101114;
-    --card: #191b21;
-    --text: #e9eaee;
-    --muted: rgba(233, 234, 238, 0.6);
-    --faint: rgba(233, 234, 238, 0.4);
-    --line: rgba(255, 255, 255, 0.1);
-    --accent: #818cf8;
-    --accent-soft: rgba(129, 140, 248, 0.14);
-    --err: #fca5a5;
-  }
-}
+.page { width: min(820px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0 14vh; }
+.intro { margin: 0 0 18px; color: var(--text-2); font-size: 13.5px; line-height: 1.75; }
 
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-}
-.page { max-width: 760px; margin: 0 auto; padding: 32px 24px 56px; }
-
-.head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
-.mark {
-  width: 38px; height: 38px; flex: none; margin-top: 2px;
-  filter: drop-shadow(0 6px 14px rgba(99, 102, 241, 0.35));
-}
-.titles { flex: 1 1 auto; min-width: 0; }
-h1 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.2px; }
-.sub { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
-
-.btn {
-  font: inherit; font-size: 13px; font-weight: 530;
-  padding: 7px 14px; border-radius: 9px; cursor: pointer;
-  color: #fff; background: var(--accent); border: 1px solid transparent;
-}
-.btn:hover { filter: brightness(1.06); }
-.btn.ghost { color: var(--accent); background: transparent; border-color: var(--line); }
-.btn.ghost:hover { background: var(--accent-soft); filter: none; }
-.btn.small { padding: 5px 10px; font-size: 12px; flex: none; }
-.btn.danger { color: var(--err); border-color: rgba(180, 35, 24, 0.3); background: transparent; }
-.btn.danger:hover { background: rgba(180, 35, 24, 0.08); filter: none; }
-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-.bar {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 14px; padding: 0 2px;
-}
-.count { flex: 1 1 auto; font-size: 12.5px; color: var(--muted); }
-
-.list { display: grid; gap: 12px; }
-.host {
-  background: var(--card); border: 1px solid var(--line); border-radius: 13px;
-  overflow: hidden;
-}
+.hosts { display: grid; gap: 12px; }
+.host { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .host-head {
   display: flex; align-items: center; gap: 10px;
-  padding: 11px 12px 11px 15px;
-  border-bottom: 1px solid var(--line);
+  padding: 12px 12px 12px 18px; border-bottom: 1px solid var(--line);
 }
 .host-name {
-  flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 600;
+  flex: 1 1 auto; min-width: 0; font: 600 15px/1.35 var(--font-serif);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .host-count {
-  flex: none; font-size: 11.5px; color: var(--faint);
-  padding: 2px 8px; border-radius: 20px; background: var(--accent-soft);
+  flex: none; font-size: 11.5px; color: var(--text-3);
+  padding: 1px 8px; border-radius: 20px; background: var(--surface-2);
 }
 
 .rule {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 12px 10px 15px;
-  border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px 10px 18px; border-top: 1px solid var(--line);
 }
 .rule:first-child { border-top: 0; }
+.rule:hover { background: var(--hover); }
 .rule-main { flex: 1 1 auto; min-width: 0; }
-/* 选择器现在是这一行的主内容（原来只是 label 下面的小字） */
+/* 选择器是这一行的主内容 */
 .rule-selector {
-  font-size: 12.5px; color: var(--text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 12.5px/1.5 var(--font-mono); color: var(--text);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.rule-date { flex: none; font-size: 11px; color: var(--faint); }
+.rule-date { flex: none; font-size: 11.5px; color: var(--text-3); }
 
 /* 编辑态 */
-.rule.editing { align-items: flex-start; background: var(--accent-soft); }
+.rule.editing { align-items: flex-start; background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .rule-input {
   width: 100%;
-  font: inherit; font-size: 12.5px; color: inherit;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  padding: 6px 9px; border-radius: 7px;
-  border: 1px solid var(--line); background: var(--card);
+  font: 12.5px/1.5 var(--font-mono); color: inherit;
+  padding: 6px 9px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface);
 }
-.rule-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.rule-error { margin-top: 6px; font-size: 11.5px; color: var(--err); }
+.rule-input:hover { border-color: var(--line-strong); }
+.rule-input::placeholder { color: var(--text-3); }
+.rule-error { margin-top: 6px; font-size: 12px; color: var(--err); }
 /* 新站点表单有域名 + 选择器两个输入框 */
 .rule.adding .rule-input + .rule-input { margin-top: 6px; }
-.rule-input::placeholder { color: var(--faint); }
-.rule.editing .btn { margin-top: 1px; }
+.rule.editing .btn { margin-top: 2px; }
 
 .empty {
-  padding: 40px 24px; text-align: center;
-  background: var(--card); border: 1px dashed var(--line); border-radius: 13px;
+  padding: 44px 24px; text-align: center;
+  background: var(--surface); border: 1.5px dashed var(--line-strong); border-radius: 14px;
 }
-.empty-title { margin: 0; font-size: 14px; font-weight: 600; }
-.empty-body { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.empty-title { margin: 0; font: 600 17px/1.4 var(--font-serif); }
+.empty-body { margin: 8px 0 0; font-size: 13px; color: var(--text-2); }
+
+@media (max-width: 760px) {
+  .status { display: none; }
+  .page { width: calc(100% - 28px); padding-top: 16px; }
+}

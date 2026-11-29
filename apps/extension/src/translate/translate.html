@@ -1,65 +1,66 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-palette="paper" data-scheme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>翻译面板 · 划词</title>
+    <link rel="stylesheet" href="../reader/theme.css" />
+    <link rel="stylesheet" href="../lib/page.css" />
     <link rel="stylesheet" href="translate.css" />
   </head>
   <body>
-    <main class="page">
-      <header class="head">
-        <img class="mark" src="../../icons/icon128.png" alt="" />
-        <div class="titles">
-          <h1>翻译面板</h1>
-          <p class="sub">自动识别来源语言，翻译成你选择的目标语言。面板会记住你的选择。</p>
+    <!-- 顶栏与其他扩展页面同一样式（lib/page.css）：语言、平台与翻译按钮都在这里 -->
+    <header class="bar" id="bar">
+      <span class="brand">
+        <img class="mark" src="../../icons/icon48.png" alt="" />
+        <span class="site">翻译面板</span>
+        <span class="status" id="detect"></span>
+      </span>
+      <div class="tools">
+        <select id="source" title="来源语言" aria-label="来源语言"></select>
+        <button id="swap" class="icon-btn" type="button" disabled title="指定来源语言后可以交换" aria-label="交换">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" /></svg>
+        </button>
+        <select id="target" title="目标语言" aria-label="目标语言"></select>
+        <select id="provider" title="平台" aria-label="平台"></select>
+        <button id="run" class="btn primary" type="button">翻译<kbd id="shortcut"></kbd></button>
+        <button id="schemeButton" class="icon-btn" type="button" title="外观：跟随系统" aria-label="外观：跟随系统">
+          <svg class="ic-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" /><path d="M12 4.5v15a7.5 7.5 0 0 0 0-15z" class="fill" /></svg>
+          <svg class="ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+          <svg class="ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" /></svg>
+        </button>
+        <button id="settings" class="btn" type="button">设置</button>
+      </div>
+    </header>
+
+    <main class="panes">
+      <section class="pane">
+        <div class="pane-head">
+          <h2>原文</h2>
+          <span class="count" id="count"></span>
+          <button id="clear" class="btn small" type="button">清空</button>
         </div>
-        <button id="settings" class="btn ghost small" type="button">设置</button>
-      </header>
+        <textarea dir="auto" id="input" spellcheck="false" autofocus
+          placeholder="粘贴或输入要翻译的文字…"></textarea>
+      </section>
 
-      <div class="bar">
-        <label class="pick"><span class="pick-label">来源语言</span><select id="source"></select></label>
-        <button id="swap" class="btn ghost small" type="button" disabled title="指定来源语言后可以交换">交换</button>
-        <label class="pick">
-          <span class="pick-label">目标语言</span>
-          <select id="target"></select>
-        </label>
-        <label class="pick">
-          <span class="pick-label">平台</span>
-          <select id="provider"></select>
-        </label>
-        <span class="detect" id="detect"></span>
-        <button id="run" class="btn" type="button">翻译<kbd id="shortcut"></kbd></button>
-      </div>
-
-      <div class="panes">
-        <section class="pane">
-          <div class="pane-head">
-            <span class="pane-title">原文</span>
-            <span class="note" id="count"></span>
-            <button id="clear" class="btn ghost small" type="button">清空</button>
-          </div>
-          <textarea dir="auto" id="input" spellcheck="false" autofocus
-            placeholder="粘贴或输入要翻译的文字…"></textarea>
-        </section>
-
-        <section class="pane">
-          <div class="pane-head">
-            <span class="pane-title">译文</span>
-            <span class="note" id="meta"></span>
-            <button id="copy" class="btn ghost small" type="button" disabled>复制</button>
-          </div>
-          <div class="out-body">
-            <div class="error" id="error" hidden><p id="errorText"></p></div>
-            <div class="out" id="out" aria-live="polite"></div>
-          </div>
-        </section>
-      </div>
+      <section class="pane">
+        <div class="pane-head">
+          <h2>译文</h2>
+          <span class="count" id="meta"></span>
+          <button id="copy" class="btn small" type="button" disabled>复制</button>
+        </div>
+        <div class="out-body">
+          <div class="error" id="error" hidden><p id="errorText"></p></div>
+          <div class="out" id="out" aria-live="polite"></div>
+        </div>
+      </section>
     </main>
 
     <script src="../lib/languages.js"></script>
     <script src="../lib/messages.js"></script>
     <script src="../lib/i18n.js"></script>
+    <script src="../lib/look.js"></script>
     <script src="../lib/lang.js"></script>
     <script src="../lib/settings.js"></script>
     <script src="../lib/terms.js"></script>

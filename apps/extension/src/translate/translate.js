@@ -152,7 +152,7 @@
     if (action === 'open-options') {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn ghost small';
+      button.className = 'btn small';
       button.textContent = t("打开设置");
       button.addEventListener('click', () => chrome.runtime.openOptionsPage());
       el.error.appendChild(button);
@@ -287,6 +287,8 @@
 
   el.copy.addEventListener('click', copy);
   el.settings.addEventListener('click', () => chrome.runtime.openOptionsPage());
+  AITrLook.bindButton(document.getElementById('schemeButton'));
+  AITrLook.observeBar(document.getElementById('bar'));
 
   el.target.addEventListener('change', async () => {
     if (AITrLocal.pickedMore(el.target, choice)) return;

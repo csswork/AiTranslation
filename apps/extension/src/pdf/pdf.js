@@ -58,6 +58,7 @@
   let renderChain = Promise.resolve();
   let observer = null;
   let loadToken = 0;
+  let loadingTask = null;
   /** 当前文件对应的翻译记录（无痕窗口里为 null），以及记录里存下的译文和翻好的页。 */
   let entry = null;
   let savedOuts = {};
@@ -230,9 +231,11 @@
     pages = [];
     el.pages.replaceChildren();
     renderChain = Promise.resolve();
-    const old = doc;
     doc = null;
-    old?.destroy().catch(() => {});
+    // 文档对象没有 destroy，要销毁载入它的任务（释放 worker 和内存）
+    const task = loadingTask;
+    loadingTask = null;
+    task?.destroy().catch(() => {});
   }
 
   /**
@@ -253,7 +256,7 @@
     let loaded;
     try {
       const lib = await loadPdfjs();
-      loaded = await lib.getDocument({
+      const task = lib.getDocument({
         data: bytes,
         cMapUrl: `${VENDOR}cmaps/`,
         cMapPacked: true,
@@ -261,7 +264,9 @@
         useWasm: false,
         isEvalSupported: false,
         enableXfa: false,
-      }).promise;
+      });
+      loadingTask = task;
+      loaded = await task.promise;
     } catch (err) {
       if (token !== loadToken) return;
       setStatus('');
@@ -271,7 +276,7 @@
         : t("无法打开这个文件：$1", [String(err?.message || err)]));
       return;
     }
-    if (token !== loadToken) { loaded.destroy(); return; }
+    if (token !== loadToken) return; // 后来的文件已经接手，载入任务由 reset 销毁
     doc = loaded;
     if (record) await attachEntry({ entryId, blob, name: fileName, srcUrl, token });
     if (token !== loadToken) return;
@@ -901,7 +906,7 @@
   const schemeLabel = (scheme) => ({ system: t("外观：跟随系统"), light: t("外观：浅色"), dark: t("外观：深色") }[scheme]);
   const renderScheme = AITrLook.bindButton(el.schemeButton, schemeLabel);
   // 顶栏有多高：左侧列表贴在它下面（顶栏在窄屏会换行）
-  new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', `${el.bar.offsetHeight}px`)).observe(el.bar);
+  AITrLook.observeBar(el.bar);
   // 关掉页面前把还没写进记录的译文写进去
   addEventListener('pagehide', flushPersist);
   addEventListener('popstate', () => {

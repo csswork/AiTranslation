@@ -62,7 +62,7 @@
     if (action === 'open-options') {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'btn ghost small';
+      b.className = 'btn small';
       b.textContent = t("打开设置");
       b.addEventListener('click', () => chrome.runtime.openOptionsPage());
       el.error.appendChild(b);
@@ -731,6 +731,8 @@
     }, 1400);
   });
   el.settings.addEventListener('click', () => chrome.runtime.openOptionsPage());
+  AITrLook.bindButton(document.getElementById('schemeButton'));
+  AITrLook.observeBar(document.getElementById('bar'));
 
   function renderModelOptions() {
     const hosted = S.isHosted(el.provider.value);

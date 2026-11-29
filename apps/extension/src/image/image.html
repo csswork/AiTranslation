@@ -1,52 +1,40 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-palette="paper" data-scheme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>图片翻译 · 划词</title>
+    <link rel="stylesheet" href="../reader/theme.css" />
+    <link rel="stylesheet" href="../lib/page.css" />
     <link rel="stylesheet" href="image.css" />
   </head>
   <body>
-    <main class="page">
-      <header class="head">
-        <img class="mark" src="../../icons/icon128.png" alt="" />
-        <div class="titles">
-          <h1>图片翻译</h1>
-          <p class="sub">
-            识别图片里的文字并翻译成你选择的语言，译文按识别到的位置盖在原图上。
-            可以先框选区域只翻译这些位置，也能把结果下载或复制成新图片。
-            <b>目前是验证阶段</b>，重点看方框位置准不准。
-          </p>
-        </div>
-        <button id="settings" class="btn ghost small" type="button">设置</button>
-      </header>
+    <!-- 顶栏与其他扩展页面同一样式（lib/page.css）：语言、平台与主按钮在顶栏，其余选项在下面一条 -->
+    <header class="bar" id="bar">
+      <span class="brand">
+        <img class="mark" src="../../icons/icon48.png" alt="" />
+        <span class="site">图片翻译</span>
+        <span class="status" id="status"></span>
+      </span>
+      <div class="tools">
+        <select id="target" title="目标语言" aria-label="目标语言"></select>
+        <select id="provider" title="平台" aria-label="平台"></select>
+        <button id="run" class="btn primary" type="button" disabled>识别并翻译</button>
+        <button id="schemeButton" class="icon-btn" type="button" title="外观：跟随系统" aria-label="外观：跟随系统">
+          <svg class="ic-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" /><path d="M12 4.5v15a7.5 7.5 0 0 0 0-15z" class="fill" /></svg>
+          <svg class="ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+          <svg class="ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" /></svg>
+        </button>
+        <button id="settings" class="btn" type="button">设置</button>
+      </div>
+    </header>
 
-      <div class="bar">
-        <label class="pick"><span class="pick-label">目标语言</span><select id="target"></select></label>
-        <label class="pick">
-          <span class="pick-label">平台</span>
-          <select id="provider"></select>
-        </label>
+    <main class="page">
+      <div class="options">
         <label class="pick" id="modelPicker">
           <span class="pick-label">模型</span>
           <input dir="ltr" id="model" list="visionModels" spellcheck="false" />
           <datalist id="visionModels"></datalist>
-        </label>
-        <label class="pick">
-          <span class="pick-label">坐标制式</span>
-          <select id="scale">
-            <option value="auto">自动</option>
-            <option value="1000">0-1000</option>
-            <option value="ratio">0-1 比例</option>
-            <option value="pixel">图片像素</option>
-          </select>
-        </label>
-        <label class="pick">
-          <span class="pick-label">坐标顺序</span>
-          <select id="order">
-            <option value="xyxy">x0,y0,x1,y1</option>
-            <option value="yxyx">y0,x0,y1,x1</option>
-          </select>
         </label>
         <label class="pick">
           <span class="pick-label">显示</span>
@@ -68,26 +56,41 @@
           </select>
           <input id="fillColor" type="color" title="自定义背景色" hidden />
         </label>
-        <span class="status" id="status"></span>
-        <button id="run" class="btn" type="button" disabled>识别并翻译</button>
+        <label class="pick">
+          <span class="pick-label">坐标制式</span>
+          <select id="scale">
+            <option value="auto">自动</option>
+            <option value="1000">0-1000</option>
+            <option value="ratio">0-1 比例</option>
+            <option value="pixel">图片像素</option>
+          </select>
+        </label>
+        <label class="pick">
+          <span class="pick-label">坐标顺序</span>
+          <select id="order">
+            <option value="xyxy">x0,y0,x1,y1</option>
+            <option value="yxyx">y0,x0,y1,x1</option>
+          </select>
+        </label>
       </div>
 
       <div class="panes">
         <section class="pane">
           <div class="pane-head">
-            <span class="pane-title">图片</span>
+            <h2>图片</h2>
             <span class="note" id="imageNote"></span>
-            <button id="regions" class="btn ghost small" type="button" title="只翻译框出的区域" hidden>框选区域</button>
+            <button id="regions" class="btn small" type="button" title="只翻译框出的区域" hidden>框选区域</button>
             <select id="shape" class="small" title="选区形状（按住 Shift 拖出正方形或正圆）" hidden>
               <option value="rect">矩形</option>
               <option value="ellipse">圆形</option>
             </select>
-            <button id="clearRegions" class="btn ghost small" type="button" hidden>清除选区</button>
-            <button id="clear" class="btn ghost small" type="button" hidden>清空</button>
+            <button id="clearRegions" class="btn small" type="button" hidden>清除选区</button>
+            <button id="clear" class="btn small" type="button" hidden>清空</button>
           </div>
 
           <div class="stage" id="stage">
             <div class="drop" id="drop">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></svg>
               <p class="drop-title">把图片拖进来</p>
               <p class="drop-body">也可以直接 <b>Ctrl / ⌘ + V</b> 粘贴，或点这里选择文件</p>
               <input id="file" type="file" accept="image/*" hidden />
@@ -105,11 +108,11 @@
 
         <section class="pane">
           <div class="pane-head">
-            <span class="pane-title">识别结果</span>
+            <h2>识别结果</h2>
             <span class="note" id="meta"></span>
-            <button id="save" class="btn ghost small" type="button" title="下载带译文的图片" disabled>下载图片</button>
-            <button id="copyImage" class="btn ghost small" type="button" title="复制带译文的图片" disabled>复制图片</button>
-            <button id="copy" class="btn ghost small" type="button" disabled>复制译文</button>
+            <button id="save" class="btn small" type="button" title="下载带译文的图片" disabled>下载图片</button>
+            <button id="copyImage" class="btn small" type="button" title="复制带译文的图片" disabled>复制图片</button>
+            <button id="copy" class="btn small" type="button" disabled>复制译文</button>
           </div>
           <div class="out-body">
             <div class="error" id="error" hidden><p id="errorText"></p></div>
@@ -126,6 +129,7 @@
     <script src="../lib/languages.js"></script>
     <script src="../lib/messages.js"></script>
     <script src="../lib/i18n.js"></script>
+    <script src="../lib/look.js"></script>
     <script src="../lib/lang.js"></script>
     <script src="../lib/settings.js"></script>
     <script src="../lib/terms.js"></script>

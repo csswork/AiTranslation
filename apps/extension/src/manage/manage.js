@@ -92,12 +92,12 @@
     row.append(
       main,
       date,
-      button(t("编辑"), 'btn ghost small', () => {
+      button(t("编辑"), 'btn small', () => {
         editingId = rule.id;
         adding = null;
         render();
       }),
-      button(t("删除"), 'btn ghost small', async () => {
+      button(t("删除"), 'btn small', async () => {
         rules = await R.removeRule(host, rule.id);
         render();
       })
@@ -161,8 +161,8 @@
 
     row.append(
       main,
-      button(t("保存"), 'btn small', save),
-      button(t("取消"), 'btn ghost small', cancel)
+      button(t("保存"), 'btn primary small', save),
+      button(t("取消"), 'btn small', cancel)
     );
     // 进入编辑就把光标放进去，省一次点击
     queueMicrotask(() => {
@@ -251,7 +251,7 @@
       });
     }
 
-    row.append(main, button(t("添加"), 'btn small', submit), button(t("取消"), 'btn ghost small', cancel));
+    row.append(main, button(t("添加"), 'btn primary small', submit), button(t("取消"), 'btn small', cancel));
     queueMicrotask(() => (hostInput || input).focus());
     return row;
   }
@@ -296,7 +296,7 @@
         head.append(
           name,
           badge,
-          button(t("添加"), 'btn ghost small', () => {
+          button(t("添加"), 'btn small', () => {
             editingId = null;
             adding = { host };
             render();
@@ -346,6 +346,8 @@
   });
 
   el.options.addEventListener('click', () => chrome.runtime.openOptionsPage());
+  AITrLook.bindButton(document.getElementById('schemeButton'));
+  AITrLook.observeBar(document.getElementById('bar'));
 
   // 在网页上新增规则后，这个页面若开着应当立即反映出来
   chrome.storage.onChanged.addListener(async (changes, area) => {
