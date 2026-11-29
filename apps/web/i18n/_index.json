@@ -726,7 +726,7 @@
       "index.html"
     ]
   },
-  "@meta:description|开源 Chrome / Edge / Firefox 翻译扩展，支持双语阅读、划词、图片、整份 PDF、网页区域与独立翻译面板，提供 24 种界面与目标语言。可自带 API Key，也可登录后免 Key 试用或订阅。": {
+  "@meta:description|开源 Chrome / Edge / Firefox 翻译扩展，支持双语阅读、划词、图片、整份 PDF、整份视频、网页区域与独立翻译面板，提供 24 种界面与目标语言。可自带 API Key，也可登录后免 Key 试用或订阅。": {
     "kind": "attr",
     "tag": "meta",
     "pages": [
@@ -740,7 +740,7 @@
       "index.html"
     ]
   },
-  "@meta:og:description|选中文字，右键，然后接着读。整篇文章逐段对照的双语阅读，以及文字、图片、PDF 与网页区域翻译；24 种界面与目标语言。自带 Key 或免 Key 点数翻译均可。": {
+  "@meta:og:description|选中文字，右键，然后接着读。整篇文章逐段对照的双语阅读，以及文字、图片、PDF、视频与网页区域翻译；24 种界面与目标语言。自带 Key 或免 Key 点数翻译均可。": {
     "kind": "attr",
     "tag": "meta",
     "pages": [
