@@ -423,6 +423,7 @@ select:hover { border-color: var(--line-strong); }
 @media (max-width: 760px) {
   .bar { flex-wrap: wrap; padding: 8px 14px; }
   .tools { width: 100%; flex-wrap: wrap; }
+  .home-view .tools { width: auto; }
   .site { max-width: 60vw; }
   .panel { top: auto; bottom: 12px; right: 12px; }
   /* 窄屏放不下两栏：并排自动换成上下 */

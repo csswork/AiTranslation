@@ -3484,6 +3484,27 @@
   "m_c6775016e05a296b": {
     "message": "No record of this PDF was found; it may have been deleted."
   },
+  "m_c611656faf0c67ab": {
+    "message": "More options"
+  },
+  "m_452c7b10d57a86a7": {
+    "message": "Page"
+  },
+  "m_79c5e0bab4eb1efc": {
+    "message": "Open in new tab"
+  },
+  "m_617f4e0796330a7c": {
+    "message": "Open in sidebar"
+  },
+  "m_393a2482464f881c": {
+    "message": "All pages"
+  },
+  "m_7fb14ce4be49859f": {
+    "message": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar."
+  },
+  "m_d41240b01a7a9ca2": {
+    "message": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

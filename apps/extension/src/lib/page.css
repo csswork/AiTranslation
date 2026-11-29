@@ -201,14 +201,25 @@ select:hover { border-color: var(--line-strong); }
   .side { position: static; height: auto; max-height: 36vh; border-inline-end: 0; border-bottom: 1px solid var(--line); }
   .item-del { opacity: 1; }
 }
-/* 浏览器侧边栏这样的窄宽度：顶栏第一行是导航与页面名，控件换到第二行、平分宽度；状态文字藏起来 */
+/*
+ * 浏览器侧边栏这样的窄宽度（≤560px）：顶栏最多两行。
+ *   第一行：汉堡按钮、Logo、页面名，右边是主操作（.tools 里标了 .lead 的按钮，如「翻译」「开始翻译」）；
+ *   第二行：其余控件（语言、平台下拉平分宽度，分段按钮）。明暗按钮收进汉堡菜单，状态文字藏起来。
+ * 做法：.tools 变成 display: contents，控件直接排进 .bar，用 order 分行，.bar::after 是换行符。
+ */
 @media (max-width: 560px) {
   .bar { gap: 6px 8px; padding: 6px 10px; min-height: 48px; }
-  .brand { flex: 1 1 auto; }
+  .bar > .nav-toggle { order: 0; }
+  .brand { order: 1; flex: 1 1 auto; }
   .brand .status { display: none; }
-  .tools { width: 100%; margin-inline-start: 0; gap: 6px; flex-wrap: wrap; }
-  .tools select { flex: 1 1 0; min-width: 0; max-width: none; }
+  .bar .tools { display: contents; }
+  .bar .tools > * { order: 6; }
+  .bar .tools > .lead { order: 2; }
+  .bar::after { content: ""; order: 5; flex-basis: 100%; height: 0; }
+  .bar .tools > select { flex: 1 1 0; min-width: 0; max-width: none; }
+  .bar #schemeButton { display: none; }
   .btn { padding: 5px 10px; }
+  .btn kbd { display: none; }
   .error { width: calc(100% - 20px); }
 }
 @media print {

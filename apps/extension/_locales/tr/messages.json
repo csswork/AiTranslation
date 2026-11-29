@@ -3484,6 +3484,27 @@
   "m_c6775016e05a296b": {
     "message": "Bu PDF'in kaydı bulunamadı; silinmiş olabilir."
   },
+  "m_c611656faf0c67ab": {
+    "message": "Diğer seçenekler"
+  },
+  "m_452c7b10d57a86a7": {
+    "message": "Sayfa"
+  },
+  "m_79c5e0bab4eb1efc": {
+    "message": "Yeni sekmede aç"
+  },
+  "m_617f4e0796330a7c": {
+    "message": "Kenar çubuğunda aç"
+  },
+  "m_393a2482464f881c": {
+    "message": "Tüm sayfalar"
+  },
+  "m_7fb14ce4be49859f": {
+    "message": "Burada açmak için tıklayın; herhangi bir sayfanın sol üstündeki menüden istediğiniz zaman başka sayfalara geçebilir veya tarayıcı kenar çubuğuna taşıyabilirsiniz."
+  },
+  "m_d41240b01a7a9ca2": {
+    "message": "Çeviri panelini tarayıcı kenar çubuğunda açın; menüden diğer sayfalara geçebilirsiniz"
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

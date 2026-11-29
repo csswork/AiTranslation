@@ -3484,6 +3484,27 @@
   "m_c6775016e05a296b": {
     "message": "Nie znaleziono rekordu tego pliku PDF; mógł zostać usunięty."
   },
+  "m_c611656faf0c67ab": {
+    "message": "Więcej opcji"
+  },
+  "m_452c7b10d57a86a7": {
+    "message": "Strona"
+  },
+  "m_79c5e0bab4eb1efc": {
+    "message": "Otwórz w nowej karcie"
+  },
+  "m_617f4e0796330a7c": {
+    "message": "Otwórz w panelu bocznym"
+  },
+  "m_393a2482464f881c": {
+    "message": "Wszystkie strony"
+  },
+  "m_7fb14ce4be49859f": {
+    "message": "Kliknij, aby otworzyć tutaj; menu w lewym górnym rogu dowolnej strony pozwala w każdej chwili przełączyć się na inną stronę lub przenieść ją do panelu bocznego przeglądarki."
+  },
+  "m_d41240b01a7a9ca2": {
+    "message": "Otwórz panel tłumaczenia w panelu bocznym przeglądarki; menu pozwala przełączyć się na inne strony"
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

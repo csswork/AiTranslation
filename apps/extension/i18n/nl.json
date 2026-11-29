@@ -835,5 +835,12 @@
   "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "Nog geen vertaalde PDF's. Vertaalde bestanden en hun vertalingen blijven in deze browser, worden niet geüpload en alleen de 30 meest recente worden bewaard.",
   "$1 页": "$1 pagina's",
   "已翻译 $1/$2 页": "$1/$2 pagina's vertaald",
-  "找不到这份 PDF 的记录，可能已经删除。": "Geen record van deze PDF gevonden; mogelijk is deze verwijderd."
+  "找不到这份 PDF 的记录，可能已经删除。": "Geen record van deze PDF gevonden; mogelijk is deze verwijderd.",
+  "更多选项": "Meer opties",
+  "页面": "Pagina",
+  "在新标签页打开": "Openen in nieuw tabblad",
+  "在侧边栏打开": "Openen in zijbalk",
+  "全部页面": "Alle pagina's",
+  "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Klik om hier te openen; gebruik het menu linksboven op elke pagina om op elk moment van pagina te wisselen, of verplaats het naar de zijbalk van de browser.",
+  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open het vertaalpaneel in de zijbalk van de browser; gebruik het menu om naar andere pagina's te wisselen"
 }

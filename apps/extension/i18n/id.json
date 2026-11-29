@@ -835,5 +835,12 @@
   "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "Belum ada PDF yang diterjemahkan. File terjemahan beserta hasil terjemahannya disimpan di browser ini, tidak diunggah, dan hanya 30 file terbaru yang disimpan.",
   "$1 页": "$1 halaman",
   "已翻译 $1/$2 页": "$1/$2 halaman diterjemahkan",
-  "找不到这份 PDF 的记录，可能已经删除。": "Catatan PDF ini tidak ditemukan, mungkin sudah dihapus."
+  "找不到这份 PDF 的记录，可能已经删除。": "Catatan PDF ini tidak ditemukan, mungkin sudah dihapus.",
+  "更多选项": "Opsi lainnya",
+  "页面": "Halaman",
+  "在新标签页打开": "Buka di tab baru",
+  "在侧边栏打开": "Buka di sidebar",
+  "全部页面": "Semua halaman",
+  "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Klik untuk membuka di sini; menu di kiri atas setiap halaman dapat digunakan kapan saja untuk beralih ke halaman lain, atau memindahkannya ke sidebar browser.",
+  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Buka panel terjemahan di sidebar browser; gunakan menu untuk beralih ke halaman lain"
 }

@@ -3484,6 +3484,27 @@
   "m_c6775016e05a296b": {
     "message": "Không tìm thấy bản ghi của PDF này, có thể đã bị xóa."
   },
+  "m_c611656faf0c67ab": {
+    "message": "Tùy chọn khác"
+  },
+  "m_452c7b10d57a86a7": {
+    "message": "Trang"
+  },
+  "m_79c5e0bab4eb1efc": {
+    "message": "Mở trong tab mới"
+  },
+  "m_617f4e0796330a7c": {
+    "message": "Mở trong thanh bên"
+  },
+  "m_393a2482464f881c": {
+    "message": "Tất cả các trang"
+  },
+  "m_7fb14ce4be49859f": {
+    "message": "Nhấp để mở tại đây; menu ở góc trên bên trái của mỗi trang cho phép chuyển sang trang khác bất cứ lúc nào, hoặc đưa vào thanh bên của trình duyệt."
+  },
+  "m_d41240b01a7a9ca2": {
+    "message": "Mở bảng dịch trong thanh bên của trình duyệt, dùng menu để chuyển sang các trang khác"
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

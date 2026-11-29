@@ -3484,6 +3484,27 @@
   "m_c6775016e05a296b": {
     "message": "Geen record van deze PDF gevonden; mogelijk is deze verwijderd."
   },
+  "m_c611656faf0c67ab": {
+    "message": "Meer opties"
+  },
+  "m_452c7b10d57a86a7": {
+    "message": "Pagina"
+  },
+  "m_79c5e0bab4eb1efc": {
+    "message": "Openen in nieuw tabblad"
+  },
+  "m_617f4e0796330a7c": {
+    "message": "Openen in zijbalk"
+  },
+  "m_393a2482464f881c": {
+    "message": "Alle pagina's"
+  },
+  "m_7fb14ce4be49859f": {
+    "message": "Klik om hier te openen; gebruik het menu linksboven op elke pagina om op elk moment van pagina te wisselen, of verplaats het naar de zijbalk van de browser."
+  },
+  "m_d41240b01a7a9ca2": {
+    "message": "Open het vertaalpaneel in de zijbalk van de browser; gebruik het menu om naar andere pagina's te wisselen"
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

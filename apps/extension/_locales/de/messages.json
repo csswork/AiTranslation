@@ -3484,6 +3484,27 @@
   "m_c6775016e05a296b": {
     "message": "Kein Eintrag für diese PDF gefunden; sie wurde möglicherweise gelöscht."
   },
+  "m_c611656faf0c67ab": {
+    "message": "Weitere Optionen"
+  },
+  "m_452c7b10d57a86a7": {
+    "message": "Seite"
+  },
+  "m_79c5e0bab4eb1efc": {
+    "message": "In neuem Tab öffnen"
+  },
+  "m_617f4e0796330a7c": {
+    "message": "In Seitenleiste öffnen"
+  },
+  "m_393a2482464f881c": {
+    "message": "Alle Seiten"
+  },
+  "m_7fb14ce4be49859f": {
+    "message": "Zum Öffnen hier klicken; über das Menü oben links auf jeder Seite kannst du jederzeit zu anderen Seiten wechseln oder sie in die Browser-Seitenleiste verschieben."
+  },
+  "m_d41240b01a7a9ca2": {
+    "message": "Das Übersetzungsfenster in der Browser-Seitenleiste öffnen; über das Menü kannst du zu anderen Seiten wechseln"
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

@@ -44,6 +44,7 @@
   .side-toggle-count { flex: 1; font: 400 12px/1.3 var(--font-sans); color: var(--text-3); }
   .side-toggle-caret { width: 8px; height: 8px; border: solid var(--text-3); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); transition: transform 0.15s ease; }
   .side-toggle[aria-expanded="true"] .side-toggle-caret { transform: rotate(-135deg) translateY(-1px); }
+  .side.collapsed { padding-bottom: 0; }
   .side.collapsed > :not(.side-toggle) { display: none !important; }
   .side:not(.collapsed) { max-height: 60vh; overflow-y: auto; }
 }

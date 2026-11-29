@@ -3484,6 +3484,27 @@
   "m_c6775016e05a296b": {
     "message": "Nessun record trovato per questo PDF; potrebbe essere stato eliminato."
   },
+  "m_c611656faf0c67ab": {
+    "message": "Altre opzioni"
+  },
+  "m_452c7b10d57a86a7": {
+    "message": "Pagina"
+  },
+  "m_79c5e0bab4eb1efc": {
+    "message": "Apri in una nuova scheda"
+  },
+  "m_617f4e0796330a7c": {
+    "message": "Apri nella barra laterale"
+  },
+  "m_393a2482464f881c": {
+    "message": "Tutte le pagine"
+  },
+  "m_7fb14ce4be49859f": {
+    "message": "Fai clic per aprire qui; il menu in alto a sinistra di ogni pagina permette di passare in qualsiasi momento a un'altra pagina o di spostarla nella barra laterale del browser."
+  },
+  "m_d41240b01a7a9ca2": {
+    "message": "Apri il pannello di traduzione nella barra laterale del browser; dal menu puoi passare ad altre pagine"
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },

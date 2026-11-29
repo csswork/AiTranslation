@@ -835,5 +835,12 @@
   "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "Nenhum PDF traduzido ainda. Os arquivos traduzidos e suas traduções ficam neste navegador, não são enviados e apenas os 30 mais recentes são mantidos.",
   "$1 页": "$1 páginas",
   "已翻译 $1/$2 页": "Traduzidas $1/$2 páginas",
-  "找不到这份 PDF 的记录，可能已经删除。": "Nenhum registro deste PDF foi encontrado; ele pode ter sido excluído."
+  "找不到这份 PDF 的记录，可能已经删除。": "Nenhum registro deste PDF foi encontrado; ele pode ter sido excluído.",
+  "更多选项": "Mais opções",
+  "页面": "Página",
+  "在新标签页打开": "Abrir em nova aba",
+  "在侧边栏打开": "Abrir na barra lateral",
+  "全部页面": "Todas as páginas",
+  "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Clique para abrir aqui; use o menu no canto superior esquerdo de qualquer página para trocar de página a qualquer momento, ou mova-o para a barra lateral do navegador.",
+  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Abrir o painel de tradução na barra lateral do navegador; use o menu para trocar para outras páginas"
 }

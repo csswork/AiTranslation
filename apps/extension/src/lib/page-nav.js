@@ -72,8 +72,26 @@
       if (here === page.path) link.setAttribute('aria-current', 'page');
       box.append(link);
     }
-    if (canPanel() && where.ready) {
+    // 明暗：窄屏时顶栏的明暗按钮收进这里（宽屏两处都能用）
+    const Look = globalThis.AITrLook;
+    const lookLabel = () => ({ system: t("外观：跟随系统"), light: t("外观：浅色"), dark: t("外观：深色") }[Look.get().scheme]);
+    if (Look) {
       box.append(document.createElement('hr'));
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.setAttribute('role', 'menuitem');
+      item.innerHTML = svg('<circle cx="12" cy="12" r="7.5" /><path d="M12 4.5v15" />');
+      const label = Object.assign(document.createElement('span'), { textContent: lookLabel() });
+      item.append(label);
+      item.addEventListener('click', async (event) => {
+        event.stopPropagation(); // 菜单留着，连点几下换到想要的
+        await Look.nextScheme();
+        label.textContent = lookLabel();
+      });
+      box.append(item);
+    }
+    if (canPanel() && where.ready) {
+      if (!Look) box.append(document.createElement('hr'));
       const item = document.createElement('button');
       item.type = 'button';
       item.setAttribute('role', 'menuitem');
@@ -151,10 +169,13 @@
     count.className = 'side-toggle-count';
     button.append(text, count, Object.assign(document.createElement('span'), { className: 'side-toggle-caret', ariaHidden: 'true' }));
     side.prepend(button);
+    // 只在文字真的变了时才写：这一行也在 side 里，写了会再触发下面的 MutationObserver
+    const put = (node, value) => { if (node.textContent !== value) node.textContent = value; };
     const render = () => {
-      text.textContent = side.getAttribute('aria-label') || '';
-      count.textContent = [...side.querySelectorAll('.total')].map((node) => node.textContent).filter(Boolean).join(' · ');
-      button.setAttribute('aria-expanded', String(!side.classList.contains('collapsed')));
+      put(text, side.getAttribute('aria-label') || '');
+      put(count, [...side.querySelectorAll('.total')].map((node) => node.textContent).filter(Boolean).join(' · '));
+      const expanded = String(!side.classList.contains('collapsed'));
+      if (button.getAttribute('aria-expanded') !== expanded) button.setAttribute('aria-expanded', expanded);
     };
     const set = (collapsed) => { side.classList.toggle('collapsed', collapsed); render(); };
     button.addEventListener('click', () => set(!side.classList.contains('collapsed')));

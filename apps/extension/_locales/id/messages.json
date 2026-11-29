@@ -3484,6 +3484,27 @@
   "m_c6775016e05a296b": {
     "message": "Catatan PDF ini tidak ditemukan, mungkin sudah dihapus."
   },
+  "m_c611656faf0c67ab": {
+    "message": "Opsi lainnya"
+  },
+  "m_452c7b10d57a86a7": {
+    "message": "Halaman"
+  },
+  "m_79c5e0bab4eb1efc": {
+    "message": "Buka di tab baru"
+  },
+  "m_617f4e0796330a7c": {
+    "message": "Buka di sidebar"
+  },
+  "m_393a2482464f881c": {
+    "message": "Semua halaman"
+  },
+  "m_7fb14ce4be49859f": {
+    "message": "Klik untuk membuka di sini; menu di kiri atas setiap halaman dapat digunakan kapan saja untuk beralih ke halaman lain, atau memindahkannya ke sidebar browser."
+  },
+  "m_d41240b01a7a9ca2": {
+    "message": "Buka panel terjemahan di sidebar browser; gunakan menu untuk beralih ke halaman lain"
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

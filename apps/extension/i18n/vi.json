@@ -835,5 +835,12 @@
   "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "Chưa có PDF nào được dịch. Các tệp đã dịch cùng bản dịch được lưu trong trình duyệt này, không tải lên, chỉ giữ tối đa 30 tệp gần nhất.",
   "$1 页": "$1 trang",
   "已翻译 $1/$2 页": "Đã dịch $1/$2 trang",
-  "找不到这份 PDF 的记录，可能已经删除。": "Không tìm thấy bản ghi của PDF này, có thể đã bị xóa."
+  "找不到这份 PDF 的记录，可能已经删除。": "Không tìm thấy bản ghi của PDF này, có thể đã bị xóa.",
+  "更多选项": "Tùy chọn khác",
+  "页面": "Trang",
+  "在新标签页打开": "Mở trong tab mới",
+  "在侧边栏打开": "Mở trong thanh bên",
+  "全部页面": "Tất cả các trang",
+  "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Nhấp để mở tại đây; menu ở góc trên bên trái của mỗi trang cho phép chuyển sang trang khác bất cứ lúc nào, hoặc đưa vào thanh bên của trình duyệt.",
+  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Mở bảng dịch trong thanh bên của trình duyệt, dùng menu để chuyển sang các trang khác"
 }

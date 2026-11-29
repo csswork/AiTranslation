@@ -836,7 +836,14 @@ globalThis.AITrMessageIds = {
   "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "m_230894a55dcc8ee1",
   "$1 页": "m_e183312e460a40d1",
   "已翻译 $1/$2 页": "m_ecc74955193ed748",
-  "找不到这份 PDF 的记录，可能已经删除。": "m_c6775016e05a296b"
+  "找不到这份 PDF 的记录，可能已经删除。": "m_c6775016e05a296b",
+  "更多选项": "m_c611656faf0c67ab",
+  "页面": "m_452c7b10d57a86a7",
+  "在新标签页打开": "m_79c5e0bab4eb1efc",
+  "在侧边栏打开": "m_617f4e0796330a7c",
+  "全部页面": "m_393a2482464f881c",
+  "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "m_7fb14ce4be49859f",
+  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "m_d41240b01a7a9ca2"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1675,5 +1682,12 @@ globalThis.AITrEnglish = {
   "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
   "$1 页": "$1 pages",
   "已翻译 $1/$2 页": "Translated $1/$2 pages",
-  "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+  "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+  "更多选项": "More options",
+  "页面": "Page",
+  "在新标签页打开": "Open in new tab",
+  "在侧边栏打开": "Open in sidebar",
+  "全部页面": "All pages",
+  "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
 };

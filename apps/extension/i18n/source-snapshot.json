@@ -836,7 +836,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "es": {
     "跟随浏览器": "Follow browser",
@@ -1675,7 +1682,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "pt": {
     "跟随浏览器": "Follow browser",
@@ -2514,7 +2528,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "fr": {
     "跟随浏览器": "Follow browser",
@@ -3353,7 +3374,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "de": {
     "跟随浏览器": "Follow browser",
@@ -4192,7 +4220,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "it": {
     "跟随浏览器": "Follow browser",
@@ -5031,7 +5066,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "nl": {
     "跟随浏览器": "Follow browser",
@@ -5870,7 +5912,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "ru": {
     "跟随浏览器": "Follow browser",
@@ -6709,7 +6758,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "uk": {
     "跟随浏览器": "Follow browser",
@@ -7548,7 +7604,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "pl": {
     "跟随浏览器": "Follow browser",
@@ -8387,7 +8450,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "tr": {
     "跟随浏览器": "Follow browser",
@@ -9226,7 +9296,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "ar": {
     "跟随浏览器": "Follow browser",
@@ -10065,7 +10142,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "he": {
     "跟随浏览器": "Follow browser",
@@ -10904,7 +10988,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "fa": {
     "跟随浏览器": "Follow browser",
@@ -11743,7 +11834,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "hi": {
     "跟随浏览器": "Follow browser",
@@ -12582,7 +12680,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "bn": {
     "跟随浏览器": "Follow browser",
@@ -13421,7 +13526,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "ur": {
     "跟随浏览器": "Follow browser",
@@ -14260,7 +14372,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "id": {
     "跟随浏览器": "Follow browser",
@@ -15099,7 +15218,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "vi": {
     "跟随浏览器": "Follow browser",
@@ -15938,7 +16064,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "th": {
     "跟随浏览器": "Follow browser",
@@ -16777,7 +16910,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "ja": {
     "跟随浏览器": "Follow browser",
@@ -17616,7 +17756,14 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   },
   "ko": {
     "跟随浏览器": "Follow browser",
@@ -18455,6 +18602,13 @@
     "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
     "$1 页": "$1 pages",
     "已翻译 $1/$2 页": "Translated $1/$2 pages",
-    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
+    "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted.",
+    "更多选项": "More options",
+    "页面": "Page",
+    "在新标签页打开": "Open in new tab",
+    "在侧边栏打开": "Open in sidebar",
+    "全部页面": "All pages",
+    "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
+    "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
   }
 }
