@@ -48,6 +48,22 @@ by feature to understand usage and response times.
 
 > 两种语言任选一种填。英文放在前、中文放在后，按你的后台界面语言择一即可。
 
+### `sidePanel`（Chrome 和 Edge）
+
+Chrome 和 Edge 的隐私表单各有独立的 `sidePanel justification` 输入框。Firefox 安装包会移除该权限。
+
+**EN**
+
+```
+Shows the translation panel and other extension pages beside the current webpage when the user opens the browser side panel. The user can switch tools and read translations while keeping the source page visible.
+```
+
+**中文**
+
+```
+用户打开浏览器侧边栏时，在当前网页旁显示翻译面板和其他扩展页面。用户可以对照原网页阅读译文，也可以在侧边栏中切换翻译工具。
+```
+
 ### `activeTab`
 
 **EN**
