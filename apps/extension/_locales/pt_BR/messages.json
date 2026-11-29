@@ -3505,6 +3505,9 @@
   "m_d41240b01a7a9ca2": {
     "message": "Abrir o painel de tradução na barra lateral do navegador; use o menu para trocar para outras páginas"
   },
+  "m_bf9a53d9a07bf8a0": {
+    "message": "Abra o painel de tradução na barra lateral do navegador para traduzir enquanto navega; use o menu para alternar para outras páginas"
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

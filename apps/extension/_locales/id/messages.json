@@ -3505,6 +3505,9 @@
   "m_d41240b01a7a9ca2": {
     "message": "Buka panel terjemahan di sidebar browser; gunakan menu untuk beralih ke halaman lain"
   },
+  "m_bf9a53d9a07bf8a0": {
+    "message": "Buka panel terjemahan di bilah samping browser agar bisa menerjemahkan sambil menjelajah; gunakan menu untuk beralih ke halaman lain"
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

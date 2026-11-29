@@ -3505,6 +3505,9 @@
   "m_d41240b01a7a9ca2": {
     "message": "Otwórz panel tłumaczenia w panelu bocznym przeglądarki; menu pozwala przełączyć się na inne strony"
   },
+  "m_bf9a53d9a07bf8a0": {
+    "message": "Otwórz panel tłumaczenia w pasku bocznym przeglądarki, aby tłumaczyć podczas przeglądania; użyj menu, aby przełączyć się na inne strony"
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

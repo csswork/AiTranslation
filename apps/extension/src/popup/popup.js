@@ -26,6 +26,7 @@
     image: $('image'),
     pdf: $('pdf'),
     reader: $('reader'),
+    manage: $('manage'),
     sidePanel: $('sidePanel'),
     video: $('video'),
     videos: $('videos'),
@@ -210,8 +211,6 @@
     el.video.hidden = !settings.videoEnabled;
     // 视频翻译记录（整份视频翻译）：Firefox 没有 offscreen 文档，不做这项功能
     el.videos.hidden = Boolean(globalThis.AITrEnv?.firefox);
-    // Firefox protects its built-in PDF viewer from content scripts. Select the file locally.
-    el.pdf.hidden = !globalThis.AITrEnv?.firefox;
     // 与右键菜单一致：本机翻译、DeepL 不能识图，图片翻译入口不出现
     el.image.hidden = !S.supportsVision(settings.provider);
   }
@@ -238,6 +237,10 @@
   });
   el.reader.addEventListener('click', () => {
     chrome.tabs.create({ url: chrome.runtime.getURL('src/reader/reader.html') });
+    close();
+  });
+  el.manage.addEventListener('click', () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('src/manage/manage.html') });
     close();
   });
   el.pdf.addEventListener('click', () => {

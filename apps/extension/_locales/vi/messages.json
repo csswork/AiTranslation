@@ -3505,6 +3505,9 @@
   "m_d41240b01a7a9ca2": {
     "message": "Mở bảng dịch trong thanh bên của trình duyệt, dùng menu để chuyển sang các trang khác"
   },
+  "m_bf9a53d9a07bf8a0": {
+    "message": "Mở bảng dịch trong thanh bên của trình duyệt để vừa xem trang web vừa dịch; dùng menu để chuyển sang các trang khác"
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

@@ -843,7 +843,8 @@ globalThis.AITrMessageIds = {
   "在侧边栏打开": "m_617f4e0796330a7c",
   "全部页面": "m_393a2482464f881c",
   "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "m_7fb14ce4be49859f",
-  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "m_d41240b01a7a9ca2"
+  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "m_d41240b01a7a9ca2",
+  "在浏览器侧边栏里打开翻译面板，边看网页边用；菜单里可以换到其他页面": "m_bf9a53d9a07bf8a0"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1689,5 +1690,6 @@ globalThis.AITrEnglish = {
   "在侧边栏打开": "Open in sidebar",
   "全部页面": "All pages",
   "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Click to open here; use the menu at the top left of any page to switch pages anytime, or move it into the browser sidebar.",
-  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages"
+  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Open the translation panel in the browser sidebar; use the menu to switch to other pages",
+  "在浏览器侧边栏里打开翻译面板，边看网页边用；菜单里可以换到其他页面": "Open the translation panel in the browser sidebar to translate while you browse; use the menu to switch to other pages"
 };

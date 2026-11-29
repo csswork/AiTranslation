@@ -842,5 +842,6 @@
   "在侧边栏打开": "Ouvrir dans la barre latérale",
   "全部页面": "Toutes les pages",
   "点了就在这里打开；每个页面顶栏左边的菜单都能随时换到别的页面，也能放进浏览器侧边栏。": "Cliquez pour ouvrir ici ; le menu en haut à gauche de chaque page permet de changer de page à tout moment, ou de l'ouvrir dans la barre latérale du navigateur.",
-  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Ouvrir le panneau de traduction dans la barre latérale du navigateur ; le menu permet de passer à d'autres pages"
+  "在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面": "Ouvrir le panneau de traduction dans la barre latérale du navigateur ; le menu permet de passer à d'autres pages",
+  "在浏览器侧边栏里打开翻译面板，边看网页边用；菜单里可以换到其他页面": "Ouvrez le panneau de traduction dans la barre latérale du navigateur pour traduire pendant que vous naviguez ; utilisez le menu pour passer à d'autres pages"
 }

@@ -16,6 +16,8 @@
 
 弹窗（`src/popup/`）、授权回调页（`src/auth/`）和注入网页的浮层、卡片不在此列：浮层在别人的网页里，用自己的 closed shadow DOM 样式。
 
+扩展图标弹窗（`src/popup/`）有自己的紧凑样式，但页面入口要与 `AITrNav.PAGES` 一致：账户与翻译方式下面是三列小格子（图标在上、名称在下），一格一个独立页面，用不了的格子隐藏（DeepL、本机翻译没有图片翻译，Firefox 没有视频翻译）；跟当前网页有关的操作（TikTok「翻译这个视频」、视频实时字幕）在格子上面占整行、只在用得上时出现；「在侧边栏打开」是格子下面一行小字。弹窗最高约 600px，加入口时先算高度。
+
 ## 共用文件
 
 1. **`src/reader/theme.css`**：配色变量（`--bg`、`--surface`、`--surface-2`、`--line`、`--line-strong`、`--text`、`--text-2`、`--text-3`、`--accent`、`--accent-ink`、`--err`、`--err-soft`、`--shadow` 等）和字体栈（`--font-sans`、`--font-serif`、`--font-mono`）。四种配色（纸色、白色、米黄、护眼）各有浅色与深色，由 `<html data-palette data-scheme>` 决定。页面 CSS 只用这些变量，不写死颜色（PDF 页面本身是白纸、图上的译文块等内容除外）。
