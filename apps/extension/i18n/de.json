@@ -828,5 +828,12 @@
   "拖入、粘贴或选择图片，翻译图里的文字": "Bild hineinziehen, einfügen oder auswählen, um den Text im Bild zu übersetzen",
   "翻好的视频与双语字幕、正在翻的进度": "Übersetzte Videos mit zweisprachigen Untertiteln und laufender Fortschritt",
   "各网站记住的翻译区域": "Für jede Website gemerkte Übersetzungsbereiche",
-  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Klicken Sie mit der rechten Maustaste auf eine leere Stelle im Seitentext und wählen Sie „Diesen Artikel zweisprachig lesen“, um eine Leseseite in einem neuen Tab mit Original und Übersetzung nebeneinander zu öffnen. Wenn Sie einen Artikel behalten möchten, klicken Sie in der oberen Leiste auf „Speichern“, um ihn zusammen mit der Übersetzung in diesem Browser zu speichern, sodass Sie ihn später von hier aus öffnen können, ohne ihn erneut zu übersetzen."
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Klicken Sie mit der rechten Maustaste auf eine leere Stelle im Seitentext und wählen Sie „Diesen Artikel zweisprachig lesen“, um eine Leseseite in einem neuen Tab mit Original und Übersetzung nebeneinander zu öffnen. Wenn Sie einen Artikel behalten möchten, klicken Sie in der oberen Leiste auf „Speichern“, um ihn zusammen mit der Übersetzung in diesem Browser zu speichern, sodass Sie ihn später von hier aus öffnen können, ohne ihn erneut zu übersetzen.",
+  "翻好的 PDF 与译文，也能拖入新文件": "Übersetzte PDFs und ihre Übersetzungen können auch als neue Dateien hineingezogen werden",
+  "翻好的 PDF": "Übersetzte PDF",
+  "打开 PDF": "PDF öffnen",
+  "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "Noch keine übersetzten PDFs. Übersetzte Dateien und ihre Übersetzungen bleiben in diesem Browser, werden nicht hochgeladen, und nur die letzten 30 werden behalten.",
+  "$1 页": "$1 Seiten",
+  "已翻译 $1/$2 页": "$1/$2 Seiten übersetzt",
+  "找不到这份 PDF 的记录，可能已经删除。": "Kein Eintrag für diese PDF gefunden; sie wurde möglicherweise gelöscht."
 }

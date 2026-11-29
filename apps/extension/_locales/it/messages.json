@@ -3450,6 +3450,40 @@
   "m_06c642d389cbfba2": {
     "message": "Fai clic con il pulsante destro del mouse su un'area vuota del corpo della pagina e scegli «Leggi questo articolo in modalità bilingue» per aprire in una nuova scheda una pagina di lettura con originale e traduzione affiancati. Quando trovi un articolo che vuoi conservare, fai clic su «Salva» nella barra superiore per memorizzarlo insieme alla sua traduzione in questo browser, così potrai aprirlo da qui in seguito senza doverlo tradurre di nuovo."
   },
+  "m_c779d4beda0dcaec": {
+    "message": "Anche i PDF tradotti e le relative traduzioni possono essere trascinati come nuovi file"
+  },
+  "m_3d8645fc2810d00f": {
+    "message": "PDF tradotto"
+  },
+  "m_31a70a786af4861e": {
+    "message": "Apri PDF"
+  },
+  "m_230894a55dcc8ee1": {
+    "message": "Nessun PDF tradotto finora. I file tradotti e le relative traduzioni restano in questo browser, non vengono caricati e vengono conservati solo i 30 più recenti."
+  },
+  "m_e183312e460a40d1": {
+    "message": "$arg1$ pagine",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ecc74955193ed748": {
+    "message": "Tradotte $arg1$/$arg2$ pagine",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_c6775016e05a296b": {
+    "message": "Nessun record trovato per questo PDF; potrebbe essere stato eliminato."
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },

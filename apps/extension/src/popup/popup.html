@@ -187,6 +187,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
         <span>视频翻译</span>
       </button>
+      <!-- 浏览器侧边栏（Chrome 的 chrome.sidePanel，Firefox 没有）：默认是翻译面板，里面的菜单能换到别的页面 -->
+      <button class="tool wide" id="sidePanel" type="button" title="在浏览器侧边栏里打开翻译面板，菜单里可以换到其他页面" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+        <span>在侧边栏打开</span>
+      </button>
       <!-- 实验功能，默认关闭：popup.js 按设置决定显不显示 -->
       <button class="tool wide" id="video" type="button" hidden title="给当前页面的视频开 / 关实时字幕">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>

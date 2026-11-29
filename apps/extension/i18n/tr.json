@@ -828,5 +828,12 @@
   "拖入、粘贴或选择图片，翻译图里的文字": "Bir görsel sürükleyin, yapıştırın veya seçin; görseldeki metni çevirin",
   "翻好的视频与双语字幕、正在翻的进度": "Çevrilmiş videolar ve iki dilli altyazılar, devam eden çeviri ilerlemesi",
   "各网站记住的翻译区域": "Her site için hatırlanan çeviri alanları",
-  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Sayfa gövdesinin boş bir alanına sağ tıklayın ve \"Bu makaleyi iki dilli oku\"yu seçin; orijinal ve çevirinin yan yana olduğu bir okuma sayfası yeni sekmede açılır. Saklamak istediğiniz bir makale bulduğunuzda üst çubuktaki \"Kaydet\"e tıklayın; makale çevirisiyle birlikte bu tarayıcıda saklanır, böylece daha sonra buradan yeniden çevirmeden açabilirsiniz."
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Sayfa gövdesinin boş bir alanına sağ tıklayın ve \"Bu makaleyi iki dilli oku\"yu seçin; orijinal ve çevirinin yan yana olduğu bir okuma sayfası yeni sekmede açılır. Saklamak istediğiniz bir makale bulduğunuzda üst çubuktaki \"Kaydet\"e tıklayın; makale çevirisiyle birlikte bu tarayıcıda saklanır, böylece daha sonra buradan yeniden çevirmeden açabilirsiniz.",
+  "翻好的 PDF 与译文，也能拖入新文件": "Çevrilmiş PDF'ler ve çevirileri de yeni dosya olarak sürüklenebilir",
+  "翻好的 PDF": "Çevrilmiş PDF",
+  "打开 PDF": "PDF aç",
+  "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "Henüz çevrilmiş PDF yok. Çevrilen dosyalar ve çevirileri bu tarayıcıda kalır, yüklenmez ve en fazla son 30 tanesi saklanır.",
+  "$1 页": "$1 sayfa",
+  "已翻译 $1/$2 页": "$1/$2 sayfa çevrildi",
+  "找不到这份 PDF 的记录，可能已经删除。": "Bu PDF'in kaydı bulunamadı; silinmiş olabilir."
 }

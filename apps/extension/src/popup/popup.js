@@ -26,6 +26,7 @@
     image: $('image'),
     pdf: $('pdf'),
     reader: $('reader'),
+    sidePanel: $('sidePanel'),
     video: $('video'),
     videos: $('videos'),
     tiktok: $('tiktok'),
@@ -243,6 +244,15 @@
     chrome.tabs.create({ url: chrome.runtime.getURL('src/pdf/pdf.html') });
     close();
   });
+  // 侧边栏：sidePanel.open 要在点击的同一个调用栈里，窗口 ID 先取好
+  let windowId = null;
+  if (chrome.sidePanel?.open) {
+    chrome.windows.getCurrent().then((win) => { windowId = win.id; el.sidePanel.hidden = false; }, () => {});
+    el.sidePanel.addEventListener('click', () => {
+      if (windowId == null) return;
+      chrome.sidePanel.open({ windowId }).then(close, () => {});
+    });
+  }
   el.videos.addEventListener('click', async () => {
     await chrome.tabs.create({ url: chrome.runtime.getURL('src/videos/videos.html') });
     close();

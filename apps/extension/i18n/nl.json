@@ -828,5 +828,12 @@
   "拖入、粘贴或选择图片，翻译图里的文字": "Sleep een afbeelding erin, plak of selecteer er een om de tekst erin te vertalen",
   "翻好的视频与双语字幕、正在翻的进度": "Vertaalde video's met tweetalige ondertitels en de voortgang van lopende vertalingen",
   "各网站记住的翻译区域": "Per website onthouden vertaalgebieden",
-  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Klik met de rechtermuisknop op een lege plek in de hoofdtekst van de pagina en kies \"Dit artikel tweetalig lezen\" om een leespagina in een nieuw tabblad te openen met het origineel en de vertaling naast elkaar. Als je een artikel wilt bewaren, klik dan op \"Opslaan\" in de bovenbalk om het samen met de vertaling in deze browser op te slaan, zodat je het later hier kunt openen zonder opnieuw te vertalen."
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Klik met de rechtermuisknop op een lege plek in de hoofdtekst van de pagina en kies \"Dit artikel tweetalig lezen\" om een leespagina in een nieuw tabblad te openen met het origineel en de vertaling naast elkaar. Als je een artikel wilt bewaren, klik dan op \"Opslaan\" in de bovenbalk om het samen met de vertaling in deze browser op te slaan, zodat je het later hier kunt openen zonder opnieuw te vertalen.",
+  "翻好的 PDF 与译文，也能拖入新文件": "Vertaalde PDF's en hun vertalingen kunnen ook als nieuwe bestanden worden gesleept",
+  "翻好的 PDF": "Vertaalde PDF",
+  "打开 PDF": "PDF openen",
+  "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "Nog geen vertaalde PDF's. Vertaalde bestanden en hun vertalingen blijven in deze browser, worden niet geüpload en alleen de 30 meest recente worden bewaard.",
+  "$1 页": "$1 pagina's",
+  "已翻译 $1/$2 页": "$1/$2 pagina's vertaald",
+  "找不到这份 PDF 的记录，可能已经删除。": "Geen record van deze PDF gevonden; mogelijk is deze verwijderd."
 }

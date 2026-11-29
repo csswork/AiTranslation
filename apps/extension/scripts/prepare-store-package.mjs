@@ -35,7 +35,9 @@ export function prepareStorePackage(root, staging, target = 'chrome') {
     manifest.version += '.1';
     delete manifest.minimum_chrome_version;
     manifest.background = { scripts: ['src/background.js'], type: 'module' };
-    manifest.permissions = manifest.permissions.filter((permission) => !['offscreen', 'tabCapture'].includes(permission));
+    manifest.permissions = manifest.permissions.filter((permission) => !['offscreen', 'tabCapture', 'sidePanel'].includes(permission));
+    // Firefox 没有 chrome.sidePanel（它的侧边栏是 sidebar_action，另一套接口）：不装侧边栏，页面菜单里也不出现那一项
+    delete manifest.side_panel;
     // 没有 offscreen 就做不了整份视频翻译：TikTok 的浮动按钮也不装
     manifest.content_scripts = manifest.content_scripts.filter((script) => !script.js.includes('src/content/tiktok.js'));
     manifest.browser_specific_settings = { gecko: {

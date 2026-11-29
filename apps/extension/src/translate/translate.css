@@ -50,8 +50,14 @@
 /* 译文栏里的错误：不居中、不限宽，放在译文上面 */
 .out-body .error { width: auto; margin: 0 0 12px; flex-direction: column; align-items: flex-start; gap: 10px; }
 
+/* 窄屏（含浏览器侧边栏）：原文在上、译文在下，平分顶栏下面的高度，不用整页滚动 */
 @media (max-width: 900px) {
   .status { display: none; }
-  .panes { grid-template-columns: minmax(0, 1fr); height: auto; padding: 14px 14px 20px; }
-  .pane { min-height: 280px; }
+  .panes {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(160px, 1fr) minmax(160px, 1.2fr);
+    gap: 10px; padding: 10px; min-height: 380px;
+  }
+  .pane-head { min-height: 40px; padding: 4px 8px 4px 14px; }
+  #input, .out-body { padding: 12px 14px; }
+  #input, .out { font-size: 15px; }
 }

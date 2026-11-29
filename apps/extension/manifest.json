@@ -11,7 +11,8 @@
     "scripting",
     "activeTab",
     "tabCapture",
-    "offscreen"
+    "offscreen",
+    "sidePanel"
   ],
   "host_permissions": [
     "<all_urls>",
@@ -82,6 +83,9 @@
       "run_at": "document_idle"
     }
   ],
+  "side_panel": {
+    "default_path": "src/translate/translate.html"
+  },
   "options_ui": {
     "page": "src/options/options.html",
     "open_in_tab": true

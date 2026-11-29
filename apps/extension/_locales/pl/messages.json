@@ -3450,6 +3450,40 @@
   "m_06c642d389cbfba2": {
     "message": "Kliknij prawym przyciskiem myszy puste miejsce w treści strony i wybierz „Czytaj ten artykuł dwujęzycznie”, aby otworzyć w nowej karcie stronę do czytania z oryginałem i tłumaczeniem obok siebie. Gdy znajdziesz artykuł, który chcesz zachować, kliknij „Zapisz” na górnym pasku, aby zapisać go wraz z tłumaczeniem w tej przeglądarce — później otworzysz go stąd bez ponownego tłumaczenia."
   },
+  "m_c779d4beda0dcaec": {
+    "message": "Przetłumaczone pliki PDF wraz z tłumaczeniami można również przeciągnąć jako nowe pliki"
+  },
+  "m_3d8645fc2810d00f": {
+    "message": "Przetłumaczony PDF"
+  },
+  "m_31a70a786af4861e": {
+    "message": "Otwórz PDF"
+  },
+  "m_230894a55dcc8ee1": {
+    "message": "Brak przetłumaczonych plików PDF. Przetłumaczone pliki wraz z tłumaczeniami pozostają w tej przeglądarce, nie są przesyłane i przechowywane jest maksymalnie 30 ostatnich."
+  },
+  "m_e183312e460a40d1": {
+    "message": "$arg1$ str.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ecc74955193ed748": {
+    "message": "Przetłumaczono $arg1$/$arg2$ str.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_c6775016e05a296b": {
+    "message": "Nie znaleziono rekordu tego pliku PDF; mógł zostać usunięty."
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

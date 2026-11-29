@@ -829,7 +829,14 @@ globalThis.AITrMessageIds = {
   "拖入、粘贴或选择图片，翻译图里的文字": "m_047df6cdfd4ad30e",
   "翻好的视频与双语字幕、正在翻的进度": "m_3f562a21084052fe",
   "各网站记住的翻译区域": "m_c5f279978cbbc186",
-  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "m_06c642d389cbfba2"
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "m_06c642d389cbfba2",
+  "翻好的 PDF 与译文，也能拖入新文件": "m_c779d4beda0dcaec",
+  "翻好的 PDF": "m_3d8645fc2810d00f",
+  "打开 PDF": "m_31a70a786af4861e",
+  "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "m_230894a55dcc8ee1",
+  "$1 页": "m_e183312e460a40d1",
+  "已翻译 $1/$2 页": "m_ecc74955193ed748",
+  "找不到这份 PDF 的记录，可能已经删除。": "m_c6775016e05a296b"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1661,5 +1668,12 @@ globalThis.AITrEnglish = {
   "拖入、粘贴或选择图片，翻译图里的文字": "Drag in, paste, or select an image to translate the text in it",
   "翻好的视频与双语字幕、正在翻的进度": "Translated videos with bilingual subtitles, and translation progress",
   "各网站记住的翻译区域": "Translation areas remembered for each website",
-  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Right-click on a blank area of the page body and choose \"Read this article bilingually\" to open a reading page in a new tab with the original and translation side by side. When you find an article you want to keep, click \"Save\" in the top bar to store it along with its translation in this browser, so you can open it from here later without translating it again."
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Right-click on a blank area of the page body and choose \"Read this article bilingually\" to open a reading page in a new tab with the original and translation side by side. When you find an article you want to keep, click \"Save\" in the top bar to store it along with its translation in this browser, so you can open it from here later without translating it again.",
+  "翻好的 PDF 与译文，也能拖入新文件": "Translated PDFs and their translations can also be dragged in as new files",
+  "翻好的 PDF": "Translated PDF",
+  "打开 PDF": "Open PDF",
+  "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept.",
+  "$1 页": "$1 pages",
+  "已翻译 $1/$2 页": "Translated $1/$2 pages",
+  "找不到这份 PDF 的记录，可能已经删除。": "No record of this PDF was found; it may have been deleted."
 };

@@ -3450,6 +3450,40 @@
   "m_06c642d389cbfba2": {
     "message": "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。"
   },
+  "m_c779d4beda0dcaec": {
+    "message": "翻好的 PDF 与译文，也能拖入新文件"
+  },
+  "m_3d8645fc2810d00f": {
+    "message": "翻好的 PDF"
+  },
+  "m_31a70a786af4861e": {
+    "message": "打开 PDF"
+  },
+  "m_230894a55dcc8ee1": {
+    "message": "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。"
+  },
+  "m_e183312e460a40d1": {
+    "message": "$arg1$ 页",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ecc74955193ed748": {
+    "message": "已翻译 $arg1$/$arg2$ 页",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_c6775016e05a296b": {
+    "message": "找不到这份 PDF 的记录，可能已经删除。"
+  },
   "extensionName": {
     "message": "划词 – AI 翻译与双语阅读"
   },

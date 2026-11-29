@@ -122,6 +122,13 @@
 .out-body .error { width: auto; margin: 0 0 12px; flex-direction: column; align-items: flex-start; gap: 10px; }
 
 @media (max-width: 760px) {
-  .page { padding: 12px 14px 20px; }
+  .page { padding: 10px 10px 16px; }
   .bar .status { display: none; }
+  .options-box { margin-bottom: 10px; }
+  .options-box[open] > summary { margin-bottom: 8px; }
+  .options { margin-bottom: 0; gap: 8px 12px; }
+  .panes { gap: 10px; }
+  .pane { min-height: 300px; }
+  .pane-head { flex-wrap: wrap; min-height: 40px; padding: 4px 8px 4px 14px; }
+  .stage, .out-body { padding: 10px; }
 }

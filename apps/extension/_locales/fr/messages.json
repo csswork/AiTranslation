@@ -3450,6 +3450,40 @@
   "m_06c642d389cbfba2": {
     "message": "Faites un clic droit sur une zone vide du corps de la page et choisissez « Lire cet article en bilingue » pour ouvrir dans un nouvel onglet une page de lecture avec l'original et la traduction côte à côte. Lorsque vous trouvez un article à conserver, cliquez sur « Enregistrer » dans la barre supérieure pour le stocker avec sa traduction dans ce navigateur, afin de pouvoir l'ouvrir ensuite depuis ici sans le retraduire."
   },
+  "m_c779d4beda0dcaec": {
+    "message": "Les PDF traduits et leurs traductions peuvent aussi être glissés comme nouveaux fichiers"
+  },
+  "m_3d8645fc2810d00f": {
+    "message": "PDF traduit"
+  },
+  "m_31a70a786af4861e": {
+    "message": "Ouvrir un PDF"
+  },
+  "m_230894a55dcc8ee1": {
+    "message": "Aucun PDF traduit pour l'instant. Les fichiers traduits et leurs traductions restent dans ce navigateur, ne sont pas téléversés et seuls les 30 plus récents sont conservés."
+  },
+  "m_e183312e460a40d1": {
+    "message": "$arg1$ pages",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ecc74955193ed748": {
+    "message": "$arg1$/$arg2$ pages traduites",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_c6775016e05a296b": {
+    "message": "Aucun enregistrement de ce PDF n'a été trouvé ; il a peut-être été supprimé."
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },

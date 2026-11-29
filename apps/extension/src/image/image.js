@@ -730,7 +730,7 @@
       el.copy.textContent = t("复制译文");
     }, 1400);
   });
-  el.settings.addEventListener('click', () => chrome.runtime.openOptionsPage());
+  el.settings?.addEventListener('click', () => chrome.runtime.openOptionsPage());
   AITrLook.bindButton(document.getElementById('schemeButton'));
   AITrLook.observeBar(document.getElementById('bar'));
 

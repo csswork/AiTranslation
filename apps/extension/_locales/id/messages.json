@@ -3450,6 +3450,40 @@
   "m_06c642d389cbfba2": {
     "message": "Klik kanan pada area kosong di badan halaman dan pilih \"Baca artikel ini secara bilingual\" untuk membuka halaman baca di tab baru dengan teks asli dan terjemahan berdampingan. Saat menemukan artikel yang ingin disimpan, klik \"Simpan\" di bilah atas untuk menyimpannya beserta terjemahannya di browser ini, sehingga nanti dapat dibuka dari sini tanpa perlu diterjemahkan lagi."
   },
+  "m_c779d4beda0dcaec": {
+    "message": "PDF dan terjemahannya yang sudah diterjemahkan juga dapat diseret ke sini sebagai file baru"
+  },
+  "m_3d8645fc2810d00f": {
+    "message": "PDF terjemahan"
+  },
+  "m_31a70a786af4861e": {
+    "message": "Buka PDF"
+  },
+  "m_230894a55dcc8ee1": {
+    "message": "Belum ada PDF yang diterjemahkan. File terjemahan beserta hasil terjemahannya disimpan di browser ini, tidak diunggah, dan hanya 30 file terbaru yang disimpan."
+  },
+  "m_e183312e460a40d1": {
+    "message": "$arg1$ halaman",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ecc74955193ed748": {
+    "message": "$arg1$/$arg2$ halaman diterjemahkan",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_c6775016e05a296b": {
+    "message": "Catatan PDF ini tidak ditemukan, mungkin sudah dihapus."
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

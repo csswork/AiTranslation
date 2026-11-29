@@ -828,5 +828,12 @@
   "拖入、粘贴或选择图片，翻译图里的文字": "Trascina, incolla o seleziona un'immagine per tradurre il testo al suo interno",
   "翻好的视频与双语字幕、正在翻的进度": "Video tradotti con sottotitoli bilingui e avanzamento della traduzione",
   "各网站记住的翻译区域": "Aree di traduzione memorizzate per ciascun sito",
-  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Fai clic con il pulsante destro del mouse su un'area vuota del corpo della pagina e scegli «Leggi questo articolo in modalità bilingue» per aprire in una nuova scheda una pagina di lettura con originale e traduzione affiancati. Quando trovi un articolo che vuoi conservare, fai clic su «Salva» nella barra superiore per memorizzarlo insieme alla sua traduzione in questo browser, così potrai aprirlo da qui in seguito senza doverlo tradurre di nuovo."
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Fai clic con il pulsante destro del mouse su un'area vuota del corpo della pagina e scegli «Leggi questo articolo in modalità bilingue» per aprire in una nuova scheda una pagina di lettura con originale e traduzione affiancati. Quando trovi un articolo che vuoi conservare, fai clic su «Salva» nella barra superiore per memorizzarlo insieme alla sua traduzione in questo browser, così potrai aprirlo da qui in seguito senza doverlo tradurre di nuovo.",
+  "翻好的 PDF 与译文，也能拖入新文件": "Anche i PDF tradotti e le relative traduzioni possono essere trascinati come nuovi file",
+  "翻好的 PDF": "PDF tradotto",
+  "打开 PDF": "Apri PDF",
+  "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "Nessun PDF tradotto finora. I file tradotti e le relative traduzioni restano in questo browser, non vengono caricati e vengono conservati solo i 30 più recenti.",
+  "$1 页": "$1 pagine",
+  "已翻译 $1/$2 页": "Tradotte $1/$2 pagine",
+  "找不到这份 PDF 的记录，可能已经删除。": "Nessun record trovato per questo PDF; potrebbe essere stato eliminato."
 }

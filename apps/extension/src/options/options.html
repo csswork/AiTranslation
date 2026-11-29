@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>设置 · 划词</title>
     <link rel="stylesheet" href="../reader/theme.css" />
+    <link rel="stylesheet" href="../lib/page-nav.css" />
     <link rel="stylesheet" href="options.css" />
     <link rel="stylesheet" href="../lib/auth-ui.css" />
   </head>
@@ -105,32 +106,32 @@
           <h2>常用页面</h2>
           <p class="desc">这些页面在新标签页打开，也可以从扩展图标的弹窗进入。</p>
           <div class="page-links">
-            <a class="page-link" href="../reader/reader.html" target="_blank">
+            <a class="page-link" href="../reader/reader.html">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8v13c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z" /><path d="M12 6.3v13" /></svg>
               <b>双语阅读</b>
               <i>保存过的文章，原文与译文对照</i>
             </a>
-            <a class="page-link" href="../translate/translate.html" target="_blank">
+            <a class="page-link" href="../translate/translate.html">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" /><path d="M8 9h8M8 12h5" /></svg>
               <b>翻译面板</b>
               <i>输入或粘贴文字，翻译成目标语言</i>
             </a>
-            <a class="page-link" href="../pdf/pdf.html" target="_blank">
+            <a class="page-link" href="../pdf/pdf.html">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h5" /></svg>
               <b>PDF 翻译</b>
-              <i>选择或拖入 PDF，整份翻译、对照阅读</i>
+              <i>翻好的 PDF 与译文，也能拖入新文件</i>
             </a>
-            <a class="page-link" href="../image/image.html" target="_blank">
+            <a class="page-link" href="../image/image.html">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></svg>
               <b>图片翻译</b>
               <i>拖入、粘贴或选择图片，翻译图里的文字</i>
             </a>
-            <a class="page-link" id="pageVideos" href="../videos/videos.html" target="_blank">
+            <a class="page-link" id="pageVideos" href="../videos/videos.html">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m10 9 5 3-5 3z" /></svg>
               <b>视频翻译</b>
               <i>翻好的视频与双语字幕、正在翻的进度</i>
             </a>
-            <a class="page-link" href="../manage/manage.html" target="_blank">
+            <a class="page-link" href="../manage/manage.html">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7" /><circle cx="18" cy="16" r="3" /></svg>
               <b>元素翻译规则</b>
               <i>各网站记住的翻译区域</i>
@@ -373,7 +374,7 @@
           <div class="fields">
             <div class="field">
               <span class="label">翻好的视频</span>
-              <a class="btn ghost" id="openVideos" href="../videos/videos.html" target="_blank">查看翻好的视频</a>
+              <a class="btn ghost" id="openVideos" href="../videos/videos.html">查看翻好的视频</a>
               <span class="help">视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。</span>
             </div>
             <label class="switch">
@@ -478,6 +479,7 @@
     <script src="../lib/languages.js"></script>
     <script src="../lib/messages.js"></script>
     <script src="../lib/i18n.js"></script>
+    <script src="../lib/page-nav.js"></script>
     <script src="../lib/look.js"></script>
     <script src="../lib/env.js"></script>
     <script src="../lib/credits.js"></script>

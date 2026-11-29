@@ -828,5 +828,12 @@
   "拖入、粘贴或选择图片，翻译图里的文字": "Seret, tempel, atau pilih gambar untuk menerjemahkan teks di dalamnya",
   "翻好的视频与双语字幕、正在翻的进度": "Video terjemahan dengan subtitel bilingual, dan progres terjemahan",
   "各网站记住的翻译区域": "Area terjemahan yang diingat untuk setiap situs web",
-  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Klik kanan pada area kosong di badan halaman dan pilih \"Baca artikel ini secara bilingual\" untuk membuka halaman baca di tab baru dengan teks asli dan terjemahan berdampingan. Saat menemukan artikel yang ingin disimpan, klik \"Simpan\" di bilah atas untuk menyimpannya beserta terjemahannya di browser ini, sehingga nanti dapat dibuka dari sini tanpa perlu diterjemahkan lagi."
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Klik kanan pada area kosong di badan halaman dan pilih \"Baca artikel ini secara bilingual\" untuk membuka halaman baca di tab baru dengan teks asli dan terjemahan berdampingan. Saat menemukan artikel yang ingin disimpan, klik \"Simpan\" di bilah atas untuk menyimpannya beserta terjemahannya di browser ini, sehingga nanti dapat dibuka dari sini tanpa perlu diterjemahkan lagi.",
+  "翻好的 PDF 与译文，也能拖入新文件": "PDF dan terjemahannya yang sudah diterjemahkan juga dapat diseret ke sini sebagai file baru",
+  "翻好的 PDF": "PDF terjemahan",
+  "打开 PDF": "Buka PDF",
+  "还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。": "Belum ada PDF yang diterjemahkan. File terjemahan beserta hasil terjemahannya disimpan di browser ini, tidak diunggah, dan hanya 30 file terbaru yang disimpan.",
+  "$1 页": "$1 halaman",
+  "已翻译 $1/$2 页": "$1/$2 halaman diterjemahkan",
+  "找不到这份 PDF 的记录，可能已经删除。": "Catatan PDF ini tidak ditemukan, mungkin sudah dihapus."
 }

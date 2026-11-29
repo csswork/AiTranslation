@@ -201,6 +201,16 @@ select:hover { border-color: var(--line-strong); }
   .side { position: static; height: auto; max-height: 36vh; border-inline-end: 0; border-bottom: 1px solid var(--line); }
   .item-del { opacity: 1; }
 }
+/* 浏览器侧边栏这样的窄宽度：顶栏第一行是导航与页面名，控件换到第二行、平分宽度；状态文字藏起来 */
+@media (max-width: 560px) {
+  .bar { gap: 6px 8px; padding: 6px 10px; min-height: 48px; }
+  .brand { flex: 1 1 auto; }
+  .brand .status { display: none; }
+  .tools { width: 100%; margin-inline-start: 0; gap: 6px; flex-wrap: wrap; }
+  .tools select { flex: 1 1 0; min-width: 0; max-width: none; }
+  .btn { padding: 5px 10px; }
+  .error { width: calc(100% - 20px); }
+}
 @media print {
   .bar, .side, .error, .wp-alt, .wp-toast { display: none !important; }
   .layout { display: block; }

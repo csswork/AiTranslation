@@ -3450,6 +3450,40 @@
   "m_06c642d389cbfba2": {
     "message": "在網頁正文的空白處按右鍵，選「雙語閱讀這篇文章」，就會在新分頁開啟原文與譯文對照的閱讀頁。讀到想留下的文章，點頂欄的「儲存」，連同譯文存在這個瀏覽器裡，之後從這裡開啟就不必再翻譯。"
   },
+  "m_c779d4beda0dcaec": {
+    "message": "翻譯好的 PDF 與譯文，也能拖入新檔案"
+  },
+  "m_3d8645fc2810d00f": {
+    "message": "翻譯好的 PDF"
+  },
+  "m_31a70a786af4861e": {
+    "message": "開啟 PDF"
+  },
+  "m_230894a55dcc8ee1": {
+    "message": "還沒有翻譯過的 PDF。翻譯過的檔案連同譯文會留在這個瀏覽器裡，不會上傳，最多保留最近 30 個。"
+  },
+  "m_e183312e460a40d1": {
+    "message": "$arg1$ 頁",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ecc74955193ed748": {
+    "message": "已翻譯 $arg1$/$arg2$ 頁",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_c6775016e05a296b": {
+    "message": "找不到這份 PDF 的紀錄，可能已經刪除。"
+  },
   "extensionName": {
     "message": "劃詞 – AI 翻譯與雙語閱讀"
   },

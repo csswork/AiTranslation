@@ -345,7 +345,7 @@
     render();
   });
 
-  el.options.addEventListener('click', () => chrome.runtime.openOptionsPage());
+  el.options?.addEventListener('click', () => chrome.runtime.openOptionsPage());
   AITrLook.bindButton(document.getElementById('schemeButton'));
   AITrLook.observeBar(document.getElementById('bar'));
 

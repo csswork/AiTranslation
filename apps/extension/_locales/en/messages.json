@@ -3450,6 +3450,40 @@
   "m_06c642d389cbfba2": {
     "message": "Right-click on a blank area of the page body and choose \"Read this article bilingually\" to open a reading page in a new tab with the original and translation side by side. When you find an article you want to keep, click \"Save\" in the top bar to store it along with its translation in this browser, so you can open it from here later without translating it again."
   },
+  "m_c779d4beda0dcaec": {
+    "message": "Translated PDFs and their translations can also be dragged in as new files"
+  },
+  "m_3d8645fc2810d00f": {
+    "message": "Translated PDF"
+  },
+  "m_31a70a786af4861e": {
+    "message": "Open PDF"
+  },
+  "m_230894a55dcc8ee1": {
+    "message": "No translated PDFs yet. Translated files and their translations stay in this browser, are not uploaded, and only the 30 most recent are kept."
+  },
+  "m_e183312e460a40d1": {
+    "message": "$arg1$ pages",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ecc74955193ed748": {
+    "message": "Translated $arg1$/$arg2$ pages",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_c6775016e05a296b": {
+    "message": "No record of this PDF was found; it may have been deleted."
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

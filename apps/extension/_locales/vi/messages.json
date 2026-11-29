@@ -3450,6 +3450,40 @@
   "m_06c642d389cbfba2": {
     "message": "Nhấp chuột phải vào vùng trống trong nội dung trang web và chọn \"Đọc bài viết này song ngữ\" để mở trang đọc đối chiếu bản gốc và bản dịch trong tab mới. Khi gặp bài viết muốn giữ lại, hãy nhấp \"Lưu\" trên thanh trên cùng để lưu bài viết cùng bản dịch trong trình duyệt này; sau đó mở lại từ đây mà không cần dịch lại."
   },
+  "m_c779d4beda0dcaec": {
+    "message": "PDF đã dịch và bản dịch cũng có thể được kéo vào làm tệp mới"
+  },
+  "m_3d8645fc2810d00f": {
+    "message": "PDF đã dịch"
+  },
+  "m_31a70a786af4861e": {
+    "message": "Mở PDF"
+  },
+  "m_230894a55dcc8ee1": {
+    "message": "Chưa có PDF nào được dịch. Các tệp đã dịch cùng bản dịch được lưu trong trình duyệt này, không tải lên, chỉ giữ tối đa 30 tệp gần nhất."
+  },
+  "m_e183312e460a40d1": {
+    "message": "$arg1$ trang",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ecc74955193ed748": {
+    "message": "Đã dịch $arg1$/$arg2$ trang",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_c6775016e05a296b": {
+    "message": "Không tìm thấy bản ghi của PDF này, có thể đã bị xóa."
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

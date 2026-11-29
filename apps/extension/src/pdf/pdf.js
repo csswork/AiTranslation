@@ -902,7 +902,7 @@
 
   el.run.addEventListener('click', () => (runController ? stop() : runAll()));
   el.download.addEventListener('click', download);
-  el.settings.addEventListener('click', () => chrome.runtime.openOptionsPage());
+  el.settings?.addEventListener('click', () => chrome.runtime.openOptionsPage());
   const schemeLabel = (scheme) => ({ system: t("外观：跟随系统"), light: t("外观：浅色"), dark: t("外观：深色") }[scheme]);
   const renderScheme = AITrLook.bindButton(el.schemeButton, schemeLabel);
   // 顶栏有多高：左侧列表贴在它下面（顶栏在窄屏会换行）
