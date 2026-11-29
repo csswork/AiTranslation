@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Live-Untertitel"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Häufige Seiten"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "Diese Seiten öffnen sich in einem neuen Tab und sind auch über das Popup des Erweiterungssymbols erreichbar."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Gespeicherte Artikel mit Original und Übersetzung nebeneinander"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Text eingeben oder einfügen, um ihn in die Zielsprache zu übersetzen"
+  },
+  "m_850ae025608ada86": {
+    "message": "PDF-Übersetzung"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "PDF auswählen oder hineinziehen, um das gesamte Dokument zu übersetzen und nebeneinander zu lesen"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Bild hineinziehen, einfügen oder auswählen, um den Text im Bild zu übersetzen"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Übersetzte Videos mit zweisprachigen Untertiteln und laufender Fortschritt"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Für jede Website gemerkte Übersetzungsbereiche"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Klicken Sie mit der rechten Maustaste auf eine leere Stelle im Seitentext und wählen Sie „Diesen Artikel zweisprachig lesen“, um eine Leseseite in einem neuen Tab mit Original und Übersetzung nebeneinander zu öffnen. Wenn Sie einen Artikel behalten möchten, klicken Sie in der oberen Leiste auf „Speichern“, um ihn zusammen mit der Übersetzung in diesem Browser zu speichern, sodass Sie ihn später von hier aus öffnen können, ohne ihn erneut zu übersetzen."
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

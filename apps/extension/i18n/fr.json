@@ -818,5 +818,15 @@
   "开发工具": "Outils de développement",
   "选中网页上的文字后怎么翻译、译文怎么显示。": "Comment le texte sélectionné sur les pages web est traduit et comment les traductions sont affichées.",
   "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Les vidéos et les sous-titres bilingues sont stockés uniquement dans ce navigateur, jamais téléversés, et seuls les 30 plus récents sont conservés.",
-  "实时字幕": "Sous-titres en direct"
+  "实时字幕": "Sous-titres en direct",
+  "常用页面": "Pages courantes",
+  "这些页面在新标签页打开，也可以从扩展图标的弹窗进入。": "Ces pages s'ouvrent dans un nouvel onglet et sont également accessibles depuis la fenêtre contextuelle de l'icône de l'extension.",
+  "保存过的文章，原文与译文对照": "Articles enregistrés, avec l'original et la traduction côte à côte",
+  "输入或粘贴文字，翻译成目标语言": "Saisissez ou collez du texte à traduire dans la langue cible",
+  "PDF 翻译": "Traduction de PDF",
+  "选择或拖入 PDF，整份翻译、对照阅读": "Sélectionnez ou glissez un PDF pour traduire l'intégralité du document et le lire côte à côte",
+  "拖入、粘贴或选择图片，翻译图里的文字": "Glissez, collez ou sélectionnez une image pour traduire le texte qu'elle contient",
+  "翻好的视频与双语字幕、正在翻的进度": "Vidéos traduites avec sous-titres bilingues et progression de la traduction",
+  "各网站记住的翻译区域": "Zones de traduction mémorisées pour chaque site web",
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Faites un clic droit sur une zone vide du corps de la page et choisissez « Lire cet article en bilingue » pour ouvrir dans un nouvel onglet une page de lecture avec l'original et la traduction côte à côte. Lorsque vous trouvez un article à conserver, cliquez sur « Enregistrer » dans la barre supérieure pour le stocker avec sa traduction dans ce navigateur, afin de pouvoir l'ouvrir ensuite depuis ici sans le retraduire."
 }

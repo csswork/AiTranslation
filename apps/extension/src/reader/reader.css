@@ -400,6 +400,21 @@ select:hover { border-color: var(--line-strong); }
 .end-note a { color: var(--accent-ink); text-decoration: none; }
 .end-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* ------------------------------------------------------------------ 首页（直接打开、不带文章） */
+
+.home { width: min(720px, calc(100% - 40px)); margin: 9vh auto 22px; }
+.home h1 { margin: 0 0 12px; font: 600 30px/1.25 var(--font-serif); letter-spacing: -0.01em; }
+.home p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.8; }
+/* 已保存的文章不再是右侧抽屉，而是页面中间的一张列表 */
+.home-view .library {
+  position: static; width: min(720px, calc(100% - 40px)); margin: 0 auto 14vh;
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: none; animation: none;
+}
+.home-view .library-list { overflow: visible; padding-bottom: 8px; }
+.home-view .library-close, .home-view .library-btn, .home-view #target, .home-view #provider,
+.home-view #styleButton, .home-view .status { display: none; }
+.home-view .tools { margin-inline-start: auto; }
+
 /* ------------------------------------------------------------------ 窄屏 */
 
 @media (max-width: 980px) {

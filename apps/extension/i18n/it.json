@@ -818,5 +818,15 @@
   "开发工具": "Strumenti per sviluppatori",
   "选中网页上的文字后怎么翻译、译文怎么显示。": "Come viene tradotto il testo selezionato sulle pagine web e come vengono mostrate le traduzioni.",
   "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "I video e i sottotitoli bilingui sono memorizzati solo in questo browser, non vengono mai caricati e vengono conservati solo i 30 più recenti.",
-  "实时字幕": "Sottotitoli in tempo reale"
+  "实时字幕": "Sottotitoli in tempo reale",
+  "常用页面": "Pagine comuni",
+  "这些页面在新标签页打开，也可以从扩展图标的弹窗进入。": "Queste pagine si aprono in una nuova scheda e sono accessibili anche dal popup dell'icona dell'estensione.",
+  "保存过的文章，原文与译文对照": "Articoli salvati, con originale e traduzione affiancati",
+  "输入或粘贴文字，翻译成目标语言": "Inserisci o incolla il testo da tradurre nella lingua di destinazione",
+  "PDF 翻译": "Traduzione PDF",
+  "选择或拖入 PDF，整份翻译、对照阅读": "Seleziona o trascina un PDF per tradurre l'intero documento e leggerlo affiancato",
+  "拖入、粘贴或选择图片，翻译图里的文字": "Trascina, incolla o seleziona un'immagine per tradurre il testo al suo interno",
+  "翻好的视频与双语字幕、正在翻的进度": "Video tradotti con sottotitoli bilingui e avanzamento della traduzione",
+  "各网站记住的翻译区域": "Aree di traduzione memorizzate per ciascun sito",
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Fai clic con il pulsante destro del mouse su un'area vuota del corpo della pagina e scegli «Leggi questo articolo in modalità bilingue» per aprire in una nuova scheda una pagina di lettura con originale e traduzione affiancati. Quando trovi un articolo che vuoi conservare, fai clic su «Salva» nella barra superiore per memorizzarlo insieme alla sua traduzione in questo browser, così potrai aprirlo da qui in seguito senza doverlo tradurre di nuovo."
 }

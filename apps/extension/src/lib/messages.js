@@ -819,7 +819,17 @@ globalThis.AITrMessageIds = {
   "开发工具": "m_373febf03109b098",
   "选中网页上的文字后怎么翻译、译文怎么显示。": "m_1df834f7f5bc2b2a",
   "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "m_7bd852472611d9f0",
-  "实时字幕": "m_fbced4f1fe2fd5b9"
+  "实时字幕": "m_fbced4f1fe2fd5b9",
+  "常用页面": "m_25f2ac8a279e1bd7",
+  "这些页面在新标签页打开，也可以从扩展图标的弹窗进入。": "m_17c6800ad367e3ed",
+  "保存过的文章，原文与译文对照": "m_caa8428dd605114e",
+  "输入或粘贴文字，翻译成目标语言": "m_0da54a8fdb3c8062",
+  "PDF 翻译": "m_850ae025608ada86",
+  "选择或拖入 PDF，整份翻译、对照阅读": "m_ef5123429eb57f62",
+  "拖入、粘贴或选择图片，翻译图里的文字": "m_047df6cdfd4ad30e",
+  "翻好的视频与双语字幕、正在翻的进度": "m_3f562a21084052fe",
+  "各网站记住的翻译区域": "m_c5f279978cbbc186",
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "m_06c642d389cbfba2"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1641,5 +1651,15 @@ globalThis.AITrEnglish = {
   "开发工具": "Developer tools",
   "选中网页上的文字后怎么翻译、译文怎么显示。": "How text selected on web pages is translated and how translations are displayed.",
   "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos and bilingual subtitles are stored only in this browser, never uploaded, and only the 30 most recent are kept.",
-  "实时字幕": "Live subtitles"
+  "实时字幕": "Live subtitles",
+  "常用页面": "Common pages",
+  "这些页面在新标签页打开，也可以从扩展图标的弹窗进入。": "These pages open in a new tab, and can also be accessed from the popup of the extension icon.",
+  "保存过的文章，原文与译文对照": "Saved articles, with the original and translation side by side",
+  "输入或粘贴文字，翻译成目标语言": "Enter or paste text to translate into the target language",
+  "PDF 翻译": "PDF translation",
+  "选择或拖入 PDF，整份翻译、对照阅读": "Select or drag in a PDF to translate the whole document and read it side by side",
+  "拖入、粘贴或选择图片，翻译图里的文字": "Drag in, paste, or select an image to translate the text in it",
+  "翻好的视频与双语字幕、正在翻的进度": "Translated videos with bilingual subtitles, and translation progress",
+  "各网站记住的翻译区域": "Translation areas remembered for each website",
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Right-click on a blank area of the page body and choose \"Read this article bilingually\" to open a reading page in a new tab with the original and translation side by side. When you find an article you want to keep, click \"Save\" in the top bar to store it along with its translation in this browser, so you can open it from here later without translating it again."
 };

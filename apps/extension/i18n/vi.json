@@ -818,5 +818,15 @@
   "开发工具": "Công cụ dành cho nhà phát triển",
   "选中网页上的文字后怎么翻译、译文怎么显示。": "Cách dịch văn bản được chọn trên trang web và cách hiển thị bản dịch.",
   "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Video và phụ đề song ngữ chỉ được lưu trong trình duyệt này, không tải lên, và chỉ giữ tối đa 30 mục gần nhất.",
-  "实时字幕": "Phụ đề trực tiếp"
+  "实时字幕": "Phụ đề trực tiếp",
+  "常用页面": "Trang thường dùng",
+  "这些页面在新标签页打开，也可以从扩展图标的弹窗进入。": "Các trang này mở trong tab mới và cũng có thể truy cập từ cửa sổ bật lên của biểu tượng tiện ích.",
+  "保存过的文章，原文与译文对照": "Bài viết đã lưu, bản gốc và bản dịch đối chiếu",
+  "输入或粘贴文字，翻译成目标语言": "Nhập hoặc dán văn bản để dịch sang ngôn ngữ đích",
+  "PDF 翻译": "Dịch PDF",
+  "选择或拖入 PDF，整份翻译、对照阅读": "Chọn hoặc kéo thả PDF để dịch toàn bộ tài liệu và đọc đối chiếu",
+  "拖入、粘贴或选择图片，翻译图里的文字": "Kéo thả, dán hoặc chọn ảnh để dịch văn bản trong ảnh",
+  "翻好的视频与双语字幕、正在翻的进度": "Video đã dịch kèm phụ đề song ngữ và tiến độ đang dịch",
+  "各网站记住的翻译区域": "Vùng dịch đã ghi nhớ cho từng trang web",
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Nhấp chuột phải vào vùng trống trong nội dung trang web và chọn \"Đọc bài viết này song ngữ\" để mở trang đọc đối chiếu bản gốc và bản dịch trong tab mới. Khi gặp bài viết muốn giữ lại, hãy nhấp \"Lưu\" trên thanh trên cùng để lưu bài viết cùng bản dịch trong trình duyệt này; sau đó mở lại từ đây mà không cần dịch lại."
 }

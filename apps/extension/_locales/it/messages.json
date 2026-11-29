@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Sottotitoli in tempo reale"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Pagine comuni"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "Queste pagine si aprono in una nuova scheda e sono accessibili anche dal popup dell'icona dell'estensione."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Articoli salvati, con originale e traduzione affiancati"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Inserisci o incolla il testo da tradurre nella lingua di destinazione"
+  },
+  "m_850ae025608ada86": {
+    "message": "Traduzione PDF"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "Seleziona o trascina un PDF per tradurre l'intero documento e leggerlo affiancato"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Trascina, incolla o seleziona un'immagine per tradurre il testo al suo interno"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Video tradotti con sottotitoli bilingui e avanzamento della traduzione"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Aree di traduzione memorizzate per ciascun sito"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Fai clic con il pulsante destro del mouse su un'area vuota del corpo della pagina e scegli «Leggi questo articolo in modalità bilingue» per aprire in una nuova scheda una pagina di lettura con originale e traduzione affiancati. Quando trovi un articolo che vuoi conservare, fai clic su «Salva» nella barra superiore per memorizzarlo insieme alla sua traduzione in questo browser, così potrai aprirlo da qui in seguito senza doverlo tradurre di nuovo."
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },

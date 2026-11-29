@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Subtítulos en tiempo real"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Páginas comunes"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "Estas páginas se abren en una pestaña nueva y también se puede acceder a ellas desde la ventana emergente del icono de la extensión."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Artículos guardados, con el original y la traducción uno al lado del otro"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Introduce o pega texto para traducirlo al idioma de destino"
+  },
+  "m_850ae025608ada86": {
+    "message": "Traducción de PDF"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "Selecciona o arrastra un PDF para traducir el documento completo y leerlo en paralelo"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Arrastra, pega o selecciona una imagen para traducir el texto que contiene"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Vídeos traducidos con subtítulos bilingües y el progreso de la traducción"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Zonas de traducción recordadas para cada sitio web"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Haz clic derecho en una zona vacía del cuerpo de la página y elige «Leer este artículo de forma bilingüe» para abrir en una pestaña nueva una página de lectura con el original y la traducción uno al lado del otro. Cuando encuentres un artículo que quieras conservar, haz clic en «Guardar» en la barra superior para almacenarlo junto con su traducción en este navegador, de modo que puedas abrirlo desde aquí más tarde sin volver a traducirlo."
+  },
   "extensionName": {
     "message": "Huaci – Traductor de IA y lector bilingüe"
   },

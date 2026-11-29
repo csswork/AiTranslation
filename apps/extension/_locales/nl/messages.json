@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Live ondertiteling"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Veelgebruikte pagina's"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "Deze pagina's openen in een nieuw tabblad en zijn ook bereikbaar via de pop-up van het extensiepictogram."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Opgeslagen artikelen, origineel en vertaling naast elkaar"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Voer tekst in of plak deze om naar de doeltaal te vertalen"
+  },
+  "m_850ae025608ada86": {
+    "message": "PDF-vertaling"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "Selecteer of sleep een PDF erin om het hele document te vertalen en naast elkaar te lezen"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Sleep een afbeelding erin, plak of selecteer er een om de tekst erin te vertalen"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Vertaalde video's met tweetalige ondertitels en de voortgang van lopende vertalingen"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Per website onthouden vertaalgebieden"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Klik met de rechtermuisknop op een lege plek in de hoofdtekst van de pagina en kies \"Dit artikel tweetalig lezen\" om een leespagina in een nieuw tabblad te openen met het origineel en de vertaling naast elkaar. Als je een artikel wilt bewaren, klik dan op \"Opslaan\" in de bovenbalk om het samen met de vertaling in deze browser op te slaan, zodat je het later hier kunt openen zonder opnieuw te vertalen."
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

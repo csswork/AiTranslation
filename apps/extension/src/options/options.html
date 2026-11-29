@@ -32,6 +32,7 @@
       <!-- 左侧目录：粘在顶栏下，滚动时高亮当前分组（nav.js）；对应分组隐藏时目录里也隐藏 -->
       <nav class="nav" id="nav" aria-label="设置目录">
         <a href="#account">账户</a>
+        <a href="#pages">常用页面</a>
         <a href="#providerSection">翻译平台</a>
         <p class="nav-group">翻译</p>
         <a href="#general">语言</a>
@@ -97,6 +98,44 @@
             <span class="help" id="accountUpdated"></span>
           </div>
           <p class="test-result err account-error" id="accountError" role="alert" hidden></p>
+        </section>
+
+        <!-- 扩展自己的独立页面：在新标签页打开 -->
+        <section class="card" id="pages">
+          <h2>常用页面</h2>
+          <p class="desc">这些页面在新标签页打开，也可以从扩展图标的弹窗进入。</p>
+          <div class="page-links">
+            <a class="page-link" href="../reader/reader.html" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8v13c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z" /><path d="M12 6.3v13" /></svg>
+              <b>双语阅读</b>
+              <i>保存过的文章，原文与译文对照</i>
+            </a>
+            <a class="page-link" href="../translate/translate.html" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" /><path d="M8 9h8M8 12h5" /></svg>
+              <b>翻译面板</b>
+              <i>输入或粘贴文字，翻译成目标语言</i>
+            </a>
+            <a class="page-link" href="../pdf/pdf.html" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h5" /></svg>
+              <b>PDF 翻译</b>
+              <i>选择或拖入 PDF，整份翻译、对照阅读</i>
+            </a>
+            <a class="page-link" href="../image/image.html" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></svg>
+              <b>图片翻译</b>
+              <i>拖入、粘贴或选择图片，翻译图里的文字</i>
+            </a>
+            <a class="page-link" id="pageVideos" href="../videos/videos.html" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m10 9 5 3-5 3z" /></svg>
+              <b>视频翻译</b>
+              <i>翻好的视频与双语字幕、正在翻的进度</i>
+            </a>
+            <a class="page-link" href="../manage/manage.html" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7" /><circle cx="18" cy="16" r="3" /></svg>
+              <b>元素翻译规则</b>
+              <i>各网站记住的翻译区域</i>
+            </a>
+          </div>
         </section>
 
         <!-- 选平台与它的配置放在同一张卡片里：点了哪个平台，下面就是那个平台要填的东西 -->

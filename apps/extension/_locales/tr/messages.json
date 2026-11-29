@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Canlı altyazılar"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Sık kullanılan sayfalar"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "Bu sayfalar yeni bir sekmede açılır ve uzantı simgesinin açılır penceresinden de erişilebilir."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Kaydedilen makaleler, orijinal ve çeviri yan yana"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Hedef dile çevirmek için metin girin veya yapıştırın"
+  },
+  "m_850ae025608ada86": {
+    "message": "PDF çevirisi"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "Bir PDF seçin veya sürükleyin; belgenin tamamını çevirin ve yan yana okuyun"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Bir görsel sürükleyin, yapıştırın veya seçin; görseldeki metni çevirin"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Çevrilmiş videolar ve iki dilli altyazılar, devam eden çeviri ilerlemesi"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Her site için hatırlanan çeviri alanları"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Sayfa gövdesinin boş bir alanına sağ tıklayın ve \"Bu makaleyi iki dilli oku\"yu seçin; orijinal ve çevirinin yan yana olduğu bir okuma sayfası yeni sekmede açılır. Saklamak istediğiniz bir makale bulduğunuzda üst çubuktaki \"Kaydet\"e tıklayın; makale çevirisiyle birlikte bu tarayıcıda saklanır, böylece daha sonra buradan yeniden çevirmeden açabilirsiniz."
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

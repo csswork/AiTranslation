@@ -818,5 +818,15 @@
   "开发工具": "Geliştirici araçları",
   "选中网页上的文字后怎么翻译、译文怎么显示。": "Web sayfalarında seçilen metnin nasıl çevrileceği ve çevirilerin nasıl görüntüleneceği.",
   "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videolar ve iki dilli altyazılar yalnızca bu tarayıcıda saklanır, hiçbir zaman yüklenmez ve yalnızca en son 30 tanesi tutulur.",
-  "实时字幕": "Canlı altyazılar"
+  "实时字幕": "Canlı altyazılar",
+  "常用页面": "Sık kullanılan sayfalar",
+  "这些页面在新标签页打开，也可以从扩展图标的弹窗进入。": "Bu sayfalar yeni bir sekmede açılır ve uzantı simgesinin açılır penceresinden de erişilebilir.",
+  "保存过的文章，原文与译文对照": "Kaydedilen makaleler, orijinal ve çeviri yan yana",
+  "输入或粘贴文字，翻译成目标语言": "Hedef dile çevirmek için metin girin veya yapıştırın",
+  "PDF 翻译": "PDF çevirisi",
+  "选择或拖入 PDF，整份翻译、对照阅读": "Bir PDF seçin veya sürükleyin; belgenin tamamını çevirin ve yan yana okuyun",
+  "拖入、粘贴或选择图片，翻译图里的文字": "Bir görsel sürükleyin, yapıştırın veya seçin; görseldeki metni çevirin",
+  "翻好的视频与双语字幕、正在翻的进度": "Çevrilmiş videolar ve iki dilli altyazılar, devam eden çeviri ilerlemesi",
+  "各网站记住的翻译区域": "Her site için hatırlanan çeviri alanları",
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Sayfa gövdesinin boş bir alanına sağ tıklayın ve \"Bu makaleyi iki dilli oku\"yu seçin; orijinal ve çevirinin yan yana olduğu bir okuma sayfası yeni sekmede açılır. Saklamak istediğiniz bir makale bulduğunuzda üst çubuktaki \"Kaydet\"e tıklayın; makale çevirisiyle birlikte bu tarayıcıda saklanır, böylece daha sonra buradan yeniden çevirmeden açabilirsiniz."
 }

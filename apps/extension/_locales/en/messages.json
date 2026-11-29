@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Live subtitles"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Common pages"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "These pages open in a new tab, and can also be accessed from the popup of the extension icon."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Saved articles, with the original and translation side by side"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Enter or paste text to translate into the target language"
+  },
+  "m_850ae025608ada86": {
+    "message": "PDF translation"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "Select or drag in a PDF to translate the whole document and read it side by side"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Drag in, paste, or select an image to translate the text in it"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Translated videos with bilingual subtitles, and translation progress"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Translation areas remembered for each website"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Right-click on a blank area of the page body and choose \"Read this article bilingually\" to open a reading page in a new tab with the original and translation side by side. When you find an article you want to keep, click \"Save\" in the top bar to store it along with its translation in this browser, so you can open it from here later without translating it again."
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

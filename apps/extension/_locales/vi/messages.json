@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Phụ đề trực tiếp"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Trang thường dùng"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "Các trang này mở trong tab mới và cũng có thể truy cập từ cửa sổ bật lên của biểu tượng tiện ích."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Bài viết đã lưu, bản gốc và bản dịch đối chiếu"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Nhập hoặc dán văn bản để dịch sang ngôn ngữ đích"
+  },
+  "m_850ae025608ada86": {
+    "message": "Dịch PDF"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "Chọn hoặc kéo thả PDF để dịch toàn bộ tài liệu và đọc đối chiếu"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Kéo thả, dán hoặc chọn ảnh để dịch văn bản trong ảnh"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Video đã dịch kèm phụ đề song ngữ và tiến độ đang dịch"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Vùng dịch đã ghi nhớ cho từng trang web"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Nhấp chuột phải vào vùng trống trong nội dung trang web và chọn \"Đọc bài viết này song ngữ\" để mở trang đọc đối chiếu bản gốc và bản dịch trong tab mới. Khi gặp bài viết muốn giữ lại, hãy nhấp \"Lưu\" trên thanh trên cùng để lưu bài viết cùng bản dịch trong trình duyệt này; sau đó mở lại từ đây mà không cần dịch lại."
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

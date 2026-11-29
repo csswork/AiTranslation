@@ -25,6 +25,7 @@
     panel: $('panel'),
     image: $('image'),
     pdf: $('pdf'),
+    reader: $('reader'),
     video: $('video'),
     videos: $('videos'),
     tiktok: $('tiktok'),
@@ -232,6 +233,10 @@
   });
   el.image.addEventListener('click', () => {
     chrome.tabs.create({ url: chrome.runtime.getURL('src/image/image.html') });
+    close();
+  });
+  el.reader.addEventListener('click', () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('src/reader/reader.html') });
     close();
   });
   el.pdf.addEventListener('click', () => {

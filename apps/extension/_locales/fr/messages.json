@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Sous-titres en direct"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Pages courantes"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "Ces pages s'ouvrent dans un nouvel onglet et sont également accessibles depuis la fenêtre contextuelle de l'icône de l'extension."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Articles enregistrés, avec l'original et la traduction côte à côte"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Saisissez ou collez du texte à traduire dans la langue cible"
+  },
+  "m_850ae025608ada86": {
+    "message": "Traduction de PDF"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "Sélectionnez ou glissez un PDF pour traduire l'intégralité du document et le lire côte à côte"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Glissez, collez ou sélectionnez une image pour traduire le texte qu'elle contient"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Vidéos traduites avec sous-titres bilingues et progression de la traduction"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Zones de traduction mémorisées pour chaque site web"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Faites un clic droit sur une zone vide du corps de la page et choisissez « Lire cet article en bilingue » pour ouvrir dans un nouvel onglet une page de lecture avec l'original et la traduction côte à côte. Lorsque vous trouvez un article à conserver, cliquez sur « Enregistrer » dans la barre supérieure pour le stocker avec sa traduction dans ce navigateur, afin de pouvoir l'ouvrir ensuite depuis ici sans le retraduire."
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },

@@ -818,5 +818,15 @@
   "开发工具": "Ontwikkelaarstools",
   "选中网页上的文字后怎么翻译、译文怎么显示。": "Hoe tekst die je op webpagina's selecteert wordt vertaald en hoe vertalingen worden weergegeven.",
   "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Video's en tweetalige ondertitels worden alleen in deze browser opgeslagen, nooit geüpload, en alleen de 30 meest recente worden bewaard.",
-  "实时字幕": "Live ondertiteling"
+  "实时字幕": "Live ondertiteling",
+  "常用页面": "Veelgebruikte pagina's",
+  "这些页面在新标签页打开，也可以从扩展图标的弹窗进入。": "Deze pagina's openen in een nieuw tabblad en zijn ook bereikbaar via de pop-up van het extensiepictogram.",
+  "保存过的文章，原文与译文对照": "Opgeslagen artikelen, origineel en vertaling naast elkaar",
+  "输入或粘贴文字，翻译成目标语言": "Voer tekst in of plak deze om naar de doeltaal te vertalen",
+  "PDF 翻译": "PDF-vertaling",
+  "选择或拖入 PDF，整份翻译、对照阅读": "Selecteer of sleep een PDF erin om het hele document te vertalen en naast elkaar te lezen",
+  "拖入、粘贴或选择图片，翻译图里的文字": "Sleep een afbeelding erin, plak of selecteer er een om de tekst erin te vertalen",
+  "翻好的视频与双语字幕、正在翻的进度": "Vertaalde video's met tweetalige ondertitels en de voortgang van lopende vertalingen",
+  "各网站记住的翻译区域": "Per website onthouden vertaalgebieden",
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Klik met de rechtermuisknop op een lege plek in de hoofdtekst van de pagina en kies \"Dit artikel tweetalig lezen\" om een leespagina in een nieuw tabblad te openen met het origineel en de vertaling naast elkaar. Als je een artikel wilt bewaren, klik dan op \"Opslaan\" in de bovenbalk om het samen met de vertaling in deze browser op te slaan, zodat je het later hier kunt openen zonder opnieuw te vertalen."
 }

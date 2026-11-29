@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Subtitel langsung"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Halaman umum"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "Halaman-halaman ini terbuka di tab baru, dan juga dapat diakses dari popup ikon ekstensi."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Artikel tersimpan, teks asli dan terjemahan berdampingan"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Masukkan atau tempel teks untuk diterjemahkan ke bahasa target"
+  },
+  "m_850ae025608ada86": {
+    "message": "Terjemahan PDF"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "Pilih atau seret PDF untuk menerjemahkan seluruh dokumen dan membacanya berdampingan"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Seret, tempel, atau pilih gambar untuk menerjemahkan teks di dalamnya"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Video terjemahan dengan subtitel bilingual, dan progres terjemahan"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Area terjemahan yang diingat untuk setiap situs web"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Klik kanan pada area kosong di badan halaman dan pilih \"Baca artikel ini secara bilingual\" untuk membuka halaman baca di tab baru dengan teks asli dan terjemahan berdampingan. Saat menemukan artikel yang ingin disimpan, klik \"Simpan\" di bilah atas untuk menyimpannya beserta terjemahannya di browser ini, sehingga nanti dapat dibuka dari sini tanpa perlu diterjemahkan lagi."
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

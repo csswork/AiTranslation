@@ -818,5 +818,15 @@
   "开发工具": "Entwicklertools",
   "选中网页上的文字后怎么翻译、译文怎么显示。": "Wie auf Webseiten ausgewählter Text übersetzt und wie Übersetzungen angezeigt werden.",
   "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Videos und zweisprachige Untertitel werden nur in diesem Browser gespeichert, nie hochgeladen, und es werden nur die letzten 30 behalten.",
-  "实时字幕": "Live-Untertitel"
+  "实时字幕": "Live-Untertitel",
+  "常用页面": "Häufige Seiten",
+  "这些页面在新标签页打开，也可以从扩展图标的弹窗进入。": "Diese Seiten öffnen sich in einem neuen Tab und sind auch über das Popup des Erweiterungssymbols erreichbar.",
+  "保存过的文章，原文与译文对照": "Gespeicherte Artikel mit Original und Übersetzung nebeneinander",
+  "输入或粘贴文字，翻译成目标语言": "Text eingeben oder einfügen, um ihn in die Zielsprache zu übersetzen",
+  "PDF 翻译": "PDF-Übersetzung",
+  "选择或拖入 PDF，整份翻译、对照阅读": "PDF auswählen oder hineinziehen, um das gesamte Dokument zu übersetzen und nebeneinander zu lesen",
+  "拖入、粘贴或选择图片，翻译图里的文字": "Bild hineinziehen, einfügen oder auswählen, um den Text im Bild zu übersetzen",
+  "翻好的视频与双语字幕、正在翻的进度": "Übersetzte Videos mit zweisprachigen Untertiteln und laufender Fortschritt",
+  "各网站记住的翻译区域": "Für jede Website gemerkte Übersetzungsbereiche",
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Klicken Sie mit der rechten Maustaste auf eine leere Stelle im Seitentext und wählen Sie „Diesen Artikel zweisprachig lesen“, um eine Leseseite in einem neuen Tab mit Original und Übersetzung nebeneinander zu öffnen. Wenn Sie einen Artikel behalten möchten, klicken Sie in der oberen Leiste auf „Speichern“, um ihn zusammen mit der Übersetzung in diesem Browser zu speichern, sodass Sie ihn später von hier aus öffnen können, ohne ihn erneut zu übersetzen."
 }

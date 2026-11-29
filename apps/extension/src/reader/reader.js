@@ -51,7 +51,7 @@
     reset: $('reset'), settingsLink: $('settings'),
     error: $('error'), errorText: $('errorText'),
     doc: $('doc'), meta: $('meta'), titlePair: $('titlePair'), body: $('body'), endNote: $('endNote'),
-    empty: $('empty'),
+    empty: $('empty'), home: $('home'),
   };
   const label = (id) => AITrLanguages.label(id);
   const langInfo = (id) => AITrLanguages.LANGUAGES[id] || { dir: 'ltr' };
@@ -526,6 +526,8 @@
   let savedAt = 0;
   let persistTimer = 0;
   let undoTimer = 0;
+  /** 直接打开本页、没有文章时的首页（已保存的文章铺在中间，不能关掉）。 */
+  let homeView = false;
 
   function renderSave() {
     el.save.hidden = !article;
@@ -811,7 +813,7 @@
     if (!el.panel.hidden && !el.panel.contains(event.target)) togglePanel(false);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !el.library.hidden && el.panel.hidden) {
+    if (event.key === 'Escape' && !el.library.hidden && el.panel.hidden && !homeView) {
       toggleLibrary(false);
       el.libraryButton.focus();
       return;
@@ -877,6 +879,16 @@
     } catch {
       stored = null;
     }
+  }
+  // 直接打开（不带文章）：当作双语阅读的首页，说明怎么用，已保存的文章铺在页面中间
+  if (!id && !savedParam) {
+    homeView = true;
+    document.body.classList.add('home-view');
+    el.home.hidden = false;
+    el.modes.hidden = true;
+    renderSave();
+    toggleLibrary(true);
+    return;
   }
   renderLibrary();
   if (!stored || !Array.isArray(stored.blocks)) {

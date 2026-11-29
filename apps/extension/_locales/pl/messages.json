@@ -3420,6 +3420,36 @@
   "m_fbced4f1fe2fd5b9": {
     "message": "Napisy na żywo"
   },
+  "m_25f2ac8a279e1bd7": {
+    "message": "Często używane strony"
+  },
+  "m_17c6800ad367e3ed": {
+    "message": "Te strony otwierają się w nowej karcie i można je również otworzyć z okna podręcznego ikony rozszerzenia."
+  },
+  "m_caa8428dd605114e": {
+    "message": "Zapisane artykuły z oryginałem i tłumaczeniem obok siebie"
+  },
+  "m_0da54a8fdb3c8062": {
+    "message": "Wpisz lub wklej tekst, aby przetłumaczyć go na język docelowy"
+  },
+  "m_850ae025608ada86": {
+    "message": "Tłumaczenie PDF"
+  },
+  "m_ef5123429eb57f62": {
+    "message": "Wybierz lub przeciągnij plik PDF, aby przetłumaczyć cały dokument i czytać go równolegle"
+  },
+  "m_047df6cdfd4ad30e": {
+    "message": "Przeciągnij, wklej lub wybierz obraz, aby przetłumaczyć tekst na nim"
+  },
+  "m_3f562a21084052fe": {
+    "message": "Przetłumaczone filmy z dwujęzycznymi napisami i postęp tłumaczenia"
+  },
+  "m_c5f279978cbbc186": {
+    "message": "Obszary tłumaczenia zapamiętane dla poszczególnych witryn"
+  },
+  "m_06c642d389cbfba2": {
+    "message": "Kliknij prawym przyciskiem myszy puste miejsce w treści strony i wybierz „Czytaj ten artykuł dwujęzycznie”, aby otworzyć w nowej karcie stronę do czytania z oryginałem i tłumaczeniem obok siebie. Gdy znajdziesz artykuł, który chcesz zachować, kliknij „Zapisz” na górnym pasku, aby zapisać go wraz z tłumaczeniem w tej przeglądarce — później otworzysz go stąd bez ponownego tłumaczenia."
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

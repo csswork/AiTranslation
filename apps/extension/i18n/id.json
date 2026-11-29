@@ -818,5 +818,15 @@
   "开发工具": "Alat pengembang",
   "选中网页上的文字后怎么翻译、译文怎么显示。": "Cara teks yang dipilih di halaman web diterjemahkan dan cara terjemahannya ditampilkan.",
   "视频和双语字幕只存在这个浏览器里，不上传，最多留最近 30 个。": "Video dan subtitel bilingual hanya disimpan di browser ini, tidak diunggah, dan hanya 30 yang terbaru yang disimpan.",
-  "实时字幕": "Subtitel langsung"
+  "实时字幕": "Subtitel langsung",
+  "常用页面": "Halaman umum",
+  "这些页面在新标签页打开，也可以从扩展图标的弹窗进入。": "Halaman-halaman ini terbuka di tab baru, dan juga dapat diakses dari popup ikon ekstensi.",
+  "保存过的文章，原文与译文对照": "Artikel tersimpan, teks asli dan terjemahan berdampingan",
+  "输入或粘贴文字，翻译成目标语言": "Masukkan atau tempel teks untuk diterjemahkan ke bahasa target",
+  "PDF 翻译": "Terjemahan PDF",
+  "选择或拖入 PDF，整份翻译、对照阅读": "Pilih atau seret PDF untuk menerjemahkan seluruh dokumen dan membacanya berdampingan",
+  "拖入、粘贴或选择图片，翻译图里的文字": "Seret, tempel, atau pilih gambar untuk menerjemahkan teks di dalamnya",
+  "翻好的视频与双语字幕、正在翻的进度": "Video terjemahan dengan subtitel bilingual, dan progres terjemahan",
+  "各网站记住的翻译区域": "Area terjemahan yang diingat untuk setiap situs web",
+  "在网页正文的空白处右键，选「双语阅读这篇文章」，就会在新标签页里打开原文与译文对照的阅读页。读到想留下的文章，点顶栏的「保存」，连同译文存在这个浏览器里，之后从这里打开不用再翻译。": "Klik kanan pada area kosong di badan halaman dan pilih \"Baca artikel ini secara bilingual\" untuk membuka halaman baca di tab baru dengan teks asli dan terjemahan berdampingan. Saat menemukan artikel yang ingin disimpan, klik \"Simpan\" di bilah atas untuk menyimpannya beserta terjemahannya di browser ini, sehingga nanti dapat dibuka dari sini tanpa perlu diterjemahkan lagi."
 }
