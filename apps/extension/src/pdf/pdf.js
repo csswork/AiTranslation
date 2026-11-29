@@ -7,6 +7,9 @@
  *         src/lib/pdf-layout.js 把文字片段拼成段落块。
  *   翻译：按页、按批调用当前平台（含点数翻译），译文盖回原位，可与原文并排对照。
  *   下载：用浏览器打印成 PDF（译文是矢量文字，可选中、可搜索）。
+ *   记录：打开的文件连同译文存进本机的翻译记录（lib/pdf-library.js），左侧列表可以再打开、删除；
+ *         同一个文件（pdf.js 指纹相同）再拖进来时接着用存下的译文，不重新翻译。地址里的 ?id= 打开那一条。
+ *         无痕窗口里打开的不记。
  *
  * 和翻译面板一样直接在本页调接口，不经过 service worker。
  * 只有提取出的文字会发给翻译平台；文件本身不上传。
@@ -35,8 +38,13 @@
     error: $('error'), errorText: $('errorText'),
     empty: $('empty'), drop: $('drop'), file: $('file'), emptyNote: $('emptyNote'),
     pages: $('pages'), pageSize: $('pageSize'),
+    bar: $('bar'), schemeButton: $('schemeButton'), list: $('list'), listEmpty: $('listEmpty'), total: $('total'),
   };
+  const Library = globalThis.AITrPdfLibrary;
+  /** 撤销删除的那一行留多久。 */
+  const UNDO_MS = 6000;
   const label = (id) => AITrLanguages.label(id);
+  const baseTitle = document.title;
 
   let pdfjs = null;
   let doc = null;
@@ -50,6 +58,11 @@
   let renderChain = Promise.resolve();
   let observer = null;
   let loadToken = 0;
+  /** 当前文件对应的翻译记录（无痕窗口里为 null），以及记录里存下的译文和翻好的页。 */
+  let entry = null;
+  let savedOuts = {};
+  let savedDone = new Set();
+  let persistTimer = 0;
 
   /* ---------------------------------------------------------------- 状态 */
 
@@ -205,6 +218,10 @@
   }
 
   function reset() {
+    flushPersist();
+    entry = null;
+    savedOuts = {};
+    savedDone = new Set();
     runController?.abort();
     runController = null;
     started = false;
@@ -218,9 +235,14 @@
     old?.destroy().catch(() => {});
   }
 
-  async function open(bytes, name) {
+  /**
+   * 打开一份 PDF。entryId：从翻译记录打开；srcUrl：原网址（记下来，列表里不显示）；record：false 时不记（无痕窗口）。
+   */
+  async function open(bytes, name, { entryId = '', srcUrl = '', record = true } = {}) {
     const token = ++loadToken;
     reset();
+    // pdf.js 会把字节交给 worker（原数组随之失效），先复制一份留给翻译记录
+    const blob = record ? new Blob([bytes], { type: 'application/pdf' }) : null;
     hideError();
     el.empty.hidden = true;
     fileName = name || 'document.pdf';
@@ -251,6 +273,8 @@
     }
     if (token !== loadToken) { loaded.destroy(); return; }
     doc = loaded;
+    if (record) await attachEntry({ entryId, blob, name: fileName, srcUrl, token });
+    if (token !== loadToken) return;
 
     for (let num = 1; num <= doc.numPages; num++) {
       const proxy = await doc.getPage(num);
@@ -326,6 +350,7 @@
         };
       });
       page.blocks = Layout.buildBlocks(items);
+      restoreBlocks(page);
       return page.blocks;
     })();
     return page.blocksTask;
@@ -470,6 +495,7 @@
     onChange: (changed) => {
       changed.block.translated = changed.out;
       refit(changed.node);
+      schedulePersist();
     },
   });
 
@@ -508,8 +534,10 @@
           blocks[index].machine = blocks[index].translated;
         });
         paint(page);
+        schedulePersist();
       }
       page.status = 'done';
+      schedulePersist();
     } catch (err) {
       page.status = 'pending';
       throw err;
@@ -587,8 +615,210 @@
       page.overlay.replaceChildren();
     }
     started = false;
+    savedOuts = {};
+    savedDone = new Set();
+    schedulePersist();
     if (wasStarted) runAll();
     else { renderProgress(); renderButtons(); }
+  }
+
+  /* ---------------------------------------------------------------- 翻译记录 */
+
+  /** 打开文件后找到（或新建）它的翻译记录：同一个文件接着用存下的译文和目标语言。 */
+  async function attachEntry({ entryId, blob, name, srcUrl, token }) {
+    const fingerprint = String(doc.fingerprints?.[0] || '');
+    let found = null;
+    try {
+      found = entryId ? await Library.get(entryId) : await Library.findByFingerprint(fingerprint);
+    } catch {
+      found = null;
+    }
+    if (token !== loadToken) return;
+    const now = Date.now();
+    if (found) {
+      entry = found;
+      savedOuts = found.outs && typeof found.outs === 'object' ? found.outs : {};
+      savedDone = new Set(Array.isArray(found.donePages) ? found.donePages : []);
+      if (S.TARGETS[found.target] && found.target !== target) {
+        target = found.target;
+        await renderTargetOptions();
+      }
+      Library.update(found.id, { updatedAt: now, name: found.name || name }).catch(() => {});
+    } else {
+      entry = {
+        id: crypto.randomUUID(), fingerprint, name, srcUrl: /^https?:/i.test(srcUrl) ? srcUrl : '', size: blob?.size || 0,
+        pageCount: doc.numPages, done: 0, donePages: [], target, provider: settings.provider, createdAt: now, updatedAt: now, outs: {},
+      };
+      try {
+        await Library.create(entry, blob);
+      } catch {
+        entry = null; // 存不下（空间不够等）：照常翻译，只是不留记录
+      }
+    }
+    if (entry && token === loadToken) history.replaceState(null, '', `?id=${encodeURIComponent(entry.id)}`);
+    renderList();
+  }
+
+  /** 页面的段落块拼好后，把记录里原文对得上的译文填回去。 */
+  function restoreBlocks(page) {
+    const saved = savedOuts[page.num - 1];
+    if (!Array.isArray(saved)) return;
+    page.blocks.forEach((block, i) => {
+      const item = saved[i];
+      if (!block.translatable || !Array.isArray(item) || item[0] !== block.text || !item[1]) return;
+      block.translated = String(item[1]);
+      block.machine = String(item[2] || item[1]);
+    });
+  }
+
+  /** 现在的译文与进度：拼过段落的页按页面上的，没拼过的沿用记录里的。 */
+  function snapshot() {
+    const outs = { ...savedOuts };
+    const done = new Set(savedDone);
+    for (const page of pages) {
+      const index = page.num - 1;
+      if (page.blocks) {
+        const list = page.blocks.map((block) => (block.translated ? [block.text, block.translated, block.machine || block.translated] : null));
+        if (list.some(Boolean)) outs[index] = list;
+        else delete outs[index];
+      }
+      if (page.status === 'done') done.add(index);
+      else if (page.blocks) done.delete(index);
+    }
+    const donePages = [...done].sort((a, b) => a - b);
+    return { outs, donePages, done: donePages.length, target, provider: settings.provider, updatedAt: Date.now() };
+  }
+
+  function flushPersist() {
+    clearTimeout(persistTimer);
+    persistTimer = 0;
+    if (!entry || !doc) return;
+    const id = entry.id;
+    const patch = snapshot();
+    Library.update(id, patch).then((ok) => { if (ok) renderList(); }).catch(() => {});
+  }
+
+  function schedulePersist() {
+    if (!entry) return;
+    clearTimeout(persistTimer);
+    persistTimer = setTimeout(flushPersist, 800);
+  }
+
+  let undoTimer = 0;
+  const when = (time) => new Date(time).toLocaleString(undefined, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  async function renderList() {
+    const items = await Library.list().catch(() => []);
+    clearTimeout(undoTimer);
+    el.listEmpty.hidden = items.length > 0;
+    el.total.textContent = items.length ? t("$1 个", [items.length]) : '';
+    el.list.replaceChildren(...items.map((item) => {
+      const li = document.createElement('li');
+      li.className = `item${item.id === entry?.id ? ' current' : ''}`;
+      li.dataset.id = item.id;
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'item-open';
+      if (item.id === entry?.id) open.setAttribute('aria-current', 'true');
+      const title = document.createElement('span');
+      title.className = 'item-title';
+      title.dir = 'auto';
+      title.textContent = item.name || 'document.pdf';
+      const meta = document.createElement('span');
+      meta.className = 'item-meta';
+      const progress = item.done >= item.pageCount ? t("$1 页", [item.pageCount]) : t("已翻译 $1/$2 页", [item.done || 0, item.pageCount]);
+      meta.textContent = [progress, AITrLanguages.LANGUAGES[item.target] ? label(item.target) : '', when(item.updatedAt)].filter(Boolean).join(' · ');
+      open.append(title, meta);
+      open.addEventListener('click', () => {
+        if (item.id === entry?.id) return;
+        history.pushState(null, '', `?id=${encodeURIComponent(item.id)}`);
+        openEntry(item.id);
+      });
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'item-del';
+      remove.textContent = '×';
+      remove.title = t("删除");
+      remove.setAttribute('aria-label', t("删除「$1」", [item.name || 'document.pdf']));
+      remove.addEventListener('click', () => removeEntry(item, li));
+      li.append(open, remove);
+      return li;
+    }));
+  }
+
+  /** 从翻译记录打开：文件也存在记录里，不用再去原网址取。 */
+  async function openEntry(id) {
+    hideError();
+    let record = null;
+    let blob = null;
+    try {
+      [record, blob] = await Promise.all([Library.get(id), Library.getFile(id)]);
+    } catch {
+      record = null;
+    }
+    if (!record || !blob) {
+      reset();
+      el.name.textContent = t("翻译 PDF");
+      setStatus('');
+      renderButtons();
+      showEmpty();
+      showError(t("找不到这份 PDF 的记录，可能已经删除。"));
+      history.replaceState(null, '', location.pathname);
+      renderList();
+      return;
+    }
+    await open(new Uint8Array(await blob.arrayBuffer()), record.name, { entryId: id });
+  }
+
+  /** 删除后在原位置留一行「撤销」；删的是正在看的那份就收起页面，撤销时再打开。 */
+  async function removeEntry(item, row) {
+    const pos = [...el.list.children].indexOf(row);
+    const wasCurrent = item.id === entry?.id;
+    if (wasCurrent) flushPersist();
+    let record = null;
+    let blob = null;
+    try {
+      [record, blob] = await Promise.all([Library.get(item.id), Library.getFile(item.id)]);
+      await Library.remove(item.id);
+    } catch {
+      return;
+    }
+    if (wasCurrent) {
+      entry = null; // 先断开，reset 时不再写回
+      loadToken++;
+      reset();
+      el.name.textContent = t("翻译 PDF");
+      document.title = baseTitle;
+      setStatus('');
+      setProgress(null);
+      renderButtons();
+      showEmpty();
+      history.replaceState(null, '', location.pathname);
+    }
+    await renderList();
+    const undo = document.createElement('li');
+    undo.className = 'item undo';
+    const text = document.createElement('span');
+    text.className = 'item-meta';
+    text.textContent = t("已删除「$1」", [item.name || 'document.pdf']);
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'link';
+    back.textContent = t("撤销");
+    back.addEventListener('click', async () => {
+      clearTimeout(undoTimer);
+      if (record) await Library.restore(record, blob).catch(() => {});
+      if (wasCurrent && record) {
+        history.replaceState(null, '', `?id=${encodeURIComponent(record.id)}`);
+        await openEntry(record.id);
+      } else {
+        renderList();
+      }
+    });
+    undo.append(text, back);
+    el.list.insertBefore(undo, el.list.children[pos] || null);
+    el.listEmpty.hidden = true;
+    undoTimer = setTimeout(renderList, UNDO_MS);
   }
 
   /* ---------------------------------------------------------------- 视图 */
@@ -668,6 +898,16 @@
   el.run.addEventListener('click', () => (runController ? stop() : runAll()));
   el.download.addEventListener('click', download);
   el.settings.addEventListener('click', () => chrome.runtime.openOptionsPage());
+  const schemeLabel = (scheme) => ({ system: t("外观：跟随系统"), light: t("外观：浅色"), dark: t("外观：深色") }[scheme]);
+  const renderScheme = AITrLook.bindButton(el.schemeButton, schemeLabel);
+  // 顶栏有多高：左侧列表贴在它下面（顶栏在窄屏会换行）
+  new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', `${el.bar.offsetHeight}px`)).observe(el.bar);
+  // 关掉页面前把还没写进记录的译文写进去
+  addEventListener('pagehide', flushPersist);
+  addEventListener('popstate', () => {
+    const id = new URLSearchParams(location.search).get('id') || '';
+    if (id && id !== entry?.id) openEntry(id);
+  });
   el.target.addEventListener('change', () => {
     if (AITrLocal.pickedMore(el.target, target)) return;
     target = el.target.value;
@@ -688,6 +928,7 @@
       showError(t("请选择 PDF 文件。"));
       return;
     }
+    el.file.value = ''; // 同一个文件再选一次也触发 change
     open(new Uint8Array(await file.arrayBuffer()), file.name);
   }
   el.file.addEventListener('change', () => openFile(el.file.files?.[0]));
@@ -708,6 +949,8 @@
   });
 
   AITrI18n.onChange(() => {
+    renderScheme();
+    renderList();
     renderTargetOptions();
     renderProviderOptions();
     renderProgress();
@@ -722,8 +965,19 @@
   renderProviderOptions();
   renderButtons();
 
+  renderList();
   const params = new URLSearchParams(location.search);
+  const entryParam = params.get('id') || '';
+  if (/^[\w-]{8,64}$/.test(entryParam) && !params.has('tab')) {
+    await openEntry(entryParam);
+    return;
+  }
   const tabId = params.has('tab') ? Number(params.get('tab')) : -1;
+  // 从无痕窗口里的 PDF 打开：不留翻译记录
+  let record = true;
+  if (Number.isInteger(tabId) && tabId >= 0) {
+    record = !(await chrome.tabs.get(tabId).then((tab) => tab.incognito, () => false));
+  }
   let source = params.get('src') || '';
   let name = '';
   let bytes = null;
@@ -749,8 +1003,9 @@
   }
   if (bytes) {
     // 记下来源，刷新本页时还能再读一次
+    // 不记的时候（无痕）记下来源，刷新本页时还能再读一次；记了的由 open 换成 ?id=
     if (source) history.replaceState(null, '', `?${new URLSearchParams({ ...(tabId >= 0 ? { tab: tabId } : {}), src: source })}`);
-    open(bytes, name || nameFromUrl(source));
+    open(bytes, name || nameFromUrl(source), { srcUrl: source, record });
   } else {
     setStatus('');
     if (failure?.code === 'too_large') {

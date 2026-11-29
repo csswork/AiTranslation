@@ -1,49 +1,77 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-palette="paper" data-scheme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>翻译 PDF · 划词</title>
+    <link rel="stylesheet" href="../reader/theme.css" />
     <link rel="stylesheet" href="pdf.css" />
     <style id="pageSize"></style>
   </head>
   <body class="mode-compare">
-    <header class="top">
-      <img class="mark" src="../../icons/icon128.png" alt="" />
-      <div class="titles">
-        <h1 id="name">翻译 PDF</h1>
-        <p class="status" id="status" aria-live="polite"></p>
-        <div class="progress" id="progressWrap" hidden><div class="progress-bar" id="progress"></div></div>
-      </div>
-      <div class="controls">
-        <label class="pick"><span class="pick-label">目标语言</span><select id="target"></select></label>
-        <label class="pick"><span class="pick-label">平台</span><select id="provider"></select></label>
+    <!-- 顶栏与双语阅读页、「视频翻译」页同一样式 -->
+    <header class="bar" id="bar">
+      <span class="brand">
+        <img class="mark" src="../../icons/icon48.png" alt="" />
+        <span class="titles">
+          <span class="site" id="name">翻译 PDF</span>
+          <span class="status" id="status" aria-live="polite"></span>
+        </span>
+      </span>
+      <div class="tools">
+        <select id="target" title="目标语言" aria-label="目标语言"></select>
+        <select id="provider" title="平台" aria-label="平台"></select>
         <div class="seg" role="group" aria-label="显示方式">
           <button type="button" data-mode="compare" aria-pressed="true">对照</button>
           <button type="button" data-mode="translated" aria-pressed="false">译文</button>
           <button type="button" data-mode="original" aria-pressed="false">原文</button>
         </div>
-        <button id="run" class="btn" type="button" disabled>开始翻译</button>
-        <button id="download" class="btn ghost" type="button" disabled title="在打印窗口里选择「另存为 PDF」">下载 PDF</button>
-        <button id="settings" class="btn ghost small" type="button">设置</button>
+        <button id="run" class="btn primary" type="button" disabled>开始翻译</button>
+        <button id="download" class="btn" type="button" disabled title="在打印窗口里选择「另存为 PDF」">下载 PDF</button>
+        <button id="schemeButton" class="icon-btn" type="button" title="外观：跟随系统" aria-label="外观：跟随系统">
+          <svg class="ic-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" /><path d="M12 4.5v15a7.5 7.5 0 0 0 0-15z" class="fill" /></svg>
+          <svg class="ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+          <svg class="ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" /></svg>
+        </button>
+        <button id="settings" class="btn" type="button">设置</button>
       </div>
+      <div class="progress" id="progressWrap" hidden><div class="progress-bar" id="progress"></div></div>
     </header>
 
-    <div class="error" id="error" hidden><p id="errorText"></p></div>
+    <div class="layout">
+      <!-- 翻译记录：粘在左侧，每行可以删除（原位置留几秒「撤销」） -->
+      <aside class="side" aria-label="翻好的 PDF">
+        <header class="side-head">
+          <h2>翻好的 PDF</h2>
+          <span class="total" id="total"></span>
+          <label class="btn small open-file">
+            <input id="file" type="file" accept="application/pdf,.pdf" hidden />
+            打开 PDF
+          </label>
+        </header>
+        <ul class="list" id="list"></ul>
+        <p class="side-empty" id="listEmpty" hidden>还没有翻译过的 PDF。翻译过的文件连同译文留在这个浏览器里，不上传，最多留最近 30 个。</p>
+      </aside>
 
-    <section class="empty" id="empty" hidden>
-      <label class="drop" id="drop">
-        <input id="file" type="file" accept="application/pdf,.pdf" hidden />
-        <strong>选择或拖入一个 PDF 文件</strong>
-        <span class="note" id="emptyNote">文件只在本机解析，只有提取出的文字会发给你选择的翻译平台。</span>
-      </label>
-    </section>
+      <main class="main">
+        <div class="error" id="error" hidden><p id="errorText"></p></div>
 
-    <main class="pages" id="pages"></main>
+        <section class="empty" id="empty" hidden>
+          <label class="drop" id="drop" for="file">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3" /></svg>
+            <strong>选择或拖入一个 PDF 文件</strong>
+            <span class="note" id="emptyNote">文件只在本机解析，只有提取出的文字会发给你选择的翻译平台。</span>
+          </label>
+        </section>
+
+        <div class="pages" id="pages"></div>
+      </main>
+    </div>
 
     <script src="../lib/languages.js"></script>
     <script src="../lib/messages.js"></script>
     <script src="../lib/i18n.js"></script>
+    <script src="../lib/look.js"></script>
     <script src="../lib/lang.js"></script>
     <script src="../lib/settings.js"></script>
     <script src="../lib/terms.js"></script>
@@ -53,6 +81,7 @@
     <script src="../lib/providers.js"></script>
     <script src="../lib/word-picker.js"></script>
     <script src="../lib/pdf-layout.js"></script>
+    <script src="../lib/pdf-library.js"></script>
     <script src="compat.js"></script>
     <script src="pdf.js"></script>
   </body>
