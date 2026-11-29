@@ -81,6 +81,28 @@
       <!-- 新版本加在这里，复制下面一整个 .log-entry 改掉内容即可 -->
       <!-- 预告条目用 id="next"、不写 data-release-version；发布时补上版本号、日期与该属性，并同步 manifest 和首页版本 -->
 
+      <article class="log-entry reveal" id="v2-5-0" data-release-version="2.5.0">
+        <div class="log-when">
+          <span class="log-ver">v2.5.0</span>
+          <div>2026-11-29</div>
+        </div>
+        <div class="log-body">
+          <h3>Traduction complète des vidéos : les vidéos traduites et les PDF restent sur l'appareil</h3>
+          <p>Un clic droit sur une vidéo web permet de la traduire intégralement en sous-titres bilingues ; les PDF disposent d'un historique de traduction ; les pages de l'extension partagent une apparence et une navigation unifiées et peuvent être placées dans la barre latérale du navigateur.</p>
+          <ul>
+            <li><b>Traduction complète des vidéos</b> : sur une vidéo web, faites un clic droit puis « Traduire cette vidéo » ; l'extension récupère l'intégralité du fichier vidéo, reconnaît la parole en local, puis traduit l'ensemble en sous-titres bilingues affichés sur la vidéo pendant la lecture. Les sous-titres sont segmentés selon les pauses de la parole et le titre de la vidéo est également traduit. Convient aux vidéos courtes téléchargeables directement (10 minutes, 100 Mo maximum) ; les vidéos diffusées en streaming segmenté comme YouTube ne sont pas prises en charge, et Firefox n'est pas encore pris en charge.</li>
+            <li><b>TikTok</b> : cliquez sur « Traduire la vidéo » en haut à droite de la vidéo en cours de lecture, ou lancez la traduction depuis la fenêtre contextuelle de l'icône de l'extension ; dans le fil de recommandations, les sous-titres ne se mélangent pas lors du passage à la vidéo suivante. Le bouton peut être désactivé dans les paramètres.</li>
+            <li><b>Traduction en arrière-plan</b> : si vous fermez la superposition des sous-titres ou l'onglet, la traduction se poursuit normalement en arrière-plan ; la progression et la notification de fin s'affichent en bas à droite de la page que vous consultez et sur l'icône de l'extension, et un clic suffit pour regarder le résultat.</li>
+            <li><b>Page de traduction vidéo</b> : les vidéos traduites et les sous-titres bilingues restent sur l'appareil et peuvent être revus à tout moment. La liste des sous-titres suit la lecture par pages au lieu de sauter phrase par phrase ; les traductions sont modifiables directement, et les sous-titres corrigés sont réutilisés lors du visionnage de la même vidéo sur le web.</li>
+            <li><b>Historique de traduction PDF</b> : les PDF traduits et leur traduction restent sur l'appareil ; les ouvrir depuis la liste de gauche ou redéposer le même fichier évite une nouvelle traduction ; les formulations modifiées sont également conservées.</li>
+            <li><b>Apparence et navigation des pages</b> : la lecture bilingue, la traduction vidéo, la traduction PDF, le panneau de traduction, la traduction d'images, les règles de traduction d'éléments et la page de paramètres adoptent un style papier unifié, suivant la palette et le contraste de la page de lecture. Le menu en haut à gauche de chaque page permet de passer à une autre page ; sous Chrome et Edge, les pages peuvent aussi être placées dans la barre latérale du navigateur pour être utilisées pendant la navigation.</li>
+            <li><b>Paramètres et accès</b> : la page de paramètres est réorganisée par groupes, avec un sommaire à gauche et une ligne par réglage ; une section « Pages fréquentes » est ajoutée. La fenêtre contextuelle de l'icône de l'extension liste toutes les pages ; ouvrir directement la lecture bilingue affiche la liste des articles enregistrés.</li>
+            <li><b>Qualité de traduction</b> : lors de la traduction vers le chinois simplifié, des indications de sens sont ajoutées pour quelques termes japonais et anglais que les modèles traduisent souvent à tort (par exemple l'anglais public school), afin de choisir le sens correct selon le contexte ; lorsque la plateforme de traduction refuse de traiter certains paragraphes (contrôle du contenu), le texte original de ces paragraphes est conservé et la raison est indiquée.</li>
+            <li><b>Site entier et images</b> : la traduction de site entier couvre aussi les sous-domaines du même site et les cadres internes ; les images de pages web sans autorisation cross-origin peuvent également être traduites.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="log-entry reveal" id="v2-4-0" data-release-version="2.4.0">
         <div class="log-when">
           <span class="log-ver">v2.4.0</span>

@@ -81,6 +81,28 @@
       <!-- 新版本加在这里，复制下面一整个 .log-entry 改掉内容即可 -->
       <!-- 预告条目用 id="next"、不写 data-release-version；发布时补上版本号、日期与该属性，并同步 manifest 和首页版本 -->
 
+      <article class="log-entry reveal" id="v2-5-0" data-release-version="2.5.0">
+        <div class="log-when">
+          <span class="log-ver">v2.5.0</span>
+          <div>2026-11-29</div>
+        </div>
+        <div class="log-body">
+          <h3>Full video translation, with translated videos and PDFs kept on your device</h3>
+          <p>Right-click a web video to translate the whole thing into bilingual subtitles; PDFs now keep a translation record; pages in the extension share a unified look and navigation, and can also be placed in the browser sidebar.</p>
+          <ul>
+            <li><b>Full video translation</b>: Right-click a web video and choose "Translate this video"; the extension downloads the entire video file, recognizes speech locally, then translates the whole thing into bilingual subtitles that display over the video as it plays. Subtitles are segmented by speech pauses, and the video title is translated as well. Suitable for short videos that can be downloaded directly (up to 10 minutes, 100 MB); segmented streaming videos such as YouTube are not supported, and Firefox is not yet supported.</li>
+            <li><b>TikTok</b>: Click "Translate video" in the top-right corner of the playing video, or translate from the extension icon popup; subtitles do not carry over when you switch to the next video in the feed. The button can be turned off in settings.</li>
+            <li><b>Finishes in the background</b>: Close the subtitle overlay or the tab and translation continues in the background; progress and completion notices appear in the bottom-right corner of the page you are viewing and on the extension icon, and one click opens the result.</li>
+            <li><b>Video translation page</b>: Translated videos and bilingual subtitles stay on your device and can be rewatched at any time. The subtitle list pages along with playback instead of jumping line by line; translations can be edited directly, and edited subtitles are used when you watch the same video on the web again.</li>
+            <li><b>PDF translation records</b>: Translated PDFs and their translations stay on your device; open them from the list on the left, or drag in the same file again, without retranslating; revised wording is saved as well.</li>
+            <li><b>Page appearance and navigation</b>: Bilingual reading, video translation, PDF translation, the translation panel, image translation, element translation rules, and settings share a paper-toned style that follows the color scheme and light/dark mode of the reading page. The menu in the top-left corner of each page switches to other pages; in Chrome and Edge it can also be placed in the browser sidebar for use while browsing.</li>
+            <li><b>Settings and entry points</b>: Settings are regrouped, with a table of contents on the left and one line per setting; a new "Frequently used pages" section. The extension icon popup lists all pages; opening bilingual reading directly shows the list of saved articles.</li>
+            <li><b>Translation quality</b>: When translating into Simplified Chinese, sense hints are added for several Japanese and English words that models often mistranslate (for example, the English term public school), so the correct meaning is chosen based on context; when the translation platform refuses to process certain paragraphs (content moderation), the original text of those paragraphs is kept and the reason is explained.</li>
+            <li><b>Whole site and images</b>: Whole-site translation also covers subdomains of the same website and in-site frames; images on pages without cross-origin permission can also be translated.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="log-entry reveal" id="v2-4-0" data-release-version="2.4.0">
         <div class="log-when">
           <span class="log-ver">v2.4.0</span>

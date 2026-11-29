@@ -192,6 +192,83 @@
       "changelog.html"
     ]
   },
+  "整份视频翻译，翻好的视频和 PDF 都留在本机": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "右键网页视频就能整份翻成双语字幕；PDF 有了翻译记录；扩展里的各个页面统一了外观和导航，也能放进浏览器侧边栏。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>整份视频翻译</b>：在网页视频上右键「翻译这个视频」，扩展取下整个视频文件，在本机识别语音，再整篇翻译成双语字幕，跟着播放显示在视频上。字幕按说话的停顿断句，视频标题一并翻译。适合能直接下载的短视频（10 分钟、100 MB 以内）；YouTube 这类分段串流播放的视频不支持，Firefox 暂不支持。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>TikTok</b>：在正在播放的视频右上角点「翻译视频」，或从扩展图标弹窗翻译；推荐流里换到下一个视频时字幕不会串过去。按钮可以在设置里关掉。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>在后台翻完</b>：关掉字幕浮层或标签页，翻译照常在后台做完；进度和完成提示显示在你正在看的网页右下角和扩展图标上，点一下就能观看。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>视频翻译页</b>：翻好的视频和双语字幕留在本机，可以随时重看。字幕列表跟着播放翻页，不再逐句跳动；译文可以直接修改，改过的字幕在网页上再看同一个视频时也会用上。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>PDF 翻译记录</b>：翻译过的 PDF 连同译文留在本机，从左侧列表打开，或再拖入同一个文件，都不用重新翻译；换过的说法也一起保存。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>页面外观与导航</b>：双语阅读、视频翻译、PDF 翻译、翻译面板、图片翻译、元素翻译规则和设置页统一为纸色风格，跟随阅读页的配色与明暗。每个页面左上角的菜单可以切换到其他页面；在 Chrome 和 Edge 里还能放进浏览器侧边栏，边看网页边用。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>设置与入口</b>：设置页分组重排，左侧有目录，每项设置一行；新增「常用页面」。扩展图标弹窗列出全部页面，直接打开双语阅读就是已保存文章的列表。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>翻译质量</b>：翻成简体中文时，对模型常会译错的几个日语和英语词加上义项提示（例如英语的 public school），按上下文选对意思；翻译平台拒绝处理个别段落（内容审查）时，保留这些段落的原文并说明原因。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>整站与图片</b>：整站翻译也覆盖同一网站的子域名和站内框架；没有跨域许可的网页图片也能翻译。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
   "本机译文缓存：重复内容不再消耗你的 Token": {
     "kind": "text",
     "tag": "h3",
@@ -684,7 +761,7 @@
       "index.html"
     ]
   },
-  "<span class=\"mono release-ver\" data-extension-version>v2.4.0</span> <span>新版：本机缓存译文，重复内容不再消耗 Token。</span> <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\"/></svg>": {
+  "<span class=\"mono release-ver\" data-extension-version>v2.5.0</span> <span>新版：整份视频翻译，翻好的视频和 PDF 都留在本机。</span> <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\"/></svg>": {
     "kind": "text",
     "tag": "a",
     "pages": [
@@ -698,7 +775,7 @@
       "index.html"
     ]
   },
-  "网页上的一句话、一张图片、一份 PDF，或者一整篇文章，右键就能翻译成你的语言。装好就能用，不用先填 API Key；支持的浏览器还可下载语言包，免费在本机翻译文字。也可以使用自己的 OpenAI、DeepSeek 或 DeepL Key。": {
+  "网页上的一句话、一张图片、一份 PDF、一段视频，或者一整篇文章，右键就能翻译成你的语言。装好就能用，不用先填 API Key；支持的浏览器还可下载语言包，免费在本机翻译文字。也可以使用自己的 OpenAI、DeepSeek 或 DeepL Key。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -803,18 +880,19 @@
       "index.html"
     ]
   },
-  "划词、图片、PDF 和双语阅读都有演示。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字。": {
+  "划词、图片、PDF 和双语阅读都有演示；网页视频也能整份翻成双语字幕。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字。": {
     "kind": "text",
     "tag": "p",
     "pages": [
       "index.html"
     ]
   },
-  "双语阅读<span class=\"new\">新功能</span>": {
+  "双语阅读": {
     "kind": "text",
     "tag": "h3",
     "pages": [
-      "index.html"
+      "index.html",
+      "privacy.html"
     ]
   },
   "在文章页面的空白处右键，选「双语阅读这篇文章」，会打开一个只有正文的阅读页。原文和译文一段对一段，没有导航和广告。": {
@@ -965,6 +1043,13 @@
       "index.html"
     ]
   },
+  "翻译过的 PDF 连同译文留在本机，下次从列表打开不用重新翻译": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
   "文件只在本机解析，发出去的只有提取出的文字。暂不支持扫描件": {
     "kind": "text",
     "tag": "li",
@@ -973,6 +1058,62 @@
     ]
   },
   "<a class=\"link\" href=\"assets/demo-pdf.mp4\">观看演示视频</a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "整份视频翻译<span class=\"new\">新功能</span>": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "在网页视频上右键「翻译这个视频」，扩展取下整个视频文件，在本机识别语音，再整篇翻译成双语字幕，跟着播放显示在视频上。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "字幕按说话的停顿断句，视频标题一起翻译；关掉标签页也会在后台翻完": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "TikTok 上点正在播放的视频右上角的「翻译视频」": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "翻好的视频和字幕留在本机，可以重看，译文可以直接修改": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "适合 10 分钟、100 MB 以内能直接下载的视频；YouTube 这类分段串流的视频不支持，Firefox 暂不支持": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "我们明天早上七点在车站见吧。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<i></i><span>视频字幕已准备好 · 点击观看</span>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -1063,7 +1204,7 @@
       "index.html"
     ]
   },
-  "实验功能，默认关闭。它把当前标签页的声音识别成字幕，再翻译成你的语言。Firefox 暂不支持。": {
+  "实验功能，默认关闭。它把当前标签页的声音边播边识别成字幕，再翻译成你的语言，用于没法整份取下的视频；能整份取下的视频用上面的整份视频翻译，字幕质量更好。Firefox 暂不支持。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -1161,7 +1302,7 @@
       "index.html"
     ]
   },
-  "本机翻译的文字不离开设备。用自己的 Key 时，内容直接发给你选的平台；用点数翻译时，内容经我们的服务器转给模型服务商，服务器不保存图片、原文和译文。启用整站翻译后，指定网站上视口附近的文字会按所选平台自动处理。视频字幕的声音处理方式见隐私政策。": {
+  "本机翻译的文字不离开设备。用自己的 Key 时，内容直接发给你选的平台；用点数翻译时，内容经我们的服务器转给模型服务商，服务器不保存图片、原文和译文。启用整站翻译后，指定网站上视口附近的文字会按所选平台自动处理。整份视频翻译默认在本机识别语音（翻译平台选 ChatGPT 时声音交给 OpenAI 转写），视频和字幕只存在本机；实验视频实时字幕的声音处理方式见隐私政策。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -1525,7 +1666,7 @@
       "privacy.html"
     ]
   },
-  "最后更新：2026-11-21 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown 原稿</a>": {
+  "最后更新：2026-11-29 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown 原稿</a>": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -1679,7 +1820,49 @@
       "privacy.html"
     ]
   },
-  "开启视频字幕翻译时": {
+  "开启实验视频实时字幕时": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "你翻译的视频里识别出的文字，以及视频标题": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "选择「翻译这个视频」（或 TikTok 上的「翻译视频」按钮）时": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "你翻译的视频的声音": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "翻译平台是 ChatGPT（自带 Key）时选择「翻译这个视频」": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "OpenAI，用于语音转写": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "不发送": {
     "kind": "text",
     "tag": "td",
     "pages": [
@@ -1854,16 +2037,23 @@
       "privacy.html"
     ]
   },
-  "你在浏览器内置 PDF 阅读器里选择「翻译整个 PDF」时，扩展会从同一网站重新读取该标签页里打开的 PDF，和阅读器一样使用浏览器缓存与该网站自己的 Cookie；你也可以在 PDF 翻译页选择或拖入文件。文件只在你的设备上解析和显示，不会上传给我们或翻译平台；只有从中提取的文字会按上表分批发送。渲染出的页面和译文只保存在该页面的内存里，关闭后即丢弃。「下载 PDF」通过浏览器的打印窗口生成，文件保存在你选择的位置。": {
+  "整份视频翻译": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "你在视频上选择「翻译这个视频」（在 TikTok 上是视频右上角的「翻译视频」按钮或扩展图标弹窗）时，扩展会从网页给出的地址下载这个视频文件，不附带 Cookie 和来源页面信息，并在你的设备上解码（不超过 100 MB、10 分钟）。TikTok 只把视频文件提供给它自己的页面，所以在 TikTok 上由运行在该 TikTok 页面里的脚本用页面自己的身份下载，TikTok 的 Cookie 只发给 TikTok。语音默认由浏览器内置的语音识别在本机识别，可能需要先下载语言包；如果翻译平台是 ChatGPT（自带 Key），声音会改为发给 OpenAI 转写（<code>whisper-1</code>，发往你配置的接口地址）。识别出的文字与视频标题再按所选翻译模式发给翻译平台或我们的服务器，见上表。视频文件与双语字幕（包括你修改过的字幕）保存在本机（见下文），可以在「视频翻译」页重新观看，不会上传；无痕窗口里翻译的视频不保存。我们不接收或保存视频、音频。": {
     "kind": "text",
     "tag": "p",
     "pages": [
       "privacy.html"
     ]
   },
-  "双语阅读": {
+  "你在浏览器内置 PDF 阅读器里选择「翻译整个 PDF」时，扩展会从同一网站重新读取该标签页里打开的 PDF，和阅读器一样使用浏览器缓存与该网站自己的 Cookie；你也可以在 PDF 翻译页选择或拖入文件。文件只在你的设备上解析和显示，不会上传给我们或翻译平台；只有从中提取的文字会按上表分批发送。文件连同译文保存在本机（见下文），之后可以从 PDF 翻译页的列表重新打开，或再次拖入同一个文件，都不用重新翻译；从无痕窗口打开的 PDF 不保存。「下载 PDF」通过浏览器的打印窗口生成，文件保存在你选择的位置。": {
     "kind": "text",
-    "tag": "h3",
+    "tag": "p",
     "pages": [
       "privacy.html"
     ]
@@ -2036,7 +2226,7 @@
       "privacy.html"
     ]
   },
-  "以下数据保存在<b>你这台设备上</b>（<code>chrome.storage.local</code>；保存的文章与译文缓存在扩展自己的 IndexedDB 里），不走 Chrome 账号同步：": {
+  "以下数据保存在<b>你这台设备上</b>（<code>chrome.storage.local</code>；保存的文章、翻好的视频与 PDF、译文缓存在扩展自己的 IndexedDB 里），不走 Chrome 账号同步：": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -2092,6 +2282,20 @@
       "privacy.html"
     ]
   },
+  "<b>翻好的视频</b>——整份视频翻译的视频文件与双语字幕（含你的修改），只留最近 30 个、合计不超过 500 MB，可在「视频翻译」页删除。翻译完成的提示暂存在浏览器的会话存储里，关掉提示或关闭浏览器后清除": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "<b>翻好的 PDF</b>——整份 PDF 翻译的 PDF 文件与译文，只留最近 30 个、合计不超过 500 MB，可在 PDF 翻译页删除": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "privacy.html"
+    ]
+  },
   "<b>译文缓存</b>——用自己的 API Key（ChatGPT、DeepSeek、DeepL）得到的译文与识图结果，加密保存；按带本机密钥的摘要查找，不保存原文。同样的内容再翻译时直接使用，30 天没用到自动删除，可在设置页关闭或清除。点数翻译和本机翻译不使用": {
     "kind": "text",
     "tag": "li",
@@ -2113,7 +2317,7 @@
       "privacy.html"
     ]
   },
-  "你可以随时在设置页清空这些数据（保存的文章在阅读页右侧删除），或直接卸载扩展（卸载会一并删除）。": {
+  "你可以随时在设置页清空这些数据（保存的文章在阅读页右侧删除，翻好的视频与 PDF 在各自的页面删除），或直接卸载扩展（卸载会一并删除）。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -2225,7 +2429,14 @@
       "privacy.html"
     ]
   },
-  "仅在你开启视频字幕翻译时读取当前标签页的声音；默认本机识别，主动选择云端识别时发给浏览器语音服务（Chrome 为 Google，Edge 为 Microsoft Azure）": {
+  "<code>tabCapture</code> 仅在你开启实验视频实时字幕时读取当前标签页的声音；默认本机识别，主动选择云端识别时发给浏览器语音服务（Chrome 为 Google，Edge 为 Microsoft Azure）。<code>offscreen</code> 还用于整份视频翻译时在本机解码和识别视频文件": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "在你打开浏览器侧边栏时显示扩展自己的页面（如翻译面板），不读取网页内容": {
     "kind": "text",
     "tag": "td",
     "pages": [
@@ -2267,7 +2478,7 @@
       "privacy.html"
     ]
   },
-  "用户可能在任意网页选中文字或指定翻译区域；内容脚本提供翻译入口，仅过滤不含文字的选区。在浏览器内置 PDF 阅读器里还会识别 PDF，以显示「翻译整个 PDF」入口，只有你选择该入口后才读取文件": {
+  "用户可能在任意网页选中文字或指定翻译区域；内容脚本提供翻译入口，仅过滤不含文字的选区。在浏览器内置 PDF 阅读器里还会识别 PDF，以显示「翻译整个 PDF」入口，只有你选择该入口后才读取文件。在 TikTok 页面上还会显示「翻译视频」按钮，只有你点击后才下载视频文件（见整份视频翻译）": {
     "kind": "text",
     "tag": "td",
     "pages": [

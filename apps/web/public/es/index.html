@@ -37,7 +37,7 @@
 <meta property="og:image:alt" content="Huaci: selecciona, haz clic derecho y sigue leyendo." />
 <meta name="twitter:card" content="summary_large_image" />
 <!-- i18n:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/es/#app","name":"Huaci","url":"https://huaci.app/es/","description":"Extensión de traducción de código abierto para Chrome / Edge / Firefox, compatible con lectura bilingüe, selección de texto, imágenes, PDF completos, regiones de la página y un panel de traducción independiente, con 24 idiomas de interfaz y de destino. Permite usar su propia API Key o iniciar sesión para probar o suscribirse sin Key.","image":"https://huaci.app/assets/og.png","inLanguage":"es","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.4.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/es/#app","name":"Huaci","url":"https://huaci.app/es/","description":"Extensión de traducción de código abierto para Chrome / Edge / Firefox, compatible con lectura bilingüe, selección de texto, imágenes, PDF completos, regiones de la página y un panel de traducción independiente, con 24 idiomas de interfaz y de destino. Permite usar su propia API Key o iniciar sesión para probar o suscribirse sin Key.","image":"https://huaci.app/assets/og.png","inLanguage":"es","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.5.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
 <!-- /i18n:jsonld -->
 <link rel="stylesheet" href="/styles.css" />
 <!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
@@ -83,9 +83,9 @@
   <section class="hero slide" data-slide>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <a class="release-pill" href="/es/changelog.html#v2-4-0" data-latest-release><span class="mono release-ver" data-extension-version>v2.4.0</span> <span>Novedad: caché local de traducciones; el contenido repetido ya no consume tokens.</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+        <a class="release-pill" href="/es/changelog.html#v2-5-0" data-latest-release><span class="mono release-ver" data-extension-version>v2.5.0</span> <span>Novedad: traducción de vídeos completos; los vídeos y PDF traducidos permanecen en el dispositivo.</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
         <h1>Selecciona, haz clic derecho,<br /><span class="dim">y sigue leyendo.</span></h1>
-        <p class="hero-sub">Una frase, una imagen, un PDF o un artículo completo en una página web se pueden traducir a tu idioma con el botón derecho. Funciona nada más instalarlo, sin necesidad de introducir antes una API Key; en los navegadores compatibles también se puede descargar un paquete de idioma para traducir texto localmente de forma gratuita. También se puede usar la propia clave de OpenAI, DeepSeek o DeepL.</p>
+        <p class="hero-sub">Una frase en una página web, una imagen, un PDF, un vídeo o un artículo completo: con el clic derecho puedes traducirlo a tu idioma. Funciona nada más instalarlo, sin necesidad de introducir una API Key; en los navegadores compatibles también puedes descargar paquetes de idioma y traducir texto gratis en el dispositivo. También puedes usar tu propia clave de OpenAI, DeepSeek o DeepL.</p>
         <!-- 安装按钮默认直达 Chrome 应用商店详情页（网页无法替用户安装扩展，只能送到商店由用户点「添加至 Chrome」）；
              main.js 认出是 Edge 时改为 Edge 加载项商店（data-edge-href）并换上「安装到 Edge」，
              认出是桌面 Firefox 时改为 Firefox 附加组件商店（data-firefox-href）并换上「安装到 Firefox」。
@@ -211,12 +211,12 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>De una frase a un sitio web completo, traduce con el botón derecho</h2>
-          <p>La selección de texto, las imágenes, los PDF y la lectura bilingüe cuentan con demostraciones. Al marcar «Traducir este sitio» con el botón derecho, también se traduce automáticamente el texto de la página al desplazarse.</p>
+          <p>Huaci, imágenes, PDF y lectura bilingüe tienen demostración; los vídeos web también pueden traducirse enteros con subtítulos bilingües. Si marcas «Traducir este sitio» con el clic derecho, el texto de la página se traduce automáticamente al desplazarte.</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
             <p class="no">01</p>
-            <h3>Lectura bilingüe<span class="new">Novedad</span></h3>
+            <h3>Lectura bilingüe</h3>
             <p>Haz clic derecho en un espacio vacío de la página de un artículo y elige «Leer este artículo de forma bilingüe»; se abrirá una página de lectura con solo el cuerpo del texto. El original y la traducción aparecen párrafo a párrafo, sin navegación ni anuncios.</p>
             <ul>
               <li>Puedes verlos en paralelo, uno al lado del otro o uno encima del otro, o mostrar solo la traducción o solo el original</li>
@@ -299,6 +299,7 @@
             <ul>
               <li>El original y la traducción pueden compararse en paralelo</li>
               <li>Con la función de impresión del navegador, guarda como PDF; la traducción sigue siendo texto seleccionable y buscable</li>
+              <li>Los PDF traducidos, junto con su traducción, se quedan en el dispositivo; al abrirlos de nuevo desde la lista no hace falta volver a traducirlos</li>
               <li>El archivo se procesa solo en el dispositivo; únicamente se envía el texto extraído. Por ahora no se admiten documentos escaneados</li>
             </ul>
           </div>
@@ -320,6 +321,41 @@
         <div class="feature-grid">
           <div class="feature-copy reveal">
             <p class="no">05</p>
+            <h3>Traducción de vídeos completos<span class="new">Novedad</span></h3>
+            <p>Haz clic derecho en un vídeo web y elige «Traducir este vídeo»; la extensión descarga el archivo completo, reconoce la voz en el dispositivo y traduce todo el texto a subtítulos bilingües que se muestran sobre el vídeo durante la reproducción.</p>
+            <ul>
+              <li>Los subtítulos se dividen según las pausas del habla y el título del vídeo también se traduce; aunque cierres la pestaña, la traducción termina en segundo plano</li>
+              <li>En TikTok, pulsa «Traducir vídeo» en la esquina superior derecha del vídeo en reproducción</li>
+              <li>Los vídeos traducidos y los subtítulos se quedan en el dispositivo; pueden volver a verse y la traducción puede editarse directamente</li>
+              <li>Adecuado para vídeos de hasta 10 minutos y 100 MB que se puedan descargar directamente; los vídeos con transmisión segmentada como YouTube no son compatibles, y Firefox aún no es compatible</li>
+            </ul>
+          </div>
+          <!-- 没有演示视频：用示意画面（视频 + 双语字幕 + 完成提示），不放别人的视频截图 -->
+          <div class="frame parallax-fast">
+            <div class="frame-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span class="addr"></span>
+            </div>
+            <div class="frame-body vmock">
+              <div class="vm-video" aria-hidden="true">
+                <div class="vm-cap">
+                  <p class="vm-tr">Nos vemos mañana a las siete de la mañana en la estación.</p>
+                  <p class="vm-orig notranslate" translate="no">내일 아침 일곱 시에 역에서 만나요.</p>
+                </div>
+                <div class="vm-bar"><i></i></div>
+              </div>
+              <div class="vm-note" aria-hidden="true"><i></i><span>Los subtítulos del vídeo están listos · Haz clic para ver</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature slide flip" data-slide>
+      <div class="wrap">
+        <div class="feature-grid">
+          <div class="feature-copy reveal">
+            <p class="no">06</p>
             <h3>Traducción de elementos</h3>
             <p>Haz clic derecho en una zona de la página web para añadirle un botón de traducción. Al pulsarlo, el texto de esa zona se sustituye por la traducción; al pulsarlo de nuevo, se recupera el original.</p>
             <ul>
@@ -328,7 +364,7 @@
               <li>Los botones añadidos se pueden consultar y eliminar en la página de gestión</li>
             </ul>
           </div>
-          <div class="frame parallax-fast" data-video="/assets/demo-element.mp4">
+          <div class="frame parallax-slow" data-video="/assets/demo-element.mp4">
             <div class="frame-bar" aria-hidden="true">
               <i></i><i></i><i></i>
               <span class="addr"></span>
@@ -341,11 +377,11 @@
       </div>
     </article>
 
-    <article class="feature slide flip" data-slide>
+    <article class="feature slide" data-slide>
       <div class="wrap">
         <div class="feature-grid">
           <div class="feature-copy reveal">
-            <p class="no">06</p>
+            <p class="no">07</p>
             <h3>Panel de traducción</h3>
             <p>Una página de traducción independiente: pega el texto original a la izquierda y obtén la traducción a la derecha. Adecuada para traducir texto que no está en una página web.</p>
             <ul>
@@ -353,7 +389,7 @@
               <li>Tras cambiar de plataforma o de idioma de destino, se puede volver a traducir directamente</li>
             </ul>
           </div>
-          <div class="frame parallax-slow" data-video="/assets/demo-panel.mp4">
+          <div class="frame parallax-fast" data-video="/assets/demo-panel.mp4">
             <div class="frame-bar" aria-hidden="true">
               <i></i><i></i><i></i>
               <span class="addr"></span>
@@ -369,7 +405,7 @@
             <h3>Subtítulos en tiempo real para vídeo</h3>
           </div>
           <div>
-            <p>Función experimental, desactivada de forma predeterminada. Reconoce el audio de la pestaña actual como subtítulos y lo traduce a su idioma. Firefox aún no es compatible.</p>
+            <p>Función experimental, desactivada por defecto. Reconoce el audio de la pestaña actual como subtítulos mientras se reproduce y luego lo traduce a tu idioma; sirve para vídeos que no se pueden obtener completos. Para los vídeos que sí se pueden obtener completos, usa la traducción de vídeo completo de arriba, que ofrece mejor calidad de subtítulos. Firefox aún no es compatible.</p>
             <p>El reconocimiento se realiza por defecto en el dispositivo. Si cambias al reconocimiento en la nube del navegador, el audio se enviará al servicio de voz del navegador (Google en Chrome, Microsoft Azure en Edge). La precisión del reconocimiento aún es limitada; no dependas de ella para contenido importante.</p>
           </div>
         </aside>
@@ -420,7 +456,7 @@
       <div class="section-head reveal">
         <p class="kicker">Privacy</p>
         <h2>Qué contenido sale de tu navegador</h2>
-        <p>El texto de la traducción local no sale del dispositivo. Al usar la propia clave, el contenido se envía directamente a la plataforma elegida; al traducir con puntos, el contenido se transmite a través de nuestros servidores al proveedor del modelo, y los servidores no guardan imágenes, textos originales ni traducciones. Al activar la traducción de sitios completos, el texto cercano a la ventana visible en los sitios indicados se procesa automáticamente según la plataforma elegida. Para el tratamiento del audio de los subtítulos de vídeo, consulta la política de privacidad.</p>
+        <p>El texto traducido en el dispositivo no sale de él. Cuando usas tu propia Key, el contenido se envía directamente a la plataforma que elijas; cuando traduces con puntos, el contenido se transmite a través de nuestro servidor al proveedor del modelo, y el servidor no guarda imágenes, texto original ni traducciones. Al activar la traducción de sitios completos, el texto cercano al área visible en los sitios especificados se procesa automáticamente según la plataforma elegida. La traducción de vídeo completo reconoce la voz en el dispositivo de forma predeterminada (si la plataforma de traducción es ChatGPT, la voz se envía a OpenAI para su transcripción), y el vídeo y los subtítulos solo se guardan en el dispositivo; para saber cómo se procesa la voz en los subtítulos en tiempo real de vídeo experimental, consulta la política de privacidad.</p>
       </div>
 
       <div class="facts reveal">

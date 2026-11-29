@@ -75,7 +75,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>Privacy policy</h2>
-        <p class="updated">Last updated: 2026-11-21 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown source</a></p>
+        <p class="updated">Last updated: 2026-11-29 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown source</a></p>
       </div>
 
       <div class="policy">
@@ -98,7 +98,9 @@
                 <tr><td>Text near the viewport on websites with full-site translation enabled</td><td>Automatic translation after enabling and on subsequent visits to that website</td><td>Your chosen provider</td><td>Our server, then forwarded to the model provider</td></tr>
                 <tr><td>The text inside a region you marked</td><td>When you click the translate button on the selected area</td><td>Same</td><td>Same</td></tr>
                 <tr><td>Text you type into the translation panel</td><td>Clicking Translate</td><td>Same</td><td>Same</td></tr>
-                <tr><td>Recognized text from video subtitles</td><td>When video subtitle translation is enabled</td><td>Same</td><td>Same</td></tr>
+                <tr><td>Recognized text from video subtitles</td><td>When experimental live video subtitles are enabled</td><td>Same</td><td>Same</td></tr>
+                <tr><td>Text recognized in videos you translate, and video titles</td><td>When you select "Translate this video" (or the "Translate video" button on TikTok)</td><td>Same</td><td>Same</td></tr>
+                <tr><td>Audio of videos you translate</td><td>When the translation platform is ChatGPT (own key) and you select "Translate this video"</td><td>OpenAI, for speech transcription</td><td>Not sent</td></tr>
                 <tr><td>Text extracted from the PDF you translate</td><td>When using "Translate the entire PDF" or opening a file on the PDF translation page</td><td>Same</td><td>Same</td></tr>
                 <tr><td>The article body you open in bilingual reading (cleaned text, captions, and table text)</td><td>When you use "Read this article bilingually"</td><td>Same</td><td>Same</td></tr>
                 <tr><td>Wording preferences related to the text being translated (source terms and your chosen translations)</td><td>Sent along with translation requests when translating text containing these terms</td><td>Same</td><td>Same as above (used only for this translation, not stored)</td></tr>
@@ -126,8 +128,11 @@
           <h3>Audio handling for experimental video subtitles</h3>
           <p>Video subtitles are off by default. When enabled, audio from the current tab is recognized locally by default, which may require downloading a browser language pack; audio is sent to the browser's speech recognition service only when you explicitly choose "Use cloud recognition": Google for Chrome (<a class="link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>), Microsoft Azure for Microsoft Edge (<a class="link" href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>). Local recognition is available only on supported browser versions and languages; the extension does not switch to cloud recognition automatically. The recognized subtitle text is then sent to the translation platform or our servers according to the selected translation mode. We do not receive or store video or audio, and we do not provide hosted audio or video transcription.</p>
 
+          <h3>Full video translation</h3>
+          <p>When you select "Translate this video" on a video (on TikTok, the "Translate video" button at the top right of the video or the extension icon popup), the extension downloads the video file from the address provided by the webpage, without cookies or referrer information, and decodes it on your device (up to 100 MB, 10 minutes). TikTok only provides video files to its own pages, so on TikTok a script running in the TikTok page downloads it using the page's own identity, and TikTok cookies are sent only to TikTok. Speech is recognized on your device by the browser's built-in speech recognition by default, which may require downloading a language pack first; if the translation platform is ChatGPT (own key), audio is instead sent to OpenAI for transcription (<code>whisper-1</code>, to the endpoint you configured). The recognized text and video title are then sent to the translation platform or our servers according to the selected translation mode, as described in the table above. Video files and bilingual subtitles (including your edits) are stored on your device (see below) and can be rewatched on the "Video translation" page; they are not uploaded. Videos translated in incognito windows are not saved. We do not receive or store videos or audio.</p>
+
           <h3>Full PDF translation</h3>
-          <p>When you select "Translate entire PDF" in the browser's built-in PDF viewer, the extension re-reads the PDF open in that tab from the same website, using the browser cache and the website's own cookies just like the viewer does; you can also select or drag a file into the PDF translation page. Files are parsed and displayed only on your device and are never uploaded to us or to the translation platform; only the text extracted from them is sent in batches as described in the table above. The rendered page and translation are kept only in that page's memory and are discarded when it is closed. "Download PDF" is generated through the browser's print window, and the file is saved to the location you choose.</p>
+          <p>When you select "Translate entire PDF" in the browser's built-in PDF viewer, the extension re-reads the PDF opened in that tab from the same website, using the browser cache and the website's own cookies just like the viewer; you can also select or drag in a file on the PDF translation page. Files are parsed and displayed only on your device and are not uploaded to us or the translation platform; only the text extracted from them is sent in batches as described in the table above. Files and translations are stored on your device (see below) and can later be reopened from the list on the PDF translation page, or the same file can be dragged in again, without retranslating; PDFs opened from incognito windows are not saved. "Download PDF" generates the file through the browser's print dialog, and the file is saved to the location you choose.</p>
 
           <h3>Bilingual Reading</h3>
           <p>The extension runs its detection script on a page only when you select "Read this article bilingually" on that page: it identifies headings and body text on a copy of the page, removes navigation, ads, and recommendation modules, and organizes the result into plain-text paragraphs; the original page is not modified. Only the cleaned text (including captions and table text) is sent in batches as described in the table above. Images in the reading view are loaded by your browser directly from the original site, without referrer information. Detected articles are temporarily stored in the browser's session storage and cleared when the browser closes; articles you click "Save" on are stored locally together with their translations (see below) and are not uploaded.</p>
@@ -167,7 +172,7 @@
           <p>There are no advertising cookies and no third-party analytics cookies.</p>
 
           <h3>What stays on your machine</h3>
-          <p>The following data is stored <b>on your device</b> (<code>chrome.storage.local</code>; saved articles and translation caches are stored in the extension's own IndexedDB) and is not synced through your Chrome account:</p>
+          <p>The following data is stored <b>on your device</b> (<code>chrome.storage.local</code>; saved articles, translated videos and PDFs, and translation caches are stored in the extension's own IndexedDB) and is not synced through your Chrome account:</p>
           <ul>
             <li><b>API Key</b> — used only to authenticate with your chosen platform in request headers; it is never sent to us</li>
             <li><b>Extension login token</b> — sent only to <code>app.huaci.app</code>, used for point-based translation and account status</li>
@@ -176,11 +181,13 @@
             <li><b>Regional translation rules</b>: "domain + CSS selector" entries you add manually</li>
             <li><b>Terminology preferences</b> — the wording you have changed in translations (source term and your preferred translation); relevant entries are sent with translation requests, as described above</li>
             <li><b>Saved articles</b> — articles and translations you save in bilingual reading, stored only on this device; they can be deleted on the right side of the reading page</li>
+            <li><b>Translated videos</b> — video files and bilingual subtitles (including your edits) from full video translation, keeping only the most recent 30, up to 500 MB in total, deletable on the "Video translation" page. Completion notices are temporarily stored in the browser's session storage and cleared when the notice is dismissed or the browser is closed</li>
+            <li><b>Translated PDFs</b> — PDF files and translations from full PDF translation, keeping only the most recent 30, up to 500 MB in total, deletable on the PDF translation page</li>
             <li><b>Translation cache</b> — translations and image recognition results obtained with your own API Key (ChatGPT, DeepSeek, DeepL) are stored encrypted; they are looked up by a digest keyed with a local key, and the original text is not stored. The same content is reused directly when translated again, and entries unused for 30 days are deleted automatically; this can be disabled or cleared on the settings page. Point-based translation and local translation do not use it</li>
             <li><b>Pending feature usage counts</b> — exist only after you enable "Share feature usage," see above; cleared when you turn the switch off or sign out</li>
             <li><b>Days used</b> — dates on which translation succeeded with your own API Key (only the most recent 60 days are kept), the first-use date, and the cumulative number of days; used solely to decide when to invite you on the settings page to review the extension in the store, and never uploaded</li>
           </ul>
-          <p>You can clear this data at any time on the settings page (saved articles are deleted on the right side of the reading page), or simply uninstall the extension (uninstalling also deletes it).</p>
+          <p>You can clear this data at any time on the settings page (saved articles are deleted on the right side of the reading page, translated videos and PDFs on their respective pages), or simply uninstall the extension (uninstalling deletes it as well).</p>
 
           <h3>Retention and Deletion</h3>
           <p>Account, points, orders, and usage records are retained until you delete your account; transaction records required by law (e.g., for tax purposes) are retained as required. To export or delete your account and related data, email <a class="link" href="mailto:support@huaci.app">support@huaci.app</a>, and we will process it within 30 days.</p>
@@ -205,7 +212,8 @@
                 <tr><td><code>storage</code></td><td>Stores the above settings and login token locally</td></tr>
                 <tr><td><code>scripting</code></td><td>After installing or updating the extension, inject the translation script into webpages that are already open; scripts are also injected on demand when you trigger translation, including the script that identifies the main content when you select "Read this article bilingually"</td></tr>
                 <tr><td><code>activeTab</code></td><td>Act only on the tab you are working in</td></tr>
-                <tr><td><code>tabCapture</code>、<code>offscreen</code></td><td>Reads audio from the current tab only when you enable video subtitle translation; local recognition by default, sent to the browser's speech service when you explicitly choose cloud recognition (Google for Chrome, Microsoft Azure for Edge)</td></tr>
+                <tr><td><code>tabCapture</code>、<code>offscreen</code></td><td><code>tabCapture</code> reads the current tab's audio only when you enable experimental real-time video captions; recognition is on-device by default, and when you actively choose cloud recognition, audio is sent to the browser's speech service (Google for Chrome, Microsoft Azure for Edge). <code>offscreen</code> is also used to decode and recognize video files on-device during full video translation</td></tr>
+                <tr><td><code>sidePanel</code></td><td>Displays the extension's own page (such as the translation panel) when you open the browser sidebar; it does not read web page content</td></tr>
                 <tr>
                   <td>Access to <code>api.openai.com</code>, <code>api.deepseek.com</code>, <code>api-free.deepl.com</code>, <code>api.deepl.com</code></td>
                   <td>Sends translation requests to your chosen platform when using your own API Key</td>
@@ -216,7 +224,7 @@
                 </tr>
                 <tr>
                   <td>Content script on all sites</td>
-                  <td>Users may select text or designate a translation area on any web page; the content script provides the translation entry point and only filters out selections that contain no text. In the browser's built-in PDF viewer it also detects PDFs to show the "Translate entire PDF" entry, and the file is read only after you choose that entry</td>
+                  <td>Users may select text or designate a translation area on any web page; the content script provides the translation entry point and only filters out selections that contain no text. In the browser's built-in PDF viewer it also detects PDFs to show the "Translate entire PDF" entry, and the file is read only after you choose that entry. On TikTok pages it also shows a "Translate video" button, and the video file is downloaded only after you click it (see full video translation)</td>
                 </tr>
               </tbody>
             </table>

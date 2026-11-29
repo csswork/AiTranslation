@@ -1,7 +1,7 @@
 # Privacy Policy / 隐私政策
 
 **Huaci – AI Translator & Bilingual Reader (划词 – AI 翻译与双语阅读)**
-Last updated / 最后更新：2026-11-21
+Last updated / 最后更新：2026-11-29
 
 [English](#english) · [中文](#中文) · Web: <https://huaci.app/privacy.html> · Terms: <https://huaci.app/terms.html>
 
@@ -25,7 +25,9 @@ When you request a translation or enable automatic translation for a website, on
 | Text near the viewport on a website you enabled | While automatic website translation is enabled, including later visits | Your chosen provider | Our server, then a model provider |
 | Text in a region you marked | Clicking that region's translate button | Same | Same |
 | Text typed into the translation panel | Clicking Translate | Same | Same |
-| Recognized video caption text | With video caption translation on | Same | Same |
+| Recognized video caption text | With experimental live video captions on | Same | Same |
+| Speech text recognized from a video you translate, and the video's title | Choosing “Translate this video” (or the Translate video button on TikTok) | Same | Same |
+| The audio of a video you translate | “Translate this video” when your provider is ChatGPT with your own key | OpenAI, for speech transcription | Not sent |
 | Text extracted from a PDF you translate | Using “Translate entire PDF”, or opening a file on the PDF translation page | Same | Same |
 | The article text for bilingual reading (cleaned-up paragraphs, captions and table text) | Choosing “Read this article bilingually” | Same | Same |
 | Wording preferences relevant to the text being translated (source terms and the renderings you chose) | Translating text that contains those terms, sent along with the translation request | Same | Same (used only for that request, not stored) |
@@ -57,9 +59,13 @@ Only after you enable “Translate this website” does the extension automatica
 
 Video captions are off by default. When enabled, speech from the current tab is recognized on your device by default, which may require a browser language pack. Only if you explicitly select cloud recognition is audio sent to your browser's speech recognition service: Google in Chrome ([Google Privacy Policy](https://policies.google.com/privacy)), or Microsoft Azure in Microsoft Edge ([Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement)). Local recognition is available only in supported browser versions and languages; the extension does not silently switch to cloud recognition. Recognized caption text is then sent to your chosen translation provider or our server according to the translation mode. We do not receive or store video or audio, and do not offer hosted audio or video transcription.
 
+### Whole-video translation
+
+When you choose “Translate this video” on a video (or, on TikTok, the Translate video button or the toolbar popup), the extension downloads that video file from the address the page gives it, without cookies or referrer information, and decodes it on your device (up to 100 MB and 10 minutes). TikTok serves its video files only to its own pages, so on TikTok the file is downloaded by a script running in that TikTok page, with the page's own identity; TikTok's cookies are sent only to TikTok. Speech is recognized on your device by the browser's built-in speech recognition, which may require downloading a language pack. If your translation provider is ChatGPT with your own key, the audio is instead sent to OpenAI for transcription (`whisper-1`, at the API base URL you configured). The recognized text and the video's title are then sent to your translation provider or our server according to the translation mode, as listed above. The video file and its bilingual subtitles, including subtitles you edit, are saved on your device (see below) so you can watch them again on the Video translation page; they are never uploaded. Videos translated in incognito windows are not saved. We do not receive or store video or audio.
+
 ### Whole-PDF translation
 
-When you choose “Translate entire PDF” in your browser's built-in PDF viewer, the extension reads the PDF open in that tab again from the same site, using the browser cache and that site's own cookies just as the viewer did. You can also choose or drop a file onto the PDF translation page. The file is opened and rendered on your device and is never uploaded to us or to a provider; only the text extracted from it is sent, in batches, as listed in the table above. Rendered pages and translations stay in that page's memory and are discarded when you close it. “Download PDF” uses your browser's print dialog, and the file is saved wherever you choose.
+When you choose “Translate entire PDF” in your browser's built-in PDF viewer, the extension reads the PDF open in that tab again from the same site, using the browser cache and that site's own cookies just as the viewer did. You can also choose or drop a file onto the PDF translation page. The file is opened and rendered on your device and is never uploaded to us or to a provider; only the text extracted from it is sent, in batches, as listed in the table above. The file and its translations are saved on your device (see below), so you can reopen it from the list on the PDF translation page, or drop the same file in again, without translating it again; PDFs opened from incognito windows are not saved. “Download PDF” uses your browser's print dialog, and the file is saved wherever you choose.
 
 ### Bilingual reading
 
@@ -108,7 +114,7 @@ No advertising or third-party analytics cookies.
 
 ### What stays on your machine
 
-The following is stored on **your device** (`chrome.storage.local`; saved articles and the translation cache in the extension's own IndexedDB) and is not synced through your Chrome account:
+The following is stored on **your device** (`chrome.storage.local`; saved articles, translated videos and PDFs, and the translation cache in the extension's own IndexedDB) and is not synced through your Chrome account:
 
 - **API key**: used only to authenticate requests to the provider you chose; never sent to us
 - **Extension sign-in token**: sent only to `app.huaci.app`, for credit translation and account status
@@ -117,11 +123,13 @@ The following is stored on **your device** (`chrome.storage.local`; saved articl
 - **Region translation rules**: the “domain + CSS selector” entries you added
 - **Wording preferences**: wordings you chose in translations (source terms and renderings); relevant entries are sent with translation requests, see above
 - **Saved articles**: articles and translations you saved in bilingual reading; kept only on your device and deletable from the reading page's side panel
+- **Translated videos**: video files and bilingual subtitles (including your edits) from whole-video translation, the 30 most recent and up to 500 MB in total; deletable on the Video translation page. Notices about finished translations are kept in the browser's session storage until you dismiss them or close the browser
+- **Translated PDFs**: PDF files and their translations from whole-PDF translation, the 30 most recent and up to 500 MB in total; deletable on the PDF translation page
 - **Translation cache**: translations and image-recognition results from your own API key (ChatGPT, DeepSeek, DeepL), stored encrypted; entries are looked up by a hash keyed with a local secret, and the original text is not stored. The same content is reused when you translate it again, entries unused for 30 days are deleted automatically, and you can turn it off or clear it in the options page. Credit translation and local translation don't use it
 - **Pending feature usage counts**: only when you turn on “Share feature usage”, see above; cleared when you turn it off or sign out
 - **Days of use**: dates on which you translated successfully with your own API key (last 60 days only), the first such date and the total number of days; used only to decide when the options page invites you to leave a store review, and never uploaded
 
-You can clear all of it from the options page at any time (saved articles are deleted from the reading page's side panel), or uninstall the extension (which removes it all).
+You can clear all of it from the options page at any time (saved articles are deleted from the reading page's side panel, translated videos and PDFs from their own pages), or uninstall the extension (which removes it all).
 
 ### Retention and deletion
 
@@ -144,10 +152,11 @@ All extension and server source code is public under GPL-3.0, so you can verify 
 | `storage` | Save the settings and sign-in token above on your machine |
 | `scripting` | After the extension is installed or updated, inject the translation script into pages that are already open; also inject on demand when you trigger a translation, including the article-detection script when you choose “Read this article bilingually” |
 | `activeTab` | Act only on the tab you are working in |
-| `tabCapture`, `offscreen` | Read current-tab audio only when video captions are enabled; recognition is local by default, or sent to the browser speech service (Google in Chrome; Microsoft Azure in Edge) if you explicitly select cloud recognition |
+| `tabCapture`, `offscreen` | `tabCapture` reads current-tab audio only when experimental live video captions are enabled; recognition is local by default, or sent to the browser speech service (Google in Chrome; Microsoft Azure in Edge) if you explicitly select cloud recognition. `offscreen` also decodes and recognizes video files on your device for whole-video translation |
+| `sidePanel` | Show the extension's own pages (such as the translation panel) in the browser's side panel when you open it there; it does not read page content |
 | Access to `api.openai.com`, `api.deepseek.com`, `api-free.deepl.com`, `api.deepl.com` | Send translation requests to the provider you selected when using your own key |
 | Access to all sites (`<all_urls>`) | After the extension is installed or updated, inject the translation script into pages that are already open, so selection translation works without reloading the page. The script only provides translation controls and never scans, uploads or reports page content on its own. A custom API base URL you enter (a proxy or relay) is covered too, so no separate permission prompt appears |
-| Content script on all sites | Users may select text or mark a translation region on any page. Content scripts provide the controls and only filter selections containing no letters. In the browser's built-in PDF viewer they also detect the PDF so the “Translate entire PDF” entry can be shown, and read the file only after you choose that entry. |
+| Content script on all sites | Users may select text or mark a translation region on any page. Content scripts provide the controls and only filter selections containing no letters. In the browser's built-in PDF viewer they also detect the PDF so the “Translate entire PDF” entry can be shown, and read the file only after you choose that entry. On TikTok pages a script also shows the Translate video button and downloads the video file only after you click it (see whole-video translation). |
 
 ### Contact
 
@@ -173,7 +182,9 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 | 开着整站翻译的网站上，视口附近的文字 | 开启后及以后访问该网站时自动翻译 | 你选择的平台 | 我们的服务器，再转给模型服务商 |
 | 你指定区域内的文字 | 点击区域上的翻译按钮时 | 同上 | 同上 |
 | 你在翻译面板输入的文字 | 点击翻译时 | 同上 | 同上 |
-| 视频字幕的识别文字 | 开启视频字幕翻译时 | 同上 | 同上 |
+| 视频字幕的识别文字 | 开启实验视频实时字幕时 | 同上 | 同上 |
+| 你翻译的视频里识别出的文字，以及视频标题 | 选择「翻译这个视频」（或 TikTok 上的「翻译视频」按钮）时 | 同上 | 同上 |
+| 你翻译的视频的声音 | 翻译平台是 ChatGPT（自带 Key）时选择「翻译这个视频」 | OpenAI，用于语音转写 | 不发送 |
 | 你翻译的 PDF 中提取的文字 | 使用「翻译整个 PDF」，或在 PDF 翻译页打开文件时 | 同上 | 同上 |
 | 你打开双语阅读的文章正文（整理后的文字、图注与表格文字） | 使用「双语阅读这篇文章」时 | 同上 | 同上 |
 | 与待翻译文字相关的用词偏好（原文词语与你选的译法） | 翻译含有这些词语的文字时，随翻译请求一并发送 | 同上 | 同上（只用于这次翻译，不保存） |
@@ -205,9 +216,13 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 
 视频字幕默认关闭。开启后，默认在本机识别当前标签页的声音，可能需要下载浏览器语言包；只有你主动选择「改用云端识别」时，声音才会发送到浏览器的语音识别服务：Chrome 使用 Google（[Google 隐私政策](https://policies.google.com/privacy)），Microsoft Edge 使用 Microsoft Azure（[Microsoft 隐私声明](https://privacy.microsoft.com/privacystatement)）。本机识别仅适用于受支持的浏览器版本和语言；扩展不会自动切换到云端识别。识别后的字幕文字再按所选翻译模式发送给翻译平台或我们的服务器。我们不接收或保存视频、音频，不提供托管音视频转写。
 
+### 整份视频翻译
+
+你在视频上选择「翻译这个视频」（在 TikTok 上是视频右上角的「翻译视频」按钮或扩展图标弹窗）时，扩展会从网页给出的地址下载这个视频文件，不附带 Cookie 和来源页面信息，并在你的设备上解码（不超过 100 MB、10 分钟）。TikTok 只把视频文件提供给它自己的页面，所以在 TikTok 上由运行在该 TikTok 页面里的脚本用页面自己的身份下载，TikTok 的 Cookie 只发给 TikTok。语音默认由浏览器内置的语音识别在本机识别，可能需要先下载语言包；如果翻译平台是 ChatGPT（自带 Key），声音会改为发给 OpenAI 转写（`whisper-1`，发往你配置的接口地址）。识别出的文字与视频标题再按所选翻译模式发给翻译平台或我们的服务器，见上表。视频文件与双语字幕（包括你修改过的字幕）保存在本机（见下文），可以在「视频翻译」页重新观看，不会上传；无痕窗口里翻译的视频不保存。我们不接收或保存视频、音频。
+
 ### 整份 PDF 翻译
 
-你在浏览器内置 PDF 阅读器里选择「翻译整个 PDF」时，扩展会从同一网站重新读取该标签页里打开的 PDF，和阅读器一样使用浏览器缓存与该网站自己的 Cookie；你也可以在 PDF 翻译页选择或拖入文件。文件只在你的设备上解析和显示，不会上传给我们或翻译平台；只有从中提取的文字会按上表分批发送。渲染出的页面和译文只保存在该页面的内存里，关闭后即丢弃。「下载 PDF」通过浏览器的打印窗口生成，文件保存在你选择的位置。
+你在浏览器内置 PDF 阅读器里选择「翻译整个 PDF」时，扩展会从同一网站重新读取该标签页里打开的 PDF，和阅读器一样使用浏览器缓存与该网站自己的 Cookie；你也可以在 PDF 翻译页选择或拖入文件。文件只在你的设备上解析和显示，不会上传给我们或翻译平台；只有从中提取的文字会按上表分批发送。文件连同译文保存在本机（见下文），之后可以从 PDF 翻译页的列表重新打开，或再次拖入同一个文件，都不用重新翻译；从无痕窗口打开的 PDF 不保存。「下载 PDF」通过浏览器的打印窗口生成，文件保存在你选择的位置。
 
 ### 双语阅读
 
@@ -256,7 +271,7 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 
 ### 只保存在你本机的内容
 
-以下数据保存在**你这台设备上**（`chrome.storage.local`；保存的文章与译文缓存在扩展自己的 IndexedDB 里），不走 Chrome 账号同步：
+以下数据保存在**你这台设备上**（`chrome.storage.local`；保存的文章、翻好的视频与 PDF、译文缓存在扩展自己的 IndexedDB 里），不走 Chrome 账号同步：
 
 - **API Key**——仅用于在请求头中向你选择的平台鉴权，不会发给我们
 - **扩展的登录令牌**——仅发给 `app.huaci.app`，用于点数翻译与账户状态
@@ -265,11 +280,13 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 - **区域翻译规则**：你手动添加的「域名 + CSS 选择器」
 - **用词偏好**——你在译文里换过的说法（原文词语与译法）；翻译时相关条目随请求发送，见上文
 - **保存的文章**——你在双语阅读里保存的文章与译文，只在本机，可在阅读页右侧删除
+- **翻好的视频**——整份视频翻译的视频文件与双语字幕（含你的修改），只留最近 30 个、合计不超过 500 MB，可在「视频翻译」页删除。翻译完成的提示暂存在浏览器的会话存储里，关掉提示或关闭浏览器后清除
+- **翻好的 PDF**——整份 PDF 翻译的 PDF 文件与译文，只留最近 30 个、合计不超过 500 MB，可在 PDF 翻译页删除
 - **译文缓存**——用自己的 API Key（ChatGPT、DeepSeek、DeepL）得到的译文与识图结果，加密保存；按带本机密钥的摘要查找，不保存原文。同样的内容再翻译时直接使用，30 天没用到自动删除，可在设置页关闭或清除。点数翻译和本机翻译不使用
 - **待发送的功能使用计数**——只在你开启「分享功能使用情况」后存在，见上文；关闭开关或退出登录时清空
 - **使用天数**——用自己的 API Key 成功翻译过的日期（只留最近 60 天）、首次使用日期和累计天数，只用来决定何时在设置页邀请你去商店评价，不上传
 
-你可以随时在设置页清空这些数据（保存的文章在阅读页右侧删除），或直接卸载扩展（卸载会一并删除）。
+你可以随时在设置页清空这些数据（保存的文章在阅读页右侧删除，翻好的视频与 PDF 在各自的页面删除），或直接卸载扩展（卸载会一并删除）。
 
 ### 保存期限与删除
 
@@ -292,10 +309,11 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 | `storage` | 在本机保存上述设置与登录令牌 |
 | `scripting` | 安装或更新扩展后，向已经打开的网页补注入翻译脚本；你触发翻译时也会按需注入，包括选择「双语阅读这篇文章」时识别正文的脚本 |
 | `activeTab` | 仅作用于你当前操作的那个标签页 |
-| `tabCapture`、`offscreen` | 仅在你开启视频字幕翻译时读取当前标签页的声音；默认本机识别，主动选择云端识别时发给浏览器语音服务（Chrome 为 Google，Edge 为 Microsoft Azure） |
+| `tabCapture`、`offscreen` | `tabCapture` 仅在你开启实验视频实时字幕时读取当前标签页的声音；默认本机识别，主动选择云端识别时发给浏览器语音服务（Chrome 为 Google，Edge 为 Microsoft Azure）。`offscreen` 还用于整份视频翻译时在本机解码和识别视频文件 |
+| `sidePanel` | 在你打开浏览器侧边栏时显示扩展自己的页面（如翻译面板），不读取网页内容 |
 | 访问 `api.openai.com`、`api.deepseek.com`、`api-free.deepl.com`、`api.deepl.com` | 自带 Key 时向你选定的平台发送翻译请求 |
 | 访问所有网站（`<all_urls>`） | 安装或更新扩展后，向已经打开的网页补注入翻译脚本，不用刷新页面就能划词翻译。脚本只提供翻译入口，不会自行扫描、上传或上报页面内容。你填写的自定义接口地址（代理或中转）也在此范围内，不再单独弹出授权 |
-| 内容脚本匹配所有网站 | 用户可能在任意网页选中文字或指定翻译区域；内容脚本提供翻译入口，仅过滤不含文字的选区。在浏览器内置 PDF 阅读器里还会识别 PDF，以显示「翻译整个 PDF」入口，只有你选择该入口后才读取文件 |
+| 内容脚本匹配所有网站 | 用户可能在任意网页选中文字或指定翻译区域；内容脚本提供翻译入口，仅过滤不含文字的选区。在浏览器内置 PDF 阅读器里还会识别 PDF，以显示「翻译整个 PDF」入口，只有你选择该入口后才读取文件。在 TikTok 页面上还会显示「翻译视频」按钮，只有你点击后才下载视频文件（见整份视频翻译） |
 
 ### 联系方式
 
