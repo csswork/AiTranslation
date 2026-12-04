@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Aktifkan subtitle dwibahasa"
   },
+  "m_104029c255150401": {
+    "message": "Klik di sini untuk mengaktifkan subtitle bilingual"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Mengerti"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Tampilkan tombol alih subtitle bilingual di samping tombol CC di kanan bawah pemutar YouTube dan di bilah kontrol bawah pemutar Bilibili. Fitur ini langsung menerjemahkan trek subtitle yang sudah ada di video (termasuk subtitle otomatis) dan menampilkannya secara sinkron. Setelah dimatikan, Anda tetap dapat mengaktifkannya dari menu klik kanan atau popup ekstensi."
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

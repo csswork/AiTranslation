@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Activer les sous-titres bilingues"
   },
+  "m_104029c255150401": {
+    "message": "Cliquez ici pour activer les sous-titres bilingues"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Compris"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Affichez un bouton de sous-titres bilingues à côté du bouton CC en bas à droite du lecteur YouTube et dans la barre de contrôle inférieure du lecteur Bilibili. Il traduit directement les pistes de sous-titres existantes de la vidéo (y compris les sous-titres automatiques) et les affiche en synchronisation. Après l'avoir désactivé, vous pouvez toujours l'activer depuis le menu contextuel ou la fenêtre contextuelle de l'extension."
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },

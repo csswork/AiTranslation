@@ -868,5 +868,8 @@
   "在线视频播放器双语字幕按钮": "Bouton de sous-titres bilingues pour les lecteurs vidéo en ligne",
   "在 YouTube 与 Bilibili 播放器控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Affiche un bouton d'activation des sous-titres bilingues dans les commandes des lecteurs YouTube et Bilibili, traduit les pistes de sous-titres existantes de la vidéo (y compris les sous-titres automatiques) et les affiche en synchronisation. Une fois désactivé, il peut toujours être activé depuis le menu contextuel ou la fenêtre de l'extension.",
   "开 / 关当前在线视频的双语字幕": "Activer / désactiver les sous-titres bilingues pour la vidéo en ligne actuelle",
-  "开启双语字幕": "Activer les sous-titres bilingues"
+  "开启双语字幕": "Activer les sous-titres bilingues",
+  "点这里开启双语字幕": "Cliquez ici pour activer les sous-titres bilingues",
+  "知道了": "Compris",
+  "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Affichez un bouton de sous-titres bilingues à côté du bouton CC en bas à droite du lecteur YouTube et dans la barre de contrôle inférieure du lecteur Bilibili. Il traduit directement les pistes de sous-titres existantes de la vidéo (y compris les sous-titres automatiques) et les affiche en synchronisation. Après l'avoir désactivé, vous pouvez toujours l'activer depuis le menu contextuel ou la fenêtre contextuelle de l'extension."
 }

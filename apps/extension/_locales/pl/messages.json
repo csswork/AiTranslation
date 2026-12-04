@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Włącz napisy dwujęzyczne"
   },
+  "m_104029c255150401": {
+    "message": "Kliknij tutaj, aby włączyć dwujęzyczne napisy"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Rozumiem"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Wyświetlaj przełącznik dwujęzycznych napisów obok przycisku CC w prawym dolnym rogu odtwarzacza YouTube oraz na dolnym pasku sterowania odtwarzacza Bilibili. Bezpośrednio tłumaczy istniejące ścieżki napisów wideo (w tym napisy generowane automatycznie) i wyświetla je synchronicznie. Po wyłączeniu nadal możesz je włączyć z menu kontekstowego lub okna rozszerzenia."
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Activar subtítulos bilingües"
   },
+  "m_104029c255150401": {
+    "message": "Haz clic aquí para activar los subtítulos bilingües"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Entendido"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Muestra un interruptor de subtítulos bilingües junto al botón CC en la esquina inferior derecha del reproductor de YouTube y en la barra de control inferior del reproductor de Bilibili. Traduce directamente las pistas de subtítulos existentes del video (incluidos los subtítulos automáticos) y las muestra sincronizadas. Tras desactivarlo, aún puedes activarlo desde el menú contextual o la ventana emergente de la extensión."
+  },
   "extensionName": {
     "message": "Huaci – Traductor de IA y lector bilingüe"
   },

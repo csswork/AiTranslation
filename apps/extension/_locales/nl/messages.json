@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Tweetalige ondertitels inschakelen"
   },
+  "m_104029c255150401": {
+    "message": "Klik hier om tweetalige ondertitels in te schakelen"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Begrepen"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Toon een schakelaar voor tweetalige ondertitels naast de CC-knop rechtsonder in de YouTube-speler en in de bedieningsbalk onderaan de Bilibili-speler. Hiermee worden de bestaande ondertitelsporen van de video (inclusief automatisch gegenereerde ondertitels) rechtstreeks vertaald en synchroon weergegeven. Na uitschakelen kun je het nog steeds inschakelen via het rechtermuisknopmenu of de pop-up van de extensie."
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

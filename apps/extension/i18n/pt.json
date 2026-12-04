@@ -868,5 +868,8 @@
   "在线视频播放器双语字幕按钮": "Botão de legendas bilíngues para players de vídeo online",
   "在 YouTube 与 Bilibili 播放器控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Exibe um botão de legendas bilíngues nos controles dos players do YouTube e do Bilibili, traduzindo as faixas de legendas existentes do vídeo (incluindo legendas automáticas) e exibindo-as sincronizadas. Quando desativado, ainda pode ser ativado pelo menu de contexto ou pelo popup da extensão.",
   "开 / 关当前在线视频的双语字幕": "Ativar/desativar legendas bilíngues do vídeo online atual",
-  "开启双语字幕": "Ativar legendas bilíngues"
+  "开启双语字幕": "Ativar legendas bilíngues",
+  "点这里开启双语字幕": "Clique aqui para ativar as legendas bilíngues",
+  "知道了": "Entendi",
+  "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Mostra um botão de legendas bilíngues ao lado do botão CC no canto inferior direito do player do YouTube e na barra de controle inferior do player do Bilibili. Ele traduz diretamente as faixas de legendas existentes no vídeo (incluindo legendas automáticas) e as exibe em sincronia. Depois de desativá-lo, você ainda pode ativá-lo pelo menu de contexto ou pelo popup da extensão."
 }

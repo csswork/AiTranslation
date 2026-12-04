@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "İki dilli altyazıları aç"
   },
+  "m_104029c255150401": {
+    "message": "Çift dilli altyazıları açmak için buraya tıklayın"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Anladım"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "YouTube oynatıcısının sağ alt köşesindeki CC düğmesinin yanında ve Bilibili oynatıcısının alt kontrol çubuğunda iki dilli altyazı anahtarını gösterir. Videonun mevcut altyazı izlerini (otomatik oluşturulan altyazılar dahil) doğrudan çevirir ve eşzamanlı olarak gösterir. Kapatıldıktan sonra sağ tık menüsünden veya uzantı açılır penceresinden yine de etkinleştirebilirsiniz."
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

@@ -868,5 +868,8 @@
   "在线视频播放器双语字幕按钮": "Przycisk napisów dwujęzycznych dla odtwarzaczy wideo online",
   "在 YouTube 与 Bilibili 播放器控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Wyświetlaj przełącznik napisów dwujęzycznych w elementach sterowania odtwarzaczy YouTube i Bilibili, tłumacząc istniejące ścieżki napisów filmu (w tym automatyczne napisy) i wyświetlając je synchronicznie. Po wyłączeniu można je nadal włączyć z menu kontekstowego lub okna rozszerzenia.",
   "开 / 关当前在线视频的双语字幕": "Włącz/wyłącz napisy dwujęzyczne dla bieżącego filmu online",
-  "开启双语字幕": "Włącz napisy dwujęzyczne"
+  "开启双语字幕": "Włącz napisy dwujęzyczne",
+  "点这里开启双语字幕": "Kliknij tutaj, aby włączyć dwujęzyczne napisy",
+  "知道了": "Rozumiem",
+  "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Wyświetlaj przełącznik dwujęzycznych napisów obok przycisku CC w prawym dolnym rogu odtwarzacza YouTube oraz na dolnym pasku sterowania odtwarzacza Bilibili. Bezpośrednio tłumaczy istniejące ścieżki napisów wideo (w tym napisy generowane automatycznie) i wyświetla je synchronicznie. Po wyłączeniu nadal możesz je włączyć z menu kontekstowego lub okna rozszerzenia."
 }

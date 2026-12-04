@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Bật phụ đề song ngữ"
   },
+  "m_104029c255150401": {
+    "message": "Nhấp vào đây để bật phụ đề song ngữ"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Đã hiểu"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Hiển thị nút bật/tắt phụ đề song ngữ bên cạnh nút CC ở góc dưới bên phải trình phát YouTube và trong thanh điều khiển dưới cùng của trình phát Bilibili, trực tiếp dịch các track phụ đề có sẵn của video (bao gồm cả phụ đề tự động) và hiển thị đồng bộ. Sau khi tắt, bạn vẫn có thể bật lại từ menu chuột phải hoặc cửa sổ bật lên của tiện ích."
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

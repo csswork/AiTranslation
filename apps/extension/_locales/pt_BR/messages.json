@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Ativar legendas bilíngues"
   },
+  "m_104029c255150401": {
+    "message": "Clique aqui para ativar as legendas bilíngues"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Entendi"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Mostra um botão de legendas bilíngues ao lado do botão CC no canto inferior direito do player do YouTube e na barra de controle inferior do player do Bilibili. Ele traduz diretamente as faixas de legendas existentes no vídeo (incluindo legendas automáticas) e as exibe em sincronia. Depois de desativá-lo, você ainda pode ativá-lo pelo menu de contexto ou pelo popup da extensão."
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

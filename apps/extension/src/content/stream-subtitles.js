@@ -22,6 +22,7 @@
   const HOOK_SOURCE = 'aitr-stream-hook';
   const HIDE_STYLE_ID = 'aitr-stream-hide-native';
   const BTN_ID = 'aitr-stream-toggle-btn';
+  const HINT_KEY = 'streamHintSeen';
   const CONCURRENCY = 2;
   const MODE_ORDER = ['bilingual', 'translation', 'original'];
 
@@ -270,9 +271,12 @@
 
   function updateButtonState() {
     if (playerButton) {
+      const tip = active ? t('关闭双语字幕') : t('开启双语字幕');
       playerButton.setAttribute('aria-pressed', String(active));
       playerButton.classList.toggle('aitr-on', active);
-      playerButton.title = active ? t('关闭双语字幕（划词）') : t('开启双语字幕（划词）');
+      playerButton.dataset.tip = tip;
+      playerButton.title = tip;
+      playerButton.setAttribute('aria-label', tip);
     }
     if (fallbackButtonHost) {
       const btn = fallbackButtonHost.shadowRoot?.querySelector('.go');
@@ -944,16 +948,149 @@
         padding: 0 !important; margin: 0 !important;
         display: block !important; pointer-events: none !important;
       }
+      #${BTN_ID}[data-tip]::before {
+        content: attr(data-tip);
+        position: absolute; left: 50%; bottom: calc(100% + 10px);
+        transform: translateX(-50%) translateY(4px);
+        padding: 5px 9px; border-radius: 6px; white-space: nowrap;
+        background: rgba(18, 19, 26, 0.94); color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        font: 500 12px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        opacity: 0; pointer-events: none; transition: opacity 0.14s ease, transform 0.14s ease;
+        z-index: 2147483647;
+      }
+      #${BTN_ID}[data-tip]:hover::before, #${BTN_ID}[data-tip]:focus-visible::before {
+        opacity: 1; transform: translateX(-50%) translateY(0);
+      }
+      #${BTN_ID}.aitr-pulse .aitr-sub-badge {
+        animation: aitr-sub-pulse 1.5s ease-out 3;
+      }
+      @keyframes aitr-sub-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.85); }
+        70% { box-shadow: 0 0 0 10px rgba(129, 140, 248, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0); }
+      }
       #${BTN_ID}.bpx-player-ctrl-btn {
         display: inline-flex !important; align-items: center !important; justify-content: center !important;
         width: 38px !important; height: 24px !important; margin-right: 4px !important;
         cursor: pointer; color: #fff !important; opacity: 1 !important; position: relative;
       }
+      @media (prefers-reduced-motion: reduce) { #${BTN_ID}.aitr-pulse .aitr-sub-badge { animation: none; } }
     `;
     (document.head || document.documentElement).appendChild(style);
   }
 
+  /* --------------------------------------------------- 首次发现引导气泡（只显示一次） */
+
+  let hintHost = null;
+  let hintTimer = 0;
+  let hintChecked = false;
+
+  function dismissHint(markSeen = true) {
+    clearTimeout(hintTimer);
+    hintTimer = 0;
+    hintHost?.remove();
+    hintHost = null;
+    playerButton?.classList.remove('aitr-pulse');
+    if (markSeen) {
+      try { chrome.storage.local.set({ [HINT_KEY]: true }).catch(() => {}); } catch { /* 忽略 */ }
+    }
+  }
+
+  async function maybeShowHint() {
+    if (hintChecked || hintHost || !playerButton || active || life?.signal.aborted) return;
+    hintChecked = true;
+    let seen = false;
+    try {
+      const stored = await chrome.storage.local.get(HINT_KEY);
+      seen = stored?.[HINT_KEY] === true;
+    } catch {
+      return;
+    }
+    if (seen || !playerButton?.isConnected || active || life?.signal.aborted) return;
+
+    const r = playerButton.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return;
+
+    playerButton.classList.add('aitr-pulse');
+    const host = document.createElement('div');
+    host.id = 'aitr-stream-hint';
+    host.style.cssText = 'all: initial; position: fixed !important; z-index: 2147483647 !important; pointer-events: auto !important; margin: 0 !important;';
+    const root = host.attachShadow({ mode: 'closed' });
+    const style = document.createElement('style');
+    style.textContent = `
+      .tip {
+        position: relative; display: inline-flex; align-items: center; gap: 8px;
+        padding: 7px 9px 7px 11px; border-radius: 9px;
+        background: rgba(20, 22, 32, 0.95); color: #fff;
+        border: 1px solid rgba(165, 180, 252, 0.45);
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+        font: 500 12.5px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        white-space: nowrap;
+        animation: in 0.22s ease-out;
+      }
+      @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: #818cf8; flex: none; }
+      .x {
+        all: unset; display: inline-grid; place-items: center; width: 18px; height: 18px;
+        border-radius: 50%; cursor: pointer; color: rgba(255, 255, 255, 0.72); font-size: 14px; line-height: 1;
+      }
+      .x:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+      .arrow {
+        position: absolute; bottom: -6px; width: 10px; height: 10px;
+        background: rgba(20, 22, 32, 0.95);
+        border-right: 1px solid rgba(165, 180, 252, 0.45);
+        border-bottom: 1px solid rgba(165, 180, 252, 0.45);
+        transform: rotate(45deg);
+      }
+    `;
+    const tip = document.createElement('div');
+    tip.className = 'tip';
+    const dot = document.createElement('i');
+    dot.className = 'dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.textContent = t('点这里开启双语字幕');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'x';
+    close.textContent = '×';
+    close.title = t('知道了');
+    close.setAttribute('aria-label', close.title);
+    close.addEventListener('click', (e) => { e.stopPropagation(); dismissHint(true); });
+    const arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    tip.append(dot, text, close, arrow);
+    root.append(style, tip);
+    (document.body || document.documentElement).appendChild(host);
+    hintHost = host;
+
+    const placeTip = () => {
+      if (!hintHost || !playerButton?.isConnected) return;
+      const rect = playerButton.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const tipW = tip.offsetWidth || 168;
+      const tipH = tip.offsetHeight || 34;
+      const anchorX = rect.left + rect.width / 2;
+      const left = Math.max(12, Math.min(innerWidth - tipW - 12, anchorX - tipW / 2));
+      const top = Math.max(12, rect.top - tipH - 12);
+      host.style.setProperty('left', `${Math.round(left)}px`, 'important');
+      host.style.setProperty('top', `${Math.round(top)}px`, 'important');
+      arrow.style.left = `${Math.round(Math.max(14, Math.min(tipW - 24, anchorX - left - 5)))}px`;
+    };
+    placeTip();
+    // YouTube 自动播放开关等相邻按钮常晚几百毫秒渲染，补一次对齐确保箭头指正按钮中心
+    setTimeout(placeTip, 500);
+    setTimeout(placeTip, 1200);
+
+    // 8 秒后自动收起并记为已看过，不反复打扰
+    hintTimer = setTimeout(() => dismissHint(true), 8000);
+  }
+
   function removePlayerButton() {
+    dismissHint(false);
     document.getElementById(BTN_ID)?.remove();
     playerButton = null;
     fallbackButtonHost?.remove();
@@ -1003,11 +1140,13 @@
           btn.appendChild(createSubIcon());
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
+            dismissHint(true);
             if (active) stop(); else loadAndStart();
           });
           anchor.container.insertBefore(btn, anchor.before || anchor.container.firstChild);
           playerButton = btn;
           updateButtonState();
+          maybeShowHint();
         }
         return;
       }
@@ -1026,6 +1165,7 @@
           btn.appendChild(createSubIcon());
           const toggle = (e) => {
             e.stopPropagation();
+            dismissHint(true);
             if (active) stop(); else loadAndStart();
           };
           btn.addEventListener('click', toggle);
@@ -1033,6 +1173,7 @@
           controls.insertBefore(btn, controls.firstChild);
           playerButton = btn;
           updateButtonState();
+          maybeShowHint();
         }
         return;
       }

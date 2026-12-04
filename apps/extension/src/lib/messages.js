@@ -869,7 +869,10 @@ globalThis.AITrMessageIds = {
   "在线视频播放器双语字幕按钮": "m_676c8d4110062223",
   "在 YouTube 与 Bilibili 播放器控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "m_5ee14eb0b870ba0a",
   "开 / 关当前在线视频的双语字幕": "m_19714c12e171ae65",
-  "开启双语字幕": "m_1eb14e6bf6130441"
+  "开启双语字幕": "m_1eb14e6bf6130441",
+  "点这里开启双语字幕": "m_104029c255150401",
+  "知道了": "m_de32e20193ad1042",
+  "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "m_c0d32744638a8e14"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1741,5 +1744,8 @@ globalThis.AITrEnglish = {
   "在线视频播放器双语字幕按钮": "Bilingual subtitles button for online video players",
   "在 YouTube 与 Bilibili 播放器控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitles toggle in the YouTube and Bilibili player controls, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, it can still be enabled from the context menu or the extension popup.",
   "开 / 关当前在线视频的双语字幕": "Turn bilingual subtitles on/off for the current online video",
-  "开启双语字幕": "Turn on bilingual subtitles"
+  "开启双语字幕": "Turn on bilingual subtitles",
+  "点这里开启双语字幕": "Click here to enable bilingual subtitles",
+  "知道了": "Got it",
+  "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
 };

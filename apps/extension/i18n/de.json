@@ -868,5 +868,8 @@
   "在线视频播放器双语字幕按钮": "Schaltfläche für zweisprachige Untertitel bei Online-Videoplayern",
   "在 YouTube 与 Bilibili 播放器控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Zeigt einen Schalter für zweisprachige Untertitel in den Player-Steuerelementen von YouTube und Bilibili an, übersetzt die vorhandenen Untertitelspuren des Videos (einschließlich automatischer Untertitel) und zeigt sie synchron an. Nach dem Ausschalten kann es weiterhin über das Kontextmenü oder das Erweiterungs-Popup aktiviert werden.",
   "开 / 关当前在线视频的双语字幕": "Zweisprachige Untertitel für das aktuelle Online-Video ein-/ausschalten",
-  "开启双语字幕": "Zweisprachige Untertitel einschalten"
+  "开启双语字幕": "Zweisprachige Untertitel einschalten",
+  "点这里开启双语字幕": "Klicken Sie hier, um zweisprachige Untertitel zu aktivieren",
+  "知道了": "Verstanden",
+  "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Zeigt einen Umschalter für zweisprachige Untertitel neben der CC-Schaltfläche unten rechts im YouTube-Player und in der unteren Steuerleiste des Bilibili-Players an. Er übersetzt die vorhandenen Untertitelspuren des Videos (einschließlich automatisch generierter Untertitel) direkt und zeigt sie synchron an. Nach dem Ausschalten kannst du ihn weiterhin über das Kontextmenü oder das Erweiterungs-Popup aktivieren."
 }

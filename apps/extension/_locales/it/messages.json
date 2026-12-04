@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Attiva sottotitoli bilingui"
   },
+  "m_104029c255150401": {
+    "message": "Clicca qui per attivare i sottotitoli bilingui"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Ho capito"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Mostra un interruttore per i sottotitoli bilingui accanto al pulsante CC in basso a destra nel player di YouTube e nella barra di controllo inferiore del player di Bilibili. Traduce direttamente le tracce dei sottotitoli esistenti del video (compresi i sottotitoli automatici) e le visualizza in sincronia. Dopo averlo disattivato, puoi comunque riattivarlo dal menu contestuale o dal popup dell'estensione."
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },

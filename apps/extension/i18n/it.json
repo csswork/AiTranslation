@@ -868,5 +868,8 @@
   "在线视频播放器双语字幕按钮": "Pulsante sottotitoli bilingui per i lettori video online",
   "在 YouTube 与 Bilibili 播放器控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Mostra un interruttore per i sottotitoli bilingui nei controlli dei lettori di YouTube e Bilibili, traducendo le tracce sottotitoli esistenti del video (compresi i sottotitoli automatici) e visualizzandole in sincronia. Se disattivato, può comunque essere riattivato dal menu contestuale o dal popup dell'estensione.",
   "开 / 关当前在线视频的双语字幕": "Attiva/disattiva i sottotitoli bilingui per il video online corrente",
-  "开启双语字幕": "Attiva sottotitoli bilingui"
+  "开启双语字幕": "Attiva sottotitoli bilingui",
+  "点这里开启双语字幕": "Clicca qui per attivare i sottotitoli bilingui",
+  "知道了": "Ho capito",
+  "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Mostra un interruttore per i sottotitoli bilingui accanto al pulsante CC in basso a destra nel player di YouTube e nella barra di controllo inferiore del player di Bilibili. Traduce direttamente le tracce dei sottotitoli esistenti del video (compresi i sottotitoli automatici) e le visualizza in sincronia. Dopo averlo disattivato, puoi comunque riattivarlo dal menu contestuale o dal popup dell'estensione."
 }

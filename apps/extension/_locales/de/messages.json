@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Zweisprachige Untertitel einschalten"
   },
+  "m_104029c255150401": {
+    "message": "Klicken Sie hier, um zweisprachige Untertitel zu aktivieren"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Verstanden"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Zeigt einen Umschalter für zweisprachige Untertitel neben der CC-Schaltfläche unten rechts im YouTube-Player und in der unteren Steuerleiste des Bilibili-Players an. Er übersetzt die vorhandenen Untertitelspuren des Videos (einschließlich automatisch generierter Untertitel) direkt und zeigt sie synchron an. Nach dem Ausschalten kannst du ihn weiterhin über das Kontextmenü oder das Erweiterungs-Popup aktivieren."
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

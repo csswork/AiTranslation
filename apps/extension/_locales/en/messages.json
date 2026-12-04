@@ -3601,6 +3601,15 @@
   "m_1eb14e6bf6130441": {
     "message": "Turn on bilingual subtitles"
   },
+  "m_104029c255150401": {
+    "message": "Click here to enable bilingual subtitles"
+  },
+  "m_de32e20193ad1042": {
+    "message": "Got it"
+  },
+  "m_c0d32744638a8e14": {
+    "message": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },
