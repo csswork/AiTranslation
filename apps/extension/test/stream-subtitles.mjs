@@ -202,27 +202,40 @@ Line two.`;
   assert.equal(batches.length, 5);
 
   // 刚跳到第 25 秒附近（落在 batch 0 或 1），应优先命中包含当前时间的批次
-  const first = S.nextBatch(batches, 75000); // 75s 落在 batch 2 (60s-89.5s)
+  // 不限窗口时：当前批 → 未来批 → 回头补最近的过去批
+  const all = { aheadMs: Infinity, behindMs: Infinity };
+  const first = S.nextBatch(batches, 75000, all); // 75s 落在 batch 2 (60s-89.5s)
   assert.equal(first.id, 2, '拖拽到 75 秒时优先翻包含 75 秒的第 2 批');
   first.state = 'loading';
 
-  const second = S.nextBatch(batches, 75000);
+  const second = S.nextBatch(batches, 75000, all);
   assert.equal(second.id, 3, '其次预翻紧随其后的第 3 批');
   second.state = 'done';
 
-  const third = S.nextBatch(batches, 75000);
+  const third = S.nextBatch(batches, 75000, all);
   assert.equal(third.id, 4, '继续预翻未来的第 4 批');
   third.state = 'done';
 
-  const fourth = S.nextBatch(batches, 75000);
+  const fourth = S.nextBatch(batches, 75000, all);
   assert.equal(fourth.id, 1, '未来翻完后回头补最近的前一批（第 1 批）');
   fourth.state = 'done';
 
-  const fifth = S.nextBatch(batches, 75000);
+  const fifth = S.nextBatch(batches, 75000, all);
   assert.equal(fifth.id, 0, '最后补第 0 批');
   fifth.state = 'done';
 
-  assert.equal(S.nextBatch(batches, 75000), null, '全部完成返回 null');
+  assert.equal(S.nextBatch(batches, 75000, all), null, '全部完成返回 null');
+
+  // 默认只翻播放位置附近（前 3 分钟、后 30 秒），不一打开就把整条字幕翻完
+  const long = Array.from({ length: 400 }, (_, i) => ({ index: i, start: i * 3000, end: i * 3000 + 2500, text: `Line ${i}.` }));
+  const windowed = S.createBatches(long, { maxCues: 10, maxChars: 1000 }); // 每批 30 秒，共 40 批
+  const picked = [];
+  for (let b = S.nextBatch(windowed, 600000); b; b = S.nextBatch(windowed, 600000)) {
+    b.state = 'done';
+    picked.push(b.id);
+  }
+  assert.deepEqual(picked.sort((a, b) => a - b), [19, 20, 21, 22, 23, 24, 25, 26], '第 10 分钟只翻 9:30–13:00 附近的批次');
+  assert.equal(windowed.filter((b) => b.state === 'idle').length, 32, '窗口外的批次留到播放到了再翻');
 
   // 二分查找当前时间字幕
   assert.equal(S.findCueAt(cues, 0)?.index, 0);

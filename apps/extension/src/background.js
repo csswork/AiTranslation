@@ -830,7 +830,8 @@ async function translateVideo(info, tab) {
     await chrome.runtime.sendMessage({ target: 'offscreen', type: 'video-stop', tabId: tab.id }).catch(() => {});
     return;
   }
-  // 优先尝试在线流媒体字幕轨（YouTube / Bilibili / HTML5 <track>）
+  // 优先尝试在线流媒体字幕轨（6 个视频平台 / HTML5 <track>）：页面确认这个视频真有字幕轨才回 handled，
+  // 没有字幕轨的视频照常往下走整份翻译或实时字幕
   try {
     const reply = await chrome.tabs.sendMessage(tab.id, { type: 'stream-subtitles-toggle', srcUrl }, { frameId });
     if (reply?.handled) return;

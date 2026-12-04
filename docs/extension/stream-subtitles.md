@@ -42,6 +42,8 @@
   │    首选轨返回空内容时自动顺位尝试下一条可用轨道
   │ 3. 切批（每批最多 20 句 / 1800 字），按当前播放时间优先并发调度（CONCURRENCY = 2）：
   │    包含 currentTime 的批次 > 紧跟其后的未来批次 > 之前未翻批次；seeked 立刻重排
+  │    为省用量只翻播放位置附近（往后 3 分钟、往前 30 秒，Lib.nextBatch 的窗口），
+  │    播放前进（timeupdate）时再补新进窗口的批次；不一打开就把整条字幕翻完
   │ 4. 每批先经 lookupBatch 查本机加密缓存，未命中部分经 translate-batch（surface: 'subtitle'）翻译
   ▼
 后台 Service Worker（src/background.js → src/lib/providers.js）
@@ -53,7 +55,8 @@
 ```
 
 ### 安全边界
-- 字幕拉取完全在页面主世界（或同源 `<track>`）完成，**不向 service worker 提交任意 URL 代请求**。
+- 字幕拉取完全在页面主世界完成，**不向 service worker 提交任意 URL 代请求**。
+- 通用 `<track>` 只读浏览器按页面自身 CORS 加载好的 `TextTrack`，内容脚本不自己去取 `<track src>`（Firefox 内容脚本请求带扩展的 `<all_urls>` 权限，自己取等于替网页代请求任意网址）。
 - `stream-hook.js` 内置按站点隔离的官方字幕域名白名单（如 `*.youtube.com`、`*.hdslb.com`、`*.nflxvideo.net`、`*.cloudfront.net`、`*.udemycdn.com`、`*.ted.com` / `*.tedcdn.com`），只拉取白名单域名。
 - 浮层与播放器按钮均用纯 DOM / `createElementNS` 创建，不使用 `innerHTML`，兼容 YouTube Trusted Types 策略与 Firefox AMO 静态审核。
 
@@ -66,7 +69,8 @@
    - **首次发现引导**：用户首次看到按钮时在按钮上方弹出一次性提示气泡「点这里开启双语字幕」并伴随柔和脉冲（8 秒自动收起或点击关闭，本机记录 `streamHintSeen`，只提示一次）。
    - 控制栏未找到或收起时（如 Netflix 控制条收起、TED 轻量播放器），在可见视频右上角提供轻量兜底按钮。
 2. **右键菜单分流**（`background.js` 的 `translateVideo`）：
-   - 先向目标框架发 `stream-subtitles-toggle`：若页面支持流媒体字幕轨（回复 `{ handled: true }`），直接开关双语字幕；否则继续走整份视频翻译或实时字幕。
+   - 先向目标框架发 `stream-subtitles-toggle`：双语字幕开着就关掉；否则页面先查找字幕轨（普通网页只看被右键的那个视频），确有字幕轨才回复 `{ handled: true }` 并开启；没有字幕轨回复 `{ handled: false }`，后台继续走整份视频翻译或实时字幕。
+   - 扩展弹窗的按钮带 `force: true`，没有字幕轨也打开浮层说明。
 3. **扩展图标弹窗**（`popup.html` / `popup.js`）：
    - 打开弹窗时向当前标签页发 `stream-subtitles-probe`，支持时在顶部操作区展示「开启 / 关闭双语字幕」。
 4. **设置项**（`src/lib/settings.js`、`src/options/`）：

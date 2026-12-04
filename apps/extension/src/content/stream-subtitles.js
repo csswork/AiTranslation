@@ -56,13 +56,17 @@
 
   /* --------------------------------------------------- 通用 <video> 与原生 <track> 读取 */
 
+  /** 右键菜单给的视频地址对应的那个 <video>；对不上返回 null。 */
+  function matchVideo(srcUrl) {
+    if (!srcUrl) return null;
+    return [...document.querySelectorAll('video')].find((v) => v.currentSrc === srcUrl || v.src === srcUrl
+      || [...v.querySelectorAll('source')].some((s) => s.src === srcUrl)) || null;
+  }
+
   function findVideo(srcUrl = '') {
+    const hit = matchVideo(srcUrl);
+    if (hit) return hit;
     const videos = [...document.querySelectorAll('video')];
-    if (srcUrl) {
-      const hit = videos.find((v) => v.currentSrc === srcUrl || v.src === srcUrl
-        || [...v.querySelectorAll('source')].some((s) => s.src === srcUrl));
-      if (hit) return hit;
-    }
     const area = (v) => {
       const r = v.getBoundingClientRect();
       return r.width * r.height;
@@ -110,17 +114,12 @@
     return list;
   }
 
+  /**
+   * 原生字幕轨只读浏览器按页面自身 CORS 规则加载好的 TextTrack，不自己去取 <track src>：
+   * src 是网页随便写的地址，Firefox 的内容脚本请求带扩展的 <all_urls> 权限、能绕过 CORS，
+   * 自己取就成了替网页代请求任意网址（内网、别的站）。
+   */
   async function loadNativeTrackCues(track) {
-    if (track.source === 'dom-track' && track.baseUrl) {
-      try {
-        const res = await fetch(track.baseUrl);
-        if (res.ok) {
-          const text = await res.text();
-          const parsed = Lib.parseVttOrSrt(text, { lang: track.lang });
-          if (parsed.length) return parsed;
-        }
-      } catch { /* 跨域读取失败时回退到浏览器自带的 TextTrack */ }
-    }
     const tt = track.textTrack || track.trackEl?.track;
     if (!tt) return [];
     if (tt.mode === 'disabled') tt.mode = 'hidden';
@@ -522,7 +521,8 @@
     const busy = inflight > 0 || tone === 'busy';
     ui.bar.classList.toggle('busy', busy && !lastError);
     ui.bar.classList.toggle('error', Boolean(lastError) || tone === 'error');
-    ui.bar.classList.toggle('quiet', !busy && !lastError && done === total && total > 0);
+    // 只翻播放位置附近（Lib.nextBatch 的窗口），done 不会追上 total；没有在翻的批次就算安静
+    ui.bar.classList.toggle('quiet', !busy && !lastError && total > 0);
     if (lastError) {
       ui.stat.textContent = lastError;
       ui.retryBtn.textContent = lastAction === 'options' ? t('去设置') : t('重试');
@@ -531,10 +531,8 @@
       ui.retryBtn.hidden = true;
       if (customText) {
         ui.stat.textContent = customText;
-      } else if (total > 0 && done < total) {
+      } else if (inflight > 0 && done < total) {
         ui.stat.textContent = t('正在翻译字幕 $1/$2…', [done, total]);
-      } else if (total > 0) {
-        ui.stat.textContent = t('双语字幕');
       } else {
         ui.stat.textContent = t('双语字幕');
       }
@@ -783,13 +781,14 @@
     return { videoId: vid || Lib.youtubeVideoId(location.href) || location.pathname, tracks: found };
   }
 
-  async function loadAndStart(srcUrl = '') {
+  /** preset：右键分流时已经找好的 { video, videoId, tracks }，不再重复查找。 */
+  async function loadAndStart(srcUrl = '', preset = null) {
     cancelWork();
     const token = runToken;
     settings = await S.loadSettings();
     mode = MODE_ORDER.includes(settings.streamMode) ? settings.streamMode : 'bilingual';
     sizeScale = Number(settings.streamSize) || 1;
-    video = findVideo(srcUrl);
+    video = preset?.video || findVideo(srcUrl);
     active = true;
     ensureOverlay();
     ui.modeBtn.textContent = modeLabel(mode);
@@ -798,7 +797,7 @@
     startTickLoop();
     updateBar(t('正在查找字幕轨…'), 'busy');
 
-    const { videoId, tracks: found } = await discoverTracks(video);
+    const { videoId, tracks: found } = preset || await discoverTracks(video);
     if (token !== runToken || !active) return;
     currentVideoId = videoId;
     tracks = found;
@@ -844,7 +843,10 @@
     kickScheduler();
   }
   function onTimeUpdate() {
-    if (active) renderCurrentCue(false);
+    if (!active) return;
+    renderCurrentCue(false);
+    // 播放往前走，窗口跟着前移：补上新进入窗口的批次（出错时等用户点重试）
+    if (!lastError) kickScheduler();
   }
 
   function bindVideoEvents(v) {
@@ -1357,21 +1359,36 @@
       return false;
     }
     if (type === 'stream-subtitles-toggle') {
-      const v = findVideo(message.srcUrl || '');
-      const nativeCount = nativeTrackList(v).length;
-      const canHandle = isKnownSite || nativeCount > 0;
-      if (!canHandle && !active) {
-        sendResponse({ handled: false });
-        return false;
-      }
       if (active) {
         stop();
         sendResponse({ handled: true, active: false });
-      } else {
-        loadAndStart(message.srcUrl || '');
-        sendResponse({ handled: true, active: true });
+        return false;
       }
-      return false;
+      // 扩展弹窗的按钮：用户明确要双语字幕，没有字幕轨也在浮层上说明
+      if (message.force === true) {
+        loadAndStart();
+        sendResponse({ handled: true, active: true });
+        return false;
+      }
+      // 右键「翻译这个视频」：先确认这个视频真有字幕轨才接手，否则回 handled: false，
+      // 由后台照常走整份视频翻译或实时字幕，不在没有字幕的视频上走进死胡同
+      (async () => {
+        const srcUrl = String(message.srcUrl || '');
+        // 普通网页只看被右键的那个视频；平台页的视频常是 blob 地址，对不上时取正在看的那个
+        const v = matchVideo(srcUrl) || (isKnownSite || !srcUrl ? findVideo() : null);
+        const found = v || isKnownSite ? await discoverTracks(v) : { tracks: [] };
+        if (active) {
+          sendResponse({ handled: true, active: true });
+          return;
+        }
+        if (!found.tracks.length) {
+          sendResponse({ handled: false });
+          return;
+        }
+        sendResponse({ handled: true, active: true });
+        loadAndStart(srcUrl, { video: v, videoId: found.videoId, tracks: found.tracks });
+      })().catch(() => sendResponse({ handled: false }));
+      return true; // 异步回复
     }
     return false;
   }

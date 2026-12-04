@@ -272,7 +272,7 @@
     el.streamSubLabel.textContent = probe.active ? t('关闭双语字幕') : t('开启双语字幕');
     el.streamSub.hidden = false;
     el.streamSub.addEventListener('click', async () => {
-      await chrome.tabs.sendMessage(tab.id, { type: 'stream-subtitles-toggle' }, { frameId: 0 }).catch(() => {});
+      await chrome.tabs.sendMessage(tab.id, { type: 'stream-subtitles-toggle', force: true }, { frameId: 0 }).catch(() => {});
       close();
     });
   })();

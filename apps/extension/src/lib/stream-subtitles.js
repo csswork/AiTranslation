@@ -494,8 +494,13 @@
    * 1. 包含 currentTimeMs 的批次最高优先；
    * 2. 其次是紧跟在 currentTimeMs 之后的最近批次（始终领先播放进度预翻）；
    * 3. 未来都翻完（或已在翻译）后，再回头补 currentTimeMs 之前最近的批次。
+   *
+   * 为省用量（点数 / 自带 Key）只翻播放位置附近：开始时间超出 aheadMs 的未来批次、
+   * 结束时间早于 behindMs 的过去批次都不挑；播放往前走、拖动进度条时再由调用方重新调度。
    */
-  function nextBatch(batches, currentTimeMs = 0) {
+  const AHEAD_MS = 3 * 60 * 1000;
+  const BEHIND_MS = 30 * 1000;
+  function nextBatch(batches, currentTimeMs = 0, { aheadMs = AHEAD_MS, behindMs = BEHIND_MS } = {}) {
     const t = Math.max(0, Number(currentTimeMs) || 0);
     let currentHit = null;
     let bestAhead = null;
@@ -507,7 +512,10 @@
         break;
       }
       if (batch.start > t) {
+        if (batch.start - t > aheadMs) continue;
         if (!bestAhead || batch.start < bestAhead.start) bestAhead = batch;
+      } else if (t - batch.end > behindMs) {
+        continue;
       } else if (!bestBehind || batch.end > bestBehind.end) {
         bestBehind = batch;
       }
