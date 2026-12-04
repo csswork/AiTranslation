@@ -11,6 +11,16 @@
   const UNSPACED = /^(zh|ja|th|lo|km|my|bo)\b/i;
   const SENTENCE_END = /[.!?。！？…]["'”’）)\]]*$/;
   const DEFAULT_BATCH_CUES = 20;
+  const HOOK_HOSTS = {
+    'www.youtube.com': 'youtube',
+    'm.youtube.com': 'youtube',
+    'music.youtube.com': 'youtube',
+    'www.bilibili.com': 'bilibili',
+    'www.netflix.com': 'netflix',
+    'www.coursera.org': 'coursera',
+    'www.udemy.com': 'udemy',
+    'www.ted.com': 'ted',
+  };
   const DEFAULT_BATCH_CHARS = 1800;
 
   /** 解码字幕里常见的 HTML 实体（含数字实体）。 */
@@ -64,16 +74,9 @@
       return '';
     }
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
-    const host = parsed.hostname.toLowerCase();
-    if (host === 'youtube.com' || host.endsWith('.youtube.com') || host === 'youtube-nocookie.com' || host.endsWith('.youtube-nocookie.com')) {
-      return 'youtube';
-    }
-    if (host === 'bilibili.com' || host.endsWith('.bilibili.com')) return 'bilibili';
-    if (host === 'netflix.com' || host.endsWith('.netflix.com')) return 'netflix';
-    if (host === 'coursera.org' || host.endsWith('.coursera.org')) return 'coursera';
-    if (host === 'udemy.com' || host.endsWith('.udemy.com')) return 'udemy';
-    if (host === 'ted.com' || host.endsWith('.ted.com')) return 'ted';
-    return 'generic';
+    // 与 manifest 里加载主世界脚本 stream-hook.js 的网址保持一致：别的子域名（studio.youtube.com、
+    // youtube-nocookie.com 嵌入等）没有 hook，按普通网页处理，免得空等 hook 超时
+    return HOOK_HOSTS[parsed.hostname.toLowerCase()] || 'generic';
   }
 
   /** 从 YouTube 网址提取视频 ID（watch?v= / shorts/ / embed/ / live/）。 */

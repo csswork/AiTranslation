@@ -79,7 +79,7 @@
         <p class="kicker">Privacy policy</p>
         <h2>隐私政策</h2>
         <p class="updated">
-          最后更新：2026-11-29 · <a class="link" href="#english">English version below</a> ·
+          最后更新：2026-12-04 · <a class="link" href="#english">English version below</a> ·
           <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown 原稿</a>
         </p>
       </div>
@@ -110,6 +110,7 @@
                 <tr><td>你在翻译面板输入的文字</td><td>点击翻译时</td><td>同上</td><td>同上</td></tr>
                 <tr><td>视频字幕的识别文字</td><td>开启实验视频实时字幕时</td><td>同上</td><td>同上</td></tr>
                 <tr><td>你翻译的视频里识别出的文字，以及视频标题</td><td>选择「翻译这个视频」（或 TikTok 上的「翻译视频」按钮）时</td><td>同上</td><td>同上</td></tr>
+                <tr><td>你开启双语字幕的在线视频的字幕文字</td><td>在播放器、扩展弹窗或右键开启在线视频双语字幕时，随播放进度分批发送</td><td>同上</td><td>同上</td></tr>
                 <tr><td>你翻译的视频的声音</td><td>翻译平台是 ChatGPT（自带 Key）时选择「翻译这个视频」</td><td>OpenAI，用于语音转写</td><td>不发送</td></tr>
                 <tr><td>你翻译的 PDF 中提取的文字</td><td>使用「翻译整个 PDF」，或在 PDF 翻译页打开文件时</td><td>同上</td><td>同上</td></tr>
                 <tr><td>你打开双语阅读的文章正文（整理后的文字、图注与表格文字）</td><td>使用「双语阅读这篇文章」时</td><td>同上</td><td>同上</td></tr>
@@ -149,6 +150,9 @@
 
           <h3>整份视频翻译</h3>
           <p>你在视频上选择「翻译这个视频」（在 TikTok 上是视频右上角的「翻译视频」按钮或扩展图标弹窗）时，扩展会从网页给出的地址下载这个视频文件，不附带 Cookie 和来源页面信息，并在你的设备上解码（不超过 100 MB、10 分钟）。TikTok 只把视频文件提供给它自己的页面，所以在 TikTok 上由运行在该 TikTok 页面里的脚本用页面自己的身份下载，TikTok 的 Cookie 只发给 TikTok。语音默认由浏览器内置的语音识别在本机识别，可能需要先下载语言包；如果翻译平台是 ChatGPT（自带 Key），声音会改为发给 OpenAI 转写（<code>whisper-1</code>，发往你配置的接口地址）。识别出的文字与视频标题再按所选翻译模式发给翻译平台或我们的服务器，见上表。视频文件与双语字幕（包括你修改过的字幕）保存在本机（见下文），可以在「视频翻译」页重新观看，不会上传；无痕窗口里翻译的视频不保存。我们不接收或保存视频、音频。</p>
+
+          <h3>在线视频双语字幕</h3>
+          <p>你在 YouTube、Bilibili、Netflix、Coursera、Udemy 或 TED 的播放器上点双语字幕按钮、在扩展图标弹窗里开启，或在带字幕轨的视频上选择「翻译这个视频」时，扩展读取视频页面已经提供的字幕轨（含平台自动生成的字幕），不下载视频文件，也不识别声音。在这 6 个网站上，字幕由运行在该页面里的脚本用页面自己的身份读取，只请求该平台的字幕地址；在其他网站上，只读取浏览器已经为页面加载好的字幕轨。字幕文字随播放进度分批（当前位置往后约 3 分钟）按所选翻译模式发给翻译平台或我们的服务器，见上表；不保存到「视频翻译」页，我们不接收视频或音频。</p>
 
           <h3>整份 PDF 翻译</h3>
           <p>你在浏览器内置 PDF 阅读器里选择「翻译整个 PDF」时，扩展会从同一网站重新读取该标签页里打开的 PDF，和阅读器一样使用浏览器缓存与该网站自己的 Cookie；你也可以在 PDF 翻译页选择或拖入文件。文件只在你的设备上解析和显示，不会上传给我们或翻译平台；只有从中提取的文字会按上表分批发送。文件连同译文保存在本机（见下文），之后可以从 PDF 翻译页的列表重新打开，或再次拖入同一个文件，都不用重新翻译；从无痕窗口打开的 PDF 不保存。「下载 PDF」通过浏览器的打印窗口生成，文件保存在你选择的位置。</p>
@@ -299,6 +303,7 @@
                 <tr><td>Text typed into the translation panel</td><td>Clicking Translate</td><td>Same</td><td>Same</td></tr>
                 <tr><td>Recognized video caption text</td><td>With experimental live video captions on</td><td>Same</td><td>Same</td></tr>
                 <tr><td>Speech text recognized from a video you translate, and the video's title</td><td>Choosing “Translate this video” (or the Translate video button on TikTok)</td><td>Same</td><td>Same</td></tr>
+                <tr><td>Subtitle text of an online video where you turn on bilingual subtitles</td><td>Turning on bilingual subtitles from the player, the toolbar popup or the context menu; sent in batches as the video plays</td><td>Same</td><td>Same</td></tr>
                 <tr><td>The audio of a video you translate</td><td>“Translate this video” when your provider is ChatGPT with your own key</td><td>OpenAI, for speech transcription</td><td>Not sent</td></tr>
                 <tr><td>Text extracted from a PDF you translate</td><td>Using “Translate entire PDF”, or opening a file on the PDF translation page</td><td>Same</td><td>Same</td></tr>
                 <tr><td>The article text for bilingual reading (cleaned-up paragraphs, captions and table text)</td><td>Choosing “Read this article bilingually”</td><td>Same</td><td>Same</td></tr>
@@ -335,6 +340,9 @@
 
           <h3>Whole-video translation</h3>
           <p>When you choose “Translate this video” on a video (or, on TikTok, the Translate video button or the toolbar popup), the extension downloads that video file from the address the page gives it, without cookies or referrer information, and decodes it on your device (up to 100 MB and 10 minutes). TikTok serves its video files only to its own pages, so on TikTok the file is downloaded by a script running in that TikTok page, with the page's own identity; TikTok's cookies are sent only to TikTok. Speech is recognized on your device by the browser's built-in speech recognition, which may require downloading a language pack. If your translation provider is ChatGPT with your own key, the audio is instead sent to OpenAI for transcription (<code>whisper-1</code>, at the API base URL you configured). The recognized text and the video's title are then sent to your translation provider or our server according to the translation mode, as listed above. The video file and its bilingual subtitles, including subtitles you edit, are saved on your device (see below) so you can watch them again on the Video translation page; they are never uploaded. Videos translated in incognito windows are not saved. We do not receive or store video or audio.</p>
+
+          <h3>Bilingual subtitles for online videos</h3>
+          <p>When you turn on bilingual subtitles with the button in the YouTube, Bilibili, Netflix, Coursera, Udemy or TED player or in the toolbar popup, or choose “Translate this video” on a video that has subtitle tracks, the extension reads the subtitle tracks the video page already provides (including auto-generated captions). It does not download the video file or recognize speech. On those six sites, the subtitles are read by a script running in that page with the page's own identity, requesting only that platform's subtitle addresses; on other sites, only subtitle tracks the browser has already loaded for the page are read. Subtitle text is sent in batches as the video plays (about three minutes ahead of the current position) to your translation provider or our server according to the translation mode, as listed above. Nothing is saved to the Video translation page, and we do not receive video or audio.</p>
 
           <h3>Whole-PDF translation</h3>
           <p>When you choose “Translate entire PDF” in your browser's built-in PDF viewer, the extension reads the PDF open in that tab again from the same site, using the browser cache and that site's own cookies just as the viewer did. You can also choose or drop a file onto the PDF translation page. The file is opened and rendered on your device and is never uploaded to us or to a provider; only the text extracted from it is sent, in batches, as listed in the table above. The file and its translations are saved on your device (see below), so you can reopen it from the list on the PDF translation page, or drop the same file in again, without translating it again; PDFs opened from incognito windows are not saved. “Download PDF” uses your browser's print dialog, and the file is saved wherever you choose.</p>

@@ -18,7 +18,7 @@
 
 | 网站 | 捕获方式（主世界 `stream-hook.js`） | 支持的字幕格式 | 入口 |
 | --- | --- | --- | --- |
-| **YouTube**（`www` / `m` / `music`、含嵌入视频） | 读取 `movie_player.getPlayerResponse()` / `ytInitialPlayerResponse`，观察 `/api/timedtext` 并缓存 `pot`（PO Token）；必要时通过 CC 按钮触发带签名请求 | `json3`（含 ASR 自动字幕）、XML / `srv3` | 播放器右下角「文/A」按钮、扩展弹窗、右键（连点两次） |
+| **YouTube**（`www` / `m` / `music`，含这三个域名下的嵌入视频；`youtube-nocookie.com` 等其他域名按通用网页处理） | 读取 `movie_player.getPlayerResponse()` / `ytInitialPlayerResponse`，观察 `/api/timedtext` 并缓存 `pot`（PO Token）；必要时通过 CC 按钮触发带签名请求，拿到后还原用户原来的 CC 开关与轨道 | `json3`（含 ASR 自动字幕）、XML / `srv3` | 播放器右下角「文/A」按钮、扩展弹窗、右键（连点两次） |
 | **Bilibili**（`www.bilibili.com` 投稿、番剧、分 P） | 读取 `__INITIAL_STATE__` / `player.getVideoInfo()`，观察并请求 `/x/player/wbi/v2` 与 `/x/player/v2` 及 `hdslb.com` 字幕 JSON | Bilibili JSON（CC 字幕与 AI 字幕，AI 字幕通常需登录 B站账号） | 播放器底部右侧「文/A」按钮、扩展弹窗、右键 |
 | **Netflix**（`www.netflix.com/watch/*`） | 观察 `JSON.parse` 中含 `timedtexttracks` 的清单以及 `nflxvideo.net` 字幕响应 | TTML / DFXP XML（支持 `ttp:tickRate`、`ttp:frameRate`、`<br/>`）、WebVTT | 播放器控制栏「文/A」按钮（控制条收起时提供右上角轻量入口）、扩展弹窗、右键 |
 | **Coursera**（`www.coursera.org`） | 观察 `onDemandLectureVideos.v1`（`subtitlesVtt`）与 `subtitleAssetProxy` / `.vtt`，并合并原生 `<track>` | WebVTT | 播放器控制栏「文/A」按钮、扩展弹窗、右键 |
@@ -58,6 +58,9 @@
 - 字幕拉取完全在页面主世界完成，**不向 service worker 提交任意 URL 代请求**。
 - 通用 `<track>` 只读浏览器按页面自身 CORS 加载好的 `TextTrack`，内容脚本不自己去取 `<track src>`（Firefox 内容脚本请求带扩展的 `<all_urls>` 权限，自己取等于替网页代请求任意网址）。
 - `stream-hook.js` 内置按站点隔离的官方字幕域名白名单（如 `*.youtube.com`、`*.hdslb.com`、`*.nflxvideo.net`、`*.cloudfront.net`、`*.udemycdn.com`、`*.ted.com` / `*.tedcdn.com`），只拉取白名单域名。
+- 只观察字幕与字幕清单请求（Udemy、TED、B站按字幕路径筛，不碰视频分片与图片）；音视频、图片类型或超过 4 MB 的响应不读（Netflix 字幕与分片同域，靠这道筛）。
+- 控制器与 hook 之间的 `window.postMessage` 网页也能看到、能伪造：回复只当普通字幕文字处理，超过 8 MB 不解析不送翻译；hook 不在 `window` 上留安装标记。
+- 已知站点（`Lib.siteOf`）与 manifest 里加载 hook 的网址一一对应，没有 hook 的子域名按普通网页处理，不空等超时。
 - 浮层与播放器按钮均用纯 DOM / `createElementNS` 创建，不使用 `innerHTML`，兼容 YouTube Trusted Types 策略与 Firefox AMO 静态审核。
 
 ---

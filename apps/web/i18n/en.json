@@ -296,7 +296,6 @@
   "更新日志": "Changelog",
   "更新日志 · 划词": "Changelog · Huaci",
   "最后更新：2026-10-16 · <a class=\"link\" href=\"#english\">English version below</a>": "Last updated: 2026-10-16 · <a class=\"link\" href=\"#english\">English version below</a>",
-  "最后更新：2026-11-29 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown 原稿</a>": "Last updated: 2026-11-29 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown source</a>",
   "有任何疑问或数据请求，请发邮件到 <a class=\"link\" href=\"mailto:support@huaci.app\">support@huaci.app</a>， 或在 <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a> 提出。": "For any questions or data requests, email <a class=\"link\" href=\"mailto:support@huaci.app\">support@huaci.app</a>, or open an issue on <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>.",
   "服务条款": "Terms of Service",
   "服务条款 · 划词": "Terms of Service · Huaci",
@@ -398,5 +397,10 @@
   "隐私政策 · 划词": "Privacy Policy · Huaci",
   "需要自己的 Key": "Requires your own key",
   "页面不存在 · 划词": "Page Not Found · Huaci",
-  "首次付款 7 天内可申请全额退款": "Full refund available within 7 days of first payment"
+  "首次付款 7 天内可申请全额退款": "Full refund available within 7 days of first payment",
+  "最后更新：2026-12-04 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown 原稿</a>": "Last updated: 2026-12-04 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown source</a>",
+  "你开启双语字幕的在线视频的字幕文字": "Subtitle text of an online video where you turn on bilingual subtitles",
+  "在播放器、扩展弹窗或右键开启在线视频双语字幕时，随播放进度分批发送": "Turning on bilingual subtitles from the player, the toolbar popup or the context menu; sent in batches as the video plays",
+  "在线视频双语字幕": "Bilingual subtitles for online videos",
+  "你在 YouTube、Bilibili、Netflix、Coursera、Udemy 或 TED 的播放器上点双语字幕按钮、在扩展图标弹窗里开启，或在带字幕轨的视频上选择「翻译这个视频」时，扩展读取视频页面已经提供的字幕轨（含平台自动生成的字幕），不下载视频文件，也不识别声音。在这 6 个网站上，字幕由运行在该页面里的脚本用页面自己的身份读取，只请求该平台的字幕地址；在其他网站上，只读取浏览器已经为页面加载好的字幕轨。字幕文字随播放进度分批（当前位置往后约 3 分钟）按所选翻译模式发给翻译平台或我们的服务器，见上表；不保存到「视频翻译」页，我们不接收视频或音频。": "When you turn on bilingual subtitles with the button in the YouTube, Bilibili, Netflix, Coursera, Udemy or TED player or in the toolbar popup, or choose “Translate this video” on a video that has subtitle tracks, the extension reads the subtitle tracks the video page already provides (including auto-generated captions). It does not download the video file or recognize speech. On those six sites, the subtitles are read by a script running in that page with the page's own identity, requesting only that platform's subtitle addresses; on other sites, only subtitle tracks the browser has already loaded for the page are read. Subtitle text is sent in batches as the video plays (about three minutes ahead of the current position) to your translation provider or our server according to the translation mode, as listed above. Nothing is saved to the Video translation page, and we do not receive video or audio."
 }

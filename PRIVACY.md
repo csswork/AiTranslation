@@ -1,7 +1,7 @@
 # Privacy Policy / 隐私政策
 
 **Huaci – AI Translator & Bilingual Reader (划词 – AI 翻译与双语阅读)**
-Last updated / 最后更新：2026-11-29
+Last updated / 最后更新：2026-12-04
 
 [English](#english) · [中文](#中文) · Web: <https://huaci.app/privacy.html> · Terms: <https://huaci.app/terms.html>
 
@@ -27,6 +27,7 @@ When you request a translation or enable automatic translation for a website, on
 | Text typed into the translation panel | Clicking Translate | Same | Same |
 | Recognized video caption text | With experimental live video captions on | Same | Same |
 | Speech text recognized from a video you translate, and the video's title | Choosing “Translate this video” (or the Translate video button on TikTok) | Same | Same |
+| Subtitle text of an online video where you turn on bilingual subtitles | Turning on bilingual subtitles from the player, the toolbar popup or the context menu; sent in batches as the video plays | Same | Same |
 | The audio of a video you translate | “Translate this video” when your provider is ChatGPT with your own key | OpenAI, for speech transcription | Not sent |
 | Text extracted from a PDF you translate | Using “Translate entire PDF”, or opening a file on the PDF translation page | Same | Same |
 | The article text for bilingual reading (cleaned-up paragraphs, captions and table text) | Choosing “Read this article bilingually” | Same | Same |
@@ -62,6 +63,10 @@ Video captions are off by default. When enabled, speech from the current tab is 
 ### Whole-video translation
 
 When you choose “Translate this video” on a video (or, on TikTok, the Translate video button or the toolbar popup), the extension downloads that video file from the address the page gives it, without cookies or referrer information, and decodes it on your device (up to 100 MB and 10 minutes). TikTok serves its video files only to its own pages, so on TikTok the file is downloaded by a script running in that TikTok page, with the page's own identity; TikTok's cookies are sent only to TikTok. Speech is recognized on your device by the browser's built-in speech recognition, which may require downloading a language pack. If your translation provider is ChatGPT with your own key, the audio is instead sent to OpenAI for transcription (`whisper-1`, at the API base URL you configured). The recognized text and the video's title are then sent to your translation provider or our server according to the translation mode, as listed above. The video file and its bilingual subtitles, including subtitles you edit, are saved on your device (see below) so you can watch them again on the Video translation page; they are never uploaded. Videos translated in incognito windows are not saved. We do not receive or store video or audio.
+
+### Bilingual subtitles for online videos
+
+When you turn on bilingual subtitles with the button in the YouTube, Bilibili, Netflix, Coursera, Udemy or TED player or in the toolbar popup, or choose “Translate this video” on a video that has subtitle tracks, the extension reads the subtitle tracks the video page already provides (including auto-generated captions). It does not download the video file or recognize speech. On those six sites, the subtitles are read by a script running in that page with the page's own identity, requesting only that platform's subtitle addresses; on other sites, only subtitle tracks the browser has already loaded for the page are read. Subtitle text is sent in batches as the video plays (about three minutes ahead of the current position) to your translation provider or our server according to the translation mode, as listed above. Nothing is saved to the Video translation page, and we do not receive video or audio.
 
 ### Whole-PDF translation
 
@@ -184,6 +189,7 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 | 你在翻译面板输入的文字 | 点击翻译时 | 同上 | 同上 |
 | 视频字幕的识别文字 | 开启实验视频实时字幕时 | 同上 | 同上 |
 | 你翻译的视频里识别出的文字，以及视频标题 | 选择「翻译这个视频」（或 TikTok 上的「翻译视频」按钮）时 | 同上 | 同上 |
+| 你开启双语字幕的在线视频的字幕文字 | 在播放器、扩展弹窗或右键开启在线视频双语字幕时，随播放进度分批发送 | 同上 | 同上 |
 | 你翻译的视频的声音 | 翻译平台是 ChatGPT（自带 Key）时选择「翻译这个视频」 | OpenAI，用于语音转写 | 不发送 |
 | 你翻译的 PDF 中提取的文字 | 使用「翻译整个 PDF」，或在 PDF 翻译页打开文件时 | 同上 | 同上 |
 | 你打开双语阅读的文章正文（整理后的文字、图注与表格文字） | 使用「双语阅读这篇文章」时 | 同上 | 同上 |
@@ -219,6 +225,10 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 ### 整份视频翻译
 
 你在视频上选择「翻译这个视频」（在 TikTok 上是视频右上角的「翻译视频」按钮或扩展图标弹窗）时，扩展会从网页给出的地址下载这个视频文件，不附带 Cookie 和来源页面信息，并在你的设备上解码（不超过 100 MB、10 分钟）。TikTok 只把视频文件提供给它自己的页面，所以在 TikTok 上由运行在该 TikTok 页面里的脚本用页面自己的身份下载，TikTok 的 Cookie 只发给 TikTok。语音默认由浏览器内置的语音识别在本机识别，可能需要先下载语言包；如果翻译平台是 ChatGPT（自带 Key），声音会改为发给 OpenAI 转写（`whisper-1`，发往你配置的接口地址）。识别出的文字与视频标题再按所选翻译模式发给翻译平台或我们的服务器，见上表。视频文件与双语字幕（包括你修改过的字幕）保存在本机（见下文），可以在「视频翻译」页重新观看，不会上传；无痕窗口里翻译的视频不保存。我们不接收或保存视频、音频。
+
+### 在线视频双语字幕
+
+你在 YouTube、Bilibili、Netflix、Coursera、Udemy 或 TED 的播放器上点双语字幕按钮、在扩展图标弹窗里开启，或在带字幕轨的视频上选择「翻译这个视频」时，扩展读取视频页面已经提供的字幕轨（含平台自动生成的字幕），不下载视频文件，也不识别声音。在这 6 个网站上，字幕由运行在该页面里的脚本用页面自己的身份读取，只请求该平台的字幕地址；在其他网站上，只读取浏览器已经为页面加载好的字幕轨。字幕文字随播放进度分批（当前位置往后约 3 分钟）按所选翻译模式发给翻译平台或我们的服务器，见上表；不保存到「视频翻译」页，我们不接收视频或音频。
 
 ### 整份 PDF 翻译
 

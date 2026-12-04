@@ -24,6 +24,7 @@
   const BTN_ID = 'aitr-stream-toggle-btn';
   const HINT_KEY = 'streamHintSeen';
   const CONCURRENCY = 2;
+  const MAX_TRACK_CHARS = 8 * 1024 * 1024;
   const MODE_ORDER = ['bilingual', 'translation', 'original'];
 
   const KNOWN_SITES = new Set(['youtube', 'bilibili', 'netflix', 'coursera', 'udemy', 'ted']);
@@ -714,6 +715,8 @@
         const res = await callHook({ type: 'fetch-track', track: { ...track, videoId: currentVideoId } }, 10000);
         if (token !== runToken) return;
         if (!res?.ok || !res.body) throw new Error(res?.error || 'empty_track');
+        // 回复经 window.postMessage 传来，网页也能伪造；字幕文件不会这么大，过大的不解析、不送去翻译
+        if (typeof res.body !== 'string' || res.body.length > MAX_TRACK_CHARS) throw new Error('track_too_large');
         parsed = Lib.parseAuto(res.body, {
           format: res.format,
           lang: track.lang,
@@ -862,10 +865,16 @@
     }
   }
 
+  // 每帧都 querySelectorAll + 排序找视频太费：当前视频还在页面里时最多每秒重找一次（换了正在播的视频也能跟上）
+  let lastFindAt = 0;
   function tick() {
     if (!active || life?.signal.aborted) { rafId = 0; return; }
-    const v = findVideo();
-    if (v && v !== video) video = v;
+    const now = performance.now();
+    if (!video?.isConnected || now - lastFindAt > 1000) {
+      lastFindAt = now;
+      const v = findVideo();
+      if (v && v !== video) video = v;
+    }
     bindVideoEvents(video);
     syncPosition();
     renderCurrentCue(false);

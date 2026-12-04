@@ -11,19 +11,21 @@
  * 通信约定：只与同窗口隔离世界脚本通过 window.postMessage 交换数据；拉取字幕严格限制在各平台官方字幕域名。
  */
 (() => {
-  if (window.__aitrStreamHookInstalled) return;
-  window.__aitrStreamHookInstalled = true;
-
+  // manifest 每个框架只注入一次，不在 window 上留安装标记（网页能读到，等于暴露装了扩展）
   const UI_SOURCE = 'aitr-stream-ui';
   const HOOK_SOURCE = 'aitr-stream-hook';
   const host = String(location.hostname || '').toLowerCase();
-  const site = (host === 'youtube.com' || host.endsWith('.youtube.com') || host === 'youtube-nocookie.com' || host.endsWith('.youtube-nocookie.com')) ? 'youtube'
-    : (host === 'bilibili.com' || host.endsWith('.bilibili.com')) ? 'bilibili'
-    : (host === 'netflix.com' || host.endsWith('.netflix.com')) ? 'netflix'
-    : (host === 'coursera.org' || host.endsWith('.coursera.org')) ? 'coursera'
-    : (host === 'udemy.com' || host.endsWith('.udemy.com')) ? 'udemy'
-    : (host === 'ted.com' || host.endsWith('.ted.com')) ? 'ted'
-    : '';
+  // 与 manifest 的 matches、lib/stream-subtitles.js 的 HOOK_HOSTS 一致
+  const site = ({
+    'www.youtube.com': 'youtube',
+    'm.youtube.com': 'youtube',
+    'music.youtube.com': 'youtube',
+    'www.bilibili.com': 'bilibili',
+    'www.netflix.com': 'netflix',
+    'www.coursera.org': 'coursera',
+    'www.udemy.com': 'udemy',
+    'www.ted.com': 'ted',
+  })[host] || '';
   if (!site) return;
 
   /** 最近捕获的字幕响应体：key → { site, videoId?, lang?, url, body, format, at } */
@@ -225,6 +227,8 @@
         );
         const ccBtn = player.querySelector('.ytp-subtitles-button');
         const wasOn = ccBtn?.getAttribute('aria-pressed') === 'true';
+        let prevTrack = null;
+        try { prevTrack = wasOn ? player.getOption?.('captions', 'track') : null; } catch { /* 忽略 */ }
         try { player.loadModule?.('captions'); } catch { /* 忽略 */ }
         if (ccBtn) {
           if (!wasOn) ccBtn.click();
@@ -241,7 +245,18 @@
             ...(track.isAsr ? { kind: 'asr' } : {}),
           });
         } catch { /* 忽略 */ }
-        const hit = await captured;
+        let hit;
+        try {
+          hit = await captured;
+        } finally {
+          // 只为了让播放器发出带签名的请求才动了 CC：还原用户原来的开关与轨道（YouTube 会记住 CC 开关）
+          try {
+            if (!wasOn && ccBtn?.getAttribute('aria-pressed') === 'true') ccBtn.click();
+            else if (wasOn && prevTrack && typeof prevTrack === 'object' && Object.keys(prevTrack).length) {
+              player.setOption?.('captions', 'track', prevTrack);
+            }
+          } catch { /* 忽略 */ }
+        }
         if (hit?.body) {
           const wantLang = String(track.lang || '').toLowerCase().split('-')[0];
           const gotLang = String(hit.lang || '').toLowerCase().split('-')[0];
@@ -601,15 +616,28 @@
 
   /* --------------------------------------------------- 网络与 JSON.parse 观察 */
 
+  /**
+   * 只看字幕与字幕清单请求，不碰视频分片和图片（媒体 CDN 上的大响应整份读成文字既费内存又无用）。
+   * Netflix 的字幕和视频分片同在 nflxvideo.net、网址分不开，靠 isTextResponse 按类型与大小再筛一道。
+   */
+  const VTT_URL = /\.vtt(\?|$)/i;
   function shouldInspectUrl(urlStr) {
     if (!urlStr) return false;
     if (site === 'youtube') return urlStr.includes('/api/timedtext');
-    if (site === 'bilibili') return urlStr.includes('/x/player/') || urlStr.includes('hdslb.com');
+    if (site === 'bilibili') return urlStr.includes('/x/player/') || (urlStr.includes('hdslb.com') && /subtitle/i.test(urlStr));
     if (site === 'netflix') return urlStr.includes('nflxvideo.net') || urlStr.includes('timedtext');
-    if (site === 'coursera') return urlStr.includes('subtitleAssetProxy') || urlStr.includes('onDemandLectureVideos') || /\.vtt(\?|$)/i.test(urlStr);
-    if (site === 'udemy') return urlStr.includes('udemycdn.com') || urlStr.includes('/lectures/') || /\.vtt(\?|$)/i.test(urlStr);
-    if (site === 'ted') return urlStr.includes('/talks/subtitles/') || urlStr.includes('hls.ted.com') || /\.vtt(\?|$)/i.test(urlStr);
+    if (site === 'coursera') return urlStr.includes('subtitleAssetProxy') || urlStr.includes('onDemandLectureVideos') || VTT_URL.test(urlStr);
+    if (site === 'udemy') return urlStr.includes('/lectures/') || VTT_URL.test(urlStr);
+    if (site === 'ted') return urlStr.includes('/talks/subtitles/') || /\/subtitles\//i.test(urlStr) || VTT_URL.test(urlStr);
     return false;
+  }
+
+  /** 字幕与清单都是不大的文字；音视频、图片或超过上限的响应不读。 */
+  const MAX_INSPECT_BYTES = 4 * 1024 * 1024;
+  function isTextResponse(type, length) {
+    if (/^(video|audio|image)\//i.test(String(type || ''))) return false;
+    const n = Number(length);
+    return !(Number.isFinite(n) && n > MAX_INSPECT_BYTES);
   }
 
   function inspectResponse(urlStr, text) {
@@ -649,12 +677,13 @@
   if (typeof origFetch === 'function') {
     window.fetch = function aitrFetch(...args) {
       const req = args[0];
-      const urlStr = typeof req === 'string' ? req : req?.url || '';
+      const urlStr = typeof req === 'string' ? req : req instanceof URL ? req.href : req?.url || '';
       const interesting = shouldInspectUrl(urlStr);
       const promise = origFetch.apply(this, args);
       if (interesting) {
         promise.then((res) => {
           if (!res || !res.ok) return;
+          if (!isTextResponse(res.headers.get('content-type'), res.headers.get('content-length'))) return;
           try {
             res.clone().text().then((txt) => inspectResponse(res.url || urlStr, txt)).catch(() => {});
           } catch { /* 忽略 */ }
@@ -673,11 +702,15 @@
   XMLHttpRequest.prototype.send = function aitrSend(...args) {
     const urlStr = this.__aitrUrl || '';
     const interesting = shouldInspectUrl(urlStr);
-    if (interesting) {
+    // 同一个 XHR 对象可能反复 open/send，监听只挂一次
+    if (interesting && !this.__aitrWatched) {
+      this.__aitrWatched = true;
       this.addEventListener('load', () => {
         try {
-          if (this.status >= 200 && this.status < 300 && (this.responseType === '' || this.responseType === 'text')) {
-            inspectResponse(this.responseURL || urlStr, this.responseText);
+          if (!shouldInspectUrl(this.__aitrUrl || '')) return;
+          if (this.status >= 200 && this.status < 300 && (this.responseType === '' || this.responseType === 'text')
+            && isTextResponse(this.getResponseHeader('content-type'), this.responseText.length)) {
+            inspectResponse(this.responseURL || this.__aitrUrl || '', this.responseText);
           }
         } catch { /* 忽略 */ }
       });
