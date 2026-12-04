@@ -295,16 +295,35 @@
     layer.className = 'layer';
     const bar = document.createElement('div');
     bar.className = 'bar';
-    bar.innerHTML = `
-      <i class="dot" aria-hidden="true"></i>
-      <span class="stat"></span>
-      <select class="track" hidden></select>
-      <button class="btn mode" type="button"></button>
-      <button class="btn smaller" type="button" title="A−">A−</button>
-      <button class="btn larger" type="button" title="A+">A+</button>
-      <button class="btn retry primary" type="button" hidden></button>
-      <button class="btn close" type="button">×</button>
-    `;
+    const dot = document.createElement('i');
+    dot.className = 'dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const stat = document.createElement('span');
+    stat.className = 'stat';
+    const trackSelect = document.createElement('select');
+    trackSelect.className = 'track';
+    trackSelect.hidden = true;
+    const modeBtn = document.createElement('button');
+    modeBtn.className = 'btn mode';
+    modeBtn.type = 'button';
+    const smallerBtn = document.createElement('button');
+    smallerBtn.className = 'btn smaller';
+    smallerBtn.type = 'button';
+    smallerBtn.textContent = 'A−';
+    const largerBtn = document.createElement('button');
+    largerBtn.className = 'btn larger';
+    largerBtn.type = 'button';
+    largerBtn.textContent = 'A+';
+    const retryBtn = document.createElement('button');
+    retryBtn.className = 'btn retry primary';
+    retryBtn.type = 'button';
+    retryBtn.hidden = true;
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'btn close';
+    closeBtn.type = 'button';
+    closeBtn.textContent = '×';
+    bar.append(dot, stat, trackSelect, modeBtn, smallerBtn, largerBtn, retryBtn, closeBtn);
+
     const sub = document.createElement('div');
     sub.className = 'sub';
     sub.hidden = true;
@@ -317,15 +336,6 @@
     wpMount.className = 'wp-mount';
     layer.append(bar, sub);
     root.append(style, layer, wpMount);
-
-    const q = (sel) => root.querySelector(sel);
-    const stat = q('.stat');
-    const trackSelect = q('.track');
-    const modeBtn = q('.mode');
-    const smallerBtn = q('.smaller');
-    const largerBtn = q('.larger');
-    const retryBtn = q('.retry');
-    const closeBtn = q('.close');
 
     trackSelect.setAttribute('aria-label', t('字幕轨道'));
     modeBtn.textContent = modeLabel(mode);
@@ -669,7 +679,7 @@
     abortController = null;
   }
 
-  async function startTrack(track) {
+  async function startTrack(track, fallbacks = []) {
     cancelWork();
     const token = runToken;
     abortController = new AbortController();
@@ -684,6 +694,7 @@
     lastAction = null;
     updateTrackSelect();
     updateBar(t('正在读取字幕轨…'), 'busy');
+    suppressNativeSubtitles(true, video);
 
     try {
       let parsed = [];
@@ -699,6 +710,10 @@
       }
       if (token !== runToken) return;
       if (!parsed.length) {
+        if (fallbacks.length) {
+          await startTrack(fallbacks[0], fallbacks.slice(1));
+          return;
+        }
         lastError = t('这条字幕轨里没有可翻译的文字');
         updateBar('', 'error');
         return;
@@ -713,6 +728,10 @@
       kickScheduler();
     } catch {
       if (token !== runToken) return;
+      if (fallbacks.length) {
+        await startTrack(fallbacks[0], fallbacks.slice(1));
+        return;
+      }
       lastError = t('读取字幕轨失败，请稍后重试');
       updateBar('', 'error');
     }
@@ -766,8 +785,8 @@
       updateBar('', 'error');
       return;
     }
-    const picked = Lib.pickTrack(tracks, settings.target) || tracks[0];
-    await startTrack(picked);
+    const ranked = Lib.rankTracks ? Lib.rankTracks(tracks, settings.target) : [Lib.pickTrack(tracks, settings.target) || tracks[0]];
+    await startTrack(ranked[0], ranked.slice(1, 3));
   }
 
   function stop() {
@@ -858,7 +877,38 @@
 
   /* --------------------------------------------------- 播放器内置开关按钮（YouTube / B站） */
 
-  const SUB_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>';
+  /** 纯 DOM 建带辨识度的双语翻译徽章图标（文/A），避免与 YouTube 原生 CC 图标撞脸，且不触发 Trusted Types。 */
+  function createSubIcon() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const badge = document.createElement('span');
+    badge.className = 'aitr-sub-badge';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '16');
+    svg.setAttribute('height', '16');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2.1');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    // 经典的「文 / A」双语翻译符号，与 YouTube 原生 CC 方框明显区分
+    const paths = [
+      'M3 5h9',
+      'M7.5 3v2',
+      'M10.5 5c-.7 3.8-2.9 6.6-6.5 8.5',
+      'M5.2 8.2c1.2 1.8 3 3.4 5.3 4.5',
+      'M13.5 20l3.7-9 3.8 9',
+      'M14.7 17.2h5.1',
+    ];
+    for (const d of paths) {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d);
+      svg.appendChild(p);
+    }
+    badge.appendChild(svg);
+    return badge;
+  }
 
   function ensurePlayerButtonStyle() {
     if (document.getElementById('aitr-stream-btn-style')) return;
@@ -866,21 +916,39 @@
     style.id = 'aitr-stream-btn-style';
     style.textContent = `
       #${BTN_ID}.ytp-button {
-        display: inline-flex !important; align-items: center; justify-content: center;
-        position: relative; opacity: 0.9; transition: opacity 0.15s;
+        display: inline-flex !important; align-items: center !important; justify-content: center !important;
+        width: 44px !important; min-width: 40px !important; height: 100% !important;
+        padding: 0 !important; margin: 0 !important; flex: none !important;
+        position: relative !important; vertical-align: top !important;
+        color: #fff !important; opacity: 1 !important; background: transparent !important;
       }
-      #${BTN_ID}.ytp-button:hover { opacity: 1; }
-      #${BTN_ID}.ytp-button.aitr-on::after {
-        content: ""; position: absolute; left: 22%; right: 22%; bottom: 6px; height: 2.5px;
-        border-radius: 2px; background: #818cf8;
+      #${BTN_ID} .aitr-sub-badge {
+        display: inline-flex !important; align-items: center !important; justify-content: center !important;
+        width: 28px !important; height: 22px !important; border-radius: 6px !important;
+        background: rgba(99, 102, 241, 0.28) !important;
+        border: 1.5px solid rgba(165, 180, 252, 0.85) !important;
+        color: #fff !important; box-sizing: border-box !important;
+        transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+      }
+      #${BTN_ID}:hover .aitr-sub-badge {
+        background: rgba(99, 102, 241, 0.58) !important;
+        border-color: #c7d2fe !important;
+      }
+      #${BTN_ID}.aitr-on .aitr-sub-badge {
+        background: #6366f1 !important;
+        border-color: #a5b4fc !important;
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35) !important;
+      }
+      #${BTN_ID} .aitr-sub-badge svg {
+        width: 15px !important; height: 15px !important; flex: none !important;
+        padding: 0 !important; margin: 0 !important;
+        display: block !important; pointer-events: none !important;
       }
       #${BTN_ID}.bpx-player-ctrl-btn {
-        display: inline-flex !important; align-items: center; justify-content: center;
-        width: 36px; height: 22px; margin-right: 4px; cursor: pointer; color: #fff; opacity: 0.9;
-        position: relative;
+        display: inline-flex !important; align-items: center !important; justify-content: center !important;
+        width: 38px !important; height: 24px !important; margin-right: 4px !important;
+        cursor: pointer; color: #fff !important; opacity: 1 !important; position: relative;
       }
-      #${BTN_ID}.bpx-player-ctrl-btn:hover { opacity: 1; }
-      #${BTN_ID}.bpx-player-ctrl-btn.aitr-on { color: #a5b4fc; }
     `;
     (document.head || document.documentElement).appendChild(style);
   }
@@ -892,6 +960,29 @@
     fallbackButtonHost = null;
   }
 
+  /** 找到 YouTube 当前可见主播放器的控制栏锚点（避开隐藏的预览播放器 / 迷你播放器）。 */
+  function findYouTubeControlAnchor() {
+    const v = findVideo();
+    const roots = [
+      v?.closest?.('#movie_player, .html5-video-player'),
+      document.getElementById('movie_player'),
+      ...document.querySelectorAll('.html5-video-player'),
+    ].filter(Boolean);
+    const seen = new Set();
+    for (const root of roots) {
+      if (seen.has(root)) continue;
+      seen.add(root);
+      const pr = root.getBoundingClientRect();
+      if (pr.width < 200 || pr.height < 120) continue;
+      // 优先紧贴 CC 字幕按钮左侧，兼容 YouTube 2025/2026 的 .ytp-right-controls-left 与经典 .ytp-right-controls
+      const cc = root.querySelector('.ytp-subtitles-button');
+      if (cc?.parentElement) return { container: cc.parentElement, before: cc };
+      const right = root.querySelector('.ytp-right-controls-left, .ytp-right-controls');
+      if (right) return { container: right, before: right.firstChild };
+    }
+    return null;
+  }
+
   function placePlayerButton() {
     if (!isKnownSite || life?.signal.aborted) return;
     if (settings.streamButton === false) {
@@ -901,27 +992,29 @@
     ensurePlayerButtonStyle();
 
     if (site === 'youtube') {
-      const controls = document.querySelector('.ytp-right-controls');
-      if (controls) {
-        if (!controls.contains(playerButton)) {
+      const anchor = findYouTubeControlAnchor();
+      if (anchor) {
+        if (!anchor.container.contains(playerButton)) {
           removePlayerButton();
           const btn = document.createElement('button');
           btn.id = BTN_ID;
           btn.type = 'button';
           btn.className = 'ytp-button';
-          btn.innerHTML = SUB_ICON;
+          btn.appendChild(createSubIcon());
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             if (active) stop(); else loadAndStart();
           });
-          controls.insertBefore(btn, controls.firstChild);
+          anchor.container.insertBefore(btn, anchor.before || anchor.container.firstChild);
           playerButton = btn;
           updateButtonState();
         }
         return;
       }
     } else if (site === 'bilibili') {
-      const controls = document.querySelector('.bpx-player-control-bottom-right');
+      const v = findVideo();
+      const scope = v?.closest?.('.bpx-player-container') || document;
+      const controls = scope.querySelector('.bpx-player-control-bottom-right');
       if (controls) {
         if (!controls.contains(playerButton)) {
           removePlayerButton();
@@ -930,7 +1023,7 @@
           btn.className = 'bpx-player-ctrl-btn';
           btn.setAttribute('role', 'button');
           btn.tabIndex = 0;
-          btn.innerHTML = SUB_ICON;
+          btn.appendChild(createSubIcon());
           const toggle = (e) => {
             e.stopPropagation();
             if (active) stop(); else loadAndStart();

@@ -319,25 +319,31 @@
   }
 
   /**
-   * 从多条字幕轨里挑出默认最合适的一条：
+   * 按推荐顺序排列字幕轨（pickTrack 取第一项；首选轨为空时可顺位回退下一条）：
    * 1. 优先非目标语言的字幕轨（避免把中文字幕再翻成中文）；
-   * 2. 同类轨道中，人工字幕优先于自动生成（ASR / AI）字幕；
-   * 3. 全都是目标语言时回退第一条。
+   * 2. 同类轨道中，普通人工字幕优先于自动生成（ASR / AI）与电视台闭路占位轨（CC1 / DTVCC）；
+   * 3. 全都是目标语言时保留原顺序回退。
    */
-  function pickTrack(tracks, targetLang) {
-    if (!Array.isArray(tracks) || !tracks.length) return null;
+  function rankTracks(tracks, targetLang) {
+    if (!Array.isArray(tracks) || !tracks.length) return [];
     const target = normalizeLang(targetLang);
     const score = (track) => {
       const lang = normalizeLang(track.lang);
       const sameTarget = Boolean(target && lang && (lang === target || (lang.startsWith('zh') && target.startsWith('zh') && lang === target)));
       const isAsr = track.isAsr === true || track.kind === 'asr';
+      const isClosedCaptionStub = /\b(DTVCC\d*|CC\d)\b/i.test(String(track.name || ''));
       let s = 0;
       if (!sameTarget) s += 100;
-      if (!isAsr) s += 20;
+      if (!isAsr && !isClosedCaptionStub) s += 20;
+      else if (isAsr) s += 10;
       if (track.isDefault) s += 5;
       return s;
     };
-    return [...tracks].sort((a, b) => score(b) - score(a))[0];
+    return [...tracks].sort((a, b) => score(b) - score(a));
+  }
+
+  function pickTrack(tracks, targetLang) {
+    return rankTracks(tracks, targetLang)[0] || null;
   }
 
   /**
@@ -443,6 +449,7 @@
     parseTimestamp,
     parseVttOrSrt,
     fromTextTrackCues,
+    rankTracks,
     pickTrack,
     createBatches,
     nextBatch,

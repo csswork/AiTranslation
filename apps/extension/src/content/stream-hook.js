@@ -22,6 +22,8 @@
 
   /** 最近捕获的字幕响应体：key → { url, body, format, at } */
   const captionCache = new Map();
+  /** 按视频 ID 记住播放器最近一次发出 /api/timedtext 时携带的 PO Token 参数，切换其他轨道时可直接复用。 */
+  const ytPotCache = new Map();
   /** B站最近捕获的播放器字幕列表：cid → tracks[] */
   const biliTracksCache = new Map();
   /** 正在等待某个视频字幕被播放器捕获的回调列表。 */
@@ -92,11 +94,16 @@
   }
 
   function recordTimedText(urlStr, body) {
-    if (!body || !String(body).trim()) return;
     try {
       const u = new URL(urlStr, location.href);
       if (!u.pathname.includes('/api/timedtext')) return;
       const v = u.searchParams.get('v') || ytVideoId();
+      const pot = u.searchParams.get('pot');
+      if (v && pot) {
+        ytPotCache.set(v, { pot, potc: u.searchParams.get('potc') || '', at: Date.now() });
+        trimCache(ytPotCache);
+      }
+      if (!body || !String(body).trim()) return;
       const lang = u.searchParams.get('tlang') || u.searchParams.get('lang') || '';
       const isAsr = u.searchParams.get('kind') === 'asr';
       const format = String(body).trim().startsWith('{') ? 'json3' : 'xml';
@@ -249,6 +256,32 @@
     return { videoId, tracks };
   }
 
+  async function fetchYouTubeWithUrl(baseUrl, videoId, lang, isAsr) {
+    if (!baseUrl || !allowedSubtitleUrl(baseUrl)) return null;
+    try {
+      const u = new URL(baseUrl, location.href);
+      u.searchParams.set('fmt', 'json3');
+      const potInfo = ytPotCache.get(videoId);
+      if (potInfo?.pot && !u.searchParams.get('pot')) {
+        u.searchParams.set('pot', potInfo.pot);
+        if (potInfo.potc) u.searchParams.set('potc', potInfo.potc);
+      }
+      const res = await origFetch.call(window, u.href, { credentials: 'include' });
+      if (res.ok) {
+        const body = await res.text();
+        if (body && body.trim()) {
+          const format = body.trim().startsWith('{') ? 'json3' : 'xml';
+          captionCache.set(ytCacheKey(videoId, lang, isAsr), {
+            site: 'youtube', videoId, lang, isAsr, url: u.href, body, format, at: Date.now(),
+          });
+          trimCache(captionCache);
+          return { format, body };
+        }
+      }
+    } catch { /* 继续走播放器兜底 */ }
+    return null;
+  }
+
   async function fetchYouTubeTrack(track) {
     const videoId = track.videoId || ytVideoId();
     const key = ytCacheKey(videoId, track.lang, track.isAsr);
@@ -257,34 +290,31 @@
       return { format: cached.format, body: cached.body };
     }
 
-    // 1. 直接用页面主世界身份拉取 json3
-    if (track.baseUrl && allowedSubtitleUrl(track.baseUrl)) {
-      try {
-        const u = new URL(track.baseUrl, location.href);
-        u.searchParams.set('fmt', 'json3');
-        const res = await origFetch.call(window, u.href, { credentials: 'include' });
-        if (res.ok) {
-          const body = await res.text();
-          if (body && body.trim()) {
-            const format = body.trim().startsWith('{') ? 'json3' : 'xml';
-            captionCache.set(key, { site: 'youtube', videoId, lang: track.lang, isAsr: track.isAsr, url: u.href, body, format, at: Date.now() });
-            trimCache(captionCache);
-            return { format, body };
-          }
-        }
-      } catch { /* 继续走播放器触发兜底 */ }
-    }
+    // 1. 直接用页面主世界身份拉取 json3（若已抓到本视频的 pot 令牌一并带上）
+    const direct = await fetchYouTubeWithUrl(track.baseUrl, videoId, track.lang, track.isAsr);
+    if (direct) return direct;
 
-    // 2. PO Token 兜底：请播放器自己加载这条字幕轨，我们的 fetch/XHR 观察器捕获带有效 pot 的响应
+    // 2. PO Token 兜底：通过播放器原生 CC 按钮 / captions API 触发一次合法的 /api/timedtext 请求并捕获
     try {
       const player = document.getElementById('movie_player');
       if (player) {
         const captured = waitForCapture(
-          (entry) => entry.site === 'youtube' && (!videoId || entry.videoId === videoId)
-            && (!track.lang || entry.lang.toLowerCase().startsWith(track.lang.toLowerCase().split('-')[0])),
-          4200
+          (entry) => entry.site === 'youtube' && (!videoId || entry.videoId === videoId),
+          4500
         );
+        const ccBtn = player.querySelector('.ytp-subtitles-button');
+        const wasOn = ccBtn?.getAttribute('aria-pressed') === 'true';
         try { player.loadModule?.('captions'); } catch { /* 忽略 */ }
+        if (ccBtn) {
+          if (!wasOn) {
+            ccBtn.click();
+          } else {
+            // 原本就开着但早于脚本捕获：短暂关再开以触发带 pot 的新请求
+            ccBtn.click();
+            await new Promise((r) => setTimeout(r, 120));
+            ccBtn.click();
+          }
+        }
         try {
           player.setOption?.('captions', 'track', {
             languageCode: track.lang,
@@ -293,7 +323,17 @@
           });
         } catch { /* 忽略 */ }
         const hit = await captured;
-        if (hit?.body) return { format: hit.format, body: hit.body };
+        if (hit?.body) {
+          // 如果捕获到的正好是目标语言直接返回；否则用刚拿到的 pot 再拉一次目标轨道
+          const wantLang = String(track.lang || '').toLowerCase().split('-')[0];
+          const gotLang = String(hit.lang || '').toLowerCase().split('-')[0];
+          if (!wantLang || !gotLang || wantLang === gotLang) {
+            return { format: hit.format, body: hit.body };
+          }
+          const retry = await fetchYouTubeWithUrl(track.baseUrl, videoId, track.lang, track.isAsr);
+          if (retry) return retry;
+          return { format: hit.format, body: hit.body };
+        }
       }
     } catch { /* 忽略 */ }
 
