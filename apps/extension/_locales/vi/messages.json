@@ -3610,6 +3610,9 @@
   "m_c0d32744638a8e14": {
     "message": "Hiển thị nút bật/tắt phụ đề song ngữ bên cạnh nút CC ở góc dưới bên phải trình phát YouTube và trong thanh điều khiển dưới cùng của trình phát Bilibili, trực tiếp dịch các track phụ đề có sẵn của video (bao gồm cả phụ đề tự động) và hiển thị đồng bộ. Sau khi tắt, bạn vẫn có thể bật lại từ menu chuột phải hoặc cửa sổ bật lên của tiện ích."
   },
+  "m_73d7c447f6d32eb9": {
+    "message": "Hiển thị nút bật/tắt phụ đề song ngữ trong trình phát YouTube, Bilibili, Netflix, Coursera, Udemy và TED, dịch trực tiếp các track phụ đề có sẵn của video (bao gồm phụ đề tự động) và hiển thị đồng bộ. Khi tắt, bạn vẫn có thể bật lại từ menu chuột phải hoặc cửa sổ bật lên của tiện ích."
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

@@ -3610,6 +3610,9 @@
   "m_c0d32744638a8e14": {
     "message": "在 YouTube 播放器右下角 CC 按鈕旁、Bilibili 播放器底部控制列中顯示雙語字幕開關，直接翻譯影片現有的字幕軌（含自動字幕）並同步顯示。關閉後仍可從右鍵選單或擴充功能彈出視窗開啟。"
   },
+  "m_73d7c447f6d32eb9": {
+    "message": "在 YouTube、Bilibili、Netflix、Coursera、Udemy 與 TED 播放器中顯示雙語字幕開關，直接翻譯影片現有的字幕軌（含自動字幕）並同步顯示。關閉後仍可從右鍵選單或擴充功能彈出視窗開啟。"
+  },
   "extensionName": {
     "message": "劃詞 – AI 翻譯與雙語閱讀"
   },

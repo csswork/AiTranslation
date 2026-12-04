@@ -3610,6 +3610,9 @@
   "m_c0d32744638a8e14": {
     "message": "YouTube oynatıcısının sağ alt köşesindeki CC düğmesinin yanında ve Bilibili oynatıcısının alt kontrol çubuğunda iki dilli altyazı anahtarını gösterir. Videonun mevcut altyazı izlerini (otomatik oluşturulan altyazılar dahil) doğrudan çevirir ve eşzamanlı olarak gösterir. Kapatıldıktan sonra sağ tık menüsünden veya uzantı açılır penceresinden yine de etkinleştirebilirsiniz."
   },
+  "m_73d7c447f6d32eb9": {
+    "message": "YouTube, Bilibili, Netflix, Coursera, Udemy ve TED oynatıcılarında iki dilli altyazı anahtarı gösterir; videonun mevcut altyazı izlerini (otomatik oluşturulan altyazılar dahil) doğrudan çevirir ve senkronize şekilde görüntüler. Kapatıldığında bile sağ tık menüsünden veya uzantı açılır penceresinden etkinleştirebilirsiniz."
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

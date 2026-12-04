@@ -3610,6 +3610,9 @@
   "m_c0d32744638a8e14": {
     "message": "Tampilkan tombol alih subtitle bilingual di samping tombol CC di kanan bawah pemutar YouTube dan di bilah kontrol bawah pemutar Bilibili. Fitur ini langsung menerjemahkan trek subtitle yang sudah ada di video (termasuk subtitle otomatis) dan menampilkannya secara sinkron. Setelah dimatikan, Anda tetap dapat mengaktifkannya dari menu klik kanan atau popup ekstensi."
   },
+  "m_73d7c447f6d32eb9": {
+    "message": "Tampilkan tombol subtitle bilingual di pemutar YouTube, Bilibili, Netflix, Coursera, Udemy, dan TED, terjemahkan trek subtitle video yang sudah ada (termasuk takarir otomatis) dan tampilkan secara sinkron. Saat dimatikan, Anda tetap dapat mengaktifkannya dari menu klik kanan atau popup ekstensi."
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

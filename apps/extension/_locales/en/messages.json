@@ -3610,6 +3610,9 @@
   "m_c0d32744638a8e14": {
     "message": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
   },
+  "m_73d7c447f6d32eb9": {
+    "message": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

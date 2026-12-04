@@ -871,5 +871,6 @@
   "开启双语字幕": "Bật phụ đề song ngữ",
   "点这里开启双语字幕": "Nhấp vào đây để bật phụ đề song ngữ",
   "知道了": "Đã hiểu",
-  "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Hiển thị nút bật/tắt phụ đề song ngữ bên cạnh nút CC ở góc dưới bên phải trình phát YouTube và trong thanh điều khiển dưới cùng của trình phát Bilibili, trực tiếp dịch các track phụ đề có sẵn của video (bao gồm cả phụ đề tự động) và hiển thị đồng bộ. Sau khi tắt, bạn vẫn có thể bật lại từ menu chuột phải hoặc cửa sổ bật lên của tiện ích."
+  "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Hiển thị nút bật/tắt phụ đề song ngữ bên cạnh nút CC ở góc dưới bên phải trình phát YouTube và trong thanh điều khiển dưới cùng của trình phát Bilibili, trực tiếp dịch các track phụ đề có sẵn của video (bao gồm cả phụ đề tự động) và hiển thị đồng bộ. Sau khi tắt, bạn vẫn có thể bật lại từ menu chuột phải hoặc cửa sổ bật lên của tiện ích.",
+  "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Hiển thị nút bật/tắt phụ đề song ngữ trong trình phát YouTube, Bilibili, Netflix, Coursera, Udemy và TED, dịch trực tiếp các track phụ đề có sẵn của video (bao gồm phụ đề tự động) và hiển thị đồng bộ. Khi tắt, bạn vẫn có thể bật lại từ menu chuột phải hoặc cửa sổ bật lên của tiện ích."
 }

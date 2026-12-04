@@ -872,8 +872,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "es": {
     "跟随浏览器": "Follow browser",
@@ -1748,8 +1748,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "pt": {
     "跟随浏览器": "Follow browser",
@@ -2624,8 +2624,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "fr": {
     "跟随浏览器": "Follow browser",
@@ -3500,8 +3500,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "de": {
     "跟随浏览器": "Follow browser",
@@ -4376,8 +4376,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "it": {
     "跟随浏览器": "Follow browser",
@@ -5252,8 +5252,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "nl": {
     "跟随浏览器": "Follow browser",
@@ -6128,8 +6128,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "ru": {
     "跟随浏览器": "Follow browser",
@@ -7004,8 +7004,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "uk": {
     "跟随浏览器": "Follow browser",
@@ -7880,8 +7880,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "pl": {
     "跟随浏览器": "Follow browser",
@@ -8756,8 +8756,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "tr": {
     "跟随浏览器": "Follow browser",
@@ -9632,8 +9632,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "ar": {
     "跟随浏览器": "Follow browser",
@@ -10508,8 +10508,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "he": {
     "跟随浏览器": "Follow browser",
@@ -11384,8 +11384,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "fa": {
     "跟随浏览器": "Follow browser",
@@ -12260,8 +12260,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "hi": {
     "跟随浏览器": "Follow browser",
@@ -13136,8 +13136,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "bn": {
     "跟随浏览器": "Follow browser",
@@ -14012,8 +14012,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "ur": {
     "跟随浏览器": "Follow browser",
@@ -14888,8 +14888,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "id": {
     "跟随浏览器": "Follow browser",
@@ -15764,8 +15764,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "vi": {
     "跟随浏览器": "Follow browser",
@@ -16640,8 +16640,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "th": {
     "跟随浏览器": "Follow browser",
@@ -17516,8 +17516,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "ja": {
     "跟随浏览器": "Follow browser",
@@ -18392,8 +18392,8 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
   "ko": {
     "跟随浏览器": "Follow browser",
@@ -19268,7 +19268,7 @@
     "开启双语字幕": "Turn on bilingual subtitles",
     "点这里开启双语字幕": "Click here to enable bilingual subtitles",
     "知道了": "Got it",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示「文/A」双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a \"文/A\" bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player, directly translating the video's existing subtitle track (including auto-generated subtitles) and displaying it in sync. When turned off, it can still be enabled from the right-click menu or the extension popup.",
-    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup."
+    "在 YouTube 播放器右下角 CC 按钮旁、Bilibili 播放器底部控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle next to the CC button at the bottom right of the YouTube player and in the bottom control bar of the Bilibili player. It directly translates the video's existing subtitle tracks (including auto-generated subtitles) and displays them in sync. After turning it off, you can still enable it from the right-click menu or the extension popup.",
+    "在 YouTube、Bilibili、Netflix、Coursera、Udemy 与 TED 播放器中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   }
 }

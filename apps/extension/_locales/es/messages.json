@@ -3610,6 +3610,9 @@
   "m_c0d32744638a8e14": {
     "message": "Muestra un interruptor de subtítulos bilingües junto al botón CC en la esquina inferior derecha del reproductor de YouTube y en la barra de control inferior del reproductor de Bilibili. Traduce directamente las pistas de subtítulos existentes del video (incluidos los subtítulos automáticos) y las muestra sincronizadas. Tras desactivarlo, aún puedes activarlo desde el menú contextual o la ventana emergente de la extensión."
   },
+  "m_73d7c447f6d32eb9": {
+    "message": "Muestra un interruptor de subtítulos bilingües en los reproductores de YouTube, Bilibili, Netflix, Coursera, Udemy y TED, que traduce las pistas de subtítulos existentes del vídeo (incluidos los subtítulos automáticos) y las muestra sincronizadas. Si lo desactivas, aún puedes activarlo desde el menú contextual o la ventana emergente de la extensión."
+  },
   "extensionName": {
     "message": "Huaci – Traductor de IA y lector bilingüe"
   },

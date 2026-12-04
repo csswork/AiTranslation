@@ -3610,6 +3610,9 @@
   "m_c0d32744638a8e14": {
     "message": "Zeigt einen Umschalter für zweisprachige Untertitel neben der CC-Schaltfläche unten rechts im YouTube-Player und in der unteren Steuerleiste des Bilibili-Players an. Er übersetzt die vorhandenen Untertitelspuren des Videos (einschließlich automatisch generierter Untertitel) direkt und zeigt sie synchron an. Nach dem Ausschalten kannst du ihn weiterhin über das Kontextmenü oder das Erweiterungs-Popup aktivieren."
   },
+  "m_73d7c447f6d32eb9": {
+    "message": "Zeigt einen Umschalter für zweisprachige Untertitel in den Playern von YouTube, Bilibili, Netflix, Coursera, Udemy und TED an, übersetzt die vorhandenen Untertitelspuren des Videos (einschließlich automatisch generierter Untertitel) und zeigt sie synchron an. Wenn er deaktiviert ist, kannst du ihn weiterhin über das Kontextmenü oder das Erweiterungs-Popup aktivieren."
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

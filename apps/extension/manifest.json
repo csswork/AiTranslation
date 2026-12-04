@@ -79,7 +79,11 @@
         "https://www.youtube.com/*",
         "https://m.youtube.com/*",
         "https://music.youtube.com/*",
-        "https://www.bilibili.com/*"
+        "https://www.bilibili.com/*",
+        "https://www.netflix.com/*",
+        "https://www.coursera.org/*",
+        "https://www.udemy.com/*",
+        "https://www.ted.com/*"
       ],
       "js": ["src/content/stream-hook.js"],
       "world": "MAIN",

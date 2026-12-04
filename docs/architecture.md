@@ -101,3 +101,5 @@ flowchart LR
 本次整理先让三个应用各自拥有源码、开发工具、测试与说明。只有出现实际共用的数据结构或接口后，再添加共享包；目前不为后端预装框架或人为拆出第四个应用。
 
 扩展 2.3.0 新增[本机翻译](extension/local-translation.md)与[整站翻译](extension/site-translation.md)：前者使用浏览器内置模型，不经过 VPS；后者仅作用于用户明确启用的网站，沿用所选平台的请求链路和计费规则。译文风格指南在扩展与后台各维护一份，用现有评测工具对照；图片的形状、字号、背景、编辑和导出在本机完成。发布状态见 [2.3.0 记录](extension/releases/2.3.0.md)。
+
+扩展开发版新增[在线流媒体双语字幕](extension/stream-subtitles.md)：支持 YouTube（含自动字幕）、Bilibili、Netflix、Coursera、Udemy、TED 与通用 HTML5 `<track>`，由页面主世界脚本（`src/content/stream-hook.js`）读取平台已有字幕轨，经隔离世界按播放进度分批预翻译并复用现有文字翻译链路（不上传音视频、不新增权限、支持 Chrome / Edge / Firefox），并接入点词换说法。

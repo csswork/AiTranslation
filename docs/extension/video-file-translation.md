@@ -9,8 +9,9 @@
 视频只有一个右键菜单项「翻译这个视频」（`contexts: ['video']`，常驻；Firefox 没有 offscreen 文档，不建）。点击后在 `background.js` 的 `translateVideo` 分流：
 
 1. 这个标签页正开着实时字幕：关掉（与原来「再点一次就关」一致）。
-2. 视频地址是 http(s) 直链：整份翻译（`AITrVideoFile.open`）。翻过的（视频翻译记录里有同一地址、同样的平台 / 目标语言 / 识别语言）直接给字幕；同一个视频正在翻就让新浮层接上进度；同时最多翻 3 个。
-3. 地址是 `blob:` 等（YouTube、X 这类分段串流）：打开了实时字幕（实验）就改走实时字幕，否则浮层说明没法整份翻译。
+2. 页面支持在线流媒体现成字幕轨（YouTube、Bilibili、Netflix、Coursera、Udemy、TED 或含原生 `<track>` 的视频，向页面发 `stream-subtitles-toggle` 回复 `{ handled: true }`）：直接开关流媒体双语字幕（见 [在线流媒体双语字幕](stream-subtitles.md)）。
+3. 视频地址是 http(s) 直链：整份翻译（`AITrVideoFile.open`）。翻过的（视频翻译记录里有同一地址、同样的平台 / 目标语言 / 识别语言）直接给字幕；同一个视频正在翻就让新浮层接上进度；同时最多翻 3 个。
+4. 地址是 `blob:` 等无字幕轨的分段串流：打开了实时字幕（实验）就改走实时字幕，否则浮层说明没法整份翻译。
 
 TikTok 不走右键菜单，见下文「TikTok」。
 

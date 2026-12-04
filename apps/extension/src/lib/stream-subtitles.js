@@ -55,7 +55,7 @@
     return raw.split('-')[0];
   }
 
-  /** 识别当前网页所属流媒体站点类型：youtube / bilibili / generic。 */
+  /** 识别当前网页所属流媒体站点类型：youtube / bilibili / netflix / coursera / udemy / ted / generic。 */
   function siteOf(url) {
     let parsed;
     try {
@@ -68,9 +68,11 @@
     if (host === 'youtube.com' || host.endsWith('.youtube.com') || host === 'youtube-nocookie.com' || host.endsWith('.youtube-nocookie.com')) {
       return 'youtube';
     }
-    if (host === 'bilibili.com' || host.endsWith('.bilibili.com')) {
-      return 'bilibili';
-    }
+    if (host === 'bilibili.com' || host.endsWith('.bilibili.com')) return 'bilibili';
+    if (host === 'netflix.com' || host.endsWith('.netflix.com')) return 'netflix';
+    if (host === 'coursera.org' || host.endsWith('.coursera.org')) return 'coursera';
+    if (host === 'udemy.com' || host.endsWith('.udemy.com')) return 'udemy';
+    if (host === 'ted.com' || host.endsWith('.ted.com')) return 'ted';
     return 'generic';
   }
 
@@ -267,6 +269,108 @@
     return normalized;
   }
 
+  /**
+   * 解析 Netflix 等平台使用的 TTML / DFXP 时间表达式 → 毫秒。
+   * 支持：12345678t（按 tickRate 换算）、12.34s、500ms、1.5m、0.5h、HH:MM:SS.mmm、HH:MM:SS:ff（按 frameRate 换算）。
+   */
+  function parseTtmlTime(str, { tickRate = 10000000, frameRate = 24 } = {}) {
+    const s = String(str || '').trim();
+    if (!s) return NaN;
+    const unit = /^(\d+(?:\.\d+)?)(h|m|s|ms|f|t)$/i.exec(s);
+    if (unit) {
+      const val = Number(unit[1]);
+      const u = unit[2].toLowerCase();
+      if (u === 't') return Math.round((val / (tickRate || 10000000)) * 1000);
+      if (u === 'ms') return Math.round(val);
+      if (u === 's') return Math.round(val * 1000);
+      if (u === 'm') return Math.round(val * 60000);
+      if (u === 'h') return Math.round(val * 3600000);
+      if (u === 'f') return Math.round((val / (frameRate || 24)) * 1000);
+    }
+    const frames = /^(\d+):(\d{1,2}):(\d{2}):(\d{1,3})$/.exec(s);
+    if (frames) {
+      const base = ((Number(frames[1]) * 60 + Number(frames[2])) * 60 + Number(frames[3])) * 1000;
+      return base + Math.round((Number(frames[4]) / (frameRate || 24)) * 1000);
+    }
+    return parseTimestamp(s);
+  }
+
+  /** 解析 Netflix 等平台的 TTML / DFXP XML 字幕。 */
+  function parseTtml(xml, { lang = '' } = {}) {
+    const source = String(xml || '');
+    const tickMatch = /\bttp:tickRate="(\d+)"/i.exec(source) || /\btickRate="(\d+)"/i.exec(source);
+    const frameMatch = /\bttp:frameRate="(\d+(?:\.\d+)?)"/i.exec(source) || /\bframeRate="(\d+(?:\.\d+)?)"/i.exec(source);
+    const tickRate = tickMatch ? Number(tickMatch[1]) : 10000000;
+    const frameRate = frameMatch ? Number(frameMatch[1]) : 24;
+    const raw = [];
+    const pRe = /<p\b([^>]*)>([\s\S]*?)<\/p>/gi;
+    let m;
+    while ((m = pRe.exec(source))) {
+      const attrs = m[1];
+      const bMatch = /\bbegin="([^"]+)"/i.exec(attrs);
+      if (!bMatch) continue;
+      const eMatch = /\bend="([^"]+)"/i.exec(attrs);
+      const dMatch = /\bdur="([^"]+)"/i.exec(attrs);
+      const start = parseTtmlTime(bMatch[1], { tickRate, frameRate });
+      if (!Number.isFinite(start)) continue;
+      let end = eMatch ? parseTtmlTime(eMatch[1], { tickRate, frameRate }) : NaN;
+      if (!Number.isFinite(end) && dMatch) {
+        const dur = parseTtmlTime(dMatch[1], { tickRate, frameRate });
+        if (Number.isFinite(dur)) end = start + dur;
+      }
+      if (!Number.isFinite(end) || end <= start) end = start + 2800;
+      const body = m[2].replace(/<br\s*\/?>/gi, ' ');
+      const text = cleanText(body);
+      if (text) raw.push({ start, end, text });
+    }
+    const normalized = normalizeCues(raw);
+    if (looksFragmented(normalized, lang)) return mergeFragments(normalized, { lang });
+    return normalized;
+  }
+
+  /** 解析 TED 字幕 JSON（{ captions: [{ duration, content, startTime }] }，单位毫秒）。 */
+  function parseTedJson(data, { lang = '', introDurationMs = 0 } = {}) {
+    const parsed = typeof data === 'string' ? JSON.parse(data) : data;
+    const list = Array.isArray(parsed?.captions) ? parsed.captions : [];
+    const offset = Math.max(0, Math.round(Number(introDurationMs) || 0));
+    const raw = list.map((item) => {
+      const start = Math.round(Number(item?.startTime) || 0) + offset;
+      const dur = Math.round(Number(item?.duration) || 2500);
+      return { start, end: start + Math.max(120, dur), text: item?.content || '' };
+    });
+    const normalized = normalizeCues(raw);
+    if (looksFragmented(normalized, lang)) return mergeFragments(normalized, { lang });
+    return normalized;
+  }
+
+  /** 统一入口：根据 format 或文本内容自动选择合适的字幕解析器。 */
+  function parseAuto(body, { format = '', lang = '', isAsr = false, introDurationMs = 0 } = {}) {
+    const text = String(body || '').trim();
+    if (!text) return [];
+    if (format === 'bili-json') return parseBilibiliJson(text, { lang });
+    if (format === 'ted-json') return parseTedJson(text, { lang, introDurationMs });
+    if (format === 'ttml') return parseTtml(text, { lang });
+    if (format === 'vtt' || format === 'srt') return parseVttOrSrt(text, { lang });
+    if (format === 'xml') {
+      if (/\bbegin="/i.test(text) && /<tt\b/i.test(text)) return parseTtml(text, { lang });
+      return parseYouTubeXml(text, { lang, isAsr });
+    }
+    if (format === 'json3') return parseYouTubeJson3(text, { lang, isAsr });
+    // 自动探测
+    if (text.startsWith('{')) {
+      const obj = JSON.parse(text);
+      if (Array.isArray(obj?.events)) return parseYouTubeJson3(obj, { lang, isAsr });
+      if (Array.isArray(obj?.body)) return parseBilibiliJson(obj, { lang });
+      if (Array.isArray(obj?.captions)) return parseTedJson(obj, { lang, introDurationMs });
+      return [];
+    }
+    if (text.startsWith('<')) {
+      if (/<tt\b/i.test(text) || /\bbegin="/i.test(text)) return parseTtml(text, { lang });
+      return parseYouTubeXml(text, { lang, isAsr });
+    }
+    return parseVttOrSrt(text, { lang });
+  }
+
   /** 解析时间戳字符串：HH:MM:SS.mmm / MM:SS.mmm / HH:MM:SS,mmm → 毫秒。 */
   function parseTimestamp(str) {
     const m = /^(?:(\d+):)?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?$/.exec(String(str || '').trim());
@@ -446,6 +550,10 @@
     parseYouTubeJson3,
     parseYouTubeXml,
     parseBilibiliJson,
+    parseTtmlTime,
+    parseTtml,
+    parseTedJson,
+    parseAuto,
     parseTimestamp,
     parseVttOrSrt,
     fromTextTrackCues,

@@ -26,8 +26,9 @@
   const CONCURRENCY = 2;
   const MODE_ORDER = ['bilingual', 'translation', 'original'];
 
+  const KNOWN_SITES = new Set(['youtube', 'bilibili', 'netflix', 'coursera', 'udemy', 'ted']);
   const site = Lib.siteOf(location.href);
-  const isKnownSite = site === 'youtube' || site === 'bilibili';
+  const isKnownSite = KNOWN_SITES.has(site);
 
   /* --------------------------------------------------- 与主世界 hook 通信 */
 
@@ -133,16 +134,23 @@
 
   /* --------------------------------------------------- 隐藏 / 恢复平台原生字幕 */
 
+  const NATIVE_HIDE_CSS = {
+    youtube: '.ytp-caption-window-container { opacity: 0 !important; pointer-events: none !important; }',
+    bilibili: '.bpx-player-subtitle-panel { opacity: 0 !important; pointer-events: none !important; }',
+    netflix: '.player-timedtext { opacity: 0 !important; pointer-events: none !important; }',
+    coursera: '.vjs-text-track-display { opacity: 0 !important; pointer-events: none !important; }',
+    udemy: '[class*="captions-display--captions-container"], .vjs-text-track-display { opacity: 0 !important; pointer-events: none !important; }',
+    ted: '.vjs-text-track-display, [data-testid="captions-container"] { opacity: 0 !important; pointer-events: none !important; }',
+  };
+
   let suppressedTracks = [];
   function suppressNativeSubtitles(on, video) {
     const existing = document.getElementById(HIDE_STYLE_ID);
     if (on) {
-      if (!existing && isKnownSite) {
+      if (!existing && NATIVE_HIDE_CSS[site]) {
         const style = document.createElement('style');
         style.id = HIDE_STYLE_ID;
-        style.textContent = site === 'youtube'
-          ? '.ytp-caption-window-container { opacity: 0 !important; pointer-events: none !important; }'
-          : '.bpx-player-subtitle-panel { opacity: 0 !important; pointer-events: none !important; }';
+        style.textContent = NATIVE_HIDE_CSS[site];
         (document.head || document.documentElement).appendChild(style);
       }
       if (video?.textTracks) {
@@ -708,9 +716,12 @@
         const res = await callHook({ type: 'fetch-track', track: { ...track, videoId: currentVideoId } }, 10000);
         if (token !== runToken) return;
         if (!res?.ok || !res.body) throw new Error(res?.error || 'empty_track');
-        if (res.format === 'bili-json') parsed = Lib.parseBilibiliJson(res.body, { lang: track.lang });
-        else if (res.format === 'xml') parsed = Lib.parseYouTubeXml(res.body, { lang: track.lang, isAsr: track.isAsr });
-        else parsed = Lib.parseYouTubeJson3(res.body, { lang: track.lang, isAsr: track.isAsr });
+        parsed = Lib.parseAuto(res.body, {
+          format: res.format,
+          lang: track.lang,
+          isAsr: track.isAsr,
+          introDurationMs: res.introDurationMs || track.introDurationMs || 0,
+        });
       }
       if (token !== runToken) return;
       if (!parsed.length) {
@@ -745,7 +756,7 @@
     let found = [];
     let vid = '';
     if (isKnownSite) {
-      // YouTube / B站刚切页时播放器数据可能延迟几百毫秒，短重试一次
+      // 刚切页时播放器数据可能延迟几百毫秒，短重试一次
       for (let attempt = 0; attempt < 2; attempt += 1) {
         const res = await callHook({ type: 'get-tracks' }, 5000);
         if (res?.ok) {
@@ -758,10 +769,18 @@
         if (attempt === 0) await new Promise((r) => setTimeout(r, 450));
       }
     }
+    const native = nativeTrackList(targetVideo);
     if (!found.length) {
-      found = nativeTrackList(targetVideo);
+      found = native;
+    } else if (native.length && (site === 'coursera' || site === 'udemy' || site === 'ted')) {
+      // 课程/演讲平台同时存在 API 轨道与原生 <track> 时按语言去重补齐
+      const have = new Set(found.map((tr) => Lib.normalizeLang(tr.lang)).filter(Boolean));
+      for (const tr of native) {
+        const norm = Lib.normalizeLang(tr.lang);
+        if (!norm || !have.has(norm)) found.push(tr);
+      }
     }
-    return { videoId: vid || Lib.youtubeVideoId(location.href) || location.href, tracks: found };
+    return { videoId: vid || Lib.youtubeVideoId(location.href) || location.pathname, tracks: found };
   }
 
   async function loadAndStart(srcUrl = '') {
@@ -872,7 +891,10 @@
       const nextId = Lib.youtubeVideoId(location.href);
       if (!nextId) { stop(); return; }
       if (nextId !== currentVideoId) loadAndStart();
-    } else if (site === 'bilibili') {
+    } else if (site === 'netflix') {
+      if (!/\/watch\/\d+/.test(location.pathname)) { stop(); return; }
+      loadAndStart();
+    } else if (isKnownSite) {
       loadAndStart();
     } else {
       stop();
@@ -975,6 +997,12 @@
         display: inline-flex !important; align-items: center !important; justify-content: center !important;
         width: 38px !important; height: 24px !important; margin-right: 4px !important;
         cursor: pointer; color: #fff !important; opacity: 1 !important; position: relative;
+      }
+      #${BTN_ID}.aitr-ctrl-btn {
+        all: unset; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+        min-width: 36px !important; height: 32px !important; padding: 0 4px !important; margin: 0 4px !important;
+        cursor: pointer !important; color: #fff !important; position: relative !important;
+        flex: none !important; vertical-align: middle !important;
       }
       @media (prefers-reduced-motion: reduce) { #${BTN_ID}.aitr-pulse .aitr-sub-badge { animation: none; } }
     `;
@@ -1120,6 +1148,105 @@
     return null;
   }
 
+  /** 为 Netflix / Coursera / Udemy / TED 查找播放器控制条内的合适锚点。 */
+  function findSiteControlAnchor() {
+    const v = findVideo();
+    if (site === 'netflix') {
+      if (!/\/watch\/\d+/.test(location.pathname)) return null;
+      const subBtn = document.querySelector('[data-uia="control-audio-subtitle"]');
+      if (subBtn?.parentElement) return { container: subBtn.parentElement, before: subBtn };
+      const bar = document.querySelector('.watch-video--bottom-controls-container [data-uia="controls-standard"]');
+      if (bar) return { container: bar, before: bar.lastElementChild };
+      return null;
+    }
+    if (site === 'coursera') {
+      const scope = v?.closest?.('.video-js, .rc-VideoPlayer, .c-video-container') || document;
+      const target = scope.querySelector('.vjs-subs-caps-button, .vjs-captions-button, .vjs-fullscreen-control');
+      if (target?.parentElement) return { container: target.parentElement, before: target };
+      const bar = scope.querySelector('.vjs-control-bar');
+      if (bar) return { container: bar, before: bar.lastElementChild };
+      return null;
+    }
+    if (site === 'udemy') {
+      const scope = v?.closest?.('[class*="video-player--"], .video-js') || document;
+      const target = scope.querySelector('[data-purpose="captions-dropdown-button"], .vjs-subs-caps-button, .vjs-captions-button');
+      if (target?.parentElement) return { container: target.parentElement, before: target };
+      const bar = scope.querySelector('[data-purpose="video-control-bar"], .vjs-control-bar');
+      if (bar) return { container: bar, before: bar.lastElementChild };
+      return null;
+    }
+    if (site === 'ted') {
+      const scope = v?.closest?.('.video-js, [class*="Player"], [data-testid*="player" i]') || document;
+      const target = scope.querySelector('.vjs-subs-caps-button, .vjs-captions-button, button[aria-label*="Subtitles" i], button[aria-label*="Captions" i]');
+      if (target?.parentElement) return { container: target.parentElement, before: target };
+      const bar = scope.querySelector('.vjs-control-bar');
+      if (bar) return { container: bar, before: bar.lastElementChild };
+      return null;
+    }
+    return null;
+  }
+
+  /** 控制条暂未找到时（如站点改版、TED 轻量播放器），在可见视频右上角放一个不遮挡控制栏的轻量开关。 */
+  function placeCornerFallbackButton() {
+    const v = findVideo();
+    if (!v || document.fullscreenElement) {
+      fallbackButtonHost?.remove();
+      fallbackButtonHost = null;
+      return;
+    }
+    if (site === 'netflix' && !/\/watch\/\d+/.test(location.pathname)) {
+      fallbackButtonHost?.remove();
+      fallbackButtonHost = null;
+      return;
+    }
+    const r = v.getBoundingClientRect();
+    if (r.width < 260 || r.height < 160 || r.bottom <= 0 || r.top >= innerHeight) {
+      fallbackButtonHost?.remove();
+      fallbackButtonHost = null;
+      return;
+    }
+    if (!fallbackButtonHost || !fallbackButtonHost.isConnected) {
+      const host = document.createElement('div');
+      host.id = 'aitr-stream-fallback-btn';
+      host.style.cssText = 'all: initial; position: fixed !important; top: 0; left: 0; z-index: 2147483645 !important; display: block !important;';
+      const root = host.attachShadow({ mode: 'open' });
+      const style = document.createElement('style');
+      style.textContent = `
+        .go {
+          all: unset; display: inline-flex; align-items: center; gap: 5px;
+          padding: 5px 10px 5px 8px; border-radius: 999px; cursor: pointer;
+          background: rgba(20, 22, 32, 0.82); color: #fff;
+          border: 1.5px solid rgba(165, 180, 252, 0.78);
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+          font: 600 12px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .go:hover { background: rgba(74, 79, 192, 0.92); border-color: #c7d2fe; }
+        .go.on { background: #6366f1; border-color: #a5b4fc; }
+        .go svg { width: 14px; height: 14px; flex: none; }
+      `;
+      const go = document.createElement('button');
+      go.type = 'button';
+      go.className = 'go';
+      go.appendChild(createSubIcon().firstChild);
+      const label = document.createElement('span');
+      label.textContent = active ? t('双语字幕已开') : t('双语字幕');
+      go.appendChild(label);
+      go.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dismissHint(true);
+        if (active) stop(); else loadAndStart();
+      });
+      root.append(style, go);
+      (document.body || document.documentElement).appendChild(host);
+      fallbackButtonHost = host;
+      updateButtonState();
+    }
+    const btnW = fallbackButtonHost.shadowRoot?.querySelector('.go')?.offsetWidth || 88;
+    const top = Math.max(8, r.top + 12);
+    const left = Math.max(8, Math.min(innerWidth, r.right) - btnW - 12);
+    fallbackButtonHost.style.setProperty('transform', `translate(${Math.round(left)}px, ${Math.round(top)}px)`, 'important');
+  }
+
   function placePlayerButton() {
     if (!isKnownSite || life?.signal.aborted) return;
     if (settings.streamButton === false) {
@@ -1177,6 +1304,36 @@
         }
         return;
       }
+    } else {
+      const anchor = findSiteControlAnchor();
+      if (anchor) {
+        fallbackButtonHost?.remove();
+        fallbackButtonHost = null;
+        if (!anchor.container.contains(playerButton)) {
+          removePlayerButton();
+          const btn = document.createElement('button');
+          btn.id = BTN_ID;
+          btn.type = 'button';
+          btn.className = 'aitr-ctrl-btn';
+          btn.appendChild(createSubIcon());
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dismissHint(true);
+            if (active) stop(); else loadAndStart();
+          });
+          anchor.container.insertBefore(btn, anchor.before || anchor.container.lastElementChild);
+          playerButton = btn;
+          updateButtonState();
+          maybeShowHint();
+        }
+        return;
+      }
+      // 控制栏未渲染或收起时（如 Netflix 自动收起控制条、TED 轻量页）：提供视频右上角轻量按钮
+      if (!active) placeCornerFallbackButton();
+      else {
+        fallbackButtonHost?.remove();
+        fallbackButtonHost = null;
+      }
     }
   }
 
@@ -1188,7 +1345,8 @@
       const v = findVideo();
       const nativeCount = nativeTrackList(v).length;
       const onWatchPage = (site === 'youtube' && Boolean(Lib.youtubeVideoId(location.href) || v))
-        || (site === 'bilibili' && Boolean(v))
+        || (site === 'netflix' && (/\/watch\/\d+/.test(location.pathname) || Boolean(v)))
+        || (isKnownSite && Boolean(v))
         || nativeCount > 0;
       sendResponse({
         supported: onWatchPage,

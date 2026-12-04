@@ -3610,6 +3610,9 @@
   "m_c0d32744638a8e14": {
     "message": "Mostra um botão de legendas bilíngues ao lado do botão CC no canto inferior direito do player do YouTube e na barra de controle inferior do player do Bilibili. Ele traduz diretamente as faixas de legendas existentes no vídeo (incluindo legendas automáticas) e as exibe em sincronia. Depois de desativá-lo, você ainda pode ativá-lo pelo menu de contexto ou pelo popup da extensão."
   },
+  "m_73d7c447f6d32eb9": {
+    "message": "Mostre um botão de legendas bilíngues nos players do YouTube, Bilibili, Netflix, Coursera, Udemy e TED, traduzindo as faixas de legenda existentes do vídeo (incluindo legendas automáticas) e exibindo-as em sincronia. Quando desativado, você ainda pode ativá-lo pelo menu de contexto ou pelo popup da extensão."
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

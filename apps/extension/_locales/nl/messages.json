@@ -3610,6 +3610,9 @@
   "m_c0d32744638a8e14": {
     "message": "Toon een schakelaar voor tweetalige ondertitels naast de CC-knop rechtsonder in de YouTube-speler en in de bedieningsbalk onderaan de Bilibili-speler. Hiermee worden de bestaande ondertitelsporen van de video (inclusief automatisch gegenereerde ondertitels) rechtstreeks vertaald en synchroon weergegeven. Na uitschakelen kun je het nog steeds inschakelen via het rechtermuisknopmenu of de pop-up van de extensie."
   },
+  "m_73d7c447f6d32eb9": {
+    "message": "Toon een schakelaar voor tweetalige ondertitels in de spelers van YouTube, Bilibili, Netflix, Coursera, Udemy en TED, die de bestaande ondertitelsporen van de video (inclusief automatisch gegenereerde ondertitels) rechtstreeks vertaalt en synchroon weergeeft. Na uitschakelen kun je het nog steeds inschakelen via het contextmenu of de extensiepop-up."
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

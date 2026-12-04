@@ -14,6 +14,10 @@ const S = ctx.AITrStreamSubtitles;
   assert.equal(S.siteOf('https://www.youtube.com/watch?v=dQw4w9WgXcQ'), 'youtube');
   assert.equal(S.siteOf('https://m.youtube.com/shorts/abc12345678'), 'youtube');
   assert.equal(S.siteOf('https://www.bilibili.com/video/BV1xx411c7mD'), 'bilibili');
+  assert.equal(S.siteOf('https://www.netflix.com/watch/80100172'), 'netflix');
+  assert.equal(S.siteOf('https://www.coursera.org/learn/machine-learning/lecture/abc'), 'coursera');
+  assert.equal(S.siteOf('https://www.udemy.com/course/react/learn/lecture/12345'), 'udemy');
+  assert.equal(S.siteOf('https://www.ted.com/talks/sir_ken_robinson_do_schools_kill_creativity'), 'ted');
   assert.equal(S.siteOf('https://example.com/lesson'), 'generic');
   assert.equal(S.siteOf('chrome://extensions'), '');
   assert.equal(S.youtubeVideoId('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s'), 'dQw4w9WgXcQ');
@@ -128,17 +132,62 @@ Line two.`;
   console.log('✓ Bilibili JSON、WebVTT / SRT 与原生 TextTrack 解析');
 }
 
-// 5. 智能选轨：非目标语言优先，人工优于自动
+// 4b. Netflix TTML / DFXP、TED JSON 与 parseAuto 自动格式识别
+{
+  const ttml = `<?xml version="1.0" encoding="UTF-8"?>
+    <tt xml:lang="en" xmlns="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" ttp:tickRate="10000000" ttp:frameRate="24">
+      <body>
+        <div>
+          <p begin="15000000t" end="38000000t"><span>Hello</span><br/>Netflix world.</p>
+          <p begin="00:00:05.000" dur="2.5s">Second line with &amp; entity.</p>
+          <p begin="00:00:10:12" end="00:00:12:00">Frame timed cue.</p>
+        </div>
+      </body>
+    </tt>`;
+  const nfCues = S.parseTtml(ttml, { lang: 'en' });
+  assert.equal(nfCues.length, 3);
+  assert.equal(nfCues[0].start, 1500);
+  assert.equal(nfCues[0].end, 3800);
+  assert.equal(nfCues[0].text, 'Hello Netflix world.');
+  assert.equal(nfCues[1].start, 5000);
+  assert.equal(nfCues[1].end, 7500);
+  assert.equal(nfCues[1].text, 'Second line with & entity.');
+  assert.equal(nfCues[2].start, 10500);
+  assert.equal(nfCues[2].end, 12000);
+
+  const tedCues = S.parseTedJson({
+    captions: [
+      { startTime: 1000, duration: 2200, content: 'Good morning everyone.' },
+      { startTime: 3400, duration: 2600, content: 'Ideas worth spreading.' },
+    ],
+  }, { lang: 'en', introDurationMs: 11820 });
+  assert.equal(tedCues.length, 2);
+  assert.equal(tedCues[0].start, 12820);
+  assert.equal(tedCues[0].end, 15020);
+  assert.equal(tedCues[1].text, 'Ideas worth spreading.');
+
+  assert.equal(S.parseAuto(ttml, { lang: 'en' }).length, 3, 'parseAuto 自动识别 TTML');
+  assert.equal(S.parseAuto(JSON.stringify({ captions: [{ startTime: 0, duration: 1500, content: 'Hi TED.' }] }), { lang: 'en' })[0].text, 'Hi TED.', 'parseAuto 自动识别 TED JSON');
+  console.log('✓ Netflix TTML / DFXP、TED JSON 与 parseAuto 自动识别');
+}
+
+// 5. 智能选轨：非目标语言优先，普通人工优于 ASR 与 CC1 闭路占位轨
 {
   const tracks = [
     { id: 'zh', lang: 'zh-CN', name: '中文', isAsr: false },
+    { id: 'cc1', lang: 'en', name: '英语 - CC1', isAsr: false },
     { id: 'en-asr', lang: 'en', name: 'English', isAsr: true },
     { id: 'en-man', lang: 'en-US', name: 'English', isAsr: false },
   ];
-  assert.equal(S.pickTrack(tracks, 'zh-Hans').id, 'en-man', '目标简中时优先选人工英语轨而非中文轨或 ASR');
+  assert.equal(S.pickTrack(tracks, 'zh-Hans').id, 'en-man', '目标简中时优先选人工英语轨而非中文轨、ASR 或 CC1');
+  const newsTracks = [
+    { id: 'cc1', lang: 'en', name: '英语 - CC1', isAsr: false },
+    { id: 'en-asr', lang: 'en', name: '英语 (自动生成)', isAsr: true },
+  ];
+  assert.equal(S.rankTracks(newsTracks, 'zh-Hans')[0].id, 'en-asr', '没有普通人工轨时，自动生成轨优先于 CC1 占位轨');
   assert.equal(S.pickTrack(tracks, 'en').id, 'zh', '目标英语时优先选非英语轨');
   assert.equal(S.pickTrack([{ id: 'zh', lang: 'zh-CN', isAsr: false }], 'zh-Hans').id, 'zh', '只有同语轨时仍可回退');
-  console.log('✓ 选轨策略（非目标语言优先、人工优于自动）');
+  console.log('✓ 选轨策略（非目标语言优先、人工优于自动与 CC1 占位轨）');
 }
 
 // 6. 进度优先的分批预翻译调度与时间二分查找

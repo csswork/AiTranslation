@@ -4,6 +4,7 @@
 
 A Chrome, Edge and Firefox extension for bilingual reading and translating selected text, websites, images, whole PDF documents and experimental video captions. Use free on-device text translation where supported, hosted credits, or your own OpenAI, DeepSeek or DeepL API key.
 
+- **Online streaming bilingual subtitles (dev source):** directly reads existing subtitle tracks (including auto-generated captions) on **YouTube, Bilibili, Netflix, Coursera, Udemy, TED** and any site using standard HTML5 `<track>` / WebVTT. Translates batches ahead of playback time for zero-lag synced bilingual captions, supports track switching, display modes (bilingual / translation / original), font sizing, and click-a-word alternatives (`word-picker.js`). Works across Chrome, Edge and Firefox without extra permissions. See [stream subtitles](../../docs/extension/stream-subtitles.md).
 - **Translation cache (2.4.0):** results from your own API key and DeepL are encrypted and kept on this device, so repeated text is shown without another request. Covers selection, region, website, bilingual reading, whole-PDF, image and alternative-wording translation; changing language, model, style or wording preferences translates again, and **Retranslate** bypasses it. Manage or clear it in Settings; hosted credits and local translation do not use it. See [local cache](../../docs/extension/local-cache.md).
 - **Local translation (2.3.0):** download browser-managed language packs in Settings, then translate text offline without a key, credits or uploading text. Available only when the browser provides the Translator API. Image recognition and alternative wordings are unavailable in this mode. See [local translation](../../docs/extension/local-translation.md).
 - **Automatic website translation (2.3.0):** enable “Translate this website” in the context menu to translate text near the viewport, including future visits. Disable it to restore the original. A separate provider can be chosen; paid providers require confirmation on first use. See [website translation](../../docs/extension/site-translation.md).
@@ -86,7 +87,10 @@ src/
     pdf.js                 Built-in PDF viewer: reports PDF tabs and hands the file's bytes to the PDF page
     reader.js              Bilingual reading: scan animation + article detection, injected on demand
     video.js               Experimental video caption overlay, injected on demand
+    stream-hook.js         MAIN-world subtitle track capture for YouTube, Bilibili, Netflix, Coursera, Udemy and TED
+    stream-subtitles.js    Streaming bilingual subtitle overlay, player button and batch scheduler
   lib/
+    stream-subtitles.js    Pure parsers (YouTube json3/XML, Bilibili JSON, Netflix TTML/DFXP, TED JSON, WebVTT/SRT) and batch scheduler
     providers.js           OpenAI-compatible, DeepL and hosted requests, SSE parsing, error mapping
     local.js               Browser Translator / LanguageDetector and language-pack management
     sites.js               Locally stored automatic website translation list
