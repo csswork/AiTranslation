@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Open het vertaalpaneel in de zijbalk van de browser om te vertalen terwijl je surft; gebruik het menu om naar andere pagina's te schakelen"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Ondertitels $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Alleen vertaling"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Alleen origineel"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "Tweetalig"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "Tweetalige ondertitels uitschakelen (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "Tweetalige ondertitels inschakelen (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "Tweetalige ondertitels aan"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Ondertitelspoor"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Weergavemodus wijzigen (tweetalig / alleen vertaling / alleen origineel)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Ondertitels verkleinen"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Ondertitels vergroten"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "Tweetalige ondertitels uitschakelen"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "Andere vertalingen ophalen mislukt"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (automatisch)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Ondertitels vertalen $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Vertalen van ondertitels mislukt"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Ondertitelspoor lezen…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "Geen vertaalbare tekst in dit ondertitelspoor"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Ondertitelspoor lezen mislukt, probeer het later opnieuw"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Ondertitelspoor zoeken…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "Geen ondertitelspoor beschikbaar voor deze video"
+  },
+  "m_676c8d4110062223": {
+    "message": "Knop voor tweetalige ondertitels bij online videospelers"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "Toon een schakelaar voor tweetalige ondertitels in de bedieningsbalk van de YouTube- en Bilibili-speler, die de bestaande ondertitelsporen van de video (inclusief automatische ondertitels) vertaalt en synchroon weergeeft. Na uitschakelen kan het nog steeds worden ingeschakeld via het contextmenu of de pop-up van de extensie."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Tweetalige ondertitels aan/uit voor de huidige online video"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "Tweetalige ondertitels inschakelen"
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

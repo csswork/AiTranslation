@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Öffne das Übersetzungsfenster in der Browser-Seitenleiste, um beim Surfen zu übersetzen; über das Menü kannst du zu anderen Seiten wechseln"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Untertitel $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Nur Übersetzung"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Nur Original"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "Zweisprachig"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "Zweisprachige Untertitel ausschalten (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "Zweisprachige Untertitel einschalten (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "Zweisprachige Untertitel an"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Untertitelspur"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Anzeigemodus wechseln (zweisprachig / nur Übersetzung / nur Original)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Untertitel verkleinern"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Untertitel vergrößern"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "Zweisprachige Untertitel ausschalten"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "Andere Übersetzungen konnten nicht abgerufen werden"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (automatisch)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Untertitel werden übersetzt $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Untertitelübersetzung fehlgeschlagen"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Untertitelspur wird gelesen…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "Kein übersetzbarer Text in dieser Untertitelspur"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Untertitelspur konnte nicht gelesen werden, bitte später erneut versuchen"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Untertitelspur wird gesucht…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "Für dieses Video ist keine Untertitelspur verfügbar"
+  },
+  "m_676c8d4110062223": {
+    "message": "Schaltfläche für zweisprachige Untertitel bei Online-Videoplayern"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "Zeigt einen Schalter für zweisprachige Untertitel in den Player-Steuerelementen von YouTube und Bilibili an, übersetzt die vorhandenen Untertitelspuren des Videos (einschließlich automatischer Untertitel) und zeigt sie synchron an. Nach dem Ausschalten kann es weiterhin über das Kontextmenü oder das Erweiterungs-Popup aktiviert werden."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Zweisprachige Untertitel für das aktuelle Online-Video ein-/ausschalten"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "Zweisprachige Untertitel einschalten"
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

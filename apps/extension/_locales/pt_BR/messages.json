@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Abra o painel de tradução na barra lateral do navegador para traduzir enquanto navega; use o menu para alternar para outras páginas"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Legendas $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Somente tradução"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Somente original"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "Bilíngue"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "Desativar legendas bilíngues (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "Ativar legendas bilíngues (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "Legendas bilíngues ativadas"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Faixa de legendas"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Alternar modo de exibição (Bilíngue / Somente tradução / Somente original)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Diminuir tamanho das legendas"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Aumentar tamanho das legendas"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "Desativar legendas bilíngues"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "Falha ao obter outras traduções"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (automático)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Traduzindo legendas $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Falha na tradução das legendas"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Lendo faixa de legendas…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "Não há texto traduzível nesta faixa de legendas"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Falha ao ler a faixa de legendas, tente novamente mais tarde"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Procurando faixa de legendas…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "Nenhuma faixa de legendas disponível para este vídeo"
+  },
+  "m_676c8d4110062223": {
+    "message": "Botão de legendas bilíngues para players de vídeo online"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "Exibe um botão de legendas bilíngues nos controles dos players do YouTube e do Bilibili, traduzindo as faixas de legendas existentes do vídeo (incluindo legendas automáticas) e exibindo-as sincronizadas. Quando desativado, ainda pode ser ativado pelo menu de contexto ou pelo popup da extensão."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Ativar/desativar legendas bilíngues do vídeo online atual"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "Ativar legendas bilíngues"
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

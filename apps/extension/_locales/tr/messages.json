@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Tarayıcı kenar çubuğunda çeviri panelini açın, gezinirken çeviri yapın; diğer sayfalara geçmek için menüyü kullanın"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Altyazılar $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Yalnızca çeviri"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Yalnızca özgün metin"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "İki dilli"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "İki dilli altyazıları kapat (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "İki dilli altyazıları aç (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "İki dilli altyazılar açık"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Altyazı parçası"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Görüntüleme modunu değiştir (İki dilli / Yalnızca çeviri / Yalnızca özgün metin)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Altyazıyı küçült"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Altyazıyı büyüt"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "İki dilli altyazıları kapat"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "Diğer çeviriler alınamadı"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (otomatik)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Altyazılar çevriliyor $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Altyazı çevirisi başarısız oldu"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Altyazı parçası okunuyor…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "Bu altyazı parçasında çevrilecek metin yok"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Altyazı parçası okunamadı, lütfen daha sonra tekrar deneyin"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Altyazı parçası aranıyor…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "Bu video için kullanılabilir altyazı parçası yok"
+  },
+  "m_676c8d4110062223": {
+    "message": "Çevrimiçi video oynatıcılar için iki dilli altyazı düğmesi"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "YouTube ve Bilibili oynatıcı kontrollerinde iki dilli altyazı anahtarını göster; videonun mevcut altyazı parçalarını (otomatik oluşturulan altyazılar dahil) çevirip eşzamanlı olarak görüntüler. Kapatıldığında yine bağlam menüsünden veya uzantı açılır penceresinden etkinleştirilebilir."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Geçerli çevrimiçi video için iki dilli altyazıları aç / kapat"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "İki dilli altyazıları aç"
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

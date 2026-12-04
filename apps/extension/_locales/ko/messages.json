@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "브라우저 사이드바에서 번역 패널을 열어 웹페이지를 보면서 번역하세요. 메뉴에서 다른 페이지로 전환할 수 있습니다"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "자막 $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "번역만"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "원문만"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "이중 언어"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "이중 언어 자막 끄기(Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "이중 언어 자막 켜기(Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "이중 언어 자막 켜짐"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "자막 트랙"
+  },
+  "m_004dab4e542380a8": {
+    "message": "표시 모드 전환(이중 언어 / 번역만 / 원문만)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "자막 축소"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "자막 확대"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "이중 언어 자막 끄기"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "다른 번역을 가져오지 못했습니다"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$(자동)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "자막 번역 중 $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "자막 번역 실패"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "자막 트랙 읽는 중…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "이 자막 트랙에는 번역할 텍스트가 없습니다"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "자막 트랙을 읽지 못했습니다. 나중에 다시 시도하세요"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "자막 트랙 찾는 중…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "현재 동영상에 사용 가능한 자막 트랙이 없습니다"
+  },
+  "m_676c8d4110062223": {
+    "message": "온라인 동영상 플레이어 이중 언어 자막 버튼"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "YouTube 및 Bilibili 플레이어 컨트롤 바에 이중 언어 자막 스위치를 표시하여 동영상의 기존 자막 트랙(자동 생성 자막 포함)을 번역하고 동기화하여 표시합니다. 끄더라도 우클릭 메뉴나 확장 프로그램 팝업에서 다시 켤 수 있습니다."
+  },
+  "m_19714c12e171ae65": {
+    "message": "현재 온라인 동영상의 이중 언어 자막 켜기/끄기"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "이중 언어 자막 켜기"
+  },
   "extensionName": {
     "message": "Huaci – AI 번역 및 이중 언어 읽기"
   },

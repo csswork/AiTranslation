@@ -31,6 +31,8 @@
     video: $('video'),
     videos: $('videos'),
     tiktok: $('tiktok'),
+    streamSub: $('streamSub'),
+    streamSubLabel: $('streamSubLabel'),
     open: $('open'),
   };
 
@@ -260,6 +262,20 @@
     await chrome.tabs.create({ url: chrome.runtime.getURL('src/videos/videos.html') });
     close();
   });
+
+  // 在线流媒体双语字幕：YouTube / Bilibili 或页面视频带原生字幕轨时显示一键开关
+  (async () => {
+    const [tab] = await Promise.resolve().then(() => chrome.tabs.query({ active: true, currentWindow: true })).catch(() => []);
+    if (tab?.id == null) return;
+    const probe = await chrome.tabs.sendMessage(tab.id, { type: 'stream-subtitles-probe' }, { frameId: 0 }).catch(() => null);
+    if (!probe?.supported) return;
+    el.streamSubLabel.textContent = probe.active ? t('关闭双语字幕') : t('开启双语字幕');
+    el.streamSub.hidden = false;
+    el.streamSub.addEventListener('click', async () => {
+      await chrome.tabs.sendMessage(tab.id, { type: 'stream-subtitles-toggle' }, { frameId: 0 }).catch(() => {});
+      close();
+    });
+  })();
 
   // TikTok：整份翻译详情页的视频，或推荐流里正在播放的那个（由后台判断，弹窗只传标签页）
   (async () => {

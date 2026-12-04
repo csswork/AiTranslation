@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Otwórz panel tłumaczenia w pasku bocznym przeglądarki, aby tłumaczyć podczas przeglądania; użyj menu, aby przełączyć się na inne strony"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Napisy $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Tylko tłumaczenie"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Tylko oryginał"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "Dwujęzyczne"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "Wyłącz napisy dwujęzyczne (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "Włącz napisy dwujęzyczne (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "Napisy dwujęzyczne włączone"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Ścieżka napisów"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Przełącz tryb wyświetlania (dwujęzyczny / tylko tłumaczenie / tylko oryginał)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Zmniejsz rozmiar napisów"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Zwiększ rozmiar napisów"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "Wyłącz napisy dwujęzyczne"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "Nie udało się pobrać innych tłumaczeń"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (automatycznie)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Tłumaczenie napisów $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Tłumaczenie napisów nie powiodło się"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Odczytywanie ścieżki napisów…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "Brak tekstu do przetłumaczenia w tej ścieżce napisów"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Nie udało się odczytać ścieżki napisów, spróbuj ponownie później"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Wyszukiwanie ścieżki napisów…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "Brak dostępnej ścieżki napisów dla tego filmu"
+  },
+  "m_676c8d4110062223": {
+    "message": "Przycisk napisów dwujęzycznych dla odtwarzaczy wideo online"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "Wyświetlaj przełącznik napisów dwujęzycznych w elementach sterowania odtwarzaczy YouTube i Bilibili, tłumacząc istniejące ścieżki napisów filmu (w tym automatyczne napisy) i wyświetlając je synchronicznie. Po wyłączeniu można je nadal włączyć z menu kontekstowego lub okna rozszerzenia."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Włącz/wyłącz napisy dwujęzyczne dla bieżącego filmu online"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "Włącz napisy dwujęzyczne"
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

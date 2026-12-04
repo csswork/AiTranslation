@@ -24,6 +24,7 @@ function boot(initialSettings = { target: 'zh-Hans', provider: 'deepseek' }) {
     tabUrls: {}, // tabId -> 网址，chrome.tabs.get / query 用
     storageListeners: [],
     confirmChoice: 'cancel', // 整站翻译确认框里点的按钮
+    streamHandled: false, // 页面是否由流媒体现成字幕轨接管
   };
 
   let pendingError = null;
@@ -111,7 +112,9 @@ function boot(initialSettings = { target: 'zh-Hans', provider: 'deepseek' }) {
             get: async (tabId) => ({ id: tabId, url: state.tabUrls[tabId] ?? 'https://example.com/' }),
             sendMessage: async (tabId, message, options) => {
               state.tabMessages.push({ tabId, message, options });
-              return message.type === 'site-confirm' ? { choice: state.confirmChoice } : { ok: true };
+              if (message.type === 'site-confirm') return { choice: state.confirmChoice };
+              if (message.type === 'stream-subtitles-toggle') return { handled: state.streamHandled };
+              return { ok: true };
             },
             create: async (properties) => { state.createdTabs.push(properties); return { id: 100 }; },
             connect: () => ({ postMessage(){}, disconnect(){}, onDisconnect:{addListener(){}}, onMessage:{addListener(){}} }),
@@ -535,7 +538,16 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
 
   const live = await click({ videoEnabled: true }, 'blob:https://www.youtube.com/123');
   assert.equal(live.tabMessages.some((m) => m.message.type === 'video-file-open'), false, '实时字幕开着：串流视频改走实时字幕');
-  console.log('✓ 「翻译这个视频」按视频地址与实时字幕开关分流');
+
+  // 页面支持流媒体现成字幕轨（YouTube / B站 / <track>）：右键直接交由流媒体双语字幕接管，不进整份翻译错误页
+  const yt = boot({});
+  await settle();
+  yt.state.streamHandled = true;
+  await yt.state.listeners.clicked({ menuItemId: 'ai-translate-video', srcUrl: 'blob:https://www.youtube.com/123', frameId: 0 }, { id: 5 });
+  await settle();
+  assert.ok(yt.state.tabMessages.some((m) => m.message.type === 'stream-subtitles-toggle'), '优先询问页面流媒体字幕轨');
+  assert.equal(yt.state.tabMessages.some((m) => m.message.type === 'video-file-open'), false, '流媒体字幕轨接管后不再弹整份翻译报错');
+  console.log('✓ 「翻译这个视频」按流媒体字幕轨、视频地址与实时字幕开关分流');
 }
 
 /* --- 图片菜单：只把图片地址交给页面，识别方式由页面按设置决定 --- */

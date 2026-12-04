@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Open the translation panel in the browser sidebar to translate while you browse; use the menu to switch to other pages"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Subtitles $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Translation only"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Original only"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "Bilingual"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "Turn off bilingual subtitles (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "Turn on bilingual subtitles (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "Bilingual subtitles on"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Subtitle track"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Switch display mode (Bilingual / Translation only / Original only)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Decrease subtitle size"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Increase subtitle size"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "Turn off bilingual subtitles"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "Failed to get other translations"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (auto)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Translating subtitles $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Subtitle translation failed"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Reading subtitle track…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "No translatable text in this subtitle track"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Failed to read subtitle track, please try again later"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Looking for subtitle track…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "No subtitle track available for this video"
+  },
+  "m_676c8d4110062223": {
+    "message": "Bilingual subtitles button for online video players"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "Show a bilingual subtitles toggle in the YouTube and Bilibili player controls, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, it can still be enabled from the context menu or the extension popup."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Turn bilingual subtitles on/off for the current online video"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "Turn on bilingual subtitles"
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

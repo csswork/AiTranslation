@@ -147,6 +147,12 @@
     videoTranslate: true, // 把识别出的每一句翻译成目标语言，显示双语字幕
     // TikTok 页面上贴在视频右上角的「翻译视频」按钮（content/tiktok.js）；按钮上的 × 也会关掉它
     tiktokButton: true,
+    // YouTube / Bilibili 播放器控制条里的「双语字幕」开关按钮（content/stream-subtitles.js）
+    streamButton: true,
+    // 在线流媒体双语字幕的默认显示模式：bilingual（双语）/ translation（仅译文）/ original（仅原文）
+    streamMode: 'bilingual',
+    // 在线流媒体双语字幕的字号缩放倍数（0.7–1.6）
+    streamSize: 1,
     // 图片译文的背景：默认取文字周围的相近色；也可固定深色半透明、白、黑或自定义颜色
     imageFill: 'auto',
     imageFillColor: '#ffffff',
@@ -191,6 +197,11 @@
       videoCloud: input.videoCloud === true,
       videoTranslate: input.videoTranslate !== false,
       tiktokButton: input.tiktokButton !== false,
+      streamButton: input.streamButton !== false,
+      streamMode: ['bilingual', 'translation', 'original'].includes(input.streamMode) ? input.streamMode : DEFAULTS.streamMode,
+      streamSize: Number.isFinite(Number(input.streamSize))
+        ? Math.round(Math.min(1.6, Math.max(0.7, Number(input.streamSize))) * 100) / 100
+        : DEFAULTS.streamSize,
       imageFill: IMAGE_FILLS.includes(input.imageFill) ? input.imageFill : DEFAULTS.imageFill,
       imageFillColor: /^#[0-9a-f]{6}$/i.test(input.imageFillColor) ? input.imageFillColor.toLowerCase() : DEFAULTS.imageFillColor,
       imageMode: input.imageMode === 'select' ? 'select' : 'auto',

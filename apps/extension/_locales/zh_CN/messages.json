@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "在浏览器侧边栏里打开翻译面板，边看网页边用；菜单里可以换到其他页面"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "字幕 $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "仅译文"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "仅原文"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "双语"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "关闭双语字幕（划词）"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "开启双语字幕（划词）"
+  },
+  "m_6d0439662182ed66": {
+    "message": "双语字幕已开"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "字幕轨道"
+  },
+  "m_004dab4e542380a8": {
+    "message": "切换显示模式（双语 / 仅译文 / 仅原文）"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "缩小字幕"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "放大字幕"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "关闭双语字幕"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "获取其他译法失败"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$（自动）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "正在翻译字幕 $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "字幕翻译失败"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "正在读取字幕轨…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "这条字幕轨里没有可翻译的文字"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "读取字幕轨失败，请稍后重试"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "正在查找字幕轨…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "当前视频没有可用的字幕轨"
+  },
+  "m_676c8d4110062223": {
+    "message": "在线视频播放器双语字幕按钮"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "在 YouTube 与 Bilibili 播放器控制条中显示双语字幕开关，直接翻译视频现成字幕轨（含自动字幕）并同步显示。关掉后仍可从右键菜单或扩展弹窗开启。"
+  },
+  "m_19714c12e171ae65": {
+    "message": "开 / 关当前在线视频的双语字幕"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "开启双语字幕"
+  },
   "extensionName": {
     "message": "划词 – AI 翻译与双语阅读"
   },

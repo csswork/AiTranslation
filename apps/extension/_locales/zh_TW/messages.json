@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "在瀏覽器側邊欄開啟翻譯面板，邊看網頁邊用；可從選單切換到其他頁面"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "字幕 $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "僅譯文"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "僅原文"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "雙語"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "關閉雙語字幕（Huaci）"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "開啟雙語字幕（Huaci）"
+  },
+  "m_6d0439662182ed66": {
+    "message": "雙語字幕已開啟"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "字幕軌"
+  },
+  "m_004dab4e542380a8": {
+    "message": "切換顯示模式（雙語 / 僅譯文 / 僅原文）"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "縮小字幕"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "放大字幕"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "關閉雙語字幕"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "取得其他譯法失敗"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$（自動）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "正在翻譯字幕 $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "字幕翻譯失敗"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "正在讀取字幕軌…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "這條字幕軌裡沒有可翻譯的文字"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "讀取字幕軌失敗，請稍後再試"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "正在尋找字幕軌…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "目前影片沒有可用的字幕軌"
+  },
+  "m_676c8d4110062223": {
+    "message": "線上影片播放器雙語字幕按鈕"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "在 YouTube 與 Bilibili 播放器控制列中顯示雙語字幕開關，直接翻譯影片現有的字幕軌（含自動字幕）並同步顯示。關閉後仍可從右鍵選單或擴充功能彈出視窗開啟。"
+  },
+  "m_19714c12e171ae65": {
+    "message": "開 / 關目前線上影片的雙語字幕"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "開啟雙語字幕"
+  },
   "extensionName": {
     "message": "劃詞 – AI 翻譯與雙語閱讀"
   },

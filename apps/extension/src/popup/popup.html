@@ -181,6 +181,11 @@
 
     <!-- 跟当前网页有关的操作（只在用得上时出现），排在页面入口上面 -->
     <div class="actions">
+      <!-- YouTube / Bilibili 或带原生字幕轨的在线视频页才显示（见 content/stream-subtitles.js） -->
+      <button class="tool wide" id="streamSub" type="button" hidden title="开 / 关当前在线视频的双语字幕">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>
+        <span id="streamSubLabel">开启双语字幕</span>
+      </button>
       <!-- TikTok 的网页才显示：TikTok 拦掉了视频上的右键（见 lib/tiktok.js） -->
       <button class="tool wide" id="tiktok" type="button" hidden title="整份翻译正在播放的 TikTok 视频">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>

@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Abre el panel de traducción en la barra lateral del navegador para traducir mientras navegas; usa el menú para cambiar a otras páginas"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Subtítulos $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Solo traducción"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Solo original"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "Bilingüe"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "Desactivar subtítulos bilingües (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "Activar subtítulos bilingües (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "Subtítulos bilingües activados"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Pista de subtítulos"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Cambiar modo de visualización (Bilingüe / Solo traducción / Solo original)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Reducir tamaño de subtítulos"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Aumentar tamaño de subtítulos"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "Desactivar subtítulos bilingües"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "No se pudieron obtener otras traducciones"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (automático)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Traduciendo subtítulos $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Error al traducir los subtítulos"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Leyendo pista de subtítulos…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "No hay texto traducible en esta pista de subtítulos"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Error al leer la pista de subtítulos, inténtalo de nuevo más tarde"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Buscando pista de subtítulos…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "Este video no tiene ninguna pista de subtítulos disponible"
+  },
+  "m_676c8d4110062223": {
+    "message": "Botón de subtítulos bilingües para reproductores de video en línea"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "Muestra un interruptor de subtítulos bilingües en los controles del reproductor de YouTube y Bilibili, que traduce las pistas de subtítulos existentes del video (incluidos los subtítulos automáticos) y las muestra sincronizadas. Si se desactiva, aún se puede activar desde el menú contextual o la ventana emergente de la extensión."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Activar/desactivar los subtítulos bilingües del video en línea actual"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "Activar subtítulos bilingües"
+  },
   "extensionName": {
     "message": "Huaci – Traductor de IA y lector bilingüe"
   },

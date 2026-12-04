@@ -62,15 +62,29 @@
         "src/lib/word-picker.js",
         "src/lib/sites.js",
         "src/lib/segments.js",
+        "src/lib/stream-subtitles.js",
         "src/content/content.js",
         "src/content/elements.js",
         "src/content/image.js",
         "src/content/pdf.js",
-        "src/content/site.js"
+        "src/content/site.js",
+        "src/content/stream-subtitles.js"
       ],
       "run_at": "document_idle",
       "all_frames": true,
       "match_about_blank": true
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://www.bilibili.com/*"
+      ],
+      "js": ["src/content/stream-hook.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true
     },
     {
       "matches": ["https://www.tiktok.com/*"],

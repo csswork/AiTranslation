@@ -1,0 +1,1045 @@
+/**
+ * 在线流媒体现成字幕轨双语翻译（YouTube / Bilibili / HTML5 <track>）。
+ *
+ * 与整份视频离线转写（content/video-file.js）和实时语音识别（content/video.js）不同：
+ * 这里直接读取视频平台现成的字幕轨（含 YouTube 自动字幕、B站字幕、通用 <track>），
+ * 按当前播放进度分批预翻译（经 service worker 走现有 providers.js、本机缓存与用词偏好），
+ * 在播放器上方按 video.currentTime 零延迟同步显示双语字幕，并支持点词换说法（word-picker.js）。
+ *
+ * 在非 YouTube / Bilibili 的普通网页上完全静默，只有用户主动触发或页面视频含字幕轨时才工作。
+ */
+(() => {
+  if (globalThis.__aitrStreamSubtitlesLoaded) return;
+  globalThis.__aitrStreamSubtitlesLoaded = true;
+
+  const t = (...args) => AITrI18n.t(...args);
+  const S = globalThis.AITrSettings;
+  const Lib = globalThis.AITrStreamSubtitles;
+  const Req = globalThis.AITrRequests;
+  const life = globalThis.AITrLifecycle;
+
+  const UI_SOURCE = 'aitr-stream-ui';
+  const HOOK_SOURCE = 'aitr-stream-hook';
+  const HIDE_STYLE_ID = 'aitr-stream-hide-native';
+  const BTN_ID = 'aitr-stream-toggle-btn';
+  const CONCURRENCY = 2;
+  const MODE_ORDER = ['bilingual', 'translation', 'original'];
+
+  const site = Lib.siteOf(location.href);
+  const isKnownSite = site === 'youtube' || site === 'bilibili';
+
+  /* --------------------------------------------------- 与主世界 hook 通信 */
+
+  let reqSeq = 0;
+  function callHook(payload, timeoutMs = 8000) {
+    if (!isKnownSite) return Promise.resolve({ ok: false, error: 'not_supported' });
+    const id = `aitr-${Date.now()}-${++reqSeq}`;
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        window.removeEventListener('message', onMsg);
+        resolve({ ok: false, error: 'timeout' });
+      }, timeoutMs);
+      function onMsg(event) {
+        if (event.source !== window) return;
+        const data = event.data;
+        if (!data || data.source !== HOOK_SOURCE || data.id !== id) return;
+        clearTimeout(timer);
+        window.removeEventListener('message', onMsg);
+        resolve(data);
+      }
+      window.addEventListener('message', onMsg);
+      window.postMessage({ source: UI_SOURCE, id, ...payload }, '*');
+    });
+  }
+
+  /* --------------------------------------------------- 通用 <video> 与原生 <track> 读取 */
+
+  function findVideo(srcUrl = '') {
+    const videos = [...document.querySelectorAll('video')];
+    if (srcUrl) {
+      const hit = videos.find((v) => v.currentSrc === srcUrl || v.src === srcUrl
+        || [...v.querySelectorAll('source')].some((s) => s.src === srcUrl));
+      if (hit) return hit;
+    }
+    const area = (v) => {
+      const r = v.getBoundingClientRect();
+      return r.width * r.height;
+    };
+    const score = (v) => (v.paused ? 0 : 1e9) + area(v);
+    return videos.filter((v) => area(v) > 0).sort((a, b) => score(b) - score(a))[0] || videos[0] || null;
+  }
+
+  function nativeTrackList(video) {
+    if (!video) return [];
+    const list = [];
+    const domTracks = [...video.querySelectorAll('track')];
+    domTracks.forEach((el, idx) => {
+      const kind = (el.kind || 'subtitles').toLowerCase();
+      if (kind !== 'subtitles' && kind !== 'captions') return;
+      if (!el.src) return;
+      list.push({
+        id: `dom:${idx}:${el.srclang || ''}`,
+        source: 'dom-track',
+        lang: el.srclang || '',
+        name: el.label || el.srclang || t('字幕 $1', [idx + 1]),
+        isAsr: false,
+        baseUrl: el.src,
+        isDefault: el.default === true,
+        trackEl: el,
+      });
+    });
+    if (video.textTracks && video.textTracks.length) {
+      for (let i = 0; i < video.textTracks.length; i += 1) {
+        const tt = video.textTracks[i];
+        if (tt.kind !== 'subtitles' && tt.kind !== 'captions') continue;
+        // 避免和上面的 <track> 重复
+        if (list.some((item) => item.trackEl?.track === tt)) continue;
+        list.push({
+          id: `tt:${i}:${tt.language || ''}`,
+          source: 'text-track',
+          lang: tt.language || '',
+          name: tt.label || tt.language || t('字幕 $1', [list.length + 1]),
+          isAsr: false,
+          isDefault: tt.mode === 'showing',
+          textTrack: tt,
+        });
+      }
+    }
+    return list;
+  }
+
+  async function loadNativeTrackCues(track) {
+    if (track.source === 'dom-track' && track.baseUrl) {
+      try {
+        const res = await fetch(track.baseUrl);
+        if (res.ok) {
+          const text = await res.text();
+          const parsed = Lib.parseVttOrSrt(text, { lang: track.lang });
+          if (parsed.length) return parsed;
+        }
+      } catch { /* 跨域读取失败时回退到浏览器自带的 TextTrack */ }
+    }
+    const tt = track.textTrack || track.trackEl?.track;
+    if (!tt) return [];
+    if (tt.mode === 'disabled') tt.mode = 'hidden';
+    // 浏览器异步加载 <track> 最多等 2.5 秒
+    const deadline = Date.now() + 2500;
+    while ((!tt.cues || !tt.cues.length) && Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    return Lib.fromTextTrackCues(tt.cues || [], { lang: track.lang });
+  }
+
+  /* --------------------------------------------------- 隐藏 / 恢复平台原生字幕 */
+
+  let suppressedTracks = [];
+  function suppressNativeSubtitles(on, video) {
+    const existing = document.getElementById(HIDE_STYLE_ID);
+    if (on) {
+      if (!existing && isKnownSite) {
+        const style = document.createElement('style');
+        style.id = HIDE_STYLE_ID;
+        style.textContent = site === 'youtube'
+          ? '.ytp-caption-window-container { opacity: 0 !important; pointer-events: none !important; }'
+          : '.bpx-player-subtitle-panel { opacity: 0 !important; pointer-events: none !important; }';
+        (document.head || document.documentElement).appendChild(style);
+      }
+      if (video?.textTracks) {
+        for (let i = 0; i < video.textTracks.length; i += 1) {
+          const tt = video.textTracks[i];
+          if (tt.mode === 'showing') {
+            suppressedTracks.push(tt);
+            tt.mode = 'hidden';
+          }
+        }
+      }
+    } else {
+      existing?.remove();
+      for (const tt of suppressedTracks) {
+        try { if (tt.mode === 'hidden') tt.mode = 'showing'; } catch { /* 忽略 */ }
+      }
+      suppressedTracks = [];
+    }
+  }
+
+  /* --------------------------------------------------- 浮层样式与 UI */
+
+  const OVERLAY_STYLE = `
+    [hidden] { display: none !important; }
+    .layer {
+      position: absolute; inset: 0; overflow: visible;
+      pointer-events: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .bar {
+      position: absolute; top: 10px; left: 10px; max-width: calc(100% - 20px);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+      padding: 4px 6px 4px 10px; border-radius: 999px;
+      background: rgba(14, 15, 20, 0.82); color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px; line-height: 1.3;
+      pointer-events: auto;
+      opacity: 0.92; transition: opacity 0.2s ease;
+    }
+    .bar.quiet { opacity: 0.22; }
+    .bar.quiet:hover, .bar.quiet:focus-within { opacity: 0.96; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; flex: none; }
+    .bar.busy .dot { background: #a5b4fc; animation: pulse 1.3s ease-in-out infinite; }
+    .bar.error .dot { background: #f87171; }
+    @keyframes pulse { 50% { opacity: 0.28; } }
+    .stat { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+    .track {
+      max-width: 148px; font: inherit; font-size: 11.5px; color: #fff;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px; padding: 2px 7px; cursor: pointer;
+    }
+    .track option { color: #111; background: #fff; }
+    .btn {
+      all: unset; display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      font-size: 11.5px; font-weight: 520; color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .btn.primary { background: #4a4fc0; }
+    .btn.primary:hover { background: #5a5fd0; }
+    .btn:focus-visible, .track:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 1px; }
+    .close { width: 20px; height: 20px; padding: 0; font-size: 14px; line-height: 1; }
+
+    .sub {
+      position: absolute; left: 50%; bottom: 11%;
+      transform: translateX(-50%);
+      box-sizing: border-box;
+      width: max-content; max-width: 88%;
+      padding: 0.34em 0.78em 0.38em;
+      border-radius: 0.42em;
+      background: rgba(10, 10, 14, 0.78);
+      color: #fff;
+      font-size: var(--fs, 20px); line-height: 1.42; text-align: center;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+      white-space: normal; overflow-wrap: anywhere;
+      pointer-events: auto;
+      user-select: text;
+    }
+    .tr { font-weight: 560; }
+    .orig { font-size: 0.72em; font-weight: 420; opacity: 0.8; margin-top: 0.14em; }
+    .orig.solo { font-size: 1em; opacity: 0.96; margin-top: 0; font-weight: 520; }
+    .tr .wp-w:hover { background: rgba(139, 142, 240, 0.34); box-shadow: 0 0 0 2px rgba(139, 142, 240, 0.34); }
+    .tr .wp-w.wp-picked { background: rgba(139, 142, 240, 0.48); box-shadow: 0 0 0 2px rgba(139, 142, 240, 0.48); }
+    .orig mark.wp-mark { background: rgba(139, 142, 240, 0.42); color: #fff; }
+    .wp-mount { position: fixed; inset: 0; pointer-events: none; z-index: 2147483647; }
+    @media (prefers-reduced-motion: reduce) { .bar.busy .dot { animation: none; } }
+  `;
+
+  /* --------------------------------------------------- 运行时状态 */
+
+  let settings = S.normalize(null);
+  let active = false;
+  let video = null;
+  let currentUrl = location.href;
+  let currentVideoId = '';
+  let tracks = [];
+  let selectedTrack = null;
+  let cues = [];
+  let translations = []; // index → string | null
+  let machines = [];     // index → string | null（保留机器译文，供换说法恢复）
+  let batches = [];
+  let activeCueIndex = -1;
+  let mode = 'bilingual';
+  let sizeScale = 1;
+  let runToken = 0;
+  let inflight = 0;
+  let abortController = null;
+  let lastError = '';
+  let lastAction = null;
+
+  let ui = null;
+  let picker = null;
+  let currentUnit = null;
+  let rafId = 0;
+  let playerButton = null;
+  let fallbackButtonHost = null;
+
+  function modeLabel(m) {
+    if (m === 'translation') return t('仅译文');
+    if (m === 'original') return t('仅原文');
+    return t('双语');
+  }
+
+  function updateButtonState() {
+    if (playerButton) {
+      playerButton.setAttribute('aria-pressed', String(active));
+      playerButton.classList.toggle('aitr-on', active);
+      playerButton.title = active ? t('关闭双语字幕（划词）') : t('开启双语字幕（划词）');
+    }
+    if (fallbackButtonHost) {
+      const btn = fallbackButtonHost.shadowRoot?.querySelector('.go');
+      if (btn) {
+        btn.classList.toggle('on', active);
+        btn.querySelector('span').textContent = active ? t('双语字幕已开') : t('双语字幕');
+      }
+    }
+  }
+
+  function ensureOverlay() {
+    if (ui) return ui;
+    const host = document.createElement('div');
+    host.id = 'aitr-stream-subtitles';
+    host.style.cssText = 'all: initial; position: fixed !important; z-index: 2147483646 !important; pointer-events: none !important; margin: 0 !important;';
+    const root = host.attachShadow({ mode: 'closed' });
+    const style = document.createElement('style');
+    style.textContent = OVERLAY_STYLE;
+    const layer = document.createElement('div');
+    layer.className = 'layer';
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.innerHTML = `
+      <i class="dot" aria-hidden="true"></i>
+      <span class="stat"></span>
+      <select class="track" hidden></select>
+      <button class="btn mode" type="button"></button>
+      <button class="btn smaller" type="button" title="A−">A−</button>
+      <button class="btn larger" type="button" title="A+">A+</button>
+      <button class="btn retry primary" type="button" hidden></button>
+      <button class="btn close" type="button">×</button>
+    `;
+    const sub = document.createElement('div');
+    sub.className = 'sub';
+    sub.hidden = true;
+    const tr = document.createElement('div');
+    tr.className = 'tr';
+    const orig = document.createElement('div');
+    orig.className = 'orig';
+    sub.append(tr, orig);
+    const wpMount = document.createElement('div');
+    wpMount.className = 'wp-mount';
+    layer.append(bar, sub);
+    root.append(style, layer, wpMount);
+
+    const q = (sel) => root.querySelector(sel);
+    const stat = q('.stat');
+    const trackSelect = q('.track');
+    const modeBtn = q('.mode');
+    const smallerBtn = q('.smaller');
+    const largerBtn = q('.larger');
+    const retryBtn = q('.retry');
+    const closeBtn = q('.close');
+
+    trackSelect.setAttribute('aria-label', t('字幕轨道'));
+    modeBtn.textContent = modeLabel(mode);
+    modeBtn.title = t('切换显示模式（双语 / 仅译文 / 仅原文）');
+    smallerBtn.title = t('缩小字幕');
+    largerBtn.title = t('放大字幕');
+    retryBtn.textContent = t('重试');
+    closeBtn.title = t('关闭双语字幕');
+    closeBtn.setAttribute('aria-label', closeBtn.title);
+
+    trackSelect.addEventListener('change', () => {
+      const picked = tracks.find((item) => item.id === trackSelect.value);
+      if (picked && picked.id !== selectedTrack?.id) startTrack(picked);
+    });
+    modeBtn.addEventListener('click', () => {
+      const idx = (MODE_ORDER.indexOf(mode) + 1) % MODE_ORDER.length;
+      mode = MODE_ORDER[idx];
+      modeBtn.textContent = modeLabel(mode);
+      S.patchSettings({ streamMode: mode }).catch(() => {});
+      renderCurrentCue(true);
+    });
+    const bumpSize = (delta) => {
+      sizeScale = Math.round(Math.min(1.6, Math.max(0.7, sizeScale + delta)) * 100) / 100;
+      S.patchSettings({ streamSize: sizeScale }).catch(() => {});
+      syncPosition();
+    };
+    smallerBtn.addEventListener('click', () => bumpSize(-0.1));
+    largerBtn.addEventListener('click', () => bumpSize(0.1));
+    retryBtn.addEventListener('click', () => {
+      if (lastAction === 'options') {
+        chrome.runtime.sendMessage({ type: 'open-options' }).catch(() => {});
+        return;
+      }
+      if (!cues.length && selectedTrack) startTrack(selectedTrack);
+      else if (!tracks.length) loadAndStart();
+      else {
+        for (const b of batches) if (b.state === 'error') b.state = 'idle';
+        lastError = '';
+        lastAction = null;
+        updateBar();
+        kickScheduler();
+      }
+    });
+    closeBtn.addEventListener('click', () => stop());
+
+    // 点字幕译文的词时，若视频在播放先暂停，避免选译法时字幕跳走
+    tr.addEventListener('pointerdown', (event) => {
+      if (event.target?.classList?.contains('wp-w') && video && !video.paused) {
+        try { video.pause(); } catch { /* 忽略 */ }
+      }
+    });
+
+    // 接入点词换说法（与双语阅读、划词弹窗、PDF 共用 word-picker.js）
+    if (globalThis.AITrWordPicker) {
+      picker = globalThis.AITrWordPicker.create({
+        root,
+        mount: wpMount,
+        target: () => settings.target,
+        enabled: () => S.supportsAlternatives(settings.provider),
+        units: () => {
+          const all = [];
+          if (currentUnit) all.push(currentUnit);
+          // 其余已翻好的字幕也暴露给全文替换，换完直接同步回 translations[]
+          for (let i = 0; i < cues.length; i += 1) {
+            if (i === activeCueIndex || !translations[i]) continue;
+            const idx = i;
+            all.push({
+              node: { replaceChildren() {}, set textContent(v) { translations[idx] = String(v || ''); } },
+              text: cues[idx].text,
+              out: translations[idx],
+              machine: machines[idx] || translations[idx],
+              _cueIndex: idx,
+            });
+          }
+          return all;
+        },
+        request: async ({ source, translation, start, end, target, noteId }) => {
+          const reply = await Req.request({
+            type: 'alternatives',
+            source,
+            translation,
+            start,
+            end,
+            targetId: target,
+            providerId: settings.provider,
+            noteId,
+          });
+          if (!reply?.ok) throw new Error(reply?.error || t('获取其他译法失败'));
+          return { source: reply.source, options: reply.options };
+        },
+        remember: async (entry) => {
+          const reply = await chrome.runtime.sendMessage({ type: 'terms-remember', ...entry }).catch(() => null);
+          return reply?.ok ? reply.entry : null;
+        },
+        forget: async (id) => {
+          await chrome.runtime.sendMessage({ type: 'terms-forget', id }).catch(() => {});
+        },
+        onChange: (unit) => {
+          if (typeof unit._cueIndex === 'number' && unit._cueIndex >= 0) {
+            translations[unit._cueIndex] = unit.out;
+          }
+        },
+      });
+    }
+
+    mountHost(host);
+    ui = { host, root, layer, bar, stat, trackSelect, modeBtn, retryBtn, sub, tr, orig };
+    return ui;
+  }
+
+  function mountHost(host) {
+    const fs = document.fullscreenElement;
+    const parent = (fs && fs.nodeType === 1) ? fs : (document.body || document.documentElement);
+    if (host.parentNode !== parent) parent.appendChild(host);
+  }
+
+  function syncPosition() {
+    if (!ui || !active) return;
+    mountHost(ui.host);
+    const fs = document.fullscreenElement;
+    if (fs) {
+      ui.host.style.setProperty('left', '0px', 'important');
+      ui.host.style.setProperty('top', '0px', 'important');
+      ui.host.style.setProperty('width', '100%', 'important');
+      ui.host.style.setProperty('height', '100%', 'important');
+      ui.host.style.setProperty('display', 'block', 'important');
+      const base = Math.max(18, Math.min(34, Math.round(innerWidth * 0.022)));
+      ui.sub.style.setProperty('--fs', `${Math.round(base * sizeScale)}px`);
+      return;
+    }
+    if (!video || !video.isConnected) {
+      video = findVideo();
+    }
+    if (!video) {
+      ui.host.style.setProperty('display', 'none', 'important');
+      return;
+    }
+    const r = video.getBoundingClientRect();
+    if (r.width < 120 || r.height < 80 || r.bottom <= 0 || r.top >= innerHeight) {
+      ui.host.style.setProperty('display', 'none', 'important');
+      return;
+    }
+    ui.host.style.setProperty('display', 'block', 'important');
+    ui.host.style.setProperty('left', `${Math.round(r.left)}px`, 'important');
+    ui.host.style.setProperty('top', `${Math.round(r.top)}px`, 'important');
+    ui.host.style.setProperty('width', `${Math.round(r.width)}px`, 'important');
+    ui.host.style.setProperty('height', `${Math.round(r.height)}px`, 'important');
+    const base = Math.max(14, Math.min(28, Math.round(r.width * 0.023)));
+    ui.sub.style.setProperty('--fs', `${Math.round(base * sizeScale)}px`);
+  }
+
+  function updateTrackSelect() {
+    if (!ui) return;
+    if (tracks.length <= 1) {
+      ui.trackSelect.hidden = true;
+      return;
+    }
+    ui.trackSelect.hidden = false;
+    ui.trackSelect.replaceChildren(...tracks.map((item) => {
+      const opt = document.createElement('option');
+      opt.value = item.id;
+      opt.textContent = item.isAsr ? t('$1（自动）', [item.name]) : item.name;
+      opt.selected = item.id === selectedTrack?.id;
+      return opt;
+    }));
+  }
+
+  function updateBar(customText = '', tone = '') {
+    if (!ui) return;
+    const total = batches.length;
+    const done = batches.filter((b) => b.state === 'done').length;
+    const busy = inflight > 0 || tone === 'busy';
+    ui.bar.classList.toggle('busy', busy && !lastError);
+    ui.bar.classList.toggle('error', Boolean(lastError) || tone === 'error');
+    ui.bar.classList.toggle('quiet', !busy && !lastError && done === total && total > 0);
+    if (lastError) {
+      ui.stat.textContent = lastError;
+      ui.retryBtn.textContent = lastAction === 'options' ? t('去设置') : t('重试');
+      ui.retryBtn.hidden = false;
+    } else {
+      ui.retryBtn.hidden = true;
+      if (customText) {
+        ui.stat.textContent = customText;
+      } else if (total > 0 && done < total) {
+        ui.stat.textContent = t('正在翻译字幕 $1/$2…', [done, total]);
+      } else if (total > 0) {
+        ui.stat.textContent = t('双语字幕');
+      } else {
+        ui.stat.textContent = t('双语字幕');
+      }
+    }
+  }
+
+  function renderCurrentCue(force = false) {
+    if (!ui || !active) return;
+    if (!video || !cues.length) {
+      ui.sub.hidden = true;
+      activeCueIndex = -1;
+      currentUnit = null;
+      return;
+    }
+    const timeMs = Math.round((video.currentTime || 0) * 1000);
+    const cue = Lib.findCueAt(cues, timeMs);
+    const nextIndex = cue ? cue.index : -1;
+    const trText = nextIndex >= 0 ? (translations[nextIndex] || '') : '';
+    if (!force && nextIndex === activeCueIndex && currentUnit?.out === trText) return;
+
+    activeCueIndex = nextIndex;
+    if (!cue) {
+      ui.sub.hidden = true;
+      currentUnit = null;
+      return;
+    }
+    ui.sub.hidden = false;
+    const showTr = mode !== 'original' && Boolean(trText);
+    const showOrig = mode !== 'translation' || !trText;
+
+    ui.tr.hidden = !showTr;
+    ui.orig.hidden = !showOrig;
+    ui.orig.classList.toggle('solo', !showTr);
+    ui.orig.textContent = cue.text;
+    ui.orig.dir = 'auto';
+
+    if (showTr) {
+      ui.tr.dir = globalThis.AITrLanguages?.LANGUAGES?.[settings.target]?.dir || 'auto';
+      currentUnit = {
+        node: ui.tr,
+        src: ui.orig,
+        text: cue.text,
+        out: trText,
+        machine: machines[cue.index] || trText,
+        _cueIndex: cue.index,
+      };
+      if (picker) picker.paint(currentUnit);
+      else ui.tr.textContent = trText;
+    } else {
+      ui.tr.textContent = '';
+      currentUnit = null;
+    }
+  }
+
+  /* --------------------------------------------------- 进度优先的分批预翻译 */
+
+  function kickScheduler() {
+    if (!active || !batches.length || !abortController) return;
+    const token = runToken;
+    while (inflight < CONCURRENCY) {
+      const nowMs = Math.round((video?.currentTime || 0) * 1000);
+      const batch = Lib.nextBatch(batches, nowMs);
+      if (!batch) break;
+      batch.state = 'loading';
+      inflight += 1;
+      updateBar();
+      translateBatch(batch, token);
+    }
+  }
+
+  async function translateBatch(batch, token) {
+    const signal = abortController?.signal;
+    const slice = cues.slice(batch.from, batch.to);
+    const sourceTexts = slice.map((c) => c.text);
+    try {
+      // 1. 先查本机加密缓存（毫秒级命中，重复看同一视频不花钱、不发请求）
+      let cached = null;
+      if (Req?.lookupBatch) {
+        cached = await Req.lookupBatch({
+          texts: sourceTexts,
+          surface: 'subtitle',
+          providerId: settings.provider,
+          targetId: settings.target,
+        }, { signal }).catch(() => null);
+      }
+      if (token !== runToken || signal?.aborted) return;
+
+      const missingIndices = [];
+      const missingTexts = [];
+      for (let i = 0; i < sourceTexts.length; i += 1) {
+        const hit = Array.isArray(cached) ? cached[i] : null;
+        if (typeof hit === 'string' && hit.trim()) {
+          const idx = batch.from + i;
+          translations[idx] = hit;
+          machines[idx] = hit;
+        } else {
+          missingIndices.push(batch.from + i);
+          missingTexts.push(sourceTexts[i]);
+        }
+      }
+      if (missingTexts.length < sourceTexts.length) renderCurrentCue(true);
+
+      // 2. 只把未命中缓存的句子打包送去翻译
+      if (missingTexts.length) {
+        const reply = await Req.request({
+          type: 'translate-batch',
+          texts: missingTexts,
+          surface: 'subtitle',
+          providerId: settings.provider,
+          targetId: settings.target,
+        }, { signal });
+        if (token !== runToken || signal?.aborted) return;
+        if (!reply?.ok) {
+          const err = new Error(reply?.error || t('字幕翻译失败'));
+          err.action = reply?.action || null;
+          throw err;
+        }
+        const results = Array.isArray(reply.texts) ? reply.texts : [];
+        for (let j = 0; j < missingIndices.length; j += 1) {
+          const idx = missingIndices[j];
+          const text = String(results[j] || '').trim();
+          if (text) {
+            translations[idx] = text;
+            machines[idx] = text;
+          }
+        }
+      }
+      batch.state = 'done';
+      if (lastError && batch.state === 'done') {
+        lastError = '';
+        lastAction = null;
+      }
+      renderCurrentCue(true);
+    } catch (err) {
+      if (token !== runToken || signal?.aborted || err?.name === 'AbortError') return;
+      batch.state = 'error';
+      lastError = String(err?.message || err);
+      lastAction = err?.action || null;
+    } finally {
+      if (token === runToken) {
+        inflight = Math.max(0, inflight - 1);
+        updateBar();
+        if (!lastError) kickScheduler();
+      }
+    }
+  }
+
+  /* --------------------------------------------------- 加载字幕轨并启动 */
+
+  function cancelWork() {
+    runToken += 1;
+    inflight = 0;
+    abortController?.abort();
+    abortController = null;
+  }
+
+  async function startTrack(track) {
+    cancelWork();
+    const token = runToken;
+    abortController = new AbortController();
+    selectedTrack = track;
+    cues = [];
+    translations = [];
+    machines = [];
+    batches = [];
+    activeCueIndex = -1;
+    currentUnit = null;
+    lastError = '';
+    lastAction = null;
+    updateTrackSelect();
+    updateBar(t('正在读取字幕轨…'), 'busy');
+
+    try {
+      let parsed = [];
+      if (track.source === 'dom-track' || track.source === 'text-track') {
+        parsed = await loadNativeTrackCues(track);
+      } else {
+        const res = await callHook({ type: 'fetch-track', track: { ...track, videoId: currentVideoId } }, 10000);
+        if (token !== runToken) return;
+        if (!res?.ok || !res.body) throw new Error(res?.error || 'empty_track');
+        if (res.format === 'bili-json') parsed = Lib.parseBilibiliJson(res.body, { lang: track.lang });
+        else if (res.format === 'xml') parsed = Lib.parseYouTubeXml(res.body, { lang: track.lang, isAsr: track.isAsr });
+        else parsed = Lib.parseYouTubeJson3(res.body, { lang: track.lang, isAsr: track.isAsr });
+      }
+      if (token !== runToken) return;
+      if (!parsed.length) {
+        lastError = t('这条字幕轨里没有可翻译的文字');
+        updateBar('', 'error');
+        return;
+      }
+      cues = parsed;
+      translations = new Array(cues.length).fill('');
+      machines = new Array(cues.length).fill('');
+      batches = Lib.createBatches(cues);
+      suppressNativeSubtitles(true, video);
+      renderCurrentCue(true);
+      updateBar();
+      kickScheduler();
+    } catch {
+      if (token !== runToken) return;
+      lastError = t('读取字幕轨失败，请稍后重试');
+      updateBar('', 'error');
+    }
+  }
+
+  async function discoverTracks(targetVideo) {
+    let found = [];
+    let vid = '';
+    if (isKnownSite) {
+      // YouTube / B站刚切页时播放器数据可能延迟几百毫秒，短重试一次
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        const res = await callHook({ type: 'get-tracks' }, 5000);
+        if (res?.ok) {
+          vid = res.videoId || '';
+          if (Array.isArray(res.tracks) && res.tracks.length) {
+            found = res.tracks;
+            break;
+          }
+        }
+        if (attempt === 0) await new Promise((r) => setTimeout(r, 450));
+      }
+    }
+    if (!found.length) {
+      found = nativeTrackList(targetVideo);
+    }
+    return { videoId: vid || Lib.youtubeVideoId(location.href) || location.href, tracks: found };
+  }
+
+  async function loadAndStart(srcUrl = '') {
+    cancelWork();
+    const token = runToken;
+    settings = await S.loadSettings();
+    mode = MODE_ORDER.includes(settings.streamMode) ? settings.streamMode : 'bilingual';
+    sizeScale = Number(settings.streamSize) || 1;
+    video = findVideo(srcUrl);
+    active = true;
+    ensureOverlay();
+    ui.modeBtn.textContent = modeLabel(mode);
+    updateButtonState();
+    syncPosition();
+    startTickLoop();
+    updateBar(t('正在查找字幕轨…'), 'busy');
+
+    const { videoId, tracks: found } = await discoverTracks(video);
+    if (token !== runToken || !active) return;
+    currentVideoId = videoId;
+    tracks = found;
+    updateTrackSelect();
+    if (!tracks.length) {
+      lastError = t('当前视频没有可用的字幕轨');
+      updateBar('', 'error');
+      return;
+    }
+    const picked = Lib.pickTrack(tracks, settings.target) || tracks[0];
+    await startTrack(picked);
+  }
+
+  function stop() {
+    cancelWork();
+    active = false;
+    cues = [];
+    translations = [];
+    machines = [];
+    batches = [];
+    tracks = [];
+    selectedTrack = null;
+    activeCueIndex = -1;
+    currentUnit = null;
+    lastError = '';
+    lastAction = null;
+    stopTickLoop();
+    suppressNativeSubtitles(false, video);
+    if (ui) {
+      ui.host.remove();
+      ui = null;
+      picker = null;
+    }
+    updateButtonState();
+  }
+
+  /* --------------------------------------------------- 播放进度同步与切视频检测 */
+
+  let boundVideo = null;
+  function onSeeked() {
+    if (!active) return;
+    renderCurrentCue(true);
+    kickScheduler();
+  }
+  function onTimeUpdate() {
+    if (active) renderCurrentCue(false);
+  }
+
+  function bindVideoEvents(v) {
+    if (boundVideo === v) return;
+    if (boundVideo) {
+      boundVideo.removeEventListener('seeked', onSeeked);
+      boundVideo.removeEventListener('timeupdate', onTimeUpdate);
+    }
+    boundVideo = v;
+    if (boundVideo) {
+      boundVideo.addEventListener('seeked', onSeeked, { passive: true });
+      boundVideo.addEventListener('timeupdate', onTimeUpdate, { passive: true });
+    }
+  }
+
+  function tick() {
+    if (!active || life?.signal.aborted) { rafId = 0; return; }
+    const v = findVideo();
+    if (v && v !== video) video = v;
+    bindVideoEvents(video);
+    syncPosition();
+    renderCurrentCue(false);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startTickLoop() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function stopTickLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    bindVideoEvents(null);
+  }
+
+  function checkNavigationChange() {
+    if (location.href === currentUrl) return;
+    currentUrl = location.href;
+    if (!active) return;
+    if (site === 'youtube') {
+      const nextId = Lib.youtubeVideoId(location.href);
+      if (!nextId) { stop(); return; }
+      if (nextId !== currentVideoId) loadAndStart();
+    } else if (site === 'bilibili') {
+      loadAndStart();
+    } else {
+      stop();
+    }
+  }
+
+  /* --------------------------------------------------- 播放器内置开关按钮（YouTube / B站） */
+
+  const SUB_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>';
+
+  function ensurePlayerButtonStyle() {
+    if (document.getElementById('aitr-stream-btn-style')) return;
+    const style = document.createElement('style');
+    style.id = 'aitr-stream-btn-style';
+    style.textContent = `
+      #${BTN_ID}.ytp-button {
+        display: inline-flex !important; align-items: center; justify-content: center;
+        position: relative; opacity: 0.9; transition: opacity 0.15s;
+      }
+      #${BTN_ID}.ytp-button:hover { opacity: 1; }
+      #${BTN_ID}.ytp-button.aitr-on::after {
+        content: ""; position: absolute; left: 22%; right: 22%; bottom: 6px; height: 2.5px;
+        border-radius: 2px; background: #818cf8;
+      }
+      #${BTN_ID}.bpx-player-ctrl-btn {
+        display: inline-flex !important; align-items: center; justify-content: center;
+        width: 36px; height: 22px; margin-right: 4px; cursor: pointer; color: #fff; opacity: 0.9;
+        position: relative;
+      }
+      #${BTN_ID}.bpx-player-ctrl-btn:hover { opacity: 1; }
+      #${BTN_ID}.bpx-player-ctrl-btn.aitr-on { color: #a5b4fc; }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function removePlayerButton() {
+    document.getElementById(BTN_ID)?.remove();
+    playerButton = null;
+    fallbackButtonHost?.remove();
+    fallbackButtonHost = null;
+  }
+
+  function placePlayerButton() {
+    if (!isKnownSite || life?.signal.aborted) return;
+    if (settings.streamButton === false) {
+      removePlayerButton();
+      return;
+    }
+    ensurePlayerButtonStyle();
+
+    if (site === 'youtube') {
+      const controls = document.querySelector('.ytp-right-controls');
+      if (controls) {
+        if (!controls.contains(playerButton)) {
+          removePlayerButton();
+          const btn = document.createElement('button');
+          btn.id = BTN_ID;
+          btn.type = 'button';
+          btn.className = 'ytp-button';
+          btn.innerHTML = SUB_ICON;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (active) stop(); else loadAndStart();
+          });
+          controls.insertBefore(btn, controls.firstChild);
+          playerButton = btn;
+          updateButtonState();
+        }
+        return;
+      }
+    } else if (site === 'bilibili') {
+      const controls = document.querySelector('.bpx-player-control-bottom-right');
+      if (controls) {
+        if (!controls.contains(playerButton)) {
+          removePlayerButton();
+          const btn = document.createElement('div');
+          btn.id = BTN_ID;
+          btn.className = 'bpx-player-ctrl-btn';
+          btn.setAttribute('role', 'button');
+          btn.tabIndex = 0;
+          btn.innerHTML = SUB_ICON;
+          const toggle = (e) => {
+            e.stopPropagation();
+            if (active) stop(); else loadAndStart();
+          };
+          btn.addEventListener('click', toggle);
+          btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
+          controls.insertBefore(btn, controls.firstChild);
+          playerButton = btn;
+          updateButtonState();
+        }
+        return;
+      }
+    }
+  }
+
+  /* --------------------------------------------------- 响应后台与弹窗消息 */
+
+  function onMessage(message, _sender, sendResponse) {
+    const type = message?.type;
+    if (type === 'stream-subtitles-probe') {
+      const v = findVideo();
+      const nativeCount = nativeTrackList(v).length;
+      const onWatchPage = (site === 'youtube' && Boolean(Lib.youtubeVideoId(location.href) || v))
+        || (site === 'bilibili' && Boolean(v))
+        || nativeCount > 0;
+      sendResponse({
+        supported: onWatchPage,
+        active,
+        site,
+        nativeCount,
+      });
+      return false;
+    }
+    if (type === 'stream-subtitles-toggle') {
+      const v = findVideo(message.srcUrl || '');
+      const nativeCount = nativeTrackList(v).length;
+      const canHandle = isKnownSite || nativeCount > 0;
+      if (!canHandle && !active) {
+        sendResponse({ handled: false });
+        return false;
+      }
+      if (active) {
+        stop();
+        sendResponse({ handled: true, active: false });
+      } else {
+        loadAndStart(message.srcUrl || '');
+        sendResponse({ handled: true, active: true });
+      }
+      return false;
+    }
+    return false;
+  }
+
+  /* --------------------------------------------------- 启动与生命周期清理 */
+
+  async function init() {
+    await AITrI18n.ready;
+    settings = await S.loadSettings();
+    mode = MODE_ORDER.includes(settings.streamMode) ? settings.streamMode : 'bilingual';
+    sizeScale = Number(settings.streamSize) || 1;
+
+    try {
+      chrome.runtime.onMessage.addListener(onMessage);
+      life?.onRetire(() => {
+        chrome.runtime.onMessage.removeListener(onMessage);
+        stop();
+        removePlayerButton();
+      });
+    } catch { /* 扩展已更新 */ }
+
+    // 监听设置变更（切换平台、目标语言或按钮开关）
+    try {
+      const onStorage = (changes, area) => {
+        if (area !== 'local' || !changes.settings) return;
+        const prev = settings;
+        settings = S.normalize(changes.settings.newValue);
+        if (prev.streamButton !== settings.streamButton) placePlayerButton();
+        if (active && (prev.target !== settings.target || prev.provider !== settings.provider)) {
+          if (selectedTrack) startTrack(selectedTrack);
+        }
+      };
+      chrome.storage.onChanged.addListener(onStorage);
+      life?.onRetire(() => chrome.storage.onChanged.removeListener(onStorage));
+    } catch { /* 忽略 */ }
+
+    const opts = { passive: true, signal: life?.signal };
+    document.addEventListener('fullscreenchange', () => syncPosition(), opts);
+    window.addEventListener('resize', () => syncPosition(), opts);
+    window.addEventListener('scroll', () => syncPosition(), { capture: true, passive: true, signal: life?.signal });
+
+    if (isKnownSite) {
+      window.addEventListener('yt-navigate-finish', () => {
+        checkNavigationChange();
+        setTimeout(placePlayerButton, 400);
+      }, opts);
+      window.addEventListener('popstate', () => {
+        checkNavigationChange();
+        setTimeout(placePlayerButton, 400);
+      }, opts);
+
+      placePlayerButton();
+      const timer = setInterval(() => {
+        if (life?.signal.aborted) { clearInterval(timer); return; }
+        checkNavigationChange();
+        placePlayerButton();
+      }, 1500);
+      life?.onRetire(() => clearInterval(timer));
+    }
+  }
+
+  init().catch(() => {});
+})();

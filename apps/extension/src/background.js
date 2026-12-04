@@ -67,11 +67,13 @@ const CONTENT_FILES = [
   'src/lib/word-picker.js',
   'src/lib/sites.js',
   'src/lib/segments.js',
+  'src/lib/stream-subtitles.js',
   'src/content/content.js',
   'src/content/elements.js',
   'src/content/image.js',
   'src/content/pdf.js',
   'src/content/site.js',
+  'src/content/stream-subtitles.js',
 ];
 
 /** `${tabId}:${frameId}` -> 该框架最近一次上报的选中文字（保留换行）。 */
@@ -817,8 +819,9 @@ chrome.runtime.onConnect.addListener((port) => AITrVideoFile.onConnect(port));
 chrome.runtime.onConnect.addListener((port) => AITrVideoNotice.onConnect(port));
 
 /**
- * 右键视频「翻译这个视频」：这个标签页正开着实时字幕就关掉；能整份下载的视频文件做整份翻译；
- * 分段串流的视频在打开了实时字幕（实验）时改走实时字幕，否则由浮层说明翻不了。
+ * 右键视频「翻译这个视频」：这个标签页正开着实时字幕就关掉；YouTube / Bilibili 或带原生字幕轨的
+ * 在线视频优先走现成字幕轨双语翻译（零识别延迟）；能整份下载的视频文件做整份翻译；
+ * 其余分段串流视频在打开了实时字幕（实验）时改走实时字幕，否则由浮层说明翻不了。
  */
 async function translateVideo(info, tab) {
   const frameId = info.frameId ?? 0;
@@ -826,6 +829,13 @@ async function translateVideo(info, tab) {
   if (await videoRunning(tab.id)) {
     await chrome.runtime.sendMessage({ target: 'offscreen', type: 'video-stop', tabId: tab.id }).catch(() => {});
     return;
+  }
+  // 优先尝试在线流媒体字幕轨（YouTube / Bilibili / HTML5 <track>）
+  try {
+    const reply = await chrome.tabs.sendMessage(tab.id, { type: 'stream-subtitles-toggle', srcUrl }, { frameId });
+    if (reply?.handled) return;
+  } catch {
+    /* 页面尚未注入或无字幕轨控制器，继续按原逻辑分流 */
   }
   const settings = await AITrSettings.loadSettings();
   if (settings.videoEnabled && !AITrVideoFile.isFileUrl(srcUrl)) {

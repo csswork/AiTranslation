@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Apri il pannello di traduzione nella barra laterale del browser per tradurre mentre navighi; usa il menu per passare ad altre pagine"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Sottotitoli $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Solo traduzione"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Solo originale"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "Bilingue"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "Disattiva sottotitoli bilingui (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "Attiva sottotitoli bilingui (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "Sottotitoli bilingui attivi"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Traccia sottotitoli"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Cambia modalità di visualizzazione (Bilingue / Solo traduzione / Solo originale)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Riduci dimensione sottotitoli"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Aumenta dimensione sottotitoli"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "Disattiva sottotitoli bilingui"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "Impossibile ottenere altre traduzioni"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (automatico)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Traduzione sottotitoli $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Traduzione dei sottotitoli non riuscita"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Lettura della traccia sottotitoli…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "Nessun testo traducibile in questa traccia sottotitoli"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Impossibile leggere la traccia sottotitoli, riprova più tardi"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Ricerca della traccia sottotitoli…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "Nessuna traccia sottotitoli disponibile per questo video"
+  },
+  "m_676c8d4110062223": {
+    "message": "Pulsante sottotitoli bilingui per i lettori video online"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "Mostra un interruttore per i sottotitoli bilingui nei controlli dei lettori di YouTube e Bilibili, traducendo le tracce sottotitoli esistenti del video (compresi i sottotitoli automatici) e visualizzandole in sincronia. Se disattivato, può comunque essere riattivato dal menu contestuale o dal popup dell'estensione."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Attiva/disattiva i sottotitoli bilingui per il video online corrente"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "Attiva sottotitoli bilingui"
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },

@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Mở bảng dịch trong thanh bên của trình duyệt để vừa xem trang web vừa dịch; dùng menu để chuyển sang các trang khác"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Phụ đề $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Chỉ bản dịch"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Chỉ bản gốc"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "Song ngữ"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "Tắt phụ đề song ngữ (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "Bật phụ đề song ngữ (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "Đã bật phụ đề song ngữ"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Track phụ đề"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Chuyển chế độ hiển thị (Song ngữ / Chỉ bản dịch / Chỉ bản gốc)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Thu nhỏ phụ đề"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Phóng to phụ đề"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "Tắt phụ đề song ngữ"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "Không lấy được bản dịch khác"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (tự động)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Đang dịch phụ đề $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Dịch phụ đề thất bại"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Đang đọc track phụ đề…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "Track phụ đề này không có văn bản nào để dịch"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Không đọc được track phụ đề, vui lòng thử lại sau"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Đang tìm track phụ đề…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "Video hiện tại không có track phụ đề khả dụng"
+  },
+  "m_676c8d4110062223": {
+    "message": "Nút phụ đề song ngữ cho trình phát video trực tuyến"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "Hiển thị nút bật/tắt phụ đề song ngữ trên thanh điều khiển của trình phát YouTube và Bilibili, dịch trực tiếp các track phụ đề có sẵn của video (bao gồm phụ đề tự động) và hiển thị đồng bộ. Khi tắt, vẫn có thể bật lại từ menu chuột phải hoặc cửa sổ tiện ích."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Bật/tắt phụ đề song ngữ cho video trực tuyến hiện tại"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "Bật phụ đề song ngữ"
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

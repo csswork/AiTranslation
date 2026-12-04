@@ -3508,6 +3508,99 @@
   "m_bf9a53d9a07bf8a0": {
     "message": "Ouvrez le panneau de traduction dans la barre latérale du navigateur pour traduire pendant que vous naviguez ; utilisez le menu pour passer à d'autres pages"
   },
+  "m_2e8dba3aee42bbfd": {
+    "message": "Sous-titres $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_db9416dee8bb9045": {
+    "message": "Traduction uniquement"
+  },
+  "m_54bf57d075cf81f2": {
+    "message": "Original uniquement"
+  },
+  "m_53a61f7cb4284467": {
+    "message": "Bilingue"
+  },
+  "m_eb91f8eefdd40967": {
+    "message": "Désactiver les sous-titres bilingues (Huaci)"
+  },
+  "m_dae778a7053b1bd4": {
+    "message": "Activer les sous-titres bilingues (Huaci)"
+  },
+  "m_6d0439662182ed66": {
+    "message": "Sous-titres bilingues activés"
+  },
+  "m_3ee8442acfa69b4b": {
+    "message": "Piste de sous-titres"
+  },
+  "m_004dab4e542380a8": {
+    "message": "Changer le mode d'affichage (Bilingue / Traduction uniquement / Original uniquement)"
+  },
+  "m_5678beda9bca5de6": {
+    "message": "Réduire la taille des sous-titres"
+  },
+  "m_fa19d2c11c7c560c": {
+    "message": "Augmenter la taille des sous-titres"
+  },
+  "m_40d8642ed68b1989": {
+    "message": "Désactiver les sous-titres bilingues"
+  },
+  "m_c4cd90c843183e04": {
+    "message": "Échec de l'obtention d'autres traductions"
+  },
+  "m_3be15ce26e4ece9f": {
+    "message": "$arg1$ (auto)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_68e6afccc24f1029": {
+    "message": "Traduction des sous-titres $arg1$/$arg2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_35b02f580f61039e": {
+    "message": "Échec de la traduction des sous-titres"
+  },
+  "m_fa4e37073672d7bb": {
+    "message": "Lecture de la piste de sous-titres…"
+  },
+  "m_8087e7d7dc5b4c15": {
+    "message": "Aucun texte traduisible dans cette piste de sous-titres"
+  },
+  "m_04e68bcc644d8aa7": {
+    "message": "Échec de la lecture de la piste de sous-titres, veuillez réessayer plus tard"
+  },
+  "m_b0a18720cd51cb93": {
+    "message": "Recherche de la piste de sous-titres…"
+  },
+  "m_4916041fa5926aa0": {
+    "message": "Aucune piste de sous-titres disponible pour cette vidéo"
+  },
+  "m_676c8d4110062223": {
+    "message": "Bouton de sous-titres bilingues pour les lecteurs vidéo en ligne"
+  },
+  "m_5ee14eb0b870ba0a": {
+    "message": "Affiche un bouton d'activation des sous-titres bilingues dans les commandes des lecteurs YouTube et Bilibili, traduit les pistes de sous-titres existantes de la vidéo (y compris les sous-titres automatiques) et les affiche en synchronisation. Une fois désactivé, il peut toujours être activé depuis le menu contextuel ou la fenêtre de l'extension."
+  },
+  "m_19714c12e171ae65": {
+    "message": "Activer / désactiver les sous-titres bilingues pour la vidéo en ligne actuelle"
+  },
+  "m_1eb14e6bf6130441": {
+    "message": "Activer les sous-titres bilingues"
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },
