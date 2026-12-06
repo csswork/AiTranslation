@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "Mostre um botão de legendas bilíngues nos players do YouTube, Bilibili, Netflix, Coursera, Udemy e TED, traduzindo as faixas de legenda existentes do vídeo (incluindo legendas automáticas) e exibindo-as em sincronia. Quando desativado, você ainda pode ativá-lo pelo menu de contexto ou pelo popup da extensão."
   },
+  "m_03261c0640966268": {
+    "message": "Tradução de captura de tela"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Capturar janela inteira (Enter)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "Cancelar (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Arraste para selecionar a área da captura de tela"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Capturar janela inteira"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Ferramentas de anotação"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Selecionar e mover (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Selecionar e mover"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Retângulo (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Círculo (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Círculo"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Seta (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Seta"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Linha (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Linha"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Pincel (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Pincel"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Cor"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Espessura"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "Fina"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Média"
+  },
+  "m_06591eea615924e9": {
+    "message": "Grossa"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Desfazer (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Refazer (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Refazer"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Excluir anotação selecionada (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Excluir anotação selecionada"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Reconhecer e traduzir o texto na captura de tela"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Baixar esta captura de tela"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Falha ao copiar. Clique em \"Baixar\" para salvar."
+  },
+  "m_21536c0a31639126": {
+    "message": "Reconhecer e traduzir o texto da seleção"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Sair da captura de tela (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Sair da captura de tela"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "Copiar para a área de transferência e fechar (Enter)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "Copiar para a área de transferência e fechar"
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

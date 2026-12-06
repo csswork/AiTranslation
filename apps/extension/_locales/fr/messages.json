@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "Affichez un bouton de sous-titres bilingues dans les lecteurs YouTube, Bilibili, Netflix, Coursera, Udemy et TED, traduisez directement les pistes de sous-titres existantes de la vidéo (y compris les sous-titres automatiques) et affichez-les en synchronisation. Une fois désactivé, vous pouvez toujours l'activer depuis le menu contextuel ou la fenêtre contextuelle de l'extension."
   },
+  "m_03261c0640966268": {
+    "message": "Traduction de capture d'écran"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Capturer toute la fenêtre (Entrée)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "Annuler (Échap)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Faites glisser pour sélectionner une zone de capture"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Capturer toute la fenêtre"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Outils d'annotation"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Sélectionner et déplacer (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Sélectionner et déplacer"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Rectangle (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Cercle (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Cercle"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Flèche (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Flèche"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Ligne (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Ligne"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Pinceau (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Pinceau"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Couleur"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Épaisseur"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "Fin"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Moyen"
+  },
+  "m_06591eea615924e9": {
+    "message": "Épais"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Annuler (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Rétablir (Ctrl+Maj+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Rétablir"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Supprimer l'annotation sélectionnée (Suppr)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Supprimer l'annotation sélectionnée"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Reconnaître et traduire le texte de la capture d'écran"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Télécharger cette capture d'écran"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Échec de la copie. Cliquez sur « Télécharger » pour enregistrer."
+  },
+  "m_21536c0a31639126": {
+    "message": "Reconnaître et traduire le texte de la sélection"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Quitter la capture d'écran (Échap)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Quitter la capture d'écran"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "Copier dans le presse-papiers et fermer (Entrée)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "Copier dans le presse-papiers et fermer"
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },

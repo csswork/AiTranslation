@@ -34,6 +34,10 @@ const PDF_PAGE = 'src/pdf/pdf.html';
 const READER_MENU_ID = 'ai-reader';
 /** 整站翻译：勾选框，勾上后这个网站的页面都自动翻译（见 src/content/site.js）。 */
 const SITE_MENU_ID = 'ai-translate-site';
+/** 截图翻译：截下当前可见区域，在页面里框选、标注，按需翻译与下载（见 src/content/screenshot.js）。 */
+const SCREENSHOT_MENU_ID = 'ai-screenshot';
+/** 截图编辑器不常驻，点菜单时才注入顶层框架（依赖的图片翻译脚本已由 ensureContentScript 保证）。 */
+const SCREENSHOT_FILES = ['src/lib/annotations.js', 'src/content/screenshot.js'];
 const READER_PAGE = 'src/reader/reader.html';
 /** 双语阅读的识别脚本不常驻，点菜单时才注入顶层框架（核心内容脚本已由 ensureContentScript 保证）。 */
 const READER_FILES = [
@@ -157,6 +161,14 @@ function createMenu() {
       contexts: ['page'],
       // 内置 PDF 阅读器里给区域加按钮没有意义，换成下面的「翻译整个 PDF」
       visible: !pdfActive,
+    });
+    // 与上面几项同为 'page'，收在扩展名下的子菜单里。截图、标注、下载不依赖翻译平台，始终显示；
+    // 编辑窗口里的「翻译」按钮才按平台能不能识图决定显隐
+    await create({
+      id: SCREENSHOT_MENU_ID,
+      title: t("截图翻译"),
+      contexts: ['page'],
+      visible: true,
     });
     // 与元素项按「当前标签页是不是 PDF」互斥显示（见 syncPageMenus），任何时刻仍只出一项。
     // 内置阅读器的正文是嵌套子框架里的插件：在上面右键，Chrome 不算 'page'，
@@ -420,6 +432,32 @@ async function openPdfTranslation(tab) {
 /* -------------------------------------------------------------- 双语阅读 */
 
 /** 在页面上播放扫描动画并识别正文；识别完成后由页面发回 reader-open。 */
+/**
+ * 截图翻译：先截下当前可见区域（这时页面上还没有截图界面），再注入编辑器把图交给它。
+ * 截图只在本机传给这个标签页的顶层框架，点编辑窗口里的「翻译」才送去识图。
+ */
+async function startScreenshot(tab) {
+  if (!Number.isInteger(tab?.id) || tab.id < 0) return;
+  let image;
+  try {
+    image = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+  } catch (err) {
+    console.warn("[Huaci] Could not capture tab:", err?.message);
+    return;
+  }
+  if (!(await ensureContentScript(tab.id))) return;
+  try {
+    await chrome.scripting.executeScript({ target: { tabId: tab.id, frameIds: [0] }, files: SCREENSHOT_FILES });
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id, frameIds: [0] },
+      func: (data) => { globalThis.AITrScreenshot?.start(data); },
+      args: [image],
+    });
+  } catch (err) {
+    console.warn("[Huaci] Could not start screenshot:", err?.message);
+  }
+}
+
 async function startReader(tab) {
   if (!Number.isInteger(tab?.id) || tab.id < 0) return;
   if (!(await ensureContentScript(tab.id))) return;
@@ -869,6 +907,10 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     await openPdfTranslation(tab);
     return;
   }
+  if (info.menuItemId === SCREENSHOT_MENU_ID) {
+    await startScreenshot(tab);
+    return;
+  }
   if (info.menuItemId === READER_MENU_ID) {
     await startReader(tab);
     return;
@@ -944,7 +986,7 @@ chrome.runtime.onConnect.addListener((port) => {
       // incognito：无痕窗口里的使用不计入自愿分享的功能统计（见 lib/usage.js）
       const options = { settings, signal: controller.signal, fresh: message.fresh === true, incognito: port.sender?.tab?.incognito === true };
       if (message.type === 'read-image') {
-        const result = await AITrProviders.readImageText({ ...options, image: message.image, imageSize: message.imageSize, purpose: message.purpose, model: AITrSettings.visionModel(settings.provider) });
+        const result = await AITrProviders.readImageText({ ...options, image: message.image, imageSize: message.imageSize, purpose: message.purpose, surface: message.surface === 'screenshot' ? 'screenshot' : 'image', model: AITrSettings.visionModel(settings.provider) });
         reply = { ok: true, blocks: result.blocks };
       } else if (message.type === 'translate-batch') {
         // refused：平台拒绝处理（内容审查）、保留了原文的段落序号，整站翻译据此在页面上提示
@@ -1310,7 +1352,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (type === 'hosted-read-image' && fromExtensionPage) {
-    AITrAccount.readImageText({ image: message.image, purpose: message.purpose })
+    AITrAccount.readImageText({ image: message.image, purpose: message.purpose, surface: message.surface })
       .then((raw) => sendResponse({ ok: true, raw }))
       .catch((err) => sendResponse({ ok: false, error: String(err?.message || err), action: err?.action || null }));
     return true;

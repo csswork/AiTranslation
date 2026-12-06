@@ -75,7 +75,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>Privacy policy</h2>
-        <p class="updated">Last updated: 2026-12-04 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown source</a></p>
+        <p class="updated">Last updated: 2026-12-06 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown source</a></p>
       </div>
 
       <div class="policy">
@@ -107,6 +107,7 @@
                 <tr><td>Wording preferences related to the text being translated (source terms and your chosen translations)</td><td>Sent along with translation requests when translating text containing these terms</td><td>Same</td><td>Same as above (used only for this translation, not stored)</td></tr>
                 <tr><td>The source paragraph, translation, and selected portion for the wording you want to change</td><td>When you click a word in the translation to view other wordings</td><td>Your selected platform (not available with DeepL)</td><td>Our server, then forwarded to the model provider</td></tr>
                 <tr><td>The image you choose to translate</td><td>Using image translation</td><td>The vision platform you choose</td><td>Our server, then forwarded to DeepSeek</td></tr>
+                <tr><td>The part of the screenshot you select in Screenshot Translation</td><td>When you click Translate in Screenshot Translation</td><td>The vision platform you choose</td><td>Our server, then forwarded to DeepSeek</td></tr>
               </tbody>
             </table>
           </div>
@@ -134,6 +135,9 @@
 
           <h3>Bilingual subtitles for online videos</h3>
           <p>When you turn on bilingual subtitles with the button in the YouTube, Bilibili, Netflix, Coursera, Udemy or TED player or in the toolbar popup, or choose “Translate this video” on a video that has subtitle tracks, the extension reads the subtitle tracks the video page already provides (including auto-generated captions). It does not download the video file or recognize speech. On those six sites, the subtitles are read by a script running in that page with the page's own identity, requesting only that platform's subtitle addresses; on other sites, only subtitle tracks the browser has already loaded for the page are read. Subtitle text is sent in batches as the video plays (about three minutes ahead of the current position) to your translation provider or our server according to the translation mode, as listed above. Nothing is saved to the Video translation page, and we do not receive video or audio.</p>
+
+          <h3>Screenshot Translation</h3>
+          <p>When you choose Screenshot Translation from the webpage context menu, the extension captures the visible area of the current tab and displays it on this page for you to select and annotate. Screenshots and annotations are processed only on your device: they are not saved or uploaded, and are discarded when you close the screenshot. Only when you click Translate is the selected part of the screenshot sent, according to the selected translation mode, to the vision platform or to our servers, as described in the table above. Download and Copy both generate the image locally.</p>
 
           <h3>Full PDF translation</h3>
           <p>When you select "Translate entire PDF" in the browser's built-in PDF viewer, the extension re-reads the PDF opened in that tab from the same website, using the browser cache and the website's own cookies just like the viewer; you can also select or drag in a file on the PDF translation page. Files are parsed and displayed only on your device and are not uploaded to us or the translation platform; only the text extracted from them is sent in batches as described in the table above. Files and translations are stored on your device (see below) and can later be reopened from the list on the PDF translation page, or the same file can be dragged in again, without retranslating; PDFs opened from incognito windows are not saved. "Download PDF" generates the file through the browser's print dialog, and the file is saved to the location you choose.</p>
@@ -215,7 +219,7 @@
                 <tr><td><code>contextMenus</code></td><td>Provide the translate entries in the right-click menu</td></tr>
                 <tr><td><code>storage</code></td><td>Stores the above settings and login token locally</td></tr>
                 <tr><td><code>scripting</code></td><td>After installing or updating the extension, inject the translation script into webpages that are already open; scripts are also injected on demand when you trigger translation, including the script that identifies the main content when you select "Read this article bilingually"</td></tr>
-                <tr><td><code>activeTab</code></td><td>Act only on the tab you are working in</td></tr>
+                <tr><td><code>activeTab</code></td><td>Applies only to the tab you are currently working in; choosing Screenshot Translation captures the visible area of that tab</td></tr>
                 <tr><td><code>tabCapture</code>、<code>offscreen</code></td><td><code>tabCapture</code> reads the current tab's audio only when you enable experimental real-time video captions; recognition is on-device by default, and when you actively choose cloud recognition, audio is sent to the browser's speech service (Google for Chrome, Microsoft Azure for Edge). <code>offscreen</code> is also used to decode and recognize video files on-device during full video translation</td></tr>
                 <tr><td><code>sidePanel</code></td><td>Displays the extension's own page (such as the translation panel) when you open the browser sidebar; it does not read web page content</td></tr>
                 <tr>

@@ -75,7 +75,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>Politique de confidentialité</h2>
-        <p class="updated">Dernière mise à jour : 2026-12-04 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Version Markdown originale</a></p>
+        <p class="updated">Dernière mise à jour : 2026-12-06 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Version Markdown originale</a></p>
       </div>
 
       <div class="policy">
@@ -107,6 +107,7 @@
                 <tr><td>Préférences de terminologie liées au texte à traduire (termes source et traductions que vous avez choisies)</td><td>Lors de la traduction d'un texte contenant ces termes, ils sont envoyés avec la demande de traduction</td><td>Idem</td><td>Idem (utilisés uniquement pour cette traduction, non conservés)</td></tr>
                 <tr><td>Le paragraphe source, sa traduction et la partie sélectionnée pour la reformulation</td><td>Lorsque vous cliquez sur un mot de la traduction pour voir d'autres formulations</td><td>La plateforme que vous avez choisie (DeepL ne propose pas cette fonction)</td><td>Notre serveur, puis transmis au fournisseur de modèles</td></tr>
                 <tr><td>L'image que vous choisissez de traduire</td><td>Lors d’une traduction d’image</td><td>La plateforme visuelle que vous sélectionnez</td><td>Notre serveur, puis transmis à DeepSeek</td></tr>
+                <tr><td>La partie de la capture que vous sélectionnez dans la traduction de capture</td><td>Lorsque vous cliquez sur « Traduire » dans la traduction de capture</td><td>La plateforme visuelle que vous sélectionnez</td><td>Notre serveur, puis transmis à DeepSeek</td></tr>
               </tbody>
             </table>
           </div>
@@ -134,6 +135,9 @@
 
           <h3>Sous-titres bilingues pour vidéos en ligne</h3>
           <p>Lorsque vous cliquez sur le bouton des sous-titres bilingues dans le lecteur de YouTube, Bilibili, Netflix, Coursera, Udemy ou TED, que vous l'activez dans la fenêtre contextuelle de l'icône de l'extension, ou que vous sélectionnez « Traduire cette vidéo » sur une vidéo disposant d'une piste de sous-titres, l'extension lit la piste de sous-titres déjà fournie par la page vidéo (y compris les sous-titres générés automatiquement par la plateforme), sans télécharger le fichier vidéo ni reconnaître le son. Sur ces 6 sites, les sous-titres sont lus par un script exécuté dans la page, avec l'identité de la page elle-même, et seule l'adresse des sous-titres de la plateforme est demandée ; sur les autres sites, seule la piste de sous-titres déjà chargée par le navigateur pour la page est lue. Le texte des sous-titres est envoyé par lots au fil de la lecture (environ 3 minutes à partir de la position actuelle) à la plateforme de traduction ou à nos serveurs selon le mode de traduction choisi, voir le tableau ci-dessus ; il n'est pas enregistré dans la page « Traduction de vidéos », et nous ne recevons ni vidéo ni audio.</p>
+
+          <h3>Traduction de capture</h3>
+          <p>Lorsque vous choisissez « Traduction de capture » dans le menu contextuel d'une page web, l'extension capture la zone visible de l'onglet actuel et l'affiche sur cette page pour que vous puissiez la sélectionner et l'annoter. La capture et les annotations sont traitées uniquement sur votre appareil : ni enregistrées, ni envoyées, et supprimées à la fermeture de la capture. Ce n'est que lorsque vous cliquez sur « Traduire » que la partie sélectionnée de la capture est envoyée, selon le mode de traduction choisi, à la plateforme visuelle ou à nos serveurs, voir le tableau ci-dessus. « Télécharger » et « Copier » génèrent l'image localement.</p>
 
           <h3>Traduction de PDF entier</h3>
           <p>Lorsque vous choisissez « Traduire tout le PDF » dans le lecteur PDF intégré au navigateur, l'extension relit le PDF ouvert dans cet onglet depuis le même site, en utilisant comme le lecteur le cache du navigateur et les Cookie propres à ce site ; vous pouvez aussi sélectionner ou déposer un fichier dans la page de traduction PDF. Le fichier est analysé et affiché uniquement sur votre appareil, il n'est pas téléversé vers nous ni vers la plateforme de traduction ; seul le texte qui en est extrait est envoyé par lots selon le tableau ci-dessus. Le fichier et sa traduction sont conservés sur l'appareil (voir ci-dessous) ; vous pouvez ensuite le rouvrir depuis la liste de la page de traduction PDF, ou déposer à nouveau le même fichier, sans avoir à le retraduire ; les PDF ouverts depuis une fenêtre de navigation privée ne sont pas conservés. « Télécharger le PDF » génère le fichier via la fenêtre d'impression du navigateur, et le fichier est enregistré à l'emplacement que vous choisissez.</p>
@@ -215,7 +219,7 @@
                 <tr><td><code>contextMenus</code></td><td>Fournir les entrées de traduction dans le menu contextuel</td></tr>
                 <tr><td><code>storage</code></td><td>Enregistre les paramètres ci-dessus et le jeton de connexion en local</td></tr>
                 <tr><td><code>scripting</code></td><td>Après l'installation ou la mise à jour de l'extension, injecte le script de traduction dans les pages déjà ouvertes ; il est également injecté à la demande lorsque vous déclenchez une traduction, y compris le script d'identification du corps du texte lors de la sélection de « Lire cet article en bilingue »</td></tr>
-                <tr><td><code>activeTab</code></td><td>N’agit que sur l’onglet dans lequel vous travaillez</td></tr>
+                <tr><td><code>activeTab</code></td><td>S'applique uniquement à l'onglet que vous utilisez actuellement ; lors du choix de « Traduction de capture », capture la zone visible de cet onglet</td></tr>
                 <tr><td><code>tabCapture</code>、<code>offscreen</code></td><td><code>tabCapture</code> ne lit l'audio de l'onglet actif que lorsque vous activez les sous-titres vidéo en temps réel expérimentaux ; la reconnaissance s'effectue par défaut en local, et en cas de choix explicite de la reconnaissance cloud, l'audio est envoyé au service vocal du navigateur (Google pour Chrome, Microsoft Azure pour Edge). <code>offscreen</code> sert aussi à décoder et reconnaître localement les fichiers vidéo lors de la traduction d'une vidéo entière</td></tr>
                 <tr><td><code>sidePanel</code></td><td>Affiche la propre page de l'extension (par exemple le panneau de traduction) lorsque vous ouvrez la barre latérale du navigateur, sans lire le contenu des pages web</td></tr>
                 <tr>

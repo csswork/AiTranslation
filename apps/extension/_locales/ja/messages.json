@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "YouTube、Bilibili、Netflix、Coursera、Udemy、TED のプレーヤーにバイリンガル字幕の切り替えを表示し、動画の既存の字幕トラック（自動生成字幕を含む）を直接翻訳して同期表示します。オフにしても、右クリックメニューまたは拡張機能のポップアップから有効にできます。"
   },
+  "m_03261c0640966268": {
+    "message": "スクリーンショット翻訳"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "ウィンドウ全体をキャプチャ（Enter）"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "キャンセル（Esc）"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "ドラッグしてスクリーンショット範囲を選択"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "ウィンドウ全体をキャプチャ"
+  },
+  "m_2f1476af3512735e": {
+    "message": "注釈ツール"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "選択と移動（V）"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "選択と移動"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "矩形（R）"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "円（O）"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "円"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "矢印（A）"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "矢印"
+  },
+  "m_f620580dbda0206d": {
+    "message": "直線（L）"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "直線"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "ブラシ（P）"
+  },
+  "m_05731b92ad31d178": {
+    "message": "ブラシ"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "色"
+  },
+  "m_5bfd154840f12025": {
+    "message": "太さ"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "細"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "中"
+  },
+  "m_06591eea615924e9": {
+    "message": "太"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "元に戻す（Ctrl+Z）"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "やり直す（Ctrl+Shift+Z）"
+  },
+  "m_03717b6f10700f87": {
+    "message": "やり直す"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "選択した注釈を削除（Delete）"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "選択した注釈を削除"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "スクリーンショット内のテキストを認識して翻訳"
+  },
+  "m_e565e8688e754a03": {
+    "message": "このスクリーンショットをダウンロード"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "コピーに失敗しました。「ダウンロード」をクリックして保存してください"
+  },
+  "m_21536c0a31639126": {
+    "message": "選択範囲内のテキストを認識して翻訳します"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "スクリーンショットを終了（Esc）"
+  },
+  "m_a54997e90383f437": {
+    "message": "スクリーンショットを終了"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "クリップボードにコピーして閉じる（Enter）"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "クリップボードにコピーして閉じる"
+  },
   "extensionName": {
     "message": "Huaci – AI翻訳＆バイリンガルリーダー"
   },

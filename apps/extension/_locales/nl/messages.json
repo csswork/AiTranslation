@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "Toon een schakelaar voor tweetalige ondertitels in de spelers van YouTube, Bilibili, Netflix, Coursera, Udemy en TED, die de bestaande ondertitelsporen van de video (inclusief automatisch gegenereerde ondertitels) rechtstreeks vertaalt en synchroon weergeeft. Na uitschakelen kun je het nog steeds inschakelen via het contextmenu of de extensiepop-up."
   },
+  "m_03261c0640966268": {
+    "message": "Schermafbeelding vertalen"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Heel venster vastleggen (Enter)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "Annuleren (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Sleep om een schermafbeeldingsgebied te selecteren"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Heel venster vastleggen"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Annotatiehulpmiddelen"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Selecteren en verplaatsen (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Selecteren en verplaatsen"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Rechthoek (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Cirkel (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Cirkel"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Pijl (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Pijl"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Lijn (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Lijn"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Penseel (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Penseel"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Kleur"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Dikte"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "Dun"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Gemiddeld"
+  },
+  "m_06591eea615924e9": {
+    "message": "Dik"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Ongedaan maken (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Opnieuw uitvoeren (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Opnieuw uitvoeren"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Geselecteerde annotatie verwijderen (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Geselecteerde annotatie verwijderen"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Tekst in de schermafbeelding herkennen en vertalen"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Deze schermafbeelding downloaden"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Kopiëren mislukt. Klik op \"Downloaden\" om op te slaan."
+  },
+  "m_21536c0a31639126": {
+    "message": "Herken en vertaal de tekst in de selectie"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Schermafbeelding sluiten (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Schermafbeelding sluiten"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "Naar klembord kopiëren en sluiten (Enter)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "Naar klembord kopiëren en sluiten"
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

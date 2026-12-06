@@ -4,7 +4,8 @@ const FEATURE_USAGE_DAYS = 30;
 
 export const FEATURE_LABELS = {
   selection: '划词翻译', panel: '翻译面板', page: '网页区域', site: '整站翻译',
-  image: '图片翻译', pdf: '整份 PDF 翻译', reader: '双语阅读', subtitle: '视频字幕', alternatives: '其他译法',
+  image: '图片翻译', screenshot: '截图翻译', pdf: '整份 PDF 翻译', reader: '双语阅读',
+  subtitle: '视频字幕（实时 / 整份）', stream: '在线视频双语字幕', alternatives: '其他译法',
 };
 
 /** 2.3.0 及更早的扩展不上报功能类别，这些请求归入这一项，保证总数完整。 */
@@ -23,9 +24,9 @@ const FROM_CLASSIFIED = `COALESCE(string_to_array(ext_version, '.')::int[] >= '{
  * - 被拒：点数不足、限频、冻结等被拒绝的请求（usage_rejections）。只在当天这个功能没有任何「使用」时
  *   才计入「仅被拒」，不与使用重复计算。
  * - 访客合并进正式账户时，请求和被拒记录一起迁移，不会把同一个人算成两个账户。
- * 独立的识图接口只记录 kind = 'image'，与图片工具发出的文字翻译归为同一功能。
+ * 识图请求（kind = 'image'）按上报的 surface 归到图片翻译或截图翻译；更早的识图记录没有 surface，归图片翻译。
  */
-const FEATURE = `CASE WHEN kind = 'image' THEN 'image' ELSE COALESCE(surface, '${UNCLASSIFIED_FEATURE}') END`;
+const FEATURE = `CASE WHEN kind = 'image' THEN COALESCE(surface, 'image') ELSE COALESCE(surface, '${UNCLASSIFIED_FEATURE}') END`;
 const REJECTED_FEATURE = `COALESCE(surface, '${UNCLASSIFIED_FEATURE}')`;
 
 /**

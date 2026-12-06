@@ -110,9 +110,12 @@
     }
   }
 
-  async function hostedReadImage({ image, purpose, signal }) {
-    // 只在找文字范围时带上 purpose，普通识图的请求保持原样
-    const extra = purpose === 'regions' || purpose === 'regions-sfx' ? { purpose } : {};
+  async function hostedReadImage({ image, purpose, surface, signal }) {
+    // 只在找文字范围时带上 purpose，普通识图的请求保持原样；截图翻译另带 surface，管理端按功能统计
+    const extra = {
+      ...(purpose === 'regions' || purpose === 'regions-sfx' ? { purpose } : {}),
+      ...(surface === 'screenshot' ? { surface } : {}),
+    };
     if (globalThis.AITrAccount) {
       try { return await globalThis.AITrAccount.readImageText({ image, ...extra, signal }); }
       catch (err) {
@@ -137,7 +140,7 @@
   }
 
   /** 每一项都是完整一段的批量来源（双语阅读、PDF、图片）：全部逐段命中、只请求没命中的段落。 */
-  const SEGMENT_SURFACES = new Set(['reader', 'pdf', 'image']);
+  const SEGMENT_SURFACES = new Set(['reader', 'pdf', 'image', 'screenshot']);
 
   /**
    * 带缓存的批量翻译。parts 是除原文外影响结果的因素；termsOf(list) 给出这些原文对应的用词偏好（进提示词的那部分），
@@ -1295,7 +1298,7 @@
    *   regions-sfx 同时找出音效字并标上 sfx
    * @returns {Promise<{blocks: Array<{text: string, box: object|null}>, raw: string}>}
    */
-  async function readImageText({ image, settings, providerId, model, imageSize, order, purpose, signal, fresh = false }) {
+  async function readImageText({ image, settings, providerId, model, imageSize, order, purpose, surface, signal, fresh = false }) {
     const sfx = purpose === 'regions-sfx';
     const regions = purpose === 'regions' || sfx;
     const S = globalThis.AITrSettings;
@@ -1315,7 +1318,7 @@
     let raw;
     let cache = null;
     let material = null;
-    if (base.kind === 'hosted') raw = await hostedReadImage({ image, purpose: sfx ? 'regions-sfx' : regions ? 'regions' : 'text', signal });
+    if (base.kind === 'hosted') raw = await hostedReadImage({ image, purpose: sfx ? 'regions-sfx' : regions ? 'regions' : 'text', surface, signal });
     else {
       const text = regions
         ? 'Find the text regions in this image and return a JSON array following the rules above.'
@@ -1568,7 +1571,8 @@
     alternatives: counted(alternatives, () => 'alternatives'),
     parseAlternatives,
     parseBatch,
-    readImageText: counted(readImageText, () => 'image'),
+    // 截图翻译的识图单独计为 screenshot，其余（右键翻译图片、图片翻译页）计为 image
+    readImageText: counted(readImageText, (args) => (args.surface === 'screenshot' ? 'screenshot' : 'image')),
     normalizeBox,
     detectScale,
     testConnection,

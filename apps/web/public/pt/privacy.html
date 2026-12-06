@@ -75,7 +75,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>Política de privacidade</h2>
-        <p class="updated">Última atualização: 2026-12-04 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Original em Markdown</a></p>
+        <p class="updated">Última atualização: 2026-12-06 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Original em Markdown</a></p>
       </div>
 
       <div class="policy">
@@ -107,6 +107,7 @@
                 <tr><td>Preferências de terminologia relacionadas ao texto a traduzir (termo original e a tradução escolhida por você)</td><td>Ao traduzir textos que contenham esses termos, são enviadas junto com a solicitação de tradução</td><td>Idem</td><td>Idem (usado apenas nesta tradução, não é armazenado)</td></tr>
                 <tr><td>O trecho do original, a tradução e a parte selecionada para a qual se deseja outra formulação</td><td>Ao clicar numa palavra na tradução para ver outras opções</td><td>A plataforma escolhida por você (o DeepL não oferece este recurso)</td><td>Nosso servidor, que encaminha ao provedor do modelo</td></tr>
                 <tr><td>A imagem que você escolheu traduzir</td><td>Ao usar a tradução de imagens</td><td>A plataforma visual que você escolheu</td><td>Nosso servidor, que encaminha para o DeepSeek</td></tr>
+                <tr><td>A parte da captura que você seleciona na tradução de capturas</td><td>Ao clicar em «Traduzir» na tradução de capturas</td><td>A plataforma visual que você escolheu</td><td>Nosso servidor, que encaminha para o DeepSeek</td></tr>
               </tbody>
             </table>
           </div>
@@ -134,6 +135,9 @@
 
           <h3>Legendas bilíngues para vídeos online</h3>
           <p>Ao clicar no botão de legendas bilíngues no player do YouTube, Bilibili, Netflix, Coursera, Udemy ou TED, ativá-las no popup do ícone da extensão, ou selecionar «Traduzir este vídeo» em vídeos com faixa de legendas, a extensão lê a faixa de legendas já disponibilizada pela página do vídeo (incluindo legendas geradas automaticamente pela plataforma), sem baixar o arquivo de vídeo nem reconhecer áudio. Nesses 6 sites, as legendas são lidas pelo script em execução na página usando a identidade da própria página, solicitando apenas o endereço de legendas da plataforma; em outros sites, lê apenas a faixa de legendas que o navegador já carregou para a página. O texto das legendas é enviado em lotes conforme o progresso da reprodução (cerca de 3 minutos a partir da posição atual) à plataforma de tradução ou ao nosso servidor, conforme o modo de tradução selecionado, ver tabela acima; não é salvo na página «Tradução de vídeo», e não recebemos vídeo nem áudio.</p>
+
+          <h3>Tradução de capturas</h3>
+          <p>Quando você escolhe «Tradução de capturas» no menu de contexto da página, a extensão captura a área visível da aba atual e a exibe nessa página para você selecionar e anotar. A captura e as anotações são processadas apenas no seu dispositivo: não são salvas nem enviadas, e são descartadas ao fechar a captura. Somente ao clicar em «Traduzir» a parte selecionada da captura é enviada à plataforma visual ou ao nosso servidor conforme o modo de tradução escolhido, como na tabela acima. «Baixar» e «Copiar» geram a imagem localmente.</p>
 
           <h3>Tradução do PDF completo</h3>
           <p>Quando você seleciona «Traduzir o PDF inteiro» no leitor de PDF integrado ao navegador, a extensão relê o PDF aberto naquela aba a partir do mesmo site, usando o cache do navegador e os Cookies do próprio site, assim como o leitor; você também pode selecionar ou arrastar um arquivo na página de tradução de PDF. O arquivo é analisado e exibido apenas no seu dispositivo, não sendo enviado a nós nem à plataforma de tradução; somente os textos extraídos dele são enviados em lotes conforme a tabela acima. O arquivo, junto com a tradução, é salvo no dispositivo (veja abaixo) e pode ser reaberto depois na lista da página de tradução de PDF, ou você pode arrastar novamente o mesmo arquivo, sem precisar traduzir de novo; PDFs abertos em janelas anônimas não são salvos. «Baixar PDF» é gerado pela janela de impressão do navegador, e o arquivo é salvo no local que você escolher.</p>
@@ -215,7 +219,7 @@
                 <tr><td><code>contextMenus</code></td><td>Fornecer as opções de tradução no menu de contexto</td></tr>
                 <tr><td><code>storage</code></td><td>Salva as configurações acima e o token de login localmente</td></tr>
                 <tr><td><code>scripting</code></td><td>Após instalar ou atualizar a extensão, injeta o script de tradução nas páginas já abertas; ele também é injetado sob demanda quando você aciona a tradução, incluindo o script de identificação do conteúdo principal ao selecionar «Ler este artigo em modo bilíngue»</td></tr>
-                <tr><td><code>activeTab</code></td><td>Atua somente na aba em que você está trabalhando</td></tr>
+                <tr><td><code>activeTab</code></td><td>Aplica-se apenas à aba em que você está operando no momento; ao escolher «Tradução de capturas», captura a área visível dessa aba</td></tr>
                 <tr><td><code>tabCapture</code>、<code>offscreen</code></td><td><code>tabCapture</code> só lê o áudio da aba atual quando você ativa as legendas de vídeo em tempo real experimentais; por padrão, o reconhecimento é local, e quando você opta ativamente pelo reconhecimento na nuvem, o áudio é enviado ao serviço de voz do navegador (Google no Chrome, Microsoft Azure no Edge). <code>offscreen</code> também é usado para decodificar e reconhecer arquivos de vídeo localmente durante a tradução de um vídeo inteiro</td></tr>
                 <tr><td><code>sidePanel</code></td><td>Exibe a própria página da extensão (como o painel de tradução) quando você abre a barra lateral do navegador, sem ler o conteúdo da página da web</td></tr>
                 <tr>

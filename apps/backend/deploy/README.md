@@ -1,6 +1,6 @@
 # VPS 部署说明（草案）
 
-状态：生产环境自 2026-11-26 起运行在东京 VPS（Debian 13，SSH 端口 59594），数据库为同机 PostgreSQL 18，每 15 分钟加密备份到 Cloudflare R2（见 [容灾手册](../../../docs/backend/disaster-recovery.md)）。原 AWS EC2 + RDS 停用待删除。生产环境必须使用 Resend 发信（`MAIL_TRANSPORT=resend`），否则配置校验会拒绝启动。
+状态：生产环境自 2026-11-26 起运行在东京 VPS（Debian 13，SSH 端口 59594），数据库为同机 PostgreSQL 18，每 15 分钟加密备份到 Cloudflare R2（见 [容灾手册](../../../docs/backend/disaster-recovery.md)）。原 AWS EC2 + RDS 已于 2026-12-06 删除，RDS 最终数据归档在 R2 `archive/`。生产环境必须使用 Resend 发信（`MAIL_TRANSPORT=resend`），否则配置校验会拒绝启动。
 
 ## 运行方式
 
@@ -84,6 +84,8 @@ Firefox 登录另需在 `EXTENSION_IDS` 保留 Chrome/Edge ID 并追加固定 ad
 迁移 `016_extension_versions.sql` 记录扩展版本：扩展在账户请求头 `X-Huaci-Version` 里带上 manifest 版本号（Firefox 另带固定 ID `X-Huaci-Extension`），后端写入 `user_extensions.version` 与托管请求的 `usage_events.ext_version`，同一账户同一版本每小时至多写一次。只是公开的发布标识，不需要更新隐私说明。旧版扩展不带版本，管理端显示为「未记录」；用户列表可按版本、非最新版、订阅、最近使用、冻结与类型筛选。
 
 迁移 `024_shared_feature_usage.sql` 新增自愿分享的功能使用记录（扩展设置里默认关闭，见 [说明](../../../docs/extension/usage-sharing.md)）：只有按天的功能计数，保留 180 天，在接收时顺带清理。只新增表，回退旧代码不受影响。
+
+迁移 `025_screenshot_stream_features.sql` 新增两个功能类别：截图翻译 `screenshot`（识图请求也记 `surface`）与在线视频双语字幕 `stream`，只放宽三张表的取值约束。须在扩展 2.6.0 发布前部署，否则新版扩展的自愿分享计数会被整批拒收；回退旧代码不受影响（旧代码只是不写新值）。
 
 商店审核专用账号：部署迁移 `011_review_access.sql` 后，按 [审核账号说明](../../../docs/backend/review-access.md) 在服务器创建。明文凭据只写入操作者指定的 `0600` 私有文件，不进入部署产物或日志。回退到不识别审核期限的旧代码前先撤销全部审核账号会话。
 

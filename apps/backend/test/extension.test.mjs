@@ -639,6 +639,27 @@ test('图片托管：只接受 regions 用途（找文字范围），其他值�
   assert.deepEqual(purposes, ['regions', 'text', 'text', 'regions-sfx']);
 });
 
+test('图片托管：识图按上报的功能记为图片翻译或截图翻译，其他值按图片翻译', async () => {
+  const { hosted } = fakeVision();
+  const { app, config, mailbox } = buildApp({ pool, hosted });
+  const { token } = await extensionLogin(app, config, mailbox, 'vision-surface@example.com');
+  for (const surface of ['screenshot', undefined, 'pdf']) {
+    const res = await api(app, config, '/read-image', { method: 'POST', token, body: { image: IMAGE, purpose: 'regions', surface } });
+    assert.equal(res.status, 200);
+  }
+  const { rows } = await pool.query(`SELECT e.surface FROM usage_events e JOIN users u ON u.id = e.user_id
+    WHERE u.email = 'vision-surface@example.com' AND e.kind = 'image' ORDER BY e.created_at, e.id`);
+  assert.deepEqual(rows.map((r) => r.surface).sort(), ['image', 'image', 'screenshot']);
+  // 截图翻译的文字也按 screenshot 记，在线视频双语字幕按 stream 记
+  for (const surface of ['screenshot', 'stream']) {
+    const res = await api(app, config, '/translate', { method: 'POST', token, body: { texts: ['Hello'], target: 'zh-Hans', surface } });
+    assert.equal(res.status, 200);
+  }
+  const { rows: text } = await pool.query(`SELECT e.surface FROM usage_events e JOIN users u ON u.id = e.user_id
+    WHERE u.email = 'vision-surface@example.com' AND e.kind = 'text'`);
+  assert.deepEqual(text.map((r) => r.surface).sort(), ['screenshot', 'stream']);
+});
+
 test('图片托管：未登录、网页凭据、空余额、冻结、暂停与非法图片均不调用模型', async () => {
   const { hosted, images } = fakeVision();
   const { app, config, mailbox, settings } = buildApp({ pool, hosted });

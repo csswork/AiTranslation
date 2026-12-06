@@ -37,7 +37,7 @@
 <meta property="og:image:alt" content="划词：选中，右键，然后接着读。" />
 <meta name="twitter:card" content="summary_large_image" />
 <!-- i18n:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"划词","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/#app","name":"划词","url":"https://huaci.app/","description":"开源 Chrome / Edge / Firefox 翻译扩展，支持双语阅读、划词、图片、整份 PDF、整份视频、网页区域与独立翻译面板，提供 24 种界面与目标语言。可自带 API Key，也可登录后免 Key 试用或订阅。","image":"https://huaci.app/assets/og.png","inLanguage":"zh-Hans","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.5.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"划词","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/#app","name":"划词","url":"https://huaci.app/","description":"开源 Chrome / Edge / Firefox 翻译扩展，支持双语阅读、划词、图片、整份 PDF、整份视频、网页区域与独立翻译面板，提供 24 种界面与目标语言。可自带 API Key，也可登录后免 Key 试用或订阅。","image":"https://huaci.app/assets/og.png","inLanguage":"zh-Hans","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.6.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
 <!-- /i18n:jsonld -->
 <link rel="stylesheet" href="styles.css" />
 <!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
@@ -86,9 +86,9 @@
   <section class="hero slide" data-slide>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <a class="release-pill" href="changelog.html#v2-5-0" data-latest-release>
-          <span class="mono release-ver" data-extension-version>v2.5.0</span>
-          <span>新版：整份视频翻译，翻好的视频和 PDF 都留在本机。</span>
+        <a class="release-pill" href="changelog.html#v2-6-0" data-latest-release>
+          <span class="mono release-ver" data-extension-version>v2.6.0</span>
+          <span>新版：在线视频双语字幕，截图翻译。</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
         </a>
         <h1>选中，右键，<br /><span class="dim">然后接着读。</span></h1>
@@ -231,7 +231,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>从一句话到整个网站，右键就能翻译</h2>
-          <p>划词、图片、PDF 和双语阅读都有演示；网页视频也能整份翻成双语字幕。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字。</p>
+          <p>划词、图片、PDF 和双语阅读都有演示；网页视频能整份翻成双语字幕，YouTube 等在线视频直接用现成字幕显示双语，屏幕上看到的也能截图翻译。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字。</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -349,7 +349,7 @@
         <div class="feature-grid">
           <div class="feature-copy reveal">
             <p class="no">05</p>
-            <h3>整份视频翻译<span class="new">新功能</span></h3>
+            <h3>整份视频翻译</h3>
             <p>在网页视频上右键「翻译这个视频」，扩展取下整个视频文件，在本机识别语音，再整篇翻译成双语字幕，跟着播放显示在视频上。</p>
             <ul>
               <li>字幕按说话的停顿断句，视频标题一起翻译；关掉标签页也会在后台翻完</li>
@@ -384,6 +384,81 @@
         <div class="feature-grid">
           <div class="feature-copy reveal">
             <p class="no">06</p>
+            <h3>在线视频双语字幕<span class="new">新功能</span></h3>
+            <p>在 YouTube、Bilibili、Netflix、Coursera、Udemy 和 TED 的播放器控制条上点双语字幕按钮，扩展直接读取视频自带的字幕（包括自动生成的字幕），翻译后和原文一起显示在视频上。</p>
+            <ul>
+              <li>不下载视频、不识别声音，打开就能看，长视频也不用等</li>
+              <li>只翻译播放位置附近的字幕，拖动进度条也跟得上，省用量</li>
+              <li>点字幕里的词会暂停播放，可以查看其他译法</li>
+              <li>其他网站上带字幕轨的视频，也能从扩展图标弹窗或右键「翻译这个视频」开启；Chrome、Edge、Firefox 都能用</li>
+            </ul>
+          </div>
+          <!-- 没有演示视频：用示意画面（播放器 + 双语字幕 + 控制条上的字幕按钮），不放别人的视频截图 -->
+          <div class="frame parallax-slow">
+            <div class="frame-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span class="addr"></span>
+            </div>
+            <div class="frame-body vmock">
+              <div class="vm-video vm-stream" aria-hidden="true">
+                <div class="vm-cap">
+                  <p class="vm-tr">这就是我们今天要讲的第一个概念。</p>
+                  <p class="vm-orig notranslate" translate="no">So that's the first idea we're going to talk about today.</p>
+                </div>
+                <div class="vm-controls"><span class="vm-time">12:08 / 31:45</span><span class="vm-cc"></span></div>
+                <div class="vm-bar"><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature slide" data-slide>
+      <div class="wrap">
+        <div class="feature-grid">
+          <div class="feature-copy reveal">
+            <p class="no">07</p>
+            <h3>截图翻译<span class="new">新功能</span></h3>
+            <p>在网页空白处右键「截图翻译」，画面定格后框选一块区域，或一键截取整个窗口。选区就在屏幕上原地编辑，随时可以挪动、调整大小。</p>
+            <ul>
+              <li>加矩形边框、圆圈、箭头、直线和画笔标注，颜色和粗细可选，标注之后还能再改</li>
+              <li>点「翻译」才识别并翻译选区里的文字，译文盖在原文位置；不点就保持原样</li>
+              <li>下载成 PNG，或复制到剪贴板直接粘贴；截图和标注都在本机合成</li>
+              <li>翻译需要能识图的平台（点数翻译、ChatGPT 或 DeepSeek）；截图、标注和下载用什么平台都可以</li>
+            </ul>
+          </div>
+          <!-- 没有演示视频：用示意画面（压暗的网页 + 选区 + 标注 + 跟着选区的工具栏） -->
+          <div class="frame parallax-fast">
+            <div class="frame-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span class="addr"></span>
+            </div>
+            <div class="frame-body smock" aria-hidden="true">
+              <div class="sm-page"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="sm-shade"></div>
+              <div class="sm-sel">
+                <span class="sm-size">960 × 540</span>
+                <div class="sm-card">
+                  <p class="sm-title">春季限定</p>
+                  <p class="sm-line">新品八折 · 今天截止</p>
+                </div>
+                <span class="sm-ring"></span>
+                <span class="sm-arrow"></span>
+                <span class="sm-h nw"></span><span class="sm-h ne"></span><span class="sm-h sw"></span><span class="sm-h se"></span>
+              </div>
+              <div class="sm-tools"><b>翻译</b><i></i><i></i><i></i><i></i><i></i><span class="sm-x">✕</span><span class="sm-ok">✓</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature slide flip" data-slide>
+      <div class="wrap">
+        <div class="feature-grid">
+          <div class="feature-copy reveal">
+            <p class="no">08</p>
             <h3>元素翻译</h3>
             <p>右键网页上的某一块区域，给它加一个翻译按钮。点一下，这块文字换成译文；再点一下，换回原文。</p>
             <ul>
@@ -411,7 +486,7 @@
       <div class="wrap">
         <div class="feature-grid">
           <div class="feature-copy reveal">
-            <p class="no">07</p>
+            <p class="no">09</p>
             <h3>翻译面板</h3>
             <p>一个单独的翻译页面：左边贴原文，右边出译文。适合翻译不在网页上的文字。</p>
             <ul>
@@ -489,7 +564,7 @@
         <p class="kicker">Privacy</p>
         <h2>哪些内容会离开你的浏览器</h2>
         <p>
-          本机翻译的文字不离开设备。用自己的 Key 时，内容直接发给你选的平台；用点数翻译时，内容经我们的服务器转给模型服务商，服务器不保存图片、原文和译文。启用整站翻译后，指定网站上视口附近的文字会按所选平台自动处理。整份视频翻译默认在本机识别语音（翻译平台选 ChatGPT 时声音交给 OpenAI 转写），视频和字幕只存在本机；实验视频实时字幕的声音处理方式见隐私政策。
+          本机翻译的文字不离开设备。用自己的 Key 时，内容直接发给你选的平台；用点数翻译时，内容经我们的服务器转给模型服务商，服务器不保存图片、原文和译文。启用整站翻译后，指定网站上视口附近的文字会按所选平台自动处理。整份视频翻译默认在本机识别语音（翻译平台选 ChatGPT 时声音交给 OpenAI 转写），视频和字幕只存在本机；在线视频双语字幕只读取视频自带的字幕文字，不下载视频；截图只在本机处理，点「翻译」时才把选区发出去；实验视频实时字幕的声音处理方式见隐私政策。
         </p>
       </div>
 

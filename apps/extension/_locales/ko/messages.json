@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "YouTube, Bilibili, Netflix, Coursera, Udemy, TED 플레이어에 이중 언어 자막 토글을 표시하고, 영상에 이미 있는 자막 트랙(자동 생성 자막 포함)을 번역해 동기화하여 표시합니다. 끄더라도 우클릭 메뉴나 확장 프로그램 팝업에서 다시 켤 수 있습니다."
   },
+  "m_03261c0640966268": {
+    "message": "스크린샷 번역"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "전체 창 캡처 (Enter)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "취소 (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "드래그하여 스크린샷 영역 선택"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "전체 창 캡처"
+  },
+  "m_2f1476af3512735e": {
+    "message": "주석 도구"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "선택 및 이동 (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "선택 및 이동"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "사각형 (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "원 (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "원"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "화살표 (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "화살표"
+  },
+  "m_f620580dbda0206d": {
+    "message": "직선 (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "직선"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "브러시 (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "브러시"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "색상"
+  },
+  "m_5bfd154840f12025": {
+    "message": "굵기"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "얇게"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "보통"
+  },
+  "m_06591eea615924e9": {
+    "message": "굵게"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "실행 취소 (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "다시 실행 (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "다시 실행"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "선택한 주석 삭제 (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "선택한 주석 삭제"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "스크린샷의 텍스트 인식 및 번역"
+  },
+  "m_e565e8688e754a03": {
+    "message": "이 스크린샷 다운로드"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "복사에 실패했습니다. \"다운로드\"를 클릭하여 저장하세요."
+  },
+  "m_21536c0a31639126": {
+    "message": "선택 영역의 텍스트를 인식하고 번역합니다"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "스크린샷 종료 (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "스크린샷 종료"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "클립보드에 복사하고 닫기 (Enter)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "클립보드에 복사하고 닫기"
+  },
   "extensionName": {
     "message": "Huaci – AI 번역 및 이중 언어 읽기"
   },

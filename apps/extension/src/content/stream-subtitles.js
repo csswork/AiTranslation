@@ -614,7 +614,7 @@
       if (Req?.lookupBatch) {
         cached = await Req.lookupBatch({
           texts: sourceTexts,
-          surface: 'subtitle',
+          surface: 'stream', // 管理端与视频实时字幕、整份视频翻译分开统计
           providerId: settings.provider,
           targetId: settings.target,
         }, { signal }).catch(() => null);
@@ -641,7 +641,7 @@
         const reply = await Req.request({
           type: 'translate-batch',
           texts: missingTexts,
-          surface: 'subtitle',
+          surface: 'stream',
           providerId: settings.provider,
           targetId: settings.target,
         }, { signal });

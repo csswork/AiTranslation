@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | `id` | UUID | 扩展为每个计数生成，服务端据此去重 |
 | `day` | `YYYY-MM-DD` | 浏览器本地日期；只发已结束的日子，后台只收 35 天内、不晚于 UTC 今天 |
-| `feature` | `selection` `panel` `page` `site` `image` `pdf` `reader` `subtitle` `alternatives` | 与托管统计同一套口径 |
+| `feature` | `selection` `panel` `page` `site` `image` `screenshot` `pdf` `reader` `subtitle` `stream` `alternatives` | 与托管统计同一套口径；`subtitle` 是视频实时字幕与整份视频翻译，`stream` 是在线视频双语字幕，`screenshot` 是截图翻译（2.6.0 起，见下文） |
 | `provider` | `openai` `deepseek` `deepl` `local` | 点数翻译（`hosted`）不计 |
 | `requests` | 1–10000 | 当天的调用次数（翻译、识图、换说法；含缓存命中、被取消的调用），超出按上限截断 |
 | `failures` | 0–`requests` | 其中失败的次数，不细分原因；被取消不算失败 |
@@ -55,6 +55,19 @@
 - **保留期**：180 天，按 `day` 删除；接收请求时每小时至多顺带清理一次（`pruneSharedUsage`）。
 - **管理端** `/features`（改名「功能使用统计」）：上面是点数翻译（全部用户），下面是「自带 Key / 本机翻译（自愿分享）」：使用天次（账户 × 日）、人数、覆盖率（以开启分享的账户为分母）、请求数、失败率与各平台的使用天次。两块不相加。用户详情页另列该用户的分享记录。
 - **用户端** `/usage`：有记录时显示「你分享的功能使用情况」（最近 30 天按功能、平台汇总），`POST /usage/shared/delete` 删除本人全部记录。
+
+## 2.6.0 新增的功能类别
+
+截图翻译和在线视频双语字幕在管理端与其他功能分开统计，托管请求与自愿分享用同一套类别：
+
+| 功能 | 类别 | 怎么报 |
+| --- | --- | --- |
+| 截图翻译 | `screenshot` | 识图请求带 `surface: 'screenshot'`（托管时随 `/read-image` 上报，后台记入 `usage_events.surface`；自带 Key 时计数归 `screenshot`）；译文的 `translate-batch` 也用 `surface: 'screenshot'` |
+| 在线视频双语字幕 | `stream` | `lookupBatch` / `translate-batch` 用 `surface: 'stream'`（原来报 `subtitle`，和视频实时字幕、整份视频翻译混在一起） |
+
+- 识图请求（`kind = 'image'`）按 `surface` 归图片翻译或截图翻译；更早的识图记录没有 `surface`，归图片翻译。管理端请求明细同样按此显示。
+- 迁移 `025_screenshot_stream_features.sql` 放宽 `usage_events.surface`、`usage_rejections.surface` 与 `shared_feature_usage.feature` 的取值约束。管理端 `/features` 按 `FEATURE_LABELS` 列出全部功能，新类别自动出现；`subtitle` 改名「视频字幕（实时 / 整份）」。
+- **部署顺序**：后台（含迁移 025）必须先于扩展 2.6.0 上线。旧后台不认识新类别：托管请求的 `surface` 会被当作未分类，自愿分享整批 400（扩展按「被拒丢弃」处理，那几天的计数就没了）。
 
 ## 隐私与商店
 

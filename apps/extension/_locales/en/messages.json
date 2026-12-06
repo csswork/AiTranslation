@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "Show a bilingual subtitle toggle in YouTube, Bilibili, Netflix, Coursera, Udemy, and TED players, translating the video's existing subtitle tracks (including auto-generated captions) and displaying them in sync. When turned off, you can still enable it from the context menu or the extension popup."
   },
+  "m_03261c0640966268": {
+    "message": "Screenshot translation"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Capture entire window (Enter)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "Cancel (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Drag to select a screenshot area"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Capture entire window"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Annotation tools"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Select and move (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Select and move"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Rectangle (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Circle (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Circle"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Arrow (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Arrow"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Line (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Line"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Brush (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Brush"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Color"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Thickness"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "Thin"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Medium"
+  },
+  "m_06591eea615924e9": {
+    "message": "Thick"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Undo (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Redo (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Redo"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Delete selected annotation (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Delete selected annotation"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Recognize and translate text in the screenshot"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Download this screenshot"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Copy failed. Click \"Download\" to save."
+  },
+  "m_21536c0a31639126": {
+    "message": "Recognize and translate the text in the selection"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Exit screenshot (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Exit screenshot"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "Copy to clipboard and close (Enter)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "Copy to clipboard and close"
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

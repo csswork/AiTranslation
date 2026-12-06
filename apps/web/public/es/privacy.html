@@ -75,7 +75,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>Política de privacidad</h2>
-        <p class="updated">Última actualización: 2026-12-04 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Original en Markdown</a></p>
+        <p class="updated">Última actualización: 2026-12-06 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Original en Markdown</a></p>
       </div>
 
       <div class="policy">
@@ -107,6 +107,7 @@
                 <tr><td>Preferencias de términos relacionadas con el texto a traducir (palabra original y la traducción que elegiste)</td><td>Al traducir texto que contiene estos términos, se envían junto con la solicitud de traducción</td><td>Ídem</td><td>Igual que arriba (solo para esta traducción, no se guarda)</td></tr>
                 <tr><td>El fragmento de texto original, la traducción y la parte seleccionada de la que se quiere otra forma de decirlo</td><td>Al tocar una palabra en la traducción para ver otras opciones</td><td>La plataforma que elijas (DeepL no ofrece esta función)</td><td>Nuestro servidor, y luego al proveedor del modelo</td></tr>
                 <tr><td>La imagen que eliges traducir</td><td>Al usar la traducción de imágenes</td><td>La plataforma visual que eliges</td><td>Nuestro servidor, que la reenvía a DeepSeek</td></tr>
+                <tr><td>La parte de la captura que seleccionas en la traducción de capturas</td><td>Al pulsar «Traducir» en la traducción de capturas</td><td>La plataforma visual que eliges</td><td>Nuestro servidor, que la reenvía a DeepSeek</td></tr>
               </tbody>
             </table>
           </div>
@@ -134,6 +135,9 @@
 
           <h3>Subtítulos bilingües para vídeo en línea</h3>
           <p>Cuando pulsas el botón de subtítulos bilingües en el reproductor de YouTube, Bilibili, Netflix, Coursera, Udemy o TED, los activas en la ventana emergente del icono de la extensión, o seleccionas «Traducir este vídeo» en un vídeo con pista de subtítulos, la extensión lee la pista de subtítulos que la página del vídeo ya ofrece (incluidos los subtítulos generados automáticamente por la plataforma); no descarga el archivo de vídeo ni reconoce el audio. En estos 6 sitios, los subtítulos los lee un script que se ejecuta en la propia página con la identidad de esta, y solo solicita la dirección de subtítulos de esa plataforma; en otros sitios, solo lee la pista de subtítulos que el navegador ya ha cargado para la página. El texto de los subtítulos se envía por lotes según el progreso de reproducción (desde la posición actual hasta unos 3 minutos después) a la plataforma de traducción o a nuestro servidor según el modo de traducción elegido, como se indica en la tabla anterior; no se guarda en la página «Traducción de vídeo» y no recibimos vídeo ni audio.</p>
+
+          <h3>Traducción de capturas</h3>
+          <p>Cuando eliges «Traducción de capturas» en el menú contextual de la página web, la extensión captura la zona visible de la pestaña actual y la muestra en esta página para que la selecciones y añadas anotaciones. La captura y las anotaciones se procesan solo en tu dispositivo: no se guardan ni se suben, y se descartan al cerrar la captura. Solo al pulsar «Traducir» la parte seleccionada de la captura se envía a la plataforma visual o a nuestro servidor según el modo de traducción elegido, tal como se indica en la tabla anterior. «Descargar» y «Copiar» generan la imagen en el propio dispositivo.</p>
 
           <h3>Traducción de PDF completo</h3>
           <p>Cuando seleccionas «Traducir todo el PDF» en el lector de PDF integrado del navegador, la extensión vuelve a leer el PDF abierto en esa pestaña desde el mismo sitio web, usando la caché del navegador y las cookies propias de ese sitio igual que el lector; también puedes seleccionar o arrastrar un archivo en la página de traducción de PDF. El archivo solo se analiza y se muestra en tu dispositivo, no se sube a nosotros ni a la plataforma de traducción; solo el texto extraído de él se envía por lotes según la tabla anterior. El archivo junto con la traducción se guarda en el dispositivo (ver más abajo), y después se puede volver a abrir desde la lista de la página de traducción de PDF, o volver a arrastrar el mismo archivo, sin necesidad de volver a traducirlo; los PDF abiertos desde ventanas de incógnito no se guardan. «Descargar PDF» se genera mediante la ventana de impresión del navegador, y el archivo se guarda en la ubicación que elijas.</p>
@@ -215,7 +219,7 @@
                 <tr><td><code>contextMenus</code></td><td>Ofrecer las opciones de traducción en el menú contextual</td></tr>
                 <tr><td><code>storage</code></td><td>Guarda la configuración anterior y el token de sesión en el dispositivo</td></tr>
                 <tr><td><code>scripting</code></td><td>Tras instalar o actualizar la extensión, se inyecta el script de traducción en las páginas web ya abiertas; también se inyecta según sea necesario cuando inicias una traducción, incluido el script que identifica el cuerpo del texto al seleccionar «Leer este artículo en modo bilingüe»</td></tr>
-                <tr><td><code>activeTab</code></td><td>Actúa solo en la pestaña en la que estás trabajando</td></tr>
+                <tr><td><code>activeTab</code></td><td>Solo afecta a la pestaña en la que estás operando; al elegir «Traducción de capturas» se captura la zona visible de esa pestaña</td></tr>
                 <tr><td><code>tabCapture</code>、<code>offscreen</code></td><td><code>tabCapture</code> solo lee el audio de la pestaña actual cuando activas los subtítulos en tiempo real del vídeo experimental; de forma predeterminada el reconocimiento es local y, si eliges voluntariamente el reconocimiento en la nube, se envía al servicio de voz del navegador (Google en Chrome, Microsoft Azure en Edge). <code>offscreen</code> también se usa para decodificar y reconocer archivos de vídeo localmente durante la traducción de un vídeo completo</td></tr>
                 <tr><td><code>sidePanel</code></td><td>Muestra la propia página de la extensión (como el panel de traducción) cuando abres la barra lateral del navegador, sin leer el contenido de la página web</td></tr>
                 <tr>

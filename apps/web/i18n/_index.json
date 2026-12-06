@@ -192,6 +192,55 @@
       "changelog.html"
     ]
   },
+  "在线视频双语字幕，截图翻译": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "YouTube 等视频网站直接用视频自带的字幕显示双语；屏幕上看到的内容可以截图、标注、翻译后下载。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>在线视频双语字幕</b>：在 YouTube、Bilibili、Netflix、Coursera、Udemy 和 TED 的播放器控制条上点双语字幕按钮，扩展读取视频自带的字幕（包括自动生成的字幕），翻译后和原文一起显示在视频上。不下载视频、不识别声音，打开就能看；只翻译播放位置附近的字幕，省用量。点字幕里的词会暂停播放，可以查看其他译法。其他网站上带字幕轨的视频，也能从扩展图标弹窗或右键「翻译这个视频」开启。Chrome、Edge、Firefox 都能用，不需要新增权限。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>截图翻译</b>：在网页空白处右键「截图翻译」，画面定格后框选一块区域，或一键截取整个窗口。选区就在屏幕上原地编辑，随时可以挪动、调整大小，工具栏跟着选区。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>截图标注</b>：矩形边框、圆圈、箭头、直线和画笔，七种颜色、三档粗细；标注之后还能选中再改，支持撤销和重做。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>按需翻译</b>：点「翻译」才识别并翻译选区里的文字，译文盖在原文位置，可以切回原图对照；不点就保持原样。翻译需要能识图的平台（点数翻译、ChatGPT 或 DeepSeek）。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>下载与复制</b>：截图按原清晰度下载成 PNG，或复制到剪贴板直接粘贴；截图和标注都在本机合成，不上传。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
   "整份视频翻译，翻好的视频和 PDF 都留在本机": {
     "kind": "text",
     "tag": "h3",
@@ -761,7 +810,7 @@
       "index.html"
     ]
   },
-  "<span class=\"mono release-ver\" data-extension-version>v2.5.0</span> <span>新版：整份视频翻译，翻好的视频和 PDF 都留在本机。</span> <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\"/></svg>": {
+  "<span class=\"mono release-ver\" data-extension-version>v2.6.0</span> <span>新版：在线视频双语字幕，截图翻译。</span> <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\"/></svg>": {
     "kind": "text",
     "tag": "a",
     "pages": [
@@ -880,7 +929,7 @@
       "index.html"
     ]
   },
-  "划词、图片、PDF 和双语阅读都有演示；网页视频也能整份翻成双语字幕。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字。": {
+  "划词、图片、PDF 和双语阅读都有演示；网页视频能整份翻成双语字幕，YouTube 等在线视频直接用现成字幕显示双语，屏幕上看到的也能截图翻译。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -1064,11 +1113,12 @@
       "index.html"
     ]
   },
-  "整份视频翻译<span class=\"new\">新功能</span>": {
+  "整份视频翻译": {
     "kind": "text",
     "tag": "h3",
     "pages": [
-      "index.html"
+      "index.html",
+      "privacy.html"
     ]
   },
   "在网页视频上右键「翻译这个视频」，扩展取下整个视频文件，在本机识别语音，再整篇翻译成双语字幕，跟着播放显示在视频上。": {
@@ -1114,6 +1164,118 @@
     ]
   },
   "<i></i><span>视频字幕已准备好 · 点击观看</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "在线视频双语字幕<span class=\"new\">新功能</span>": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "在 YouTube、Bilibili、Netflix、Coursera、Udemy 和 TED 的播放器控制条上点双语字幕按钮，扩展直接读取视频自带的字幕（包括自动生成的字幕），翻译后和原文一起显示在视频上。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "不下载视频、不识别声音，打开就能看，长视频也不用等": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "只翻译播放位置附近的字幕，拖动进度条也跟得上，省用量": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "点字幕里的词会暂停播放，可以查看其他译法": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "其他网站上带字幕轨的视频，也能从扩展图标弹窗或右键「翻译这个视频」开启；Chrome、Edge、Firefox 都能用": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "这就是我们今天要讲的第一个概念。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "截图翻译<span class=\"new\">新功能</span>": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "在网页空白处右键「截图翻译」，画面定格后框选一块区域，或一键截取整个窗口。选区就在屏幕上原地编辑，随时可以挪动、调整大小。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "加矩形边框、圆圈、箭头、直线和画笔标注，颜色和粗细可选，标注之后还能再改": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "点「翻译」才识别并翻译选区里的文字，译文盖在原文位置；不点就保持原样": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "下载成 PNG，或复制到剪贴板直接粘贴；截图和标注都在本机合成": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "翻译需要能识图的平台（点数翻译、ChatGPT 或 DeepSeek）；截图、标注和下载用什么平台都可以": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "春季限定": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "新品八折 · 今天截止": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<b>翻译</b><i></i><i></i><i></i><i></i><i></i><span class=\"sm-x\">✕</span><span class=\"sm-ok\">✓</span>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -1302,7 +1464,7 @@
       "index.html"
     ]
   },
-  "本机翻译的文字不离开设备。用自己的 Key 时，内容直接发给你选的平台；用点数翻译时，内容经我们的服务器转给模型服务商，服务器不保存图片、原文和译文。启用整站翻译后，指定网站上视口附近的文字会按所选平台自动处理。整份视频翻译默认在本机识别语音（翻译平台选 ChatGPT 时声音交给 OpenAI 转写），视频和字幕只存在本机；实验视频实时字幕的声音处理方式见隐私政策。": {
+  "本机翻译的文字不离开设备。用自己的 Key 时，内容直接发给你选的平台；用点数翻译时，内容经我们的服务器转给模型服务商，服务器不保存图片、原文和译文。启用整站翻译后，指定网站上视口附近的文字会按所选平台自动处理。整份视频翻译默认在本机识别语音（翻译平台选 ChatGPT 时声音交给 OpenAI 转写），视频和字幕只存在本机；在线视频双语字幕只读取视频自带的字幕文字，不下载视频；截图只在本机处理，点「翻译」时才把选区发出去；实验视频实时字幕的声音处理方式见隐私政策。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -1666,7 +1828,7 @@
       "privacy.html"
     ]
   },
-  "最后更新：2026-12-04 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown 原稿</a>": {
+  "最后更新：2026-12-06 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown 原稿</a>": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -1981,6 +2143,20 @@
       "privacy.html"
     ]
   },
+  "截图翻译里你框选的那部分截图": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "在截图翻译里点「翻译」时": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
   "自带 Key 可选 <b>OpenAI（ChatGPT）</b>、<b>DeepSeek</b> 与 <b>DeepL</b>，请求分别发往 <code>https://api.openai.com</code>、<code>https://api.deepseek.com</code>， 以及 DeepL 的 <code>https://api-free.deepl.com</code>（付费 Key 为 <code>https://api.deepl.com</code>）。": {
     "kind": "text",
     "tag": "p",
@@ -2051,13 +2227,6 @@
       "privacy.html"
     ]
   },
-  "整份视频翻译": {
-    "kind": "text",
-    "tag": "h3",
-    "pages": [
-      "privacy.html"
-    ]
-  },
   "你在视频上选择「翻译这个视频」（在 TikTok 上是视频右上角的「翻译视频」按钮或扩展图标弹窗）时，扩展会从网页给出的地址下载这个视频文件，不附带 Cookie 和来源页面信息，并在你的设备上解码（不超过 100 MB、10 分钟）。TikTok 只把视频文件提供给它自己的页面，所以在 TikTok 上由运行在该 TikTok 页面里的脚本用页面自己的身份下载，TikTok 的 Cookie 只发给 TikTok。语音默认由浏览器内置的语音识别在本机识别，可能需要先下载语言包；如果翻译平台是 ChatGPT（自带 Key），声音会改为发给 OpenAI 转写（<code>whisper-1</code>，发往你配置的接口地址）。识别出的文字与视频标题再按所选翻译模式发给翻译平台或我们的服务器，见上表。视频文件与双语字幕（包括你修改过的字幕）保存在本机（见下文），可以在「视频翻译」页重新观看，不会上传；无痕窗口里翻译的视频不保存。我们不接收或保存视频、音频。": {
     "kind": "text",
     "tag": "p",
@@ -2073,6 +2242,20 @@
     ]
   },
   "你在 YouTube、Bilibili、Netflix、Coursera、Udemy 或 TED 的播放器上点双语字幕按钮、在扩展图标弹窗里开启，或在带字幕轨的视频上选择「翻译这个视频」时，扩展读取视频页面已经提供的字幕轨（含平台自动生成的字幕），不下载视频文件，也不识别声音。在这 6 个网站上，字幕由运行在该页面里的脚本用页面自己的身份读取，只请求该平台的字幕地址；在其他网站上，只读取浏览器已经为页面加载好的字幕轨。字幕文字随播放进度分批（当前位置往后约 3 分钟）按所选翻译模式发给翻译平台或我们的服务器，见上表；不保存到「视频翻译」页，我们不接收视频或音频。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "截图翻译": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "你在网页右键菜单里选择「截图翻译」时，扩展截下当前标签页的可见区域，在这个页面上显示，供你框选和加标注。截图与标注只在你的设备上处理：不保存、不上传，关掉截图就丢弃。只有你点「翻译」时，框选的那部分截图才按所选翻译模式发给视觉平台或我们的服务器，见上表。「下载」与「复制」都在本机生成图片。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -2450,7 +2633,7 @@
       "privacy.html"
     ]
   },
-  "仅作用于你当前操作的那个标签页": {
+  "仅作用于你当前操作的那个标签页；选择「截图翻译」时截下这个标签页的可见区域": {
     "kind": "text",
     "tag": "td",
     "pages": [

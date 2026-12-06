@@ -159,3 +159,5 @@ sudo bash deploy/restore-server.sh --identity /root/huaci-backup.key --backup-en
 
 - 切换后第 7 天：第一次自动演练通过后，对 RDS 做最终导出，加密后永久存到 R2 的 `archive/`（不设生命周期），再删除 RDS。
 - 切换后第 14 天：终止旧 EC2。
+
+2026-12-06：RDS 最终导出已存为 `archive/huaci-rds-final-20261206.dump.age`（从 R2 取回恢复核对，与切换时的摘要一致），随后删除了 RDS（未留快照）并终止了旧 EC2，迁移收尾完成。

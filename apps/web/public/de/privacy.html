@@ -75,7 +75,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>Datenschutzerklärung</h2>
-        <p class="updated">Zuletzt aktualisiert: 2026-12-04 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown-Original</a></p>
+        <p class="updated">Zuletzt aktualisiert: 2026-12-06 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown-Original</a></p>
       </div>
 
       <div class="policy">
@@ -107,6 +107,7 @@
                 <tr><td>Wortwahlpräferenzen im Zusammenhang mit dem zu übersetzenden Text (Originalwörter und deine gewählten Übersetzungen)</td><td>Beim Übersetzen von Texten, die diese Wörter enthalten, werden sie zusammen mit der Übersetzungsanfrage übermittelt</td><td>Wie oben</td><td>Wie oben (nur für diese Übersetzung verwendet, nicht gespeichert)</td></tr>
                 <tr><td>Der Originalabschnitt, die Übersetzung und der ausgewählte Teil für die alternative Formulierung</td><td>Beim Anklicken eines Wortes in der Übersetzung, um andere Übersetzungen anzuzeigen</td><td>Deine gewählte Plattform (bei DeepL nicht verfügbar)</td><td>unseren Server, der sie an den Modellanbieter weiterleitet</td></tr>
                 <tr><td>Das von Ihnen zum Übersetzen ausgewählte Bild</td><td>Bei der Bildübersetzung</td><td>Die von Ihnen gewählte visuelle Plattform</td><td>Unser Server, der es an DeepSeek weiterleitet</td></tr>
+                <tr><td>Der von Ihnen im Screenshot-Übersetzer ausgewählte Bildausschnitt</td><td>Beim Klick auf „Übersetzen“ im Screenshot-Übersetzer</td><td>Die von Ihnen gewählte visuelle Plattform</td><td>Unser Server, der es an DeepSeek weiterleitet</td></tr>
               </tbody>
             </table>
           </div>
@@ -134,6 +135,9 @@
 
           <h3>Zweisprachige Untertitel für Online-Videos</h3>
           <p>Wenn du im Player von YouTube, Bilibili, Netflix, Coursera, Udemy oder TED auf die Schaltfläche für zweisprachige Untertitel klickst, sie im Popup des Erweiterungssymbols aktivierst oder bei einem Video mit Untertitelspur „Dieses Video übersetzen“ auswählst, liest die Erweiterung die auf der Videoseite bereits bereitgestellte Untertitelspur (einschließlich automatisch generierter Untertitel der Plattform); sie lädt keine Videodateien herunter und erkennt keinen Ton. Auf diesen 6 Websites werden die Untertitel von einem Skript gelesen, das auf der Seite läuft und dabei die Identität der Seite selbst verwendet; es werden ausschließlich die Untertiteladressen der jeweiligen Plattform angefragt. Auf anderen Websites wird nur die Untertitelspur gelesen, die der Browser bereits für die Seite geladen hat. Der Untertiteltext wird entsprechend dem Wiedergabefortschritt in Stapeln (von der aktuellen Position etwa 3 Minuten voraus) im gewählten Übersetzungsmodus an die Übersetzungsplattform oder unseren Server gesendet, siehe obige Tabelle; er wird nicht auf der Seite „Videoübersetzung“ gespeichert, und wir empfangen weder Video noch Audio.</p>
+
+          <h3>Screenshot-Übersetzung</h3>
+          <p>Wenn Sie im Kontextmenü der Webseite „Screenshot-Übersetzung“ wählen, erfasst die Erweiterung den sichtbaren Bereich des aktuellen Tabs und zeigt ihn auf dieser Seite an, damit Sie einen Ausschnitt wählen und Anmerkungen hinzufügen können. Screenshot und Anmerkungen werden ausschließlich auf Ihrem Gerät verarbeitet: nicht gespeichert, nicht hochgeladen und beim Schließen des Screenshots verworfen. Erst mit Klick auf „Übersetzen“ wird der ausgewählte Bildausschnitt je nach gewähltem Übersetzungsmodus an die visuelle Plattform oder unseren Server gesendet, siehe obige Tabelle. „Herunterladen“ und „Kopieren“ erzeugen das Bild lokal.</p>
 
           <h3>Übersetzung ganzer PDF-Dateien</h3>
           <p>Wenn du im integrierten PDF-Reader des Browsers „Gesamtes PDF übersetzen“ auswählst, liest die Erweiterung das im Tab geöffnete PDF erneut von derselben Website und nutzt dabei wie der Reader den Browsercache und die Cookies der Website; alternativ kannst du auf der PDF-Übersetzungsseite eine Datei auswählen oder hineinziehen. Die Datei wird nur auf deinem Gerät analysiert und angezeigt und nicht an uns oder die Übersetzungsplattform hochgeladen; nur der daraus extrahierte Text wird gemäß obiger Tabelle in Stapeln gesendet. Die Datei wird zusammen mit der Übersetzung lokal gespeichert (siehe unten) und kann später aus der Liste auf der PDF-Übersetzungsseite erneut geöffnet oder durch erneutes Hineinziehen derselben Datei geladen werden, ohne erneut zu übersetzen; aus Inkognitofenstern geöffnete PDFs werden nicht gespeichert. „PDF herunterladen“ erzeugt die Datei über den Druckdialog des Browsers, und die Datei wird an dem von dir gewählten Ort gespeichert.</p>
@@ -215,7 +219,7 @@
                 <tr><td><code>contextMenus</code></td><td>Stellt die Übersetzungseinträge im Kontextmenü bereit</td></tr>
                 <tr><td><code>storage</code></td><td>Speichert die oben genannten Einstellungen und das Anmeldetoken lokal</td></tr>
                 <tr><td><code>scripting</code></td><td>Nach Installation oder Aktualisierung der Erweiterung wird das Übersetzungsskript in bereits geöffnete Webseiten nachinjiziert; bei ausgelöster Übersetzung wird es ebenfalls bei Bedarf injiziert, einschließlich des Skripts zur Erkennung des Haupttexts bei Auswahl von „Diesen Artikel bilingual lesen“</td></tr>
-                <tr><td><code>activeTab</code></td><td>Wirkt nur auf den Tab, in dem Sie gerade arbeiten</td></tr>
+                <tr><td><code>activeTab</code></td><td>Wirkt nur auf den aktuell bedienten Tab; bei Auswahl von „Screenshot-Übersetzung“ wird der sichtbare Bereich dieses Tabs erfasst</td></tr>
                 <tr><td><code>tabCapture</code>、<code>offscreen</code></td><td><code>tabCapture</code> liest den Ton des aktuellen Tabs nur, wenn du die experimentellen Echtzeit-Untertitel für Videos aktivierst; standardmäßig erfolgt die Erkennung lokal, bei aktiver Auswahl der Cloud-Erkennung wird der Ton an den Sprachdienst des Browsers gesendet (bei Chrome an Google, bei Edge an Microsoft Azure). <code>offscreen</code> wird außerdem bei der Übersetzung ganzer Videos verwendet, um die Videodatei lokal zu dekodieren und zu erkennen</td></tr>
                 <tr><td><code>sidePanel</code></td><td>Zeigt die eigene Seite der Erweiterung (z. B. das Übersetzungsfenster) an, wenn du die Seitenleiste des Browsers öffnest, und liest keine Webseiteninhalte</td></tr>
                 <tr>

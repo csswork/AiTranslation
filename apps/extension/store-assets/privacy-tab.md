@@ -72,8 +72,10 @@ Shows the translation panel and other extension pages beside the current webpage
 Granted only when the user invokes the extension — picking an entry from the right-click menu
 or pressing the keyboard shortcut. It gives temporary access to that one tab, which is what
 allows chrome.scripting.executeScript to inject the content script into a page that was
-already open when the extension was installed or updated. The extension never gains access to
-any other tab, and never acts without a user gesture.
+already open when the extension was installed or updated. When the user picks "Screenshot
+translation", the same grant lets the extension capture that tab's visible area
+(chrome.tabs.captureVisibleTab); the screenshot stays on the device unless the user clicks
+Translate. The extension never gains access to any other tab, and never acts without a user gesture.
 ```
 
 **中文**
@@ -81,7 +83,8 @@ any other tab, and never acts without a user gesture.
 ```
 只在用户主动触发扩展时授予——点右键菜单里的翻译项，或按快捷键。它给的是当前这一个标签页的临时
 权限，用于通过 chrome.scripting.executeScript 给「安装/更新扩展之前就已经打开的页面」补注入内容
-脚本。扩展拿不到其他标签页的权限，也不会在没有用户操作的情况下自行运行。
+脚本。用户选择「截图翻译」时，同一份临时权限用于截下这个标签页的可见区域（chrome.tabs.captureVisibleTab），
+截图留在本机，用户点「翻译」才发送。扩展拿不到其他标签页的权限，也不会在没有用户操作的情况下自行运行。
 ```
 
 ### `contextMenus`
@@ -90,8 +93,8 @@ any other tab, and never acts without a user gesture.
 
 ```
 The extension's entry points live in the right-click menu: "Translate to …" (selected text),
-"Read this article bilingually" and "Add a translation button to this region" (shown when nothing is
-selected; Chrome groups them under the extension's name), "Translate text in image" (image),
+"Read this article bilingually", "Add a translation button to this region" and "Screenshot translation"
+(shown when nothing is selected; Chrome groups them under the extension's name), "Translate text in image" (image),
 "Translate entire PDF" (shown only in Chrome's built-in PDF viewer, replacing the two page items), and
 "Live video captions (experimental)" (shown only after the user turns on that experimental feature).
 The extension creates these items and updates their labels and visibility to follow the user's
@@ -101,8 +104,8 @@ target language, selected provider and the current page.
 **中文**
 
 ```
-扩展的入口都在右键菜单里：「翻译成…」（选中的文字）、「双语阅读这篇文章」与「为这个区域添加翻译按钮」
-（没有选中文字时出现，Chrome 会把两项收进扩展名下的子菜单）、「翻译图片里的文字」（图片）、
+扩展的入口都在右键菜单里：「翻译成…」（选中的文字）、「双语阅读这篇文章」「为这个区域添加翻译按钮」与「截图翻译」
+（没有选中文字时出现，Chrome 会把它们收进扩展名下的子菜单）、「翻译图片里的文字」（图片）、
 「翻译整个 PDF」（只在 Chrome 内置 PDF 阅读器里出现，取代前面两个页面项）、「视频实时字幕（实验）」
 （只在用户打开这个实验功能后出现）。扩展需要创建这些菜单项，并按用户的目标语言、所选平台和当前页面
 更新它们的标题与显隐。
@@ -309,7 +312,7 @@ PDF（由随包的 pdf.js 解析）。这些都不会作为代码执行。
 
 | 复选框 | 勾选 | 依据 |
 | --- | --- | --- |
-| **Website content**（网站内容） | ✅ **必勾** | 用户划选的文字、区域内的文字、右键的图片、整份 PDF 提取的文字、双语阅读整理出的正文、换说法时的那一段原文与译文，会通过 HTTPS 发往用户选定的平台，或经我们的服务器转给模型服务商。保存的文章与用词偏好存在本机，同样属于本机处理的网站内容 |
+| **Website content**（网站内容） | ✅ **必勾** | 用户划选的文字、区域内的文字、右键的图片、整份 PDF 提取的文字、双语阅读整理出的正文、在线视频的字幕文字、截图翻译里点「翻译」时框选的那部分截图、换说法时的那一段原文与译文，会通过 HTTPS 发往用户选定的平台，或经我们的服务器转给模型服务商。保存的文章与用词偏好存在本机，同样属于本机处理的网站内容 |
 | **Authentication information**（身份验证信息） | ✅ **必勾** | 用户自带的 API Key（只存本机、只发往所选平台）与扩展登录令牌（只发往 app.huaci.app） |
 | **Personally identifiable information** | ✅ **必勾** | 注册与登录需要邮箱；账户保存邮箱和用户名（Google 登录只保存账户标识与已验证邮箱），不采集姓名、头像 |
 | **Financial and payment information** | ✅ **勾** | 订阅付款由 Creem 处理，我们不接触卡号；后台保存订单的支付对象 ID、状态、金额、币种与账单国家（付款记录） |

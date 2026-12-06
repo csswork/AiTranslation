@@ -37,7 +37,7 @@
 <meta property="og:image:alt" content="Huaci：選択し、右クリックし、そのまま読み続ける。" />
 <meta name="twitter:card" content="summary_large_image" />
 <!-- i18n:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/ja/#app","name":"Huaci","url":"https://huaci.app/ja/","description":"オープンソースの Chrome / Edge / Firefox 翻訳拡張機能。バイリンガル読書、テキスト選択、画像、PDF 全体、動画全体、Web ページ領域、独立翻訳パネルに対応し、24 種類の UI 言語と翻訳先言語を提供します。自身の API Key を持ち込むことも、ログイン後に Key なしで試用または購読することもできます。","image":"https://huaci.app/assets/og.png","inLanguage":"ja","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.5.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/ja/#app","name":"Huaci","url":"https://huaci.app/ja/","description":"オープンソースの Chrome / Edge / Firefox 翻訳拡張機能。バイリンガル読書、テキスト選択、画像、PDF 全体、動画全体、Web ページ領域、独立翻訳パネルに対応し、24 種類の UI 言語と翻訳先言語を提供します。自身の API Key を持ち込むことも、ログイン後に Key なしで試用または購読することもできます。","image":"https://huaci.app/assets/og.png","inLanguage":"ja","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.6.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
 <!-- /i18n:jsonld -->
 <link rel="stylesheet" href="/styles.css" />
 <!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
@@ -83,7 +83,7 @@
   <section class="hero slide" data-slide>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <a class="release-pill" href="/ja/changelog.html#v2-5-0" data-latest-release><span class="mono release-ver" data-extension-version>v2.5.0</span> <span>新バージョン：動画全体の翻訳に対応し、翻訳済みの動画と PDF はすべて端末内に保存されます。</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+        <a class="release-pill" href="/ja/changelog.html#v2-6-0" data-latest-release><span class="mono release-ver" data-extension-version>v2.6.0</span> <span>新版：オンライン動画の二言語字幕、スクリーンショット翻訳。</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
         <h1>選択して、右クリック、<br /><span class="dim">そしてそのまま読み続ける。</span></h1>
         <p class="hero-sub">Web ページ上の一文、一枚の画像、一つの PDF、一本の動画、あるいは記事全体を、右クリックでお使いの言語に翻訳できます。インストールすればすぐ使え、API Key の入力は不要です。対応ブラウザでは言語パックをダウンロードし、端末内で無料でテキストを翻訳できます。独自の OpenAI、DeepSeek、DeepL の Key も使用できます。</p>
         <!-- 安装按钮默认直达 Chrome 应用商店详情页（网页无法替用户安装扩展，只能送到商店由用户点「添加至 Chrome」）；
@@ -211,7 +211,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>一文からサイト全体まで、右クリックで翻訳</h2>
-          <p>Huaci、画像、PDF、二言語リーディングのデモを用意しています。Web ページ上の動画も全体を二言語字幕に翻訳できます。右クリックで「このサイトを翻訳」にチェックを入れると、スクロール時に Web ページのテキストを自動翻訳できます。</p>
+          <p>Huaci、画像、PDF、二言語リーディングのデモを用意しています。Web ページの動画は全体を二言語字幕に翻訳でき、YouTube などのオンライン動画は既存の字幕をそのまま使って二言語表示し、画面に表示されている内容もスクリーンショット翻訳できます。右クリックで「このサイトを翻訳」にチェックを入れると、スクロール時に Web ページのテキストを自動翻訳することもできます。</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -321,7 +321,7 @@
         <div class="feature-grid">
           <div class="feature-copy reveal">
             <p class="no">05</p>
-            <h3>動画全体の翻訳<span class="new">新機能</span></h3>
+            <h3>動画全体翻訳</h3>
             <p>Web ページ上の動画を右クリックして「この動画を翻訳」を選ぶと、拡張機能が動画ファイル全体を取得し、端末内で音声を認識してから全体を二言語字幕に翻訳し、再生に合わせて動画上に表示します。</p>
             <ul>
               <li>字幕は発話の間で区切り、動画タイトルも併せて翻訳。タブを閉じてもバックグラウンドで翻訳が完了</li>
@@ -356,6 +356,81 @@
         <div class="feature-grid">
           <div class="feature-copy reveal">
             <p class="no">06</p>
+            <h3>オンライン動画の二言語字幕<span class="new">新機能</span></h3>
+            <p>YouTube、Bilibili、Netflix、Coursera、Udemy、TED のプレーヤーコントロールバーにある二言語字幕ボタンを押すと、拡張機能が動画に付属する字幕（自動生成字幕を含む）を直接読み取り、翻訳して原文とともに動画上に表示します。</p>
+            <ul>
+              <li>動画のダウンロードや音声認識は行わず、開けばすぐに視聴でき、長い動画でも待ちません</li>
+              <li>再生位置付近の字幕だけを翻訳するため、シークバーをドラッグしても追従し、使用量を抑えられます</li>
+              <li>字幕内の単語をクリックすると再生が一時停止し、他の訳語を確認できます</li>
+              <li>字幕トラック付きの動画がある他のサイトでも、拡張機能アイコンのポップアップまたは右クリックの「この動画を翻訳」から有効にできます。Chrome、Edge、Firefox で利用できます</li>
+            </ul>
+          </div>
+          <!-- 没有演示视频：用示意画面（播放器 + 双语字幕 + 控制条上的字幕按钮），不放别人的视频截图 -->
+          <div class="frame parallax-slow">
+            <div class="frame-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span class="addr"></span>
+            </div>
+            <div class="frame-body vmock">
+              <div class="vm-video vm-stream" aria-hidden="true">
+                <div class="vm-cap">
+                  <p class="vm-tr">これが今日最初に説明する概念です。</p>
+                  <p class="vm-orig notranslate" translate="no">So that's the first idea we're going to talk about today.</p>
+                </div>
+                <div class="vm-controls"><span class="vm-time">12:08 / 31:45</span><span class="vm-cc"></span></div>
+                <div class="vm-bar"><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature slide" data-slide>
+      <div class="wrap">
+        <div class="feature-grid">
+          <div class="feature-copy reveal">
+            <p class="no">07</p>
+            <h3>スクリーンショット翻訳<span class="new">新機能</span></h3>
+            <p>Web ページの空白部分で右クリックして「スクリーンショット翻訳」を選び、画面が固定されたら範囲を選択するか、ワンクリックでウィンドウ全体をキャプチャします。選択範囲は画面上でそのまま編集でき、いつでも移動やサイズ変更が可能です。</p>
+            <ul>
+              <li>矩形枠、円、矢印、直線、ペンで注釈を付けられ、色と太さを選択できます。注釈を付けた後も修正できます</li>
+              <li>「翻訳」を押したときだけ選択範囲内の文字を認識して翻訳し、訳文は原文の位置に重ねて表示されます。押さなければそのままです</li>
+              <li>PNG としてダウンロードするか、クリップボードにコピーしてそのまま貼り付けられます。スクリーンショットと注釈はすべて本機で合成されます</li>
+              <li>翻訳には画像を認識できるプラットフォーム（ポイント翻訳、ChatGPT または DeepSeek）が必要です。スクリーンショット、注釈、ダウンロードはどのプラットフォームでも利用できます</li>
+            </ul>
+          </div>
+          <!-- 没有演示视频：用示意画面（压暗的网页 + 选区 + 标注 + 跟着选区的工具栏） -->
+          <div class="frame parallax-fast">
+            <div class="frame-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span class="addr"></span>
+            </div>
+            <div class="frame-body smock" aria-hidden="true">
+              <div class="sm-page"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="sm-shade"></div>
+              <div class="sm-sel">
+                <span class="sm-size">960 × 540</span>
+                <div class="sm-card">
+                  <p class="sm-title">春限定</p>
+                  <p class="sm-line">新商品20%オフ · 本日まで</p>
+                </div>
+                <span class="sm-ring"></span>
+                <span class="sm-arrow"></span>
+                <span class="sm-h nw"></span><span class="sm-h ne"></span><span class="sm-h sw"></span><span class="sm-h se"></span>
+              </div>
+              <div class="sm-tools"><b>翻訳</b><i></i><i></i><i></i><i></i><i></i><span class="sm-x">✕</span><span class="sm-ok">✓</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature slide flip" data-slide>
+      <div class="wrap">
+        <div class="feature-grid">
+          <div class="feature-copy reveal">
+            <p class="no">08</p>
             <h3>要素翻訳</h3>
             <p>ウェブページ上の任意の領域を右クリックして、翻訳ボタンを追加できます。クリックするとその部分の文字が訳文に、もう一度クリックすると原文に戻ります。</p>
             <ul>
@@ -381,7 +456,7 @@
       <div class="wrap">
         <div class="feature-grid">
           <div class="feature-copy reveal">
-            <p class="no">07</p>
+            <p class="no">09</p>
             <h3>翻訳パネル</h3>
             <p>独立した翻訳ページです。左に原文を貼り、右に訳文が表示されます。ウェブページ上にないテキストの翻訳に適しています。</p>
             <ul>
@@ -456,7 +531,7 @@
       <div class="section-head reveal">
         <p class="kicker">Privacy</p>
         <h2>どの内容がブラウザの外に出るか</h2>
-        <p>本機翻訳ではテキストはデバイスの外に出ません。自分のKeyを使う場合、内容は選択したプラットフォームに直接送信されます。ポイントで翻訳する場合、内容は当社のサーバーを経由してモデルサービス提供者に転送され、サーバーは画像、原文、訳文を保存しません。サイト全体翻訳を有効にすると、指定サイト上でビューポート付近のテキストが選択したプラットフォームで自動的に処理されます。動画全体翻訳では既定で本機で音声を認識し（翻訳プラットフォームでChatGPTを選ぶと音声はOpenAIに転写を委ねます）、動画と字幕は本機にのみ保存されます。実験的な動画リアルタイム字幕の音声処理方法はプライバシーポリシーをご覧ください。</p>
+        <p>本機翻訳の文字はデバイスの外に出ません。自分の Key を使う場合、内容は選択したプラットフォームに直接送信されます。ポイント翻訳を使う場合、内容は当社のサーバーを経由してモデルサービス提供者に転送され、サーバーは画像、原文、訳文を保存しません。サイト全体の翻訳を有効にすると、指定サイト上でビューポート付近の文字が選択したプラットフォームに従って自動処理されます。動画全体の翻訳は既定で本機で音声を認識します（翻訳プラットフォームで ChatGPT を選ぶと音声は OpenAI に転写を委ねます）。動画と字幕は本機にのみ保存されます。オンライン動画の二言語字幕は動画に付属する字幕テキストを読み取るだけで、動画はダウンロードしません。スクリーンショットは本機でのみ処理され、「翻訳」を押したときだけ選択範囲が送信されます。実験的な動画リアルタイム字幕の音声処理方法はプライバシーポリシーをご覧ください。</p>
       </div>
 
       <div class="facts reveal">

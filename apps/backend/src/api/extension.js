@@ -38,7 +38,9 @@ const MAX_CONTEXT = 4000;
 const MAX_SELECTED = 200;
 const MAX_IMAGE_BODY = 8 * 1024 * 1024;
 /** 扩展里的使用场景（响应速度报表按此分组）；不认识的取值按未提供处理。 */
-export const SURFACES = ['selection', 'panel', 'page', 'site', 'image', 'pdf', 'reader', 'subtitle'];
+export const SURFACES = ['selection', 'panel', 'page', 'site', 'image', 'screenshot', 'pdf', 'reader', 'subtitle', 'stream'];
+/** 识图请求可报的功能：右键翻译图片（默认）或截图翻译。 */
+const IMAGE_SURFACES = ['image', 'screenshot'];
 const readSurface = (value) => (SURFACES.includes(value) ? value : null);
 
 /** 用词偏好：[{ source, target }]，最多 20 条，每项 1–100 个字符。缺省为空；格式不对返回 null。 */
@@ -334,14 +336,16 @@ export function extensionApi({ config, pool, settings, hosted = null, log = cons
     const s = await settings.all();
     const { user } = c.get('auth');
     const subscribed = user.kind === 'member' && Boolean(await activeSubscription(pool, user.id));
-    // 被拒的识图也记一条（功能为图片翻译），功能统计才能看到点数用完后仍想用的需求。
+    const body = await readJson(c);
+    // 识图来自右键翻译图片还是截图翻译；旧版扩展不传，按图片翻译算
+    const surface = IMAGE_SURFACES.includes(body.surface) ? body.surface : 'image';
+    // 被拒的识图也记一条（功能为图片 / 截图翻译），功能统计才能看到点数用完后仍想用的需求。
     const reject = async (reason, code, extra = {}) => {
-      await logRejection(c, user, reason, { audience: subscribed ? 'subscriber' : user.kind, surface: 'image' });
+      await logRejection(c, user, reason, { audience: subscribed ? 'subscriber' : user.kind, surface });
       return c.json({ error: reason, ...extra }, code);
     };
     if (!hosted?.readImageText || !s.hosted_enabled || !s.hosted_image_hourly_requests) return reject('hosted_unavailable', 503);
     if (user.hosted_frozen_at) return reject('frozen', 403);
-    const body = await readJson(c);
     if (!validImage(body.image)) return c.json({ error: 'invalid_image' }, 400);
     if (!subscribed && (await creditBalance(pool, user.id)) <= 0n) {
       return reject('insufficient_credits', 402, await status(user));
@@ -358,10 +362,10 @@ export function extensionApi({ config, pool, settings, hosted = null, log = cons
         "SELECT COUNT(*)::int AS requests FROM usage_events WHERE user_id = $1 AND kind = 'image' AND created_at >= now() - interval '1 hour'", [user.id]);
       if (row.requests >= s.hosted_image_hourly_requests) return false;
       await client.query(
-        `INSERT INTO usage_events (id, user_id, kind, chars, cost_units, status, audience, country, ext_version, browser, browser_major, os)
-         VALUES ($1, $2, 'image', 0, 0, 'pending', $3, $4, $5, $6, $7, $8)`,
+        `INSERT INTO usage_events (id, user_id, kind, chars, cost_units, status, audience, country, ext_version, browser, browser_major, os, surface)
+         VALUES ($1, $2, 'image', 0, 0, 'pending', $3, $4, $5, $6, $7, $8, $9)`,
         [eventId, user.id, subscribed ? 'subscriber' : user.kind, requestCountry(c, config), c.get('extVersion'),
-          c.get('client').browser, c.get('client').browserMajor, c.get('client').os]);
+          c.get('client').browser, c.get('client').browserMajor, c.get('client').os, surface]);
       return true;
     });
     if (!accepted) return reject('rate_limited', 429);

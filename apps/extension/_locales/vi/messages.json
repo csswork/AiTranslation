@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "Hiển thị nút bật/tắt phụ đề song ngữ trong trình phát YouTube, Bilibili, Netflix, Coursera, Udemy và TED, dịch trực tiếp các track phụ đề có sẵn của video (bao gồm phụ đề tự động) và hiển thị đồng bộ. Khi tắt, bạn vẫn có thể bật lại từ menu chuột phải hoặc cửa sổ bật lên của tiện ích."
   },
+  "m_03261c0640966268": {
+    "message": "Dịch ảnh chụp màn hình"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Chụp toàn bộ cửa sổ (Enter)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "Hủy (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Kéo chuột để chọn vùng chụp màn hình"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Chụp toàn bộ cửa sổ"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Công cụ chú thích"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Chọn và di chuyển (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Chọn và di chuyển"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Hình chữ nhật (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Hình tròn (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Hình tròn"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Mũi tên (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Mũi tên"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Đường thẳng (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Đường thẳng"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Bút vẽ (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Bút vẽ"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Màu sắc"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Độ dày"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "Mảnh"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Trung bình"
+  },
+  "m_06591eea615924e9": {
+    "message": "Đậm"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Hoàn tác (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Làm lại (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Làm lại"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Xóa chú thích đã chọn (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Xóa chú thích đã chọn"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Nhận dạng và dịch văn bản trong ảnh chụp màn hình"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Tải xuống ảnh chụp màn hình này"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Sao chép thất bại, bạn có thể nhấn \"Tải xuống\" để lưu"
+  },
+  "m_21536c0a31639126": {
+    "message": "Nhận diện và dịch văn bản trong vùng chọn"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Thoát chụp màn hình (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Thoát chụp màn hình"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "Sao chép vào clipboard và đóng (Enter)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "Sao chép vào clipboard và đóng"
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

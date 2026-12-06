@@ -1,7 +1,7 @@
 # Privacy Policy / 隐私政策
 
 **Huaci – AI Translator & Bilingual Reader (划词 – AI 翻译与双语阅读)**
-Last updated / 最后更新：2026-12-04
+Last updated / 最后更新：2026-12-06
 
 [English](#english) · [中文](#中文) · Web: <https://huaci.app/privacy.html> · Terms: <https://huaci.app/terms.html>
 
@@ -34,6 +34,7 @@ When you request a translation or enable automatic translation for a website, on
 | Wording preferences relevant to the text being translated (source terms and the renderings you chose) | Translating text that contains those terms, sent along with the translation request | Same | Same (used only for that request, not stored) |
 | The paragraph, its translation and the part you selected, when asking for other wordings | Clicking a word in a translation to see alternatives | Your chosen provider (DeepL does not offer this) | Our server, then a model provider |
 | The image you choose to translate | Image translation | Your chosen vision provider | Our server, then DeepSeek |
+| The part of a screenshot you selected | Clicking Translate in screenshot translation | Your chosen vision provider | Our server, then DeepSeek |
 
 With your own key you can use **OpenAI (ChatGPT)**, **DeepSeek**, or **DeepL**; requests go to `https://api.openai.com`, `https://api.deepseek.com`, and `https://api-free.deepl.com` (or `https://api.deepl.com` for a paid DeepL key).
 
@@ -67,6 +68,10 @@ When you choose “Translate this video” on a video (or, on TikTok, the Transl
 ### Bilingual subtitles for online videos
 
 When you turn on bilingual subtitles with the button in the YouTube, Bilibili, Netflix, Coursera, Udemy or TED player or in the toolbar popup, or choose “Translate this video” on a video that has subtitle tracks, the extension reads the subtitle tracks the video page already provides (including auto-generated captions). It does not download the video file or recognize speech. On those six sites, the subtitles are read by a script running in that page with the page's own identity, requesting only that platform's subtitle addresses; on other sites, only subtitle tracks the browser has already loaded for the page are read. Subtitle text is sent in batches as the video plays (about three minutes ahead of the current position) to your translation provider or our server according to the translation mode, as listed above. Nothing is saved to the Video translation page, and we do not receive video or audio.
+
+### Screenshot translation
+
+When you choose “Screenshot translation” in the page's right-click menu, the extension captures the visible area of the current tab and shows it on that page so you can select a region and add annotations. The screenshot and annotations are processed only on your device: they are not saved or uploaded, and they are discarded when you close the screenshot. Only when you click Translate is the selected part of the screenshot sent to the vision provider or our server according to the translation mode, as listed above. Download and Copy create the image on your device.
 
 ### Whole-PDF translation
 
@@ -156,7 +161,7 @@ All extension and server source code is public under GPL-3.0, so you can verify 
 | `contextMenus` | Provide the translate entries in the right-click menu |
 | `storage` | Save the settings and sign-in token above on your machine |
 | `scripting` | After the extension is installed or updated, inject the translation script into pages that are already open; also inject on demand when you trigger a translation, including the article-detection script when you choose “Read this article bilingually” |
-| `activeTab` | Act only on the tab you are working in |
+| `activeTab` | Act only on the tab you are working in; when you choose Screenshot translation, capture that tab's visible area |
 | `tabCapture`, `offscreen` | `tabCapture` reads current-tab audio only when experimental live video captions are enabled; recognition is local by default, or sent to the browser speech service (Google in Chrome; Microsoft Azure in Edge) if you explicitly select cloud recognition. `offscreen` also decodes and recognizes video files on your device for whole-video translation |
 | `sidePanel` | Show the extension's own pages (such as the translation panel) in the browser's side panel when you open it there; it does not read page content |
 | Access to `api.openai.com`, `api.deepseek.com`, `api-free.deepl.com`, `api.deepl.com` | Send translation requests to the provider you selected when using your own key |
@@ -196,6 +201,7 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 | 与待翻译文字相关的用词偏好（原文词语与你选的译法） | 翻译含有这些词语的文字时，随翻译请求一并发送 | 同上 | 同上（只用于这次翻译，不保存） |
 | 要换说法的那一段原文、译文与选中的部分 | 在译文里点词查看其他译法时 | 你选择的平台（DeepL 不提供此功能） | 我们的服务器，再转给模型服务商 |
 | 你选择翻译的图片 | 使用图片翻译时 | 你选择的视觉平台 | 我们的服务器，再转给 DeepSeek |
+| 截图翻译里你框选的那部分截图 | 在截图翻译里点「翻译」时 | 你选择的视觉平台 | 我们的服务器，再转给 DeepSeek |
 
 自带 Key 可选 **OpenAI（ChatGPT）**、**DeepSeek** 与 **DeepL**，请求分别发往 `https://api.openai.com`、`https://api.deepseek.com`， 以及 DeepL 的 `https://api-free.deepl.com`（付费 Key 为 `https://api.deepl.com`）。
 
@@ -229,6 +235,10 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 ### 在线视频双语字幕
 
 你在 YouTube、Bilibili、Netflix、Coursera、Udemy 或 TED 的播放器上点双语字幕按钮、在扩展图标弹窗里开启，或在带字幕轨的视频上选择「翻译这个视频」时，扩展读取视频页面已经提供的字幕轨（含平台自动生成的字幕），不下载视频文件，也不识别声音。在这 6 个网站上，字幕由运行在该页面里的脚本用页面自己的身份读取，只请求该平台的字幕地址；在其他网站上，只读取浏览器已经为页面加载好的字幕轨。字幕文字随播放进度分批（当前位置往后约 3 分钟）按所选翻译模式发给翻译平台或我们的服务器，见上表；不保存到「视频翻译」页，我们不接收视频或音频。
+
+### 截图翻译
+
+你在网页右键菜单里选择「截图翻译」时，扩展截下当前标签页的可见区域，在这个页面上显示，供你框选和加标注。截图与标注只在你的设备上处理：不保存、不上传，关掉截图就丢弃。只有你点「翻译」时，框选的那部分截图才按所选翻译模式发给视觉平台或我们的服务器，见上表。「下载」与「复制」都在本机生成图片。
 
 ### 整份 PDF 翻译
 
@@ -318,7 +328,7 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 | `contextMenus` | 在右键菜单提供翻译入口 |
 | `storage` | 在本机保存上述设置与登录令牌 |
 | `scripting` | 安装或更新扩展后，向已经打开的网页补注入翻译脚本；你触发翻译时也会按需注入，包括选择「双语阅读这篇文章」时识别正文的脚本 |
-| `activeTab` | 仅作用于你当前操作的那个标签页 |
+| `activeTab` | 仅作用于你当前操作的那个标签页；选择「截图翻译」时截下这个标签页的可见区域 |
 | `tabCapture`、`offscreen` | `tabCapture` 仅在你开启实验视频实时字幕时读取当前标签页的声音；默认本机识别，主动选择云端识别时发给浏览器语音服务（Chrome 为 Google，Edge 为 Microsoft Azure）。`offscreen` 还用于整份视频翻译时在本机解码和识别视频文件 |
 | `sidePanel` | 在你打开浏览器侧边栏时显示扩展自己的页面（如翻译面板），不读取网页内容 |
 | 访问 `api.openai.com`、`api.deepseek.com`、`api-free.deepl.com`、`api.deepl.com` | 自带 Key 时向你选定的平台发送翻译请求 |

@@ -75,7 +75,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>隱私權政策</h2>
-        <p class="updated">最後更新：2026-12-04 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown 原稿</a></p>
+        <p class="updated">最後更新：2026-12-06 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown 原稿</a></p>
       </div>
 
       <div class="policy">
@@ -107,6 +107,7 @@
                 <tr><td>與待翻譯文字相關的用詞偏好（原文詞語與你選的譯法）</td><td>翻譯含有這些詞語的文字時，隨翻譯請求一併傳送</td><td>同上</td><td>同上（只用於這次翻譯，不儲存）</td></tr>
                 <tr><td>要換說法的那一段原文、譯文與選取的部分</td><td>在譯文裡點詞查看其他譯法時</td><td>你選擇的平台（DeepL 不提供此功能）</td><td>我們的伺服器，再轉給模型服務商</td></tr>
                 <tr><td>你選擇翻譯的圖片</td><td>使用圖片翻譯時</td><td>你選擇的視覺平台</td><td>我們的伺服器，再轉給 DeepSeek</td></tr>
+                <tr><td>截圖翻譯裡你框選的那部分截圖</td><td>在截圖翻譯裡點「翻譯」時</td><td>你選擇的視覺平台</td><td>我們的伺服器，再轉給 DeepSeek</td></tr>
               </tbody>
             </table>
           </div>
@@ -134,6 +135,9 @@
 
           <h3>線上影片雙語字幕</h3>
           <p>你在 YouTube、Bilibili、Netflix、Coursera、Udemy 或 TED 的播放器上點雙語字幕按鈕、在擴充功能圖示彈出視窗裡開啟，或在帶字幕軌的影片上選擇「翻譯這個影片」時，擴充功能讀取影片頁面已經提供的字幕軌（含平台自動產生的字幕），不下載影片檔案，也不辨識聲音。在這 6 個網站上，字幕由執行在該頁面裡的腳本用頁面自己的身分讀取，只請求該平台的字幕位址；在其他網站上，只讀取瀏覽器已經為頁面載入好的字幕軌。字幕文字隨播放進度分批（目前位置往後約 3 分鐘）按所選翻譯模式傳送給翻譯平台或我們的伺服器，見上表；不儲存到「影片翻譯」頁，我們不接收影片或音訊。</p>
+
+          <h3>截圖翻譯</h3>
+          <p>你在網頁右鍵選單中選擇「截圖翻譯」時，擴充功能會截下目前分頁的可見區域，並在這個頁面上顯示，供你框選與加標註。截圖與標註只在你的裝置上處理：不保存、不上傳，關閉截圖就丟棄。只有你點「翻譯」時，框選的那部分截圖才會依所選翻譯模式傳送給視覺平台或我們的伺服器，見上表。「下載」與「複製」都在本機產生圖片。</p>
 
           <h3>整份 PDF 翻譯</h3>
           <p>你在瀏覽器內建 PDF 閱讀器裡選擇「翻譯整個 PDF」時，擴充功能會從同一網站重新讀取該分頁裡開啟的 PDF，和閱讀器一樣使用瀏覽器快取與該網站自己的 Cookie；你也可以在 PDF 翻譯頁選擇或拖入檔案。檔案只在你的裝置上解析和顯示，不會上傳給我們或翻譯平台；只有從中擷取的文字會依上表分批傳送。檔案連同譯文保存在本機（見下文），之後可以從 PDF 翻譯頁的清單重新開啟，或再次拖入同一個檔案，都不用重新翻譯；從無痕視窗開啟的 PDF 不保存。「下載 PDF」透過瀏覽器的列印視窗產生，檔案保存在你選擇的位置。</p>
@@ -215,7 +219,7 @@
                 <tr><td><code>contextMenus</code></td><td>在右鍵選單提供翻譯入口</td></tr>
                 <tr><td><code>storage</code></td><td>在本機儲存上述設定與登入權杖</td></tr>
                 <tr><td><code>scripting</code></td><td>安裝或更新擴充功能後，向已經開啟的網頁補注入翻譯腳本；你觸發翻譯時也會按需注入，包括選擇「雙語閱讀這篇文章」時辨識正文的腳本</td></tr>
-                <tr><td><code>activeTab</code></td><td>僅作用於你目前操作的那個分頁</td></tr>
+                <tr><td><code>activeTab</code></td><td>僅作用於你目前操作的那個分頁；選擇「截圖翻譯」時截下這個分頁的可見區域</td></tr>
                 <tr><td><code>tabCapture</code>、<code>offscreen</code></td><td><code>tabCapture</code> 僅在你開啟實驗影片即時字幕時讀取目前分頁的聲音；預設為本機辨識，主動選擇雲端辨識時傳送給瀏覽器語音服務（Chrome 為 Google，Edge 為 Microsoft Azure）。<code>offscreen</code> 另用於整份影片翻譯時在本機解碼與辨識影片檔案</td></tr>
                 <tr><td><code>sidePanel</code></td><td>在你開啟瀏覽器側邊欄時顯示擴充功能自己的頁面（如翻譯面板），不讀取網頁內容</td></tr>
                 <tr>

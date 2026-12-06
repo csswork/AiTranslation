@@ -1,6 +1,6 @@
 # 在线流媒体双语字幕
 
-> 状态：开发版源码已实现（尚未随商店版发布）。不依赖 `offscreen` 或 `tabCapture`，Chrome / Edge / Firefox 均可用，零新增扩展权限。
+> 状态：已在 `main` 实现，随扩展 **2.6.0** 发布（发布记录见 [2.6.0](releases/2.6.0.md)）。不依赖 `offscreen` 或 `tabCapture`，Chrome / Edge / Firefox 均可用，零新增扩展权限。
 
 直接读取在线视频平台现成的字幕轨（含人工字幕、自动生成字幕与标准 HTML5 `<track>`），按播放进度优先分批预翻译，在播放器上按 `video.currentTime` 零延迟同步显示双语字幕，并支持点击字幕译文中的词语换说法。
 
@@ -44,7 +44,7 @@
   │    包含 currentTime 的批次 > 紧跟其后的未来批次 > 之前未翻批次；seeked 立刻重排
   │    为省用量只翻播放位置附近（往后 3 分钟、往前 30 秒，Lib.nextBatch 的窗口），
   │    播放前进（timeupdate）时再补新进窗口的批次；不一打开就把整条字幕翻完
-  │ 4. 每批先经 lookupBatch 查本机加密缓存，未命中部分经 translate-batch（surface: 'subtitle'）翻译
+  │ 4. 每批先经 lookupBatch 查本机加密缓存，未命中部分经 translate-batch（surface: 'stream'）翻译
   ▼
 后台 Service Worker（src/background.js → src/lib/providers.js）
   │ 复用现有文字翻译链路：自带 Key（含本机加密缓存）、DeepL、本机 Translator、点数/订阅托管
@@ -102,3 +102,7 @@
 | `src/background.js`、`src/popup/`、`src/options/`、`src/lib/settings.js` | 右键菜单优先分流、扩展弹窗一键开关与设置项持久化 |
 
 测试：`apps/extension/test/stream-subtitles.mjs`、`apps/extension/test/menu.mjs`。
+
+## 用量统计
+
+字幕批次的 `lookupBatch` / `translate-batch` 报 `surface: 'stream'`：点数翻译时后台按此记入 `usage_events.surface`，自带 Key、DeepL 与本机翻译在用户开启「分享功能使用情况」时按 `stream` 计数。管理端「功能使用统计」里显示为「在线视频双语字幕」，与视频实时字幕、整份视频翻译（`subtitle`）分开。后台须先部署迁移 `025`，见 [自愿分享功能使用记录](usage-sharing.md#260-新增的功能类别)。

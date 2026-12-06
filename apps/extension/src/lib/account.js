@@ -457,8 +457,13 @@
     }
   }
 
-  async function readImageText({ image, purpose, signal }) {
-    const data = await hostedRequest('/read-image', { image, ...(purpose === 'regions' || purpose === 'regions-sfx' ? { purpose } : {}) }, signal);
+  /** surface：截图翻译报 'screenshot'，管理端按功能区分统计；右键翻译图片不带（后台默认图片翻译）。 */
+  async function readImageText({ image, purpose, surface, signal }) {
+    const data = await hostedRequest('/read-image', {
+      image,
+      ...(purpose === 'regions' || purpose === 'regions-sfx' ? { purpose } : {}),
+      ...(surface === 'screenshot' ? { surface } : {}),
+    }, signal);
     if (typeof data.raw !== 'string') throw new AccountError(t('识别失败'), 'invalid_response');
     return data.raw;
   }

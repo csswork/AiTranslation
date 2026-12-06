@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "Zeigt einen Umschalter für zweisprachige Untertitel in den Playern von YouTube, Bilibili, Netflix, Coursera, Udemy und TED an, übersetzt die vorhandenen Untertitelspuren des Videos (einschließlich automatisch generierter Untertitel) und zeigt sie synchron an. Wenn er deaktiviert ist, kannst du ihn weiterhin über das Kontextmenü oder das Erweiterungs-Popup aktivieren."
   },
+  "m_03261c0640966268": {
+    "message": "Screenshot-Übersetzung"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Gesamtes Fenster erfassen (Enter)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "Abbrechen (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Ziehen, um einen Screenshot-Bereich auszuwählen"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Gesamtes Fenster erfassen"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Anmerkungswerkzeuge"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Auswählen und verschieben (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Auswählen und verschieben"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Rechteck (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Kreis (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Kreis"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Pfeil (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Pfeil"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Linie (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Linie"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Pinsel (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Pinsel"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Farbe"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Stärke"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "Dünn"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Mittel"
+  },
+  "m_06591eea615924e9": {
+    "message": "Dick"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Rückgängig (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Wiederholen (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Wiederholen"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Ausgewählte Anmerkung löschen (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Ausgewählte Anmerkung löschen"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Text im Screenshot erkennen und übersetzen"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Diesen Screenshot herunterladen"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Kopieren fehlgeschlagen. Klicke auf „Herunterladen“, um zu speichern."
+  },
+  "m_21536c0a31639126": {
+    "message": "Text in der Auswahl erkennen und übersetzen"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Screenshot beenden (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Screenshot beenden"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "In die Zwischenablage kopieren und schließen (Enter)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "In die Zwischenablage kopieren und schließen"
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

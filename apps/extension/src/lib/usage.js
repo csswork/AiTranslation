@@ -12,7 +12,8 @@
  */
 (() => {
   const KEY = 'usageShare';
-  const FEATURES = ['selection', 'panel', 'page', 'site', 'image', 'pdf', 'reader', 'subtitle', 'alternatives'];
+  // screenshot：截图翻译；stream：在线视频双语字幕（读视频网站现成字幕轨）；subtitle：视频实时字幕与整份视频翻译
+  const FEATURES = ['selection', 'panel', 'page', 'site', 'image', 'screenshot', 'pdf', 'reader', 'subtitle', 'stream', 'alternatives'];
   const PROVIDERS = ['openai', 'deepseek', 'deepl', 'local'];
   /** 后台只收 35 天内的日期。 */
   const KEEP_DAYS = 35;

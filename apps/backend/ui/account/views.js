@@ -416,7 +416,8 @@ const STATUS_LABELS = { ok: k('成功'), failed: k('失败（已返还）'), pen
 
 const SHARED_FEATURE_LABELS = {
   selection: k('划词翻译'), panel: k('翻译面板'), page: k('网页区域翻译'), site: k('整站翻译'), image: k('图片翻译'),
-  pdf: k('整份 PDF 翻译'), reader: k('双语阅读'), subtitle: k('视频字幕'), alternatives: k('其他译法'),
+  screenshot: k('截图翻译'), pdf: k('整份 PDF 翻译'), reader: k('双语阅读'), subtitle: k('视频字幕'),
+  stream: k('在线视频双语字幕'), alternatives: k('其他译法'),
 };
 const SHARED_PROVIDER_NAMES = { openai: 'ChatGPT', deepseek: 'DeepSeek', deepl: 'DeepL', local: k('本机翻译') };
 

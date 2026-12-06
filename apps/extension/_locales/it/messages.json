@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "Mostra un interruttore per i sottotitoli bilingui nei player di YouTube, Bilibili, Netflix, Coursera, Udemy e TED, traducendo le tracce di sottotitoli già presenti nel video (compresi i sottotitoli automatici) e mostrandole in sincronia. Se disattivato, puoi comunque attivarlo dal menu contestuale o dal popup dell'estensione."
   },
+  "m_03261c0640966268": {
+    "message": "Traduzione screenshot"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Cattura l'intera finestra (Invio)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "Annulla (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Trascina per selezionare l'area dello screenshot"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Cattura l'intera finestra"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Strumenti di annotazione"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Seleziona e sposta (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Seleziona e sposta"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Rettangolo (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Cerchio (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Cerchio"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Freccia (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Freccia"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Linea (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Linea"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Pennello (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Pennello"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Colore"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Spessore"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "Sottile"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Medio"
+  },
+  "m_06591eea615924e9": {
+    "message": "Spesso"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Annulla (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Ripeti (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Ripeti"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Elimina l'annotazione selezionata (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Elimina l'annotazione selezionata"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Riconosci e traduci il testo nello screenshot"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Scarica questo screenshot"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Copia non riuscita. Fai clic su \"Scarica\" per salvare."
+  },
+  "m_21536c0a31639126": {
+    "message": "Riconosci e traduci il testo nella selezione"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Esci dalla cattura (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Esci dalla cattura"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "Copia negli appunti e chiudi (Invio)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "Copia negli appunti e chiudi"
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },

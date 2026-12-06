@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "Wyświetlaj przełącznik dwujęzycznych napisów w odtwarzaczach YouTube, Bilibili, Netflix, Coursera, Udemy i TED, tłumacząc istniejące ścieżki napisów wideo (w tym napisy generowane automatycznie) i wyświetlając je synchronicznie. Po wyłączeniu nadal możesz go włączyć z menu kontekstowego lub okna rozszerzenia."
   },
+  "m_03261c0640966268": {
+    "message": "Tłumaczenie zrzutu ekranu"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Przechwyć całe okno (Enter)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "Anuluj (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Przeciągnij, aby zaznaczyć obszar zrzutu ekranu"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Przechwyć całe okno"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Narzędzia adnotacji"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Zaznacz i przenieś (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Zaznacz i przenieś"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Prostokąt (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Okrąg (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Okrąg"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Strzałka (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Strzałka"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Linia (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Linia"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Pędzel (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Pędzel"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Kolor"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Grubość"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "Cienka"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Średnia"
+  },
+  "m_06591eea615924e9": {
+    "message": "Gruba"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Cofnij (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Ponów (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Ponów"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Usuń zaznaczoną adnotację (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Usuń zaznaczoną adnotację"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Rozpoznaj i przetłumacz tekst ze zrzutu ekranu"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Pobierz ten zrzut ekranu"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Kopiowanie nie powiodło się. Kliknij „Pobierz”, aby zapisać"
+  },
+  "m_21536c0a31639126": {
+    "message": "Rozpoznaj i przetłumacz tekst w zaznaczeniu"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Wyjdź ze zrzutu ekranu (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Wyjdź ze zrzutu ekranu"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "Kopiuj do schowka i zamknij (Enter)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "Kopiuj do schowka i zamknij"
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

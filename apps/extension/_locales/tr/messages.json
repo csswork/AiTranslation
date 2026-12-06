@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "YouTube, Bilibili, Netflix, Coursera, Udemy ve TED oynatıcılarında iki dilli altyazı anahtarı gösterir; videonun mevcut altyazı izlerini (otomatik oluşturulan altyazılar dahil) doğrudan çevirir ve senkronize şekilde görüntüler. Kapatıldığında bile sağ tık menüsünden veya uzantı açılır penceresinden etkinleştirebilirsiniz."
   },
+  "m_03261c0640966268": {
+    "message": "Ekran görüntüsü çevirisi"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Tüm pencereyi yakala (Enter)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "İptal (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Ekran görüntüsü alanını seçmek için sürükleyin"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Tüm pencereyi yakala"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Açıklama araçları"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Seç ve taşı (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Seç ve taşı"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Dikdörtgen (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Daire (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Daire"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Ok (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Ok"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Çizgi (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Çizgi"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Fırça (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Fırça"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Renk"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Kalınlık"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "İnce"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Orta"
+  },
+  "m_06591eea615924e9": {
+    "message": "Kalın"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Geri al (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Yinele (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Yinele"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Seçili açıklamayı sil (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Seçili açıklamayı sil"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Ekran görüntüsündeki metni tanı ve çevir"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Bu ekran görüntüsünü indir"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Kopyalama başarısız oldu, kaydetmek için \"İndir\"e tıklayabilirsiniz"
+  },
+  "m_21536c0a31639126": {
+    "message": "Seçimdeki metni tanı ve çevir"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Ekran görüntüsünden çık (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Ekran görüntüsünden çık"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "Panoya kopyala ve kapat (Enter)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "Panoya kopyala ve kapat"
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

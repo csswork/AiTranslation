@@ -90,6 +90,21 @@ const collect = async (iter) => { let out = ''; for await (const chunk of iter) 
   console.log('✓ 缓存全部命中时计一次，部分命中不重复计');
 }
 
+/* 3b. 截图翻译、在线视频双语字幕各自单独计数；截图的识图计为 screenshot，其余识图计为 image */
+{
+  await U.clear();
+  globalThis.fetch = async (url, init) => reply(JSON.stringify(JSON.parse(JSON.parse(init.body).messages.at(-1).content).map((s) => `译:${s}`)));
+  await P.translateBatch({ texts: ['shot'], settings, surface: 'screenshot' });
+  await P.translateBatch({ texts: ['cue'], settings, surface: 'stream' });
+  globalThis.fetch = async () => reply('[]');
+  const image = { image: 'data:image/png;base64,AAAA', imageSize: { width: 10, height: 10 }, settings, purpose: 'regions' };
+  await P.readImageText({ ...image, surface: 'screenshot' });
+  await P.readImageText({ ...image });
+  await idle();
+  assert.deepEqual(await counts(), ['image/openai/1/0', 'screenshot/openai/2/0', 'stream/openai/1/0']);
+  console.log('✓ 截图翻译与在线视频双语字幕单独计数');
+}
+
 /* 4. 发送：只发已结束的日子；收下或被拒后删除，失败留着重试；关闭开关清空 */
 {
   await U.clear();

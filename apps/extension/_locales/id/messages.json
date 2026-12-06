@@ -3613,6 +3613,111 @@
   "m_73d7c447f6d32eb9": {
     "message": "Tampilkan tombol subtitle bilingual di pemutar YouTube, Bilibili, Netflix, Coursera, Udemy, dan TED, terjemahkan trek subtitle video yang sudah ada (termasuk takarir otomatis) dan tampilkan secara sinkron. Saat dimatikan, Anda tetap dapat mengaktifkannya dari menu klik kanan atau popup ekstensi."
   },
+  "m_03261c0640966268": {
+    "message": "Terjemahan tangkapan layar"
+  },
+  "m_66b617f274ca72e6": {
+    "message": "Tangkap seluruh jendela (Enter)"
+  },
+  "m_ece8e1d9b2e5f31b": {
+    "message": "Batal (Esc)"
+  },
+  "m_3f3f1ddb39bd5962": {
+    "message": "Seret untuk memilih area tangkapan layar"
+  },
+  "m_cec448fa79fb817b": {
+    "message": "Tangkap seluruh jendela"
+  },
+  "m_2f1476af3512735e": {
+    "message": "Alat anotasi"
+  },
+  "m_b08f13b6fe97c911": {
+    "message": "Pilih dan pindahkan (V)"
+  },
+  "m_ff8a414d0b3ac70b": {
+    "message": "Pilih dan pindahkan"
+  },
+  "m_d9cd1965b7b0802a": {
+    "message": "Persegi panjang (R)"
+  },
+  "m_691ddaec37f103e8": {
+    "message": "Lingkaran (O)"
+  },
+  "m_30b3ccaf86998b63": {
+    "message": "Lingkaran"
+  },
+  "m_01b30f425dacb54f": {
+    "message": "Panah (A)"
+  },
+  "m_83fa01a2d7805b1b": {
+    "message": "Panah"
+  },
+  "m_f620580dbda0206d": {
+    "message": "Garis (L)"
+  },
+  "m_c94b5ebf51692703": {
+    "message": "Garis"
+  },
+  "m_51ce70e2e2d23dcf": {
+    "message": "Kuas (P)"
+  },
+  "m_05731b92ad31d178": {
+    "message": "Kuas"
+  },
+  "m_070a8016fcc3dffb": {
+    "message": "Warna"
+  },
+  "m_5bfd154840f12025": {
+    "message": "Ketebalan"
+  },
+  "m_f9e8eacc2b33e23f": {
+    "message": "Tipis"
+  },
+  "m_a567bdaa11367f26": {
+    "message": "Sedang"
+  },
+  "m_06591eea615924e9": {
+    "message": "Tebal"
+  },
+  "m_59db5a5da0607a30": {
+    "message": "Urungkan (Ctrl+Z)"
+  },
+  "m_a05a05f6e99033fa": {
+    "message": "Ulangi (Ctrl+Shift+Z)"
+  },
+  "m_03717b6f10700f87": {
+    "message": "Ulangi"
+  },
+  "m_39fb9eed8a354128": {
+    "message": "Hapus anotasi yang dipilih (Delete)"
+  },
+  "m_0e68c2fc3352e317": {
+    "message": "Hapus anotasi yang dipilih"
+  },
+  "m_cf4e217907d703e3": {
+    "message": "Kenali dan terjemahkan teks dalam tangkapan layar"
+  },
+  "m_e565e8688e754a03": {
+    "message": "Unduh tangkapan layar ini"
+  },
+  "m_c3a12fca14877b07": {
+    "message": "Gagal menyalin, klik \"Unduh\" untuk menyimpan"
+  },
+  "m_21536c0a31639126": {
+    "message": "Kenali dan terjemahkan teks di area pilihan"
+  },
+  "m_aefa039c9acf54e7": {
+    "message": "Keluar dari tangkapan layar (Esc)"
+  },
+  "m_a54997e90383f437": {
+    "message": "Keluar dari tangkapan layar"
+  },
+  "m_1008bbc78b1dba59": {
+    "message": "Salin ke papan klip dan tutup (Enter)"
+  },
+  "m_0ff5e12e1a769f5a": {
+    "message": "Salin ke papan klip dan tutup"
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

@@ -153,7 +153,9 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
 {
   const { state } = boot();
   await settle();
-  assert.equal(state.items.size, 7, '不靠任何事件，启动时就应建好七个常驻菜单项');
+  assert.equal(state.items.size, 8, '不靠任何事件，启动时就应建好八个常驻菜单项');
+  assert.equal(state.items.get('ai-screenshot')?.visible, true, '「截图翻译」常驻');
+  assert.deepEqual(state.items.get('ai-screenshot').contexts, ['page'], '和双语阅读等同为 page，收进子菜单');
   assert.equal(state.items.get('ai-reader').visible, true, '普通网页里显示「双语阅读这篇文章」');
   assert.equal(state.items.get('ai-translate-site').visible, true, '普通网页里显示「翻译这个网站」');
   assert.ok(state.items.has('ai-translate-selection'));
@@ -177,7 +179,7 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
   await settle();
   assert.equal(state.duplicateErrors, 0, '并发重建不应再出现重复 id');
   assert.equal(state.uncheckedErrors, 0, '不应留下未读的 lastError');
-  assert.equal(state.items.size, 7, '划词项 + 双语阅读 + 整站翻译 + 元素项 + PDF 项 + 图片项 + 视频项，共七个');
+  assert.equal(state.items.size, 8, '划词项 + 双语阅读 + 整站翻译 + 元素项 + 截图翻译 + PDF 项 + 图片项 + 视频项，共八个');
   assert.equal(state.warns.length, 0, '不应打出创建失败的警告');
   console.log(`✓ 四个入口并发重建：create 调用 ${state.createCalls} 次，无重复 id、无未读错误`);
 }
@@ -187,7 +189,7 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
   const { state } = boot();
   state.listeners.message({ type: 'selection', text: '这是一段完整的中文句子。' }, {}, () => {});
   await settle();
-  assert.equal(state.items.size, 7);
+  assert.equal(state.items.size, 8);
   assert.equal(state.items.get('ai-translate-selection').visible, true,
     '选中中文时，保留翻译入口');
   console.log('✓ 重建后会补上正确的显隐状态（中文 → 显示）');
@@ -369,6 +371,34 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
   console.log('✓ 双语阅读：只注入顶层框架，文章存会话存储，阅读页开在右边，旧文章自动清理');
 }
 
+/* --- 3d2. 截图翻译：先截可见区域，再注入编辑器把图交给顶层框架 --- */
+{
+  const { state, chrome } = boot();
+  await settle();
+  const order = [];
+  const injected = [];
+  chrome.tabs.captureVisibleTab = async (windowId, options) => {
+    order.push('capture');
+    assert.equal(windowId, 2, '截来源标签页所在的窗口');
+    assert.equal(options.format, 'png');
+    return 'data:image/png;base64,AAAA';
+  };
+  chrome.scripting.executeScript = async (details) => { order.push('inject'); injected.push(details); return [{ result: true }]; };
+  chrome.tabs.sendMessage = async () => ({ ok: true }); // ping：内容脚本已在
+  await state.listeners.clicked({ menuItemId: 'ai-screenshot', frameId: 3 }, { id: 12, index: 3, windowId: 2 });
+  assert.equal(order[0], 'capture', '先截图，页面上还没有截图界面');
+  assert.deepEqual(injected[0].target, { tabId: 12, frameIds: [0] }, '在子框架里点也只注入顶层框架');
+  assert.deepEqual(injected[0].files, ['src/lib/annotations.js', 'src/content/screenshot.js']);
+  assert.deepEqual(injected[1].args, ['data:image/png;base64,AAAA'], '截图交给编辑器');
+
+  // 截不了的页面（商店、chrome://）什么都不注入
+  injected.length = 0;
+  chrome.tabs.captureVisibleTab = async () => { throw new Error('Cannot access contents'); };
+  await state.listeners.clicked({ menuItemId: 'ai-screenshot', frameId: 0 }, { id: 13, windowId: 2 });
+  assert.equal(injected.length, 0);
+  console.log('✓ 截图翻译：先截图再注入顶层框架，截不了的页面不注入');
+}
+
 /* --- 3e. 整站翻译：勾选框跟着当前网站；第一次用花钱的平台先确认，可改用本机翻译 --- */
 {
   const { state } = boot();
@@ -491,7 +521,7 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
   await chrome.storage.local.set({ settings: on });
   state.listeners.storage({ settings: { oldValue: before, newValue: on } }, 'local');
   await settle();
-  assert.equal(state.items.size, 7, '打开实时字幕不增删菜单项');
+  assert.equal(state.items.size, 8, '打开实时字幕不增删菜单项');
   assert.equal(state.duplicateErrors, 0);
   assert.equal(state.sent.some((m) => m.type === 'video-stop-all'), false, '打开开关不该去停字幕');
 

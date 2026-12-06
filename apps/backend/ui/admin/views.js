@@ -873,9 +873,9 @@ const expenseDetails = (activity, showUser = false) => html`<details class="card
   <summary>支出明细<span>${activity.expenses.length}</span></summary>
   ${activity.expenses.length ? ledgerTable(activity.expenses, 'expense', showUser) : html`<p class="muted">暂无点数记录。</p>`}
 </details>`;
-/** 请求所属功能：识图请求归图片翻译并标出「识图」；旧版扩展不上报功能类别的文字请求记为未区分。只在管理端显示。 */
+/** 请求所属功能：识图请求按上报的功能归图片翻译或截图翻译（旧记录归图片翻译）并标出「识图」；旧版扩展不上报功能类别的文字请求记为未区分。只在管理端显示。 */
 const eventFeature = (e) => e.kind === 'image'
-  ? html`${FEATURE_LABELS.image} <span class="muted">识图</span>`
+  ? html`${FEATURE_LABELS[e.surface] || FEATURE_LABELS.image} <span class="muted">识图</span>`
   : e.surface ? (FEATURE_LABELS[e.surface] || e.surface) : html`<span class="muted">${UNCLASSIFIED_LABEL}</span>`;
 const requestDetails = (events, showUser = false) => html`<details class="card activity-details">
   <summary>请求明细<span>${events.length}</span></summary>
