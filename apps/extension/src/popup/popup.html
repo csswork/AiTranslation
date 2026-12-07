@@ -27,36 +27,38 @@
       * { box-sizing: border-box; }
       [hidden] { display: none !important; }
       body {
-        width: 300px; margin: 0; padding: 12px 14px 14px;
+        width: 300px; margin: 0; padding: 10px 12px 12px;
         background: var(--bg); color: var(--text);
-        font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
           "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       }
       button { font: inherit; color: inherit; }
 
-      /* 页头：品牌 + 设置入口（不再占一个大按钮） */
-      .head { display: flex; align-items: center; gap: 8px; }
-      .mark { width: 22px; height: 22px; flex: none; }
-      .name { font-size: 13.5px; font-weight: 620; flex: 1; }
+      /* 页头：品牌 + 侧边栏、设置两个图标入口 */
+      .head { display: flex; align-items: center; gap: 7px; }
+      .mark { width: 20px; height: 20px; flex: none; }
+      .name { font-size: 13.5px; font-weight: 640; flex: 1; }
       .icon-btn {
-        display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0;
+        display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0;
         border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer;
       }
       .icon-btn:hover { background: var(--accent-soft); color: var(--text); }
-      .icon-btn svg { width: 17px; height: 17px; }
+      .icon-btn svg { width: 16px; height: 16px; }
 
-      /* 账户卡片：身份 → 余额 → 下一步。这是弹窗里最重要的一块 */
+      /* 第一层 · 账户卡片：身份与余额同处上方，下一步跟在下面 */
       .account {
-        margin-top: 10px; padding: 12px; border-radius: 12px;
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px;
+        grid-template-areas: "who who" "bal bal" "cta cta" "links links" "note note" "err err";
+        margin-top: 8px; padding: 10px 11px; border-radius: 11px;
         background: var(--card); border: 1px solid var(--line);
       }
-      .who { display: flex; align-items: center; gap: 9px; min-width: 0; }
+      .who { grid-area: who; display: flex; align-items: center; gap: 8px; min-width: 0; }
       .avatar {
-        flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-        background: var(--gradient); color: #fff; font-size: 12.5px; font-weight: 700;
+        flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--gradient); color: #fff; font-size: 12px; font-weight: 700;
       }
       .avatar.outline { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
-      .who-text { display: grid; min-width: 0; flex: 1; }
+      .who-text { display: grid; min-width: 0; flex: 1; line-height: 1.3; }
       .who-text b { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .who-text span { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .badge {
@@ -66,43 +68,66 @@
       .badge.ok { background: var(--ok-soft); color: var(--ok); }
       .badge.warn { background: var(--warn-soft); color: var(--warn); }
 
-      .balance { margin-top: 12px; }
-      .amount { display: flex; align-items: baseline; gap: 5px; }
+      /* 余额：数字与「约可翻译」同一行，数字左、说明右 */
+      .balance {
+        grid-area: bal; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+        column-gap: 8px; margin-top: 8px;
+      }
+      .amount { display: flex; align-items: baseline; gap: 4px; }
       .amount b {
-        font-size: 26px; font-weight: 750; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+        font-size: 22px; font-weight: 750; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
         background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
       }
-      .amount span { font-size: 12px; color: var(--muted); }
+      .amount span { font-size: 11.5px; color: var(--muted); }
       .balance.low .amount b, .balance.empty .amount b { background: none; color: var(--warn); }
-      .balance-note { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+      .balance-note { margin: 0; font-size: 11px; color: var(--muted); }
       .balance.low .balance-note, .balance.empty .balance-note { color: var(--warn); }
 
       .cta {
-        display: block; width: 100%; margin-top: 12px; padding: 8px 10px; border: 0; border-radius: 9px;
+        grid-area: cta; display: block; width: 100%; margin-top: 9px; padding: 6px 10px; border: 0; border-radius: 8px;
         font-size: 12.5px; font-weight: 600; cursor: pointer; color: #fff; background: var(--gradient);
       }
       .cta:hover { filter: brightness(1.07); }
       .cta.soft { color: var(--accent-ink); background: var(--accent-soft); }
       .cta.soft:hover { filter: none; background: color-mix(in srgb, var(--accent) 16%, transparent); }
-      .links { display: flex; justify-content: center; gap: 14px; margin-top: 8px; }
+      .links { grid-area: links; display: flex; justify-content: center; gap: 12px; margin-top: 6px; }
+      .links:empty { display: none; }
       .link {
-        padding: 0; border: 0; background: none; cursor: pointer;
+        padding: 0; border: 0; background: none; cursor: pointer; white-space: nowrap;
         font-size: 11.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px;
       }
       .link:hover { color: var(--accent); }
-      /* 使用自己的 API Key 时卡片收紧：点数暂不消耗，不抢翻译设置的位置 */
-      .account.compact .balance { margin-top: 8px; }
-      .account.compact .amount b { font-size: 18px; }
-      .mode-note { margin: 10px 0 0; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--muted); }
+      .mode-note { grid-area: note; margin: 8px 0 0; padding-top: 7px; border-top: 1px dashed var(--line); font-size: 11px; line-height: 1.4; color: var(--muted); }
+      #accountError { grid-area: err; }
 
-      /* 怎么用：一行安静的提示 */
-      .tip { margin: 12px 2px 0; font-size: 11.5px; color: var(--muted); }
-      .tip b { color: var(--text); font-weight: 560; }
+      /* 使用自己的 API Key 时卡片收成两行：点数暂不消耗，余额靠右、说明与链接并排 */
+      .account.compact { grid-template-areas: "who bal" "cta cta" "note links" "err err"; column-gap: 0; }
+      .account.compact .balance { margin: 0; padding-inline-start: 10px; align-self: center; }
+      .account.compact .amount b { font-size: 15px; }
+      .account.compact .balance-note { display: none; }
+      .account.compact .links { justify-content: flex-end; align-self: stretch; align-items: center; margin: 8px 0 0; padding: 7px 0 0 10px; border-top: 1px dashed var(--line); }
+      .account.compact .mode-note { align-self: stretch; }
+      .account.compact:has(#modeNote[hidden]) .links { grid-column: 1 / -1; justify-content: center; }
+
+      /* 第二层 · 翻译方式 */
+      .section { margin-top: 8px; padding: 0 2px; }
+      .row { display: flex; align-items: center; gap: 8px; }
+      .row .label { font-size: 12px; color: var(--muted); flex: 1 1 auto; }
+      select {
+        font-size: 12px; cursor: pointer; max-width: 172px; text-overflow: ellipsis;
+        padding: 3px 6px; border-radius: 7px; border: 1px solid var(--line); background: transparent;
+      }
+      .key-state { margin: 4px 0 0; font-size: 11px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+      .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); flex: none; }
+      .key-state.warn { color: var(--warn); cursor: pointer; }
+      .key-state.warn .dot { background: var(--warn); }
+
+      .tip { margin: 8px 2px 0; font-size: 11px; color: var(--muted); }
 
       /* 升级提醒：占使用提示的位置，点 × 或链接后这一版不再出现（见 lib/whats-new.js） */
       .news {
-        display: flex; align-items: flex-start; gap: 6px; margin: 12px 0 0; padding: 8px 6px 8px 10px;
-        border-radius: 9px; background: var(--accent-soft); font-size: 11.5px; line-height: 1.45;
+        display: flex; align-items: flex-start; gap: 6px; margin: 8px 0 0; padding: 6px 5px 6px 9px;
+        border-radius: 8px; background: var(--accent-soft); font-size: 11.5px; line-height: 1.45;
       }
       .news-text { flex: 1; min-width: 0; margin: 0; color: var(--text); }
       .news-link { color: var(--accent-ink); text-underline-offset: 2px; white-space: nowrap; }
@@ -113,54 +138,40 @@
       .news-close:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); }
       .news-close svg { width: 12px; height: 12px; }
 
-      /* 翻译方式 */
-      .section { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-      .row { display: flex; align-items: center; gap: 8px; }
-      .row .label { font-size: 12px; color: var(--muted); flex: 1 1 auto; }
-      select {
-        font-size: 12px; cursor: pointer; max-width: 172px; text-overflow: ellipsis;
-        padding: 4px 7px; border-radius: 7px; border: 1px solid var(--line); background: transparent;
-      }
-      .key-state { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
-      .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); flex: none; }
-      .key-state.warn { color: var(--warn); cursor: pointer; }
-      .key-state.warn .dot { background: var(--warn); }
+      /* 第三层 · 工具区：上面细线隔开 */
+      .tools { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 
-      /* 跟当前网页有关的操作（TikTok、实时字幕）：整行按钮，只在用得上时出现 */
-      .actions { display: grid; gap: 8px; margin-top: 12px; }
+      /* 跟当前网页有关的操作（TikTok、实时字幕）：浅色实底整行按钮，只在用得上时出现 */
+      .actions { display: grid; gap: 6px; margin-bottom: 8px; }
       .actions:not(:has(> :not([hidden]))) { display: none; }
       .tool {
         display: flex; align-items: center; justify-content: center; gap: 6px;
-        padding: 8px 6px; border-radius: 9px; border: 1px solid var(--line); background: transparent;
-        font-size: 12px; font-weight: 530; cursor: pointer; color: var(--text);
+        padding: 6px; border-radius: 8px; border: 0; background: var(--accent-soft);
+        font-size: 12px; font-weight: 580; cursor: pointer; color: var(--accent-ink);
       }
-      .tool:hover { background: var(--accent-soft); border-color: transparent; }
+      .tool:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
       .tool svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
 
-      /* 页面入口：三列小格子，图标在上、名称在下；隐藏的格子（Firefox 没有视频翻译等）不占位 */
-      .pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+      /* 页面入口：两列，图标在左、名称在右；隐藏的格子（Firefox 没有视频翻译等）不占位 */
+      .pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
       .page {
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-        padding: 10px 4px 9px; border-radius: 10px; border: 1px solid var(--line); background: transparent;
-        font-size: 11.5px; font-weight: 530; line-height: 1.25; cursor: pointer; color: var(--text); text-align: center;
+        display: flex; align-items: center; gap: 7px; min-width: 0;
+        padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line); background: transparent;
+        font-size: 12px; font-weight: 530; line-height: 1.3; cursor: pointer; color: var(--text); text-align: start;
       }
       .page:hover { background: var(--accent-soft); border-color: transparent; }
-      .page svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
-      .page span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-      .side-link {
-        display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
-        margin-top: 10px; padding: 4px; border: 0; background: none; cursor: pointer;
-        font-size: 12px; color: var(--muted);
-      }
-      .side-link:hover { color: var(--accent); }
-      .side-link svg { width: 14px; height: 14px; flex: none; }
+      .page svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
+      .page span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     </style>
   </head>
   <body>
     <div class="head">
       <img class="mark" src="../../icons/icon128.png" alt="" />
       <div class="name">划词</div>
+      <!-- 浏览器侧边栏（Chrome 的 chrome.sidePanel，Firefox 没有）：默认是翻译面板，里面的菜单能换到别的页面 -->
+      <button class="icon-btn" id="sidePanel" type="button" aria-label="在侧边栏打开" title="在侧边栏打开" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+      </button>
       <button class="icon-btn" id="open" type="button" aria-label="打开设置" title="打开设置">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -199,57 +210,54 @@
       <p class="key-state" id="keyState" hidden><i class="dot"></i><span id="keyText"></span></p>
     </div>
 
-    <!-- 跟当前网页有关的操作（只在用得上时出现），排在页面入口上面 -->
-    <div class="actions">
-      <!-- YouTube / Bilibili 或带原生字幕轨的在线视频页才显示（见 content/stream-subtitles.js） -->
-      <button class="tool wide" id="streamSub" type="button" hidden title="开 / 关当前在线视频的双语字幕">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>
-        <span id="streamSubLabel">开启双语字幕</span>
-      </button>
-      <!-- TikTok 的网页才显示：TikTok 拦掉了视频上的右键（见 lib/tiktok.js） -->
-      <button class="tool wide" id="tiktok" type="button" hidden title="整份翻译正在播放的 TikTok 视频">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>
-        <span>翻译这个视频</span>
-      </button>
-      <!-- 实验功能，默认关闭：popup.js 按设置决定显不显示 -->
-      <button class="tool wide" id="video" type="button" hidden title="给当前页面的视频开 / 关实时字幕">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>
-        <span>视频实时字幕</span>
-      </button>
-    </div>
+    <div class="tools">
+      <!-- 跟当前网页有关的操作（只在用得上时出现），排在页面入口上面 -->
+      <div class="actions">
+        <!-- YouTube / Bilibili 或带原生字幕轨的在线视频页才显示（见 content/stream-subtitles.js） -->
+        <button class="tool wide" id="streamSub" type="button" hidden title="开 / 关当前在线视频的双语字幕">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>
+          <span id="streamSubLabel">开启双语字幕</span>
+        </button>
+        <!-- TikTok 的网页才显示：TikTok 拦掉了视频上的右键（见 lib/tiktok.js） -->
+        <button class="tool wide" id="tiktok" type="button" hidden title="整份翻译正在播放的 TikTok 视频">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>
+          <span>翻译这个视频</span>
+        </button>
+        <!-- 实验功能，默认关闭：popup.js 按设置决定显不显示 -->
+        <button class="tool wide" id="video" type="button" hidden title="给当前页面的视频开 / 关实时字幕">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>
+          <span>视频实时字幕</span>
+        </button>
+      </div>
 
-    <!-- 全部独立页面：三列小格子（弹窗最高约 600px，一页一行放不下）。与 lib/page-nav.js 的 PAGES、设置页「常用页面」保持一致 -->
-    <div class="pages" role="group" aria-label="页面">
-      <button class="page" id="panel" type="button" title="输入或粘贴文字，翻译成目标语言">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
-        <span>翻译面板</span>
-      </button>
-      <button class="page" id="reader" type="button" title="保存过的文章，原文与译文对照">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8v13c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="M12 6.3v13"/></svg>
-        <span>双语阅读</span>
-      </button>
-      <button class="page" id="pdf" type="button" title="翻好的 PDF 与译文，也能拖入新文件">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-        <span>PDF 翻译</span>
-      </button>
-      <button class="page" id="image" type="button" title="拖入、粘贴或选择图片，翻译图里的文字">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
-        <span>图片翻译</span>
-      </button>
-      <button class="page" id="videos" type="button" title="翻好的视频与双语字幕、正在翻的进度">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
-        <span>视频翻译</span>
-      </button>
-      <button class="page" id="manage" type="button" title="各网站记住的翻译区域">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg>
-        <span>元素翻译规则</span>
-      </button>
+      <!-- 全部独立页面：两列，图标在左（弹窗最高约 600px）。与 lib/page-nav.js 的 PAGES、设置页「常用页面」保持一致 -->
+      <div class="pages" role="group" aria-label="页面">
+        <button class="page" id="panel" type="button" title="输入或粘贴文字，翻译成目标语言">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+          <span>翻译面板</span>
+        </button>
+        <button class="page" id="reader" type="button" title="保存过的文章，原文与译文对照">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8v13c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="M12 6.3v13"/></svg>
+          <span>双语阅读</span>
+        </button>
+        <button class="page" id="pdf" type="button" title="翻好的 PDF 与译文，也能拖入新文件">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span>PDF 翻译</span>
+        </button>
+        <button class="page" id="image" type="button" title="拖入、粘贴或选择图片，翻译图里的文字">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+          <span>图片翻译</span>
+        </button>
+        <button class="page" id="videos" type="button" title="翻好的视频与双语字幕、正在翻的进度">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span>视频翻译</span>
+        </button>
+        <button class="page" id="manage" type="button" title="各网站记住的翻译区域">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>元素翻译规则</span>
+        </button>
+      </div>
     </div>
-    <!-- 浏览器侧边栏（Chrome 的 chrome.sidePanel，Firefox 没有）：默认是翻译面板，里面的菜单能换到别的页面 -->
-    <button class="side-link" id="sidePanel" type="button" title="在浏览器侧边栏里打开翻译面板，边看网页边用；菜单里可以换到其他页面" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
-      <span>在侧边栏打开</span>
-    </button>
 
     <script src="../lib/languages.js"></script>
     <script src="../lib/messages.js"></script>
