@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "無法播放這段語音"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "這是所有語言的預設音色；翻譯面板喇叭旁的下拉選單可依語言另選，每種語言分別記住。"
+  },
+  "m_bce2377283c2455a": {
+    "message": "清除"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "依語言選擇的音色：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "預設（$arg1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "$arg1$ 的音色",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "劃詞 – AI 翻譯與雙語閱讀"
   },

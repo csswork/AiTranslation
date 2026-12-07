@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "Không thể phát đoạn âm thanh này"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "Đây là giọng đọc mặc định cho tất cả ngôn ngữ; menu thả xuống bên cạnh biểu tượng loa trong bảng dịch cho phép bạn chọn giọng khác cho từng ngôn ngữ, và mỗi ngôn ngữ sẽ ghi nhớ lựa chọn riêng."
+  },
+  "m_bce2377283c2455a": {
+    "message": "Xóa"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "Giọng đọc theo ngôn ngữ: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "Mặc định ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "Giọng đọc cho $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

@@ -945,7 +945,12 @@ globalThis.AITrMessageIds = {
   "正在播放（$1）": "m_c06c6ade414519ea",
   "朗读译文": "m_6d5747e03cc75137",
   "停止朗读": "m_6113d2b22a57df3a",
-  "无法播放这段语音": "m_565d527c2672a070"
+  "无法播放这段语音": "m_565d527c2672a070",
+  "这里是所有语言的默认音色；翻译面板喇叭旁的下拉可以按语言另选，每种语言分别记住。": "m_42f6af9e3c243de2",
+  "清除": "m_bce2377283c2455a",
+  "按语言选的音色：$1": "m_33d3b6311a00bb70",
+  "默认（$1）": "m_3e0e4da66c481c9e",
+  "$1 的音色": "m_b2b40eb7421dcc48"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1893,5 +1898,10 @@ globalThis.AITrEnglish = {
   "正在播放（$1）": "Playing ($1)",
   "朗读译文": "Read translation aloud",
   "停止朗读": "Stop reading",
-  "无法播放这段语音": "Unable to play this audio"
+  "无法播放这段语音": "Unable to play this audio",
+  "这里是所有语言的默认音色；翻译面板喇叭旁的下拉可以按语言另选，每种语言分别记住。": "This is the default voice for all languages; the dropdown next to the speaker in the translation panel lets you choose a different voice per language, and each language remembers its own choice.",
+  "清除": "Clear",
+  "按语言选的音色：$1": "Voice selected by language: $1",
+  "默认（$1）": "Default ($1)",
+  "$1 的音色": "Voice for $1"
 };

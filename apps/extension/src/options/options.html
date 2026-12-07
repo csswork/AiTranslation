@@ -349,7 +349,12 @@
                 <input dir="ltr" id="ttsVoice" list="ttsVoiceList" autocomplete="off" spellcheck="false" />
                 <datalist id="ttsVoiceList"></datalist>
                 <span class="help" id="ttsVoiceHelp"></span>
+                <span class="help">这里是所有语言的默认音色；翻译面板喇叭旁的下拉可以按语言另选，每种语言分别记住。</span>
               </label>
+              <div class="shortcut-row" id="ttsVoicesRow" hidden>
+                <span class="help" id="ttsVoicesSaved"></span>
+                <button id="ttsVoicesClear" class="btn ghost small" type="button">清除</button>
+              </div>
               <div class="actions">
                 <button id="ttsTest" class="btn" type="button">试听</button>
                 <span id="ttsResult" class="test-result"></span>

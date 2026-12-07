@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "Dieses Audio kann nicht wiedergegeben werden"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "Dies ist die Standardstimme für alle Sprachen; über das Dropdown-Menü neben dem Lautsprecher im Übersetzungsfenster kannst du pro Sprache eine andere Stimme wählen, und jede Sprache merkt sich ihre eigene Auswahl."
+  },
+  "m_bce2377283c2455a": {
+    "message": "Löschen"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "Nach Sprache ausgewählte Stimme: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "Standard ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "Stimme für $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

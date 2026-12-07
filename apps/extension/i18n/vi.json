@@ -944,5 +944,10 @@
   "正在播放（$1）": "Đang phát ($1)",
   "朗读译文": "Đọc bản dịch thành tiếng",
   "停止朗读": "Dừng đọc",
-  "无法播放这段语音": "Không thể phát đoạn âm thanh này"
+  "无法播放这段语音": "Không thể phát đoạn âm thanh này",
+  "这里是所有语言的默认音色；翻译面板喇叭旁的下拉可以按语言另选，每种语言分别记住。": "Đây là giọng đọc mặc định cho tất cả ngôn ngữ; menu thả xuống bên cạnh biểu tượng loa trong bảng dịch cho phép bạn chọn giọng khác cho từng ngôn ngữ, và mỗi ngôn ngữ sẽ ghi nhớ lựa chọn riêng.",
+  "清除": "Xóa",
+  "按语言选的音色：$1": "Giọng đọc theo ngôn ngữ: $1",
+  "默认（$1）": "Mặc định ($1)",
+  "$1 的音色": "Giọng đọc cho $1"
 }

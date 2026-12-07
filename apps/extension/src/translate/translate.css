@@ -49,11 +49,23 @@
 
 /* 朗读按钮：贴在译文栏右下角；出现时给译文留出底部空间，免得挡住最后一行 */
 .pane { position: relative; }
+.speech {
+  position: absolute; right: 12px; bottom: 12px; max-width: calc(100% - 24px);
+  display: flex; align-items: center; gap: 8px;
+}
+.speech[hidden] { display: none; }
 .speak {
-  position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 50%;
+  width: 38px; height: 38px; border-radius: 50%;
   box-shadow: 0 1px 3px color-mix(in srgb, var(--text) 12%, transparent);
 }
-.pane:has(.speak:not([hidden])) .out-body { padding-bottom: 60px; }
+/* 音色下拉：小号胶囊，名字太长截断 */
+.speech .voice {
+  min-width: 0; max-width: 13em; height: 30px; padding: 0 26px 0 12px; border-radius: 15px;
+  font-size: 12.5px; color: var(--text-2); background-color: var(--surface);
+  text-overflow: ellipsis;
+}
+.speech .voice[hidden] { display: none; }
+.pane:has(.speech:not([hidden])) .out-body { padding-bottom: 60px; }
 .speak .ic-stop { display: none; }
 .speak[data-state="playing"] { color: #fff; background: var(--accent); border-color: var(--accent); }
 .speak[data-state="playing"] .ic-speak { display: none; }

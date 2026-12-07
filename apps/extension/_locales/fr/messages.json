@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "Impossible de lire cet audio"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "Il s'agit de la voix par défaut pour toutes les langues ; le menu déroulant à côté du haut-parleur dans le panneau de traduction permet de choisir une voix différente par langue, et chaque langue mémorise son propre choix."
+  },
+  "m_bce2377283c2455a": {
+    "message": "Effacer"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "Voix sélectionnée par langue : $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "Par défaut ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "Voix pour $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },

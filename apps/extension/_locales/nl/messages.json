@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "Kan deze audio niet afspelen"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "Dit is de standaardstem voor alle talen; met de vervolgkeuzelijst naast de luidspreker in het vertaalpaneel kun je per taal een andere stem kiezen, en elke taal onthoudt zijn eigen keuze."
+  },
+  "m_bce2377283c2455a": {
+    "message": "Wissen"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "Per taal gekozen stem: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "Standaard ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "Stem voor $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

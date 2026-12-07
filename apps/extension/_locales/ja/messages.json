@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "この音声を再生できません"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "これはすべての言語のデフォルト音声です。翻訳パネルのスピーカー横のドロップダウンから言語ごとに別の音声を選択でき、各言語の選択は個別に記憶されます。"
+  },
+  "m_bce2377283c2455a": {
+    "message": "クリア"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "言語別に選択された音声：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "デフォルト（$arg1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "$arg1$ の音声",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – AI翻訳＆バイリンガルリーダー"
   },

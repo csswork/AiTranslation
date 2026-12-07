@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "Nie można odtworzyć tego dźwięku"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "To domyślny głos dla wszystkich języków; lista rozwijana obok głośnika w panelu tłumaczenia pozwala wybrać inny głos dla każdego języka, a każdy język zapamiętuje własny wybór."
+  },
+  "m_bce2377283c2455a": {
+    "message": "Wyczyść"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "Głos wybrany według języka: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "Domyślny ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "Głos dla $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "No se puede reproducir este audio"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "Esta es la voz predeterminada para todos los idiomas; el menú desplegable junto al altavoz en el panel de traducción permite elegir una voz diferente por idioma, y cada idioma recuerda su propia elección."
+  },
+  "m_bce2377283c2455a": {
+    "message": "Borrar"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "Voz seleccionada por idioma: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "Predeterminada ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "Voz para $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Traductor de IA y lector bilingüe"
   },

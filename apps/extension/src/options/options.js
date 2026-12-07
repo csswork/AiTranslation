@@ -128,6 +128,9 @@
     ttsVoice: $('ttsVoice'),
     ttsVoiceList: $('ttsVoiceList'),
     ttsVoiceHelp: $('ttsVoiceHelp'),
+    ttsVoicesRow: $('ttsVoicesRow'),
+    ttsVoicesSaved: $('ttsVoicesSaved'),
+    ttsVoicesClear: $('ttsVoicesClear'),
     ttsTest: $('ttsTest'),
     ttsResult: $('ttsResult'),
   };
@@ -1158,6 +1161,14 @@
     el.ttsVoice.placeholder = def.defaultVoice || t("按译文的语言自动选");
     fillList(el.ttsVoiceList, def.voices);
     el.ttsVoiceHelp.textContent = t(TTS_VOICE_HELP[def.id]);
+
+    // 翻译面板里按语言选过的音色
+    const picked = Object.entries(conf.voices || {});
+    el.ttsVoicesRow.hidden = !picked.length;
+    el.ttsVoicesClear.hidden = !picked.length; // .shortcut-row 有自己的 display，光藏外层不够
+    el.ttsVoicesSaved.textContent = picked.length
+      ? t("按语言选的音色：$1", [picked.map(([lang, voice]) => `${AITrLanguages.label(lang)} · ${AITrTts.voiceLabel(voice)}`).join('，')])
+      : '';
   }
 
   function showTtsResult(text, tone = '') {
@@ -1176,6 +1187,7 @@
   el.ttsKey.addEventListener('change', () => saveTtsField('apiKey', el.ttsKey.value.trim()));
   el.ttsModel.addEventListener('change', () => saveTtsField('model', el.ttsModel.value.trim()));
   el.ttsVoice.addEventListener('change', () => saveTtsField('voice', el.ttsVoice.value.trim()));
+  el.ttsVoicesClear.addEventListener('click', () => saveTtsField('voices', {}));
   el.ttsToggleKey.addEventListener('click', () => {
     const hidden = el.ttsKey.type === 'password';
     el.ttsKey.type = hidden ? 'text' : 'password';

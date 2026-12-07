@@ -18,7 +18,9 @@ assert.equal('region' in base.tts.openai, false);
 const messy = S.normalize({ schemaVersion: 2, tts: { enabled: 'yes', provider: 'nope', minimax: { apiKey: ' k ', region: 'mars', extra: 1 } } });
 assert.equal(messy.tts.enabled, false, '只认 true');
 assert.equal(messy.tts.provider, 'minimax');
-assert.deepEqual(messy.tts.minimax, { apiKey: 'k', model: '', voice: '', region: 'global' });
+assert.deepEqual(messy.tts.minimax, { apiKey: 'k', model: '', voice: '', voices: {}, region: 'global' });
+const picked = S.normalize({ schemaVersion: 2, tts: { minimax: { voices: { ja: ' Japanese_KindLady ', xx: 'v', en: '', ko: 3 } } } });
+assert.deepEqual(picked.tts.minimax.voices, { ja: 'Japanese_KindLady' }, '按语言的音色只留认识的语言与非空字符串');
 assert.equal(S.normalize(S.normalize({ schemaVersion: 2, tts: { enabled: true } })).tts.enabled, true, '保存后再读不丢');
 console.log('✓ 设置校验');
 
@@ -124,7 +126,57 @@ assert.notEqual(T.cacheKey(s1, '你好', 'zh-Hans'), T.cacheKey(s1, '你好！',
 assert.equal(T.cacheKey(s1, 'k').includes('"a"'), false, 'key 里不含 API Key');
 console.log('✓ 音频复用');
 
-/* 5. 翻译面板与设置页都加载了 tts.js */
+/* 5. 按语言选的音色：优先于设置页的默认音色，只作用于那一种语言 */
+const perLang = on({ minimax: { apiKey: 'mm', voice: 'all_voice', voices: { ja: 'Japanese_KindLady' } } });
+assert.equal(S.resolveTts(perLang, 'ja').voice, 'Japanese_KindLady');
+assert.equal(S.resolveTts(perLang, 'en').voice, 'all_voice');
+assert.equal(S.resolveTts(perLang).voice, 'all_voice');
+reply(ok({ data: { audio: '00' }, base_resp: { status_code: 0 } }));
+await T.synthesize({ settings: perLang, text: 'こんにちは', languageId: 'ja' });
+assert.equal(cap.body.voice_setting.voice_id, 'Japanese_KindLady');
+const autoJa = on({ minimax: { apiKey: 'mm', voices: { ja: 'Japanese_KindLady' } } });
+await T.synthesize({ settings: autoJa, text: '你好', languageId: 'zh-Hans' });
+assert.equal(cap.body.voice_setting.voice_id, 'Chinese (Mandarin)_News_Anchor', '其他语言照旧自动选');
+assert.notEqual(T.cacheKey(autoJa, 'x', 'ja'), T.cacheKey(on({ minimax: { apiKey: 'mm' } }), 'x', 'ja'), '换了这种语言的音色要重新生成');
+console.log('✓ 按语言记住的音色');
+
+/* 6. 喇叭旁的音色候选 */
+let list = await T.voiceOptions(on({ minimax: { apiKey: 'mm' } }), 'ja');
+assert.ok(list.every((v) => v.id.startsWith('Japanese_')), 'MiniMax 按语言列音色');
+assert.deepEqual(list[0], { id: 'Japanese_CalmLady', label: 'Calm Lady' });
+list = await T.voiceOptions(on({ minimax: { apiKey: 'mm' } }), 'th');
+assert.equal(list.find((v) => v.id === 'Thai_male_1_sample8').label, 'Serene Man');
+list = await T.voiceOptions(on({ minimax: { apiKey: 'mm', region: 'cn' } }), 'en');
+assert.ok(list.some((v) => v.id === 'English_Trustworthy_Man') && !list.some((v) => v.id === 'English_Trustworth_Man'), '中国大陆版的英语音色单独列');
+list = await T.voiceOptions(on({ minimax: { apiKey: 'mm' } }), 'bn');
+assert.ok(list.every((v) => v.id.startsWith('English_')), '没有专门音色的语言用英语音色');
+for (const [lang, voices] of Object.entries(T.MINIMAX_LIBRARY)) {
+  const id = lang.split('@')[0];
+  assert.ok(S.TARGETS[id], lang);
+  if (!lang.includes('@') && T.MINIMAX_VOICES[id]) assert.ok(voices.some((v) => (Array.isArray(v) ? v[0] : v) === T.MINIMAX_VOICES[id]), `${lang} 的默认音色在候选里`);
+}
+globalThis.fetch = async (url, init) => {
+  cap = { url, init };
+  return { ok: true, json: async () => ({ voices: [{ voice_id: 'mine1', name: 'My Clone' }, { voice_id: 'JBFqnCBsd6RMkjVDRZzb', name: 'George' }] }) };
+};
+const el = on({ provider: 'elevenlabs', elevenlabs: { apiKey: 'el-list' } });
+list = await T.voiceOptions(el, 'en');
+assert.equal(cap.url, 'https://api.elevenlabs.io/v1/voices');
+assert.equal(cap.init.headers['xi-api-key'], 'el-list');
+assert.deepEqual(list[0], { id: 'mine1', label: 'My Clone' }, 'ElevenLabs 列出账户里的音色');
+cap = null;
+await T.voiceOptions(el, 'ja');
+assert.equal(cap, null, '同一个 Key 只取一次');
+globalThis.fetch = async () => ({ ok: false, status: 401, json: async () => ({}) });
+list = await T.voiceOptions(on({ provider: 'elevenlabs', elevenlabs: { apiKey: 'el-nope' } }), 'en');
+assert.equal(list[0].label, 'George', '取不到时用预置音色');
+list = await T.voiceOptions(on({ provider: 'gemini', gemini: { apiKey: 'g' } }), 'ja');
+assert.equal(list.length, 30, 'Gemini 音色不分语言');
+assert.equal(T.voiceLabel('Chinese (Mandarin)_News_Anchor'), 'News Anchor');
+assert.equal(T.voiceLabel('JBFqnCBsd6RMkjVDRZzb', [{ id: 'JBFqnCBsd6RMkjVDRZzb', label: 'George' }]), 'George');
+console.log('✓ 音色候选');
+
+/* 7. 翻译面板与设置页都加载了 tts.js */
 for (const page of ['src/translate/translate.html', 'src/options/options.html']) {
   const html = fs.readFileSync(`${ROOT}/${page}`, 'utf8');
   assert.ok(html.includes('src="../lib/tts.js"') && html.indexOf('src="../lib/settings.js"') < html.indexOf('src="../lib/tts.js"'), page);

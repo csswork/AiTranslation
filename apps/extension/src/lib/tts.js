@@ -44,6 +44,107 @@
   };
   const MINIMAX_FALLBACK_VOICE = 'English_Graceful_Lady';
 
+  /**
+   * 喇叭旁音色下拉里列出的 MiniMax 系统音色，按译文语言分（取自官方系统音色表，偏播音、讲述类）。
+   * 名字能从 ID 看出来的只写 ID，看不出来的写成 [ID, 名字]。没有列出的语言用英语音色。
+   * 英语的国际版与中国大陆版音色不同，分开列。
+   */
+  const MINIMAX_LIBRARY = {
+    'zh-Hans': ['Chinese (Mandarin)_News_Anchor', 'Chinese (Mandarin)_Male_Announcer', 'Chinese (Mandarin)_Radio_Host',
+      'Chinese (Mandarin)_Gentleman', 'Chinese (Mandarin)_Sweet_Lady', 'Chinese (Mandarin)_Wise_Women'],
+    en: ['English_Graceful_Lady', 'English_expressive_narrator', 'English_CalmWoman', ['English_Trustworth_Man', 'Trustworthy Man'],
+      'English_Gentle-voiced_man', ['English_Steadymentor', 'Steady Mentor'], ['English_Wiselady', 'Wise Lady']],
+    'en@cn': ['English_Graceful_Lady', 'English_Trustworthy_Man', 'English_Diligent_Man'],
+    ja: ['Japanese_CalmLady', 'Japanese_KindLady', 'Japanese_DependableWoman', 'Japanese_GentleButler',
+      'Japanese_OptimisticYouth', 'Japanese_InnocentBoy'],
+    ko: ['Korean_CalmLady', 'Korean_GentleWoman', 'Korean_CalmGentleman', 'Korean_SoothingLady',
+      'Korean_WiseTeacher', 'Korean_IntellectualMan'],
+    es: ['Spanish_Narrator', 'Spanish_SereneWoman', 'Spanish_CaptivatingStoryteller', ['Spanish_Wiselady', 'Wise Lady'],
+      ['Spanish_Steadymentor', 'Steady Mentor'], ['Spanish_Jovialman', 'Jovial Man']],
+    pt: ['Portuguese_Narrator', 'Portuguese_SereneWoman', ['Portuguese_Wiselady', 'Wise Lady'],
+      ['Portuguese_Steadymentor', 'Steady Mentor'], ['Portuguese_Jovialman', 'Jovial Man'], 'Portuguese_GentleTeacher'],
+    fr: ['French_FemaleAnchor', 'French_MaleNarrator', ['French_Female_News Anchor', 'Female News Anchor'],
+      ['French_Male_Speech_New', 'Level-Headed Man'], 'French_CasualMan', 'French_MovieLeadFemale'],
+    de: ['German_SweetLady', 'German_FriendlyMan', 'German_PlayfulMan'],
+    it: ['Italian_Narrator', 'Italian_BraveHeroine', 'Italian_WanderingSorcerer', 'Italian_DiligentLeader'],
+    nl: ['Dutch_kindhearted_girl', 'Dutch_bossy_leader'],
+    ru: ['Russian_AmbitiousWoman', 'Russian_ReliableMan', 'Russian_BrightHeroine', 'Russian_AttractiveGuy'],
+    uk: ['Ukrainian_CalmWoman', 'Ukrainian_WiseScholar'],
+    pl: [['Polish_female_1_sample1', 'Calm Woman'], ['Polish_female_2_sample3', 'Casual Woman'],
+      ['Polish_male_1_sample4', 'Male Narrator'], ['Polish_male_2_sample3', 'Male Anchor']],
+    tr: ['Turkish_CalmWoman', ['Turkish_Trustworthyman', 'Trustworthy Man']],
+    ar: ['Arabic_CalmWoman', 'Arabic_FriendlyGuy'],
+    hi: [['hindi_female_1_v2', 'News Anchor'], ['hindi_female_2_v1', 'Tranquil Woman'], ['hindi_male_1_v2', 'Trustworthy Advisor']],
+    id: ['Indonesian_CalmWoman', 'Indonesian_CaringMan', 'Indonesian_GentleGirl', 'Indonesian_ReservedYoungMan', 'Indonesian_SweetGirl'],
+    vi: ['Vietnamese_kindhearted_girl'],
+    th: [['Thai_female_1_sample1', 'Confident Woman'], ['Thai_female_2_sample2', 'Energetic Woman'],
+      ['Thai_male_1_sample8', 'Serene Man'], ['Thai_male_2_sample2', 'Friendly Man']],
+  };
+  MINIMAX_LIBRARY['zh-Hant'] = MINIMAX_LIBRARY['zh-Hans'];
+
+  /** ElevenLabs 的预置音色：取不到账户里的音色列表时用。 */
+  const ELEVENLABS_PRESETS = [
+    ['JBFqnCBsd6RMkjVDRZzb', 'George'], ['EXAVITQu4vr4xnSDxMaL', 'Sarah'], ['21m00Tcm4TlvDq8EDhwj', 'Rachel'],
+    ['pNInz6obpgDQGcFmaJgB', 'Adam'], ['XrExE9yKIg1WjnnlVkGX', 'Matilda'],
+  ];
+
+  /** 「Japanese_CalmLady」→「Calm Lady」：去掉语言前缀，拆开驼峰与下划线。 */
+  function prettyVoice(id) {
+    const rest = String(id).includes('_') ? String(id).slice(String(id).indexOf('_') + 1) : String(id);
+    return rest.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\b[a-z]/g, (ch) => ch.toUpperCase()).trim();
+  }
+  const entry = (item) => (Array.isArray(item) ? { id: item[0], label: item[1] } : { id: item, label: prettyVoice(item) });
+
+  /** ElevenLabs 账户里的音色（含自己克隆、收藏的），按 Key 记在内存里，一个页面只取一次。 */
+  const elevenCache = new Map();
+  async function elevenVoices(provider) {
+    if (!elevenCache.has(provider.apiKey)) {
+      elevenCache.set(provider.apiKey, (async () => {
+        const response = await fetch(`${provider.baseUrl}/v1/voices`, { headers: { 'xi-api-key': provider.apiKey } });
+        if (!response.ok) throw new Error(String(response.status));
+        const data = await response.json();
+        const list = (data?.voices || [])
+          .filter((v) => v?.voice_id)
+          .map((v) => ({ id: String(v.voice_id), label: String(v.name || v.voice_id) }));
+        if (!list.length) throw new Error('empty');
+        return list;
+      })().catch((err) => {
+        elevenCache.delete(provider.apiKey); // 失败的不记，下次再试
+        throw err;
+      }));
+    }
+    return elevenCache.get(provider.apiKey);
+  }
+
+  /**
+   * 喇叭旁音色下拉的候选：{ id, label } 列表。MiniMax 按译文语言列系统音色；
+   * ElevenLabs 取账户里的音色（取不到用预置音色）；Gemini、OpenAI 的音色不分语言，全部列出。
+   */
+  async function voiceOptions(settings, languageId) {
+    const provider = AITrSettings.resolveTts(settings);
+    const def = AITrSettings.TTS_PROVIDERS[provider.id];
+    if (provider.id === 'minimax') {
+      const cn = settings?.tts?.minimax?.region === 'cn';
+      const list = (cn && MINIMAX_LIBRARY[`${languageId}@cn`]) || MINIMAX_LIBRARY[languageId]
+        || (cn ? MINIMAX_LIBRARY['en@cn'] : MINIMAX_LIBRARY.en);
+      return list.map(entry);
+    }
+    if (provider.id === 'elevenlabs') {
+      if (provider.apiKey) {
+        try {
+          return await elevenVoices(provider);
+        } catch {
+          // 没有读取音色的权限或网络不通：退回预置音色
+        }
+      }
+      return ELEVENLABS_PRESETS.map(entry);
+    }
+    return def.voices.map((id) => ({ id, label: id }));
+  }
+
+  /** 音色的显示名：在候选里找得到就用候选的名字，否则用 ID。 */
+  const voiceLabel = (id, options = []) => options.find((o) => o.id === id)?.label || (id.includes('_') ? prettyVoice(id) : id);
+
   /** 语言 id → ISO 639-1（ElevenLabs 的 language_code）。 */
   const isoCode = (languageId) => String(languageId || '').split('-')[0].toLowerCase();
 
@@ -227,7 +328,7 @@
    * 返回 { blob, key }：key 标识「同一段文字、同一平台模型音色」，调用方可据此复用上一次的音频。
    */
   async function synthesize({ settings, text, languageId, signal }) {
-    const provider = AITrSettings.resolveTts(settings);
+    const provider = AITrSettings.resolveTts(settings, languageId);
     if (!provider.apiKey) throw new SpeechError(t("还没有填写 $1 的 API Key", [provider.label]), 'open-options');
     const input = String(text || '').trim().slice(0, maxChars(provider.id));
     if (!input) throw new SpeechError(t("没有可以朗读的文字"));
@@ -237,10 +338,13 @@
 
   /** 同一段文字、同一平台模型音色 → 同一个 key；不含 Key 本身。 */
   function cacheKey(settings, text, languageId) {
-    const provider = AITrSettings.resolveTts(settings);
+    const provider = AITrSettings.resolveTts(settings, languageId);
     const input = String(text || '').trim().slice(0, maxChars(provider.id));
     return JSON.stringify([provider.id, provider.baseUrl, provider.model, voiceFor(provider, languageId), languageId || '', input]);
   }
 
-  globalThis.AITrTts = { SpeechError, synthesize, cacheKey, maxChars, voiceFor, pcmToWav, MINIMAX_VOICES };
+  globalThis.AITrTts = {
+    SpeechError, synthesize, cacheKey, maxChars, voiceFor, pcmToWav, voiceOptions, voiceLabel, prettyVoice,
+    MINIMAX_VOICES, MINIMAX_LIBRARY,
+  };
 })();

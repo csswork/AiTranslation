@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "Bu ses oynatılamıyor"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "Bu, tüm diller için varsayılan sestir; çeviri panelindeki hoparlörün yanındaki açılır menü, dil başına farklı bir ses seçmenizi sağlar ve her dil kendi seçimini hatırlar."
+  },
+  "m_bce2377283c2455a": {
+    "message": "Temizle"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "Dile göre seçilen ses: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "Varsayılan ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "$arg1$ için ses",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

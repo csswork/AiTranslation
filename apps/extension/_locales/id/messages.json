@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "Tidak dapat memutar audio ini"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "Ini adalah suara default untuk semua bahasa; dropdown di samping ikon speaker pada panel terjemahan memungkinkan Anda memilih suara berbeda per bahasa, dan setiap bahasa mengingat pilihannya masing-masing."
+  },
+  "m_bce2377283c2455a": {
+    "message": "Hapus"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "Suara yang dipilih berdasarkan bahasa: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "Default ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "Suara untuk $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

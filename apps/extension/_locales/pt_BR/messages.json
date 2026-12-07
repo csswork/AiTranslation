@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "Não foi possível reproduzir este áudio"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "Esta é a voz padrão para todos os idiomas; o menu suspenso ao lado do alto-falante no painel de tradução permite escolher uma voz diferente por idioma, e cada idioma lembra sua própria escolha."
+  },
+  "m_bce2377283c2455a": {
+    "message": "Limpar"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "Voz selecionada por idioma: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "Padrão ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "Voz para $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

@@ -944,5 +944,10 @@
   "正在播放（$1）": "Wiedergabe ($1)",
   "朗读译文": "Übersetzung vorlesen",
   "停止朗读": "Vorlesen stoppen",
-  "无法播放这段语音": "Dieses Audio kann nicht wiedergegeben werden"
+  "无法播放这段语音": "Dieses Audio kann nicht wiedergegeben werden",
+  "这里是所有语言的默认音色；翻译面板喇叭旁的下拉可以按语言另选，每种语言分别记住。": "Dies ist die Standardstimme für alle Sprachen; über das Dropdown-Menü neben dem Lautsprecher im Übersetzungsfenster kannst du pro Sprache eine andere Stimme wählen, und jede Sprache merkt sich ihre eigene Auswahl.",
+  "清除": "Löschen",
+  "按语言选的音色：$1": "Nach Sprache ausgewählte Stimme: $1",
+  "默认（$1）": "Standard ($1)",
+  "$1 的音色": "Stimme für $1"
 }

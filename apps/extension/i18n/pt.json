@@ -944,5 +944,10 @@
   "正在播放（$1）": "Reproduzindo ($1)",
   "朗读译文": "Ler tradução em voz alta",
   "停止朗读": "Parar leitura",
-  "无法播放这段语音": "Não foi possível reproduzir este áudio"
+  "无法播放这段语音": "Não foi possível reproduzir este áudio",
+  "这里是所有语言的默认音色；翻译面板喇叭旁的下拉可以按语言另选，每种语言分别记住。": "Esta é a voz padrão para todos os idiomas; o menu suspenso ao lado do alto-falante no painel de tradução permite escolher uma voz diferente por idioma, e cada idioma lembra sua própria escolha.",
+  "清除": "Limpar",
+  "按语言选的音色：$1": "Voz selecionada por idioma: $1",
+  "默认（$1）": "Padrão ($1)",
+  "$1 的音色": "Voz para $1"
 }

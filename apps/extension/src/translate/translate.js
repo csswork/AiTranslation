@@ -38,7 +38,9 @@
     error: $('error'),
     errorText: $('errorText'),
     settings: $('settings'),
+    speech: $('speech'),
     speak: $('speak'),
+    voice: $('voice'),
   };
 
   /** 输入停止多久后自动翻译。给得比较宽，避免边打字边烧 token。 */
@@ -185,8 +187,54 @@
 
   function renderSpeak() {
     const show = S.ttsReady(settings) && Boolean(translation.trim()) && !controller;
-    if (!show && !el.speak.hidden) stopSpeech();
-    el.speak.hidden = !show;
+    if (!show && !el.speech.hidden) stopSpeech();
+    el.speech.hidden = !show;
+    if (show) renderVoices();
+  }
+
+  /**
+   * 喇叭旁的音色下拉：列出当前语音平台适合译文语言的音色，选了记在 settings.tts[平台].voices[语言]。
+   * 第一项「默认」表示不单独选：用设置页填的音色，没填就用平台默认（MiniMax 按语言选）。
+   */
+  let voiceTask = 0;
+  async function renderVoices() {
+    const task = ++voiceTask;
+    const lang = unitTarget;
+    const id = settings.tts.provider;
+    const picked = settings.tts[id].voices?.[lang] || '';
+    const fallback = S.resolveTts({ ...settings, tts: { ...settings.tts, [id]: { ...settings.tts[id], voices: {} } } }, lang);
+    let options = [];
+    try {
+      options = await AITrTts.voiceOptions(settings, lang);
+    } catch {
+      options = [];
+    }
+    if (task !== voiceTask) return;
+    if (picked && !options.some((o) => o.id === picked)) options = [{ id: picked, label: AITrTts.voiceLabel(picked) }, ...options];
+    const defaultVoice = AITrTts.voiceFor(fallback, lang);
+    const auto = document.createElement('option');
+    auto.value = '';
+    auto.textContent = t("默认（$1）", [AITrTts.voiceLabel(defaultVoice, options)]);
+    el.voice.replaceChildren(auto, ...options.map((item) => {
+      const option = document.createElement('option');
+      option.value = item.id;
+      option.textContent = item.label;
+      return option;
+    }));
+    el.voice.value = picked;
+    const title = t("$1 的音色", [label(lang)]);
+    el.voice.title = title;
+    el.voice.setAttribute('aria-label', title);
+  }
+
+  async function pickVoice() {
+    const lang = unitTarget;
+    const id = settings.tts.provider;
+    const voices = { ...settings.tts[id].voices };
+    if (el.voice.value) voices[lang] = el.voice.value;
+    else delete voices[lang];
+    stopSpeech();
+    settings = await S.patchSettings({ tts: { ...settings.tts, [id]: { ...settings.tts[id], voices } } });
   }
 
   function playSpeech() {
@@ -364,6 +412,7 @@
   });
 
   el.speak.addEventListener('click', speak);
+  el.voice.addEventListener('change', pickVoice);
 
   el.copy.addEventListener('click', copy);
   el.settings?.addEventListener('click', () => chrome.runtime.openOptionsPage());
@@ -408,7 +457,7 @@
     renderTargetOptions();
   });
 
-  AITrI18n.onChange(() => { renderTargetOptions(); renderProviderOptions(); renderStatus(); setSpeakState(el.speak.dataset.state); });
+  AITrI18n.onChange(() => { renderTargetOptions(); renderProviderOptions(); renderStatus(); setSpeakState(el.speak.dataset.state); renderSpeak(); });
 
   // 设置页里打开 / 关掉语音朗读、填了 Key，不用重开面板
   chrome.storage.onChanged.addListener((changes, area) => {

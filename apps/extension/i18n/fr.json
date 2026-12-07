@@ -944,5 +944,10 @@
   "正在播放（$1）": "Lecture en cours ($1)",
   "朗读译文": "Lire la traduction à voix haute",
   "停止朗读": "Arrêter la lecture",
-  "无法播放这段语音": "Impossible de lire cet audio"
+  "无法播放这段语音": "Impossible de lire cet audio",
+  "这里是所有语言的默认音色；翻译面板喇叭旁的下拉可以按语言另选，每种语言分别记住。": "Il s'agit de la voix par défaut pour toutes les langues ; le menu déroulant à côté du haut-parleur dans le panneau de traduction permet de choisir une voix différente par langue, et chaque langue mémorise son propre choix.",
+  "清除": "Effacer",
+  "按语言选的音色：$1": "Voix sélectionnée par langue : $1",
+  "默认（$1）": "Par défaut ($1)",
+  "$1 的音色": "Voix pour $1"
 }

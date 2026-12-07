@@ -252,7 +252,14 @@
     };
     for (const id of TTS_ORDER) {
       const conf = input[id] && typeof input[id] === 'object' ? input[id] : {};
-      out[id] = { apiKey: str(conf.apiKey), model: str(conf.model), voice: str(conf.voice) };
+      // voices：翻译面板喇叭旁按语言选的音色（语言 id → 音色），优先于 voice（所有语言的默认音色）
+      const voices = {};
+      if (conf.voices && typeof conf.voices === 'object') {
+        for (const [lang, voice] of Object.entries(conf.voices)) {
+          if (TARGETS[lang] && str(voice)) voices[lang] = str(voice).slice(0, 200);
+        }
+      }
+      out[id] = { apiKey: str(conf.apiKey), model: str(conf.model), voice: str(conf.voice), voices };
       if (TTS_PROVIDERS[id].regions) out[id].region = conf.region === 'cn' ? 'cn' : 'global';
     }
     return out;
@@ -366,8 +373,11 @@
     };
   }
 
-  /** 语音朗读当前平台「可以直接发请求」的参数。OpenAI 的 Key 留空时沿用 ChatGPT 平台的 Key 与接口地址。 */
-  function resolveTts(settings) {
+  /**
+   * 语音朗读当前平台「可以直接发请求」的参数。OpenAI 的 Key 留空时沿用 ChatGPT 平台的 Key 与接口地址。
+   * 给了 languageId 时，这种语言单独选过的音色优先；voice 为空表示交给平台默认（MiniMax 按语言选）。
+   */
+  function resolveTts(settings, languageId) {
     const tts = settings?.tts || normalizeTts(null);
     const def = TTS_PROVIDERS[tts.provider] || TTS_PROVIDERS[TTS_ORDER[0]];
     const conf = tts[def.id] || {};
@@ -378,7 +388,7 @@
       label: def.label,
       apiKey: str(conf.apiKey) || chat?.apiKey || '',
       model: str(conf.model) || def.defaultModel,
-      voice: str(conf.voice) || def.defaultVoice,
+      voice: (languageId && conf.voices?.[languageId]) || str(conf.voice) || def.defaultVoice,
       baseUrl: region?.baseUrl || chat?.baseUrl || def.baseUrl,
       keyUrl: region?.keyUrl || def.keyUrl,
     };

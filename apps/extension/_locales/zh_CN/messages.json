@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "无法播放这段语音"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "这里是所有语言的默认音色；翻译面板喇叭旁的下拉可以按语言另选，每种语言分别记住。"
+  },
+  "m_bce2377283c2455a": {
+    "message": "清除"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "按语言选的音色：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "默认（$arg1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "$arg1$ 的音色",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "划词 – AI 翻译与双语阅读"
   },

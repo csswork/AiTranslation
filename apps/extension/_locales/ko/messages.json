@@ -3878,6 +3878,36 @@
   "m_565d527c2672a070": {
     "message": "이 오디오를 재생할 수 없습니다"
   },
+  "m_42f6af9e3c243de2": {
+    "message": "모든 언어의 기본 음성입니다. 번역 패널의 스피커 옆 드롭다운에서 언어별로 다른 음성을 선택할 수 있으며, 각 언어의 선택은 따로 기억됩니다."
+  },
+  "m_bce2377283c2455a": {
+    "message": "지우기"
+  },
+  "m_33d3b6311a00bb70": {
+    "message": "언어별 선택 음성: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_3e0e4da66c481c9e": {
+    "message": "기본 ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_b2b40eb7421dcc48": {
+    "message": "$arg1$의 음성",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "extensionName": {
     "message": "Huaci – AI 번역 및 이중 언어 읽기"
   },
