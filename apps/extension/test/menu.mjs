@@ -32,6 +32,7 @@ function boot(initialSettings = { target: 'zh-Hans', provider: 'deepseek' }) {
 
   const runtime = {
     id: 'test-extension',
+    getManifest: () => ({ version: '2.6.0' }),
     getURL: (path) => `chrome-extension://test-extension/${path}`,
     onInstalled: { addListener: (f) => (state.listeners.installed = f) },
     onStartup: { addListener: (f) => (state.listeners.startup = f) },
@@ -130,7 +131,7 @@ function boot(initialSettings = { target: 'zh-Hans', provider: 'deepseek' }) {
   globalThis.chrome = chrome;
   globalThis.AITrAccount = { checkVersion: async () => {}, warm: async () => {} };
   const load = (p) => new Function('chrome', 'console', fs.readFileSync(`${ROOT}/${p}`, 'utf8'))(chrome, console2);
-  installExtensionFixture(chrome); load('src/lib/languages.js'); load('src/lib/lang.js'); load('src/lib/settings.js'); load('src/lib/providers.js'); load('src/lib/sites.js'); load('src/lib/transcript.js'); load('src/lib/video-notice.js'); load('src/lib/tiktok.js'); load('src/lib/video-file.js');
+  installExtensionFixture(chrome); load('src/lib/languages.js'); load('src/lib/lang.js'); load('src/lib/settings.js'); load('src/lib/providers.js'); load('src/lib/sites.js'); load('src/lib/transcript.js'); load('src/lib/video-notice.js'); load('src/lib/tiktok.js'); load('src/lib/video-file.js'); load('src/lib/whats-new.js');
   const bg = fs.readFileSync(`${ROOT}/src/background.js`, 'utf8').replace(/^import .*$/gm, '');
   new Function('chrome', 'console', bg)(chrome, console2);
   return { state, chrome };
@@ -182,6 +183,19 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
   assert.equal(state.items.size, 8, '划词项 + 双语阅读 + 整站翻译 + 元素项 + 截图翻译 + PDF 项 + 图片项 + 视频项，共八个');
   assert.equal(state.warns.length, 0, '不应打出创建失败的警告');
   console.log(`✓ 四个入口并发重建：create 调用 ${state.createCalls} 次，无重复 id、无未读错误`);
+}
+
+/* --- 1b. 升级才记下升级提醒（弹窗显示，见 lib/whats-new.js），新安装不记 --- */
+{
+  const upgraded = boot();
+  upgraded.state.listeners.installed({ reason: 'update', previousVersion: '2.5.0' });
+  await settle();
+  assert.equal(upgraded.state.local.whatsNew, '2.6.0', '从 2.5.0 升级记下 2.6.0 的说明');
+  const fresh = boot();
+  fresh.state.listeners.installed({ reason: 'install' });
+  await settle();
+  assert.equal(fresh.state.local.whatsNew, undefined, '新安装不提醒');
+  console.log('✓ 升级时记下升级提醒，新安装不记');
 }
 
 /* --- 2. 重建后显隐状态要正确（中文应隐藏） --- */

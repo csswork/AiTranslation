@@ -59,9 +59,22 @@ Object.assign(context, {
     onChanged: { addListener: (fn) => { changed = fn; } },
   }, runtime: { sendMessage: async () => ({}) } },
 });
+let newsDismissed = false;
+context.AITrWhatsNew = {
+  pending: async () => ({ version: '2.6.0', text: '新功能：在线视频双语字幕，右键截图翻译。', url: 'https://huaci.app/changelog.html#v2-6-0' }),
+  dismiss: async () => { newsDismissed = true; },
+};
 vm.runInContext(source('src/lib/auth-ui.js'), context);
 vm.runInContext(source('src/popup/popup.js'), context);
 await new Promise(setImmediate);
+// 升级提醒占使用提示的位置，点 × 后清掉、提示回来
+assert.equal(element('news').hidden, false, '有升级提醒时显示');
+assert.equal(element('tip').hidden, true, '升级提醒占使用提示的位置');
+assert.equal(element('newsLink').href, 'https://huaci.app/changelog.html#v2-6-0');
+await element('newsClose').events.click();
+assert.equal(newsDismissed, true, '点 × 记下不再提示');
+assert.equal(element('news').hidden, true);
+assert.equal(element('tip').hidden, false, '关掉后使用提示回来');
 assert.equal(element('keyState').hidden, true, '托管模式不显示 API Key 状态');
 assert.match(element('amount').textContent, /0\.00/);
 assert.doesNotMatch(element('balance').className, /empty/, '显示为 0.00 但服务端仍有额度时不算用完');

@@ -19,6 +19,10 @@
     modeNote: $('modeNote'),
     accountError: $('accountError'),
     tip: $('tip'),
+    news: $('news'),
+    newsText: $('newsText'),
+    newsLink: $('newsLink'),
+    newsClose: $('newsClose'),
     provider: $('provider'),
     keyState: $('keyState'),
     keyText: $('keyText'),
@@ -42,6 +46,7 @@
   let settings = S.normalize(null);
   let account = { signedIn: false };
   let ctaAction = null; // 账户卡片主按钮当前对应的动作
+  let news = null; // 升级提醒（lib/whats-new.js）：有就占使用提示的位置
 
   /* ------------------------------------------------------------ 动作 */
 
@@ -193,6 +198,12 @@
     );
     const hosted = S.isHosted(settings.provider);
     el.tip.textContent = t('选中文字，右键 → $1', [t('翻译成$1', [S.targetMenu(settings)])]);
+    el.tip.hidden = Boolean(news);
+    el.news.hidden = !news;
+    if (news) {
+      el.newsText.textContent = t(news.text);
+      el.newsLink.href = news.url;
+    }
     // 自带 Key 时在选择框下面显示 Key 与模型状态；点数翻译的状态在上面的账户卡片里。
     el.keyState.hidden = hosted;
     if (S.isLocal(settings.provider)) {
@@ -228,6 +239,19 @@
   });
   el.cta.addEventListener('click', () => actions[ctaAction]?.());
   el.open.addEventListener('click', actions.options);
+  // 升级提醒：点 × 或「查看更新说明」后这一版不再出现
+  const dismissNews = () => {
+    news = null;
+    render();
+    return AITrWhatsNew.dismiss().catch(() => {});
+  };
+  el.newsClose.addEventListener('click', dismissNews);
+  el.newsLink.addEventListener('click', async (event) => {
+    event.preventDefault();
+    await dismissNews();
+    chrome.tabs.create({ url: el.newsLink.href });
+    close();
+  });
 
   el.panel.addEventListener('click', () => {
     chrome.tabs.create({ url: chrome.runtime.getURL('src/translate/translate.html') });
@@ -309,6 +333,7 @@
   (async () => {
     settings = await S.loadSettings();
     account = (await chrome.storage.local.get(ACCOUNT_KEY))[ACCOUNT_KEY] || { signedIn: false };
+    news = await AITrWhatsNew.pending().catch(() => null);
     render();
     // 先用缓存显示，再取一次最新状态（结果经 storage 变化回到上面的监听）
     chrome.runtime.sendMessage({ type: 'account-refresh' }).catch(() => {});

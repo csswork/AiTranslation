@@ -3718,6 +3718,12 @@
   "m_0ff5e12e1a769f5a": {
     "message": "클립보드에 복사하고 닫기"
   },
+  "m_1d2980c36bb18ac4": {
+    "message": "새 기능: 온라인 동영상 이중 언어 자막, 우클릭 스크린샷 번역."
+  },
+  "m_00ed9eef1b6e0758": {
+    "message": "업데이트 노트 보기"
+  },
   "extensionName": {
     "message": "Huaci – AI 번역 및 이중 언어 읽기"
   },

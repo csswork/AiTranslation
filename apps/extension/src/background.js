@@ -15,6 +15,7 @@ import './lib/providers.js';
 import './lib/account.js';
 import './lib/sites.js';
 import './lib/review.js';
+import './lib/whats-new.js';
 import './lib/usage.js';
 import './lib/image-fetch.js';
 import './lib/transcript.js';
@@ -214,7 +215,10 @@ const runVersionCheck = (previous) => AITrAccount.checkVersion(previous).catch((
 chrome.runtime.onInstalled.addListener(async (details) => {
   createMenu();
   if (details.reason !== 'install' && details.reason !== 'update') return;
-  if (details.reason === 'update') runVersionCheck(details.previousVersion);
+  if (details.reason === 'update') {
+    runVersionCheck(details.previousVersion);
+    AITrWhatsNew.onUpdate(details.previousVersion, chrome.runtime.getManifest().version).catch(() => {});
+  }
   // 先记下已打开的标签页，再打开欢迎页：欢迎页会按 manifest 自动注入，不能再补一次
   const openTabs = await tabsByContentScript();
   if (details.reason === 'install') onFirstInstall();

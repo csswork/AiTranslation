@@ -907,5 +907,7 @@
   "退出截图（Esc）": "Quitter la capture d'écran (Échap)",
   "退出截图": "Quitter la capture d'écran",
   "复制到剪贴板并关闭（Enter）": "Copier dans le presse-papiers et fermer (Entrée)",
-  "复制到剪贴板并关闭": "Copier dans le presse-papiers et fermer"
+  "复制到剪贴板并关闭": "Copier dans le presse-papiers et fermer",
+  "新功能：在线视频双语字幕，右键截图翻译。": "Nouvelles fonctionnalités : sous-titres bilingues pour les vidéos en ligne, traduction de captures d'écran par clic droit.",
+  "查看更新说明": "Voir les notes de version"
 }

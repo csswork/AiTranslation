@@ -99,6 +99,20 @@
       .tip { margin: 12px 2px 0; font-size: 11.5px; color: var(--muted); }
       .tip b { color: var(--text); font-weight: 560; }
 
+      /* 升级提醒：占使用提示的位置，点 × 或链接后这一版不再出现（见 lib/whats-new.js） */
+      .news {
+        display: flex; align-items: flex-start; gap: 6px; margin: 12px 0 0; padding: 8px 6px 8px 10px;
+        border-radius: 9px; background: var(--accent-soft); font-size: 11.5px; line-height: 1.45;
+      }
+      .news-text { flex: 1; min-width: 0; margin: 0; color: var(--text); }
+      .news-link { color: var(--accent-ink); text-underline-offset: 2px; white-space: nowrap; }
+      .news-close {
+        flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-top: -1px; padding: 0;
+        border: 0; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer;
+      }
+      .news-close:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); }
+      .news-close svg { width: 12px; height: 12px; }
+
       /* 翻译方式 */
       .section { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
       .row { display: flex; align-items: center; gap: 8px; }
@@ -170,6 +184,12 @@
     </section>
 
     <p class="tip" id="tip"></p>
+    <div class="news" id="news" role="status" hidden>
+      <p class="news-text"><span id="newsText"></span> <a class="news-link" id="newsLink" href="#" target="_blank" rel="noopener">查看更新说明</a></p>
+      <button class="news-close" id="newsClose" type="button" aria-label="不再提示" title="不再提示">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
 
     <div class="section">
       <div class="row">
@@ -239,6 +259,7 @@
     <script src="../lib/settings.js"></script>
     <script src="../lib/tiktok.js"></script>
     <script src="../lib/auth-ui.js"></script>
+    <script src="../lib/whats-new.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

@@ -3718,6 +3718,12 @@
   "m_0ff5e12e1a769f5a": {
     "message": "Copy to clipboard and close"
   },
+  "m_1d2980c36bb18ac4": {
+    "message": "New features: bilingual subtitles for online videos, right-click screenshot translation."
+  },
+  "m_00ed9eef1b6e0758": {
+    "message": "View release notes"
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

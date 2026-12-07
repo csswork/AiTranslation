@@ -908,7 +908,9 @@ globalThis.AITrMessageIds = {
   "退出截图（Esc）": "m_aefa039c9acf54e7",
   "退出截图": "m_a54997e90383f437",
   "复制到剪贴板并关闭（Enter）": "m_1008bbc78b1dba59",
-  "复制到剪贴板并关闭": "m_0ff5e12e1a769f5a"
+  "复制到剪贴板并关闭": "m_0ff5e12e1a769f5a",
+  "新功能：在线视频双语字幕，右键截图翻译。": "m_1d2980c36bb18ac4",
+  "查看更新说明": "m_00ed9eef1b6e0758"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1819,5 +1821,7 @@ globalThis.AITrEnglish = {
   "退出截图（Esc）": "Exit screenshot (Esc)",
   "退出截图": "Exit screenshot",
   "复制到剪贴板并关闭（Enter）": "Copy to clipboard and close (Enter)",
-  "复制到剪贴板并关闭": "Copy to clipboard and close"
+  "复制到剪贴板并关闭": "Copy to clipboard and close",
+  "新功能：在线视频双语字幕，右键截图翻译。": "New features: bilingual subtitles for online videos, right-click screenshot translation.",
+  "查看更新说明": "View release notes"
 };

@@ -52,6 +52,7 @@
       billing: `${accountOrigin}/billing`,
       website: `${websiteOrigin}/`,
       privacy: `${websiteOrigin}/privacy.html`,
+      changelog: `${websiteOrigin}/changelog.html`,
       review,
     }),
   });
