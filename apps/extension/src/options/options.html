@@ -39,6 +39,7 @@
         <a href="#general">语言</a>
         <a href="#selection">划词翻译</a>
         <a href="#termsSection">用词偏好</a>
+        <a href="#ttsSection">语音朗读</a>
         <a href="#siteSection">整站翻译</a>
         <a href="#rules">元素翻译规则</a>
         <p class="nav-group">图片与视频</p>
@@ -301,6 +302,62 @@
           </div>
         </section>
 
+        <!-- 语音朗读：翻译面板译文右下角的小喇叭；平台定义在 lib/settings.js（TTS_PROVIDERS），请求在 lib/tts.js -->
+        <section class="card" id="ttsSection">
+          <h2>语音朗读</h2>
+          <p class="desc">
+            在翻译面板的译文右下角显示小喇叭，点一下用 AI 语音读出译文。使用你自己的语音平台 API Key，费用由平台按用量收取；
+            朗读时译文会发给所选的语音平台，Key 只保存在本机。
+          </p>
+          <div class="fields">
+            <label class="switch">
+              <input id="ttsEnabled" type="checkbox" />
+              <span>
+                <b>启用语音朗读</b>
+                <i id="ttsState"></i>
+              </span>
+            </label>
+            <div class="fields" id="ttsOptions" hidden>
+              <label class="field">
+                <span class="label">语音平台</span>
+                <select id="ttsProvider"></select>
+                <span class="help" id="ttsProviderHelp"></span>
+              </label>
+              <label class="field" id="ttsRegionField">
+                <span class="label">账号所在站点</span>
+                <select id="ttsRegion">
+                  <option value="global">国际版（minimax.io）</option>
+                  <option value="cn">中国大陆版（minimaxi.com）</option>
+                </select>
+                <span class="help">两个站点的 API Key 不通用，选你注册 Key 的那个。</span>
+              </label>
+              <label class="field stack">
+                <span class="label">API Key</span>
+                <span class="key-row">
+                  <input dir="ltr" id="ttsKey" type="password" autocomplete="off" spellcheck="false" />
+                  <button id="ttsToggleKey" class="btn ghost small" type="button">显示</button>
+                </span>
+                <span class="help"><span id="ttsKeyHelp"></span> 在 <a id="ttsKeyLink" href="#" target="_blank" rel="noreferrer">平台控制台</a> 创建。</span>
+              </label>
+              <label class="field stack">
+                <span class="label">模型</span>
+                <input dir="ltr" id="ttsModel" list="ttsModelList" autocomplete="off" spellcheck="false" />
+                <datalist id="ttsModelList"></datalist>
+              </label>
+              <label class="field stack">
+                <span class="label">音色</span>
+                <input dir="ltr" id="ttsVoice" list="ttsVoiceList" autocomplete="off" spellcheck="false" />
+                <datalist id="ttsVoiceList"></datalist>
+                <span class="help" id="ttsVoiceHelp"></span>
+              </label>
+              <div class="actions">
+                <button id="ttsTest" class="btn" type="button">试听</button>
+                <span id="ttsResult" class="test-result"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section class="card" id="siteSection">
           <h2>整站翻译</h2>
           <p class="desc">
@@ -497,6 +554,7 @@
     <script src="../lib/sites.js"></script>
     <script src="../lib/local.js"></script>
     <script src="../lib/speech.js"></script>
+    <script src="../lib/tts.js"></script>
     <script src="../lib/auth-ui.js"></script>
     <script src="../lib/review.js"></script>
     <script src="options.js"></script>

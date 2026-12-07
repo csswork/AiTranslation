@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "Versionshinweise anzeigen"
   },
+  "m_a7810910676564ef": {
+    "message": "Sprachmodell oder Stimme nicht gefunden. Bitte überprüfe deine Einstellungen. $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "Sprachsynthese fehlgeschlagen ($arg1$) $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "Verbindung zu $arg1$ nicht möglich: $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ hat kein Audio zurückgegeben",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "Der API Key für $arg1$ wurde noch nicht eingegeben",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "Kein Text zum Vorlesen verfügbar"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "Vorlesen"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "Zeigt unten rechts an der Übersetzung im Übersetzungsfenster ein Lautsprecher-Symbol an. Klicke darauf, um die Übersetzung per KI-Stimme vorlesen zu lassen. Verwendet deinen eigenen API Key der Sprachplattform; die Kosten werden von der Plattform nutzungsabhängig berechnet. Beim Vorlesen wird die Übersetzung an die ausgewählte Sprachplattform gesendet; der Key wird nur auf diesem Gerät gespeichert."
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "Vorlesen aktivieren"
+  },
+  "m_c665f33012791546": {
+    "message": "Sprachplattform"
+  },
+  "m_41208d63861d1052": {
+    "message": "Konto-Standort"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "International (minimax.io)"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "Festlandchina (minimaxi.com)"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "API Keys sind zwischen den beiden Standorten nicht austauschbar. Wähle den Standort, an dem du deinen Key registriert hast."
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "Stimme"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "Vorschau"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "Natürlich klingende chinesische Stimmen zu niedrigem Preis."
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "Viele Stimmen, am menschenähnlichsten, höherer Preis."
+  },
+  "m_901620f2b3b015f7": {
+    "message": "Unterstützt die meisten Sprachen, niedriger Preis."
+  },
+  "m_d37da622c20da2f3": {
+    "message": "Du kannst deinen Key der ChatGPT-Plattform direkt verwenden."
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "Leer lassen, um automatisch eine Systemstimme passend zur Sprache der Übersetzung zu wählen; du kannst auch eine MiniMax-Stimmen-ID eingeben (Groß-/Kleinschreibung beachten)."
+  },
+  "m_5718d0e746453948": {
+    "message": "Gib die Stimmen-ID ein, die du von der ElevenLabs-Seite „Voices“ kopiert hast; leer lassen, um die voreingestellte Stimme George zu verwenden."
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Ein voreingestellter Gemini-Stimmenname; leer lassen, um Kore zu verwenden. Die Sprache wird automatisch vom Modell erkannt."
+  },
+  "m_7a7f92188387efdd": {
+    "message": "Ein voreingestellter OpenAI-Stimmenname; leer lassen, um alloy zu verwenden."
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "Aktiviert: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "Der API Key für $arg1$ wurde noch nicht eingegeben: Sobald er festgelegt ist, erscheint die Vorlesen-Schaltfläche im Übersetzungsfenster.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "ChatGPT-Key verwenden"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "Leer lassen, um deinen Key der ChatGPT-Plattform zu verwenden."
+  },
+  "m_868fff11d7499b5b": {
+    "message": "Automatisch nach Sprache der Übersetzung"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "Sprache wird generiert…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "Hallo, dies ist eine Vorlese-Vorschau von Huaci."
+  },
+  "m_c06c6ade414519ea": {
+    "message": "Wiedergabe ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "Übersetzung vorlesen"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "Vorlesen stoppen"
+  },
+  "m_565d527c2672a070": {
+    "message": "Dieses Audio kann nicht wiedergegeben werden"
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "Lihat catatan rilis"
   },
+  "m_a7810910676564ef": {
+    "message": "Model atau suara tidak ditemukan. Periksa pengaturan Anda. $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "Sintesis suara gagal ($arg1$) $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "Tidak dapat terhubung ke $arg1$: $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ tidak mengembalikan audio",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "API Key untuk $arg1$ belum diisi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "Tidak ada teks yang dapat dibacakan"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "Bacakan"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "Tampilkan ikon pengeras suara di kanan bawah terjemahan pada panel terjemahan. Klik untuk membacakan terjemahan dengan suara AI. Menggunakan API Key platform suara Anda sendiri; biaya ditagih oleh platform sesuai penggunaan. Saat dibacakan, terjemahan dikirim ke platform suara yang dipilih; Key hanya disimpan di perangkat ini."
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "Aktifkan bacakan"
+  },
+  "m_c665f33012791546": {
+    "message": "Platform suara"
+  },
+  "m_41208d63861d1052": {
+    "message": "Situs akun"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "Internasional (minimax.io)"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "Tiongkok Daratan (minimaxi.com)"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "API Key tidak dapat digunakan di kedua situs. Pilih situs tempat Anda mendaftarkan Key."
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "Suara"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "Pratinjau"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "Suara Mandarin yang natural dengan harga rendah."
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "Banyak pilihan suara, paling mirip manusia, harga lebih tinggi."
+  },
+  "m_901620f2b3b015f7": {
+    "message": "Mendukung bahasa terbanyak, harga rendah."
+  },
+  "m_d37da622c20da2f3": {
+    "message": "Anda dapat langsung menggunakan Key platform ChatGPT."
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "Biarkan kosong untuk memilih suara sistem secara otomatis sesuai bahasa terjemahan; Anda juga dapat memasukkan ID suara MiniMax (peka huruf besar-kecil)."
+  },
+  "m_5718d0e746453948": {
+    "message": "Masukkan ID suara yang disalin dari halaman \"Voices\" ElevenLabs; biarkan kosong untuk menggunakan suara preset George."
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Nama suara preset Gemini; biarkan kosong untuk menggunakan Kore. Bahasa dideteksi otomatis oleh model."
+  },
+  "m_7a7f92188387efdd": {
+    "message": "Nama suara preset OpenAI; biarkan kosong untuk menggunakan alloy."
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "Diaktifkan: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "API Key untuk $arg1$ belum diisi: tombol bacakan akan muncul di panel terjemahan setelah diisi.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "Gunakan Key ChatGPT"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "Biarkan kosong untuk menggunakan Key platform ChatGPT."
+  },
+  "m_868fff11d7499b5b": {
+    "message": "Pilih otomatis sesuai bahasa terjemahan"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "Membuat suara…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "Halo, ini pratinjau bacakan Huaci."
+  },
+  "m_c06c6ade414519ea": {
+    "message": "Memutar ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "Bacakan terjemahan"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "Hentikan pembacaan"
+  },
+  "m_565d527c2672a070": {
+    "message": "Tidak dapat memutar audio ini"
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

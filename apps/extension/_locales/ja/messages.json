@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "リリースノートを見る"
   },
+  "m_a7810910676564ef": {
+    "message": "音声モデルまたは音色が見つかりません。設定を確認してください。$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "音声合成に失敗しました（$arg1$）$arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "$arg1$ に接続できません：$arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ が音声を返しませんでした",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "$arg1$ の API Key がまだ入力されていません",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "読み上げ可能なテキストがありません"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "音声読み上げ"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "翻訳パネルの訳文の右下にスピーカーアイコンを表示し、クリックすると AI 音声で訳文を読み上げます。ご自身の音声プラットフォームの API Key を使用し、料金はプラットフォームが利用量に応じて請求します。読み上げ時、訳文は選択した音声プラットフォームに送信されます。Key はこの端末にのみ保存されます。"
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "音声読み上げを有効にする"
+  },
+  "m_c665f33012791546": {
+    "message": "音声プラットフォーム"
+  },
+  "m_41208d63861d1052": {
+    "message": "アカウントのサイト"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "国際版（minimax.io）"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "中国本土版（minimaxi.com）"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "2つのサイトの API Key は互換性がありません。Key を登録したサイトを選択してください。"
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "音色"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "試聴"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "中国語の音色が自然で、価格が安い。"
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "音色が多く、最も人間に近く、価格が高い。"
+  },
+  "m_901620f2b3b015f7": {
+    "message": "対応言語が最も多く、価格が安い。"
+  },
+  "m_d37da622c20da2f3": {
+    "message": "ChatGPT プラットフォームの Key をそのまま使用できます。"
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "空欄の場合、訳文の言語に応じてシステム音色を自動選択します。MiniMax の音色 ID（大文字小文字を区別）を入力することもできます。"
+  },
+  "m_5718d0e746453948": {
+    "message": "ElevenLabs の「Voices」ページからコピーした音色 ID を入力してください。空欄の場合はプリセット音色の George を使用します。"
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Gemini のプリセット音色名。空欄の場合は Kore を使用します。言語はモデルが自動的に判断します。"
+  },
+  "m_7a7f92188387efdd": {
+    "message": "OpenAI のプリセット音色名。空欄の場合は alloy を使用します。"
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "有効：$arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "$arg1$ の API Key がまだ入力されていません：設定すると翻訳パネルに読み上げボタンが表示されます。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "ChatGPT の Key を使用"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "空欄の場合は ChatGPT プラットフォームの Key を使用します。"
+  },
+  "m_868fff11d7499b5b": {
+    "message": "訳文の言語に応じて自動選択"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "音声を生成中…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "こんにちは、これは Huaci の音声読み上げの試聴です。"
+  },
+  "m_c06c6ade414519ea": {
+    "message": "再生中（$arg1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "訳文を読み上げ"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "読み上げを停止"
+  },
+  "m_565d527c2672a070": {
+    "message": "この音声を再生できません"
+  },
   "extensionName": {
     "message": "Huaci – AI翻訳＆バイリンガルリーダー"
   },

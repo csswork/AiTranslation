@@ -112,6 +112,24 @@
     localDownload: $('localDownload'),
     localStatus: $('localStatus'),
     localInstalled: $('localInstalled'),
+    ttsEnabled: $('ttsEnabled'),
+    ttsState: $('ttsState'),
+    ttsOptions: $('ttsOptions'),
+    ttsProvider: $('ttsProvider'),
+    ttsProviderHelp: $('ttsProviderHelp'),
+    ttsRegionField: $('ttsRegionField'),
+    ttsRegion: $('ttsRegion'),
+    ttsKey: $('ttsKey'),
+    ttsToggleKey: $('ttsToggleKey'),
+    ttsKeyHelp: $('ttsKeyHelp'),
+    ttsKeyLink: $('ttsKeyLink'),
+    ttsModel: $('ttsModel'),
+    ttsModelList: $('ttsModelList'),
+    ttsVoice: $('ttsVoice'),
+    ttsVoiceList: $('ttsVoiceList'),
+    ttsVoiceHelp: $('ttsVoiceHelp'),
+    ttsTest: $('ttsTest'),
+    ttsResult: $('ttsResult'),
   };
 
   let settings = S.normalize(null);
@@ -134,6 +152,7 @@
     renderCards();
     renderSiteProvider();
     renderVideoEngine();
+    renderTts();
   }
 
   /** 只改当前平台那一份配置。 */
@@ -1068,6 +1087,132 @@
     }
   });
 
+  /* ---------------------------------------------------------- 语音朗读 */
+
+  /** 各语音平台一句话特点，显示在平台下拉旁。 */
+  const TTS_NOTES = {
+    minimax: k("中文音色自然，价格低。"),
+    elevenlabs: k("音色多、最接近真人，价格较高。"),
+    gemini: k("支持的语言最多，价格低。"),
+    openai: k("可以直接使用 ChatGPT 平台的 Key。"),
+  };
+  const TTS_VOICE_HELP = {
+    minimax: k("留空时按译文的语言自动选系统音色；也可以填 MiniMax 的音色 ID（区分大小写）。"),
+    elevenlabs: k("填 ElevenLabs「Voices」页面里复制的音色 ID；留空使用预置音色 George。"),
+    gemini: k("Gemini 的预置音色名，留空使用 Kore。语言由模型自动判断。"),
+    openai: k("OpenAI 的预置音色名，留空使用 alloy。"),
+  };
+  let ttsAudio = null;
+
+  /** 只改当前语音平台那一份配置。 */
+  function saveTtsField(field, value) {
+    const id = settings.tts.provider;
+    return save({ tts: { ...settings.tts, [id]: { ...settings.tts[id], [field]: value } } });
+  }
+
+  function fillList(list, values) {
+    list.replaceChildren(...values.map((value) => {
+      const option = document.createElement('option');
+      option.value = value;
+      return option;
+    }));
+  }
+
+  function renderTts() {
+    const tts = settings.tts;
+    const def = S.TTS_PROVIDERS[tts.provider];
+    const conf = tts[def.id];
+    const resolved = S.resolveTts(settings);
+    el.ttsEnabled.checked = tts.enabled;
+    el.ttsOptions.hidden = !tts.enabled;
+    el.ttsState.textContent = !tts.enabled
+      ? ''
+      : resolved.apiKey
+        ? t("已启用：$1 · $2", [def.label, resolved.model])
+        : t("还没有填写 $1 的 API Key：填好后翻译面板才会出现朗读按钮。", [def.label]);
+    el.ttsState.className = tts.enabled && !resolved.apiKey ? 'warn' : '';
+
+    if (!el.ttsProvider.options.length) {
+      el.ttsProvider.replaceChildren(...S.TTS_ORDER.map((id) => {
+        const option = document.createElement('option');
+        option.value = id;
+        option.textContent = S.TTS_PROVIDERS[id].label;
+        return option;
+      }));
+    }
+    el.ttsProvider.value = def.id;
+    el.ttsProviderHelp.textContent = t(TTS_NOTES[def.id]);
+    el.ttsRegionField.hidden = !def.regions;
+    if (def.regions) el.ttsRegion.value = conf.region;
+
+    el.ttsKey.value = conf.apiKey;
+    el.ttsKey.placeholder = def.id === 'openai' && resolved.apiKey && !conf.apiKey ? t("使用 ChatGPT 的 Key") : '';
+    el.ttsKeyHelp.textContent = def.id === 'openai' ? t("留空时使用 ChatGPT 平台的 Key。") : '';
+    el.ttsKeyLink.href = resolved.keyUrl;
+    el.ttsKeyLink.textContent = t("$1 控制台", [def.label]);
+
+    el.ttsModel.value = conf.model;
+    el.ttsModel.placeholder = def.defaultModel;
+    fillList(el.ttsModelList, def.models);
+    el.ttsVoice.value = conf.voice;
+    el.ttsVoice.placeholder = def.defaultVoice || t("按译文的语言自动选");
+    fillList(el.ttsVoiceList, def.voices);
+    el.ttsVoiceHelp.textContent = t(TTS_VOICE_HELP[def.id]);
+  }
+
+  function showTtsResult(text, tone = '') {
+    el.ttsResult.textContent = text;
+    el.ttsResult.className = `test-result ${tone}`;
+  }
+
+  el.ttsEnabled.addEventListener('change', () => save({ tts: { ...settings.tts, enabled: el.ttsEnabled.checked } }));
+  el.ttsProvider.addEventListener('change', async () => {
+    el.ttsKey.type = 'password';
+    el.ttsToggleKey.textContent = t("显示");
+    showTtsResult('');
+    await save({ tts: { ...settings.tts, provider: el.ttsProvider.value } });
+  });
+  el.ttsRegion.addEventListener('change', () => saveTtsField('region', el.ttsRegion.value));
+  el.ttsKey.addEventListener('change', () => saveTtsField('apiKey', el.ttsKey.value.trim()));
+  el.ttsModel.addEventListener('change', () => saveTtsField('model', el.ttsModel.value.trim()));
+  el.ttsVoice.addEventListener('change', () => saveTtsField('voice', el.ttsVoice.value.trim()));
+  el.ttsToggleKey.addEventListener('click', () => {
+    const hidden = el.ttsKey.type === 'password';
+    el.ttsKey.type = hidden ? 'text' : 'password';
+    el.ttsToggleKey.textContent = hidden ? t("隐藏") : t("显示");
+  });
+
+  /** 试听：用界面语言读一句话，顺便检查 Key、模型和音色。 */
+  el.ttsTest.addEventListener('click', async () => {
+    ttsAudio?.pause();
+    const id = settings.tts.provider;
+    await save({
+      tts: {
+        ...settings.tts,
+        [id]: { ...settings.tts[id], apiKey: el.ttsKey.value.trim(), model: el.ttsModel.value.trim(), voice: el.ttsVoice.value.trim() },
+      },
+    });
+    const resolved = S.resolveTts(settings);
+    el.ttsTest.disabled = true;
+    showTtsResult(t("正在生成语音…"));
+    try {
+      const { blob } = await AITrTts.synthesize({
+        settings,
+        text: t("你好，这是划词的语音朗读试听。"),
+        languageId: AITrI18n.locale(),
+      });
+      if (ttsAudio?.src) URL.revokeObjectURL(ttsAudio.src);
+      ttsAudio = new Audio(URL.createObjectURL(blob));
+      await ttsAudio.play();
+      const voice = AITrTts.voiceFor(resolved, AITrI18n.locale());
+      showTtsResult(t("正在播放（$1）", [[resolved.model, voice].filter(Boolean).join(' · ')]), 'ok');
+    } catch (err) {
+      showTtsResult(String(err?.message || err), 'err');
+    } finally {
+      el.ttsTest.disabled = false;
+    }
+  });
+
   /* -------------------------------------------------------------- 初始化 */
 
   (async () => {
@@ -1088,6 +1233,7 @@
     maybeAskReview();
     renderSiteProvider();
     renderSites();
+    renderTts();
     renderVideoLang();
     renderVideoEngine();
     renderLangState();

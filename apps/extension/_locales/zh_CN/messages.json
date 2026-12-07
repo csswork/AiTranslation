@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "查看更新说明"
   },
+  "m_a7810910676564ef": {
+    "message": "找不到语音模型或音色，请检查设置$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "语音合成失败（$arg1$）$arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "连不上 $arg1$：$arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ 没有返回音频",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "还没有填写 $arg1$ 的 API Key",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "没有可以朗读的文字"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "语音朗读"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "在翻译面板的译文右下角显示小喇叭，点一下用 AI 语音读出译文。使用你自己的语音平台 API Key，费用由平台按用量收取； 朗读时译文会发给所选的语音平台，Key 只保存在本机。"
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "启用语音朗读"
+  },
+  "m_c665f33012791546": {
+    "message": "语音平台"
+  },
+  "m_41208d63861d1052": {
+    "message": "账号所在站点"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "国际版（minimax.io）"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "中国大陆版（minimaxi.com）"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "两个站点的 API Key 不通用，选你注册 Key 的那个。"
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "音色"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "试听"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "中文音色自然，价格低。"
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "音色多、最接近真人，价格较高。"
+  },
+  "m_901620f2b3b015f7": {
+    "message": "支持的语言最多，价格低。"
+  },
+  "m_d37da622c20da2f3": {
+    "message": "可以直接使用 ChatGPT 平台的 Key。"
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "留空时按译文的语言自动选系统音色；也可以填 MiniMax 的音色 ID（区分大小写）。"
+  },
+  "m_5718d0e746453948": {
+    "message": "填 ElevenLabs「Voices」页面里复制的音色 ID；留空使用预置音色 George。"
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Gemini 的预置音色名，留空使用 Kore。语言由模型自动判断。"
+  },
+  "m_7a7f92188387efdd": {
+    "message": "OpenAI 的预置音色名，留空使用 alloy。"
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "已启用：$arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "还没有填写 $arg1$ 的 API Key：填好后翻译面板才会出现朗读按钮。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "使用 ChatGPT 的 Key"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "留空时使用 ChatGPT 平台的 Key。"
+  },
+  "m_868fff11d7499b5b": {
+    "message": "按译文的语言自动选"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "正在生成语音…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "你好，这是划词的语音朗读试听。"
+  },
+  "m_c06c6ade414519ea": {
+    "message": "正在播放（$arg1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "朗读译文"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "停止朗读"
+  },
+  "m_565d527c2672a070": {
+    "message": "无法播放这段语音"
+  },
   "extensionName": {
     "message": "划词 – AI 翻译与双语阅读"
   },

@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "Releaseopmerkingen bekijken"
   },
+  "m_a7810910676564ef": {
+    "message": "Spraakmodel of stem niet gevonden. Controleer je instellingen. $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "Spraaksynthese mislukt ($arg1$) $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "Kan geen verbinding maken met $arg1$: $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ heeft geen audio geretourneerd",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "De API Key voor $arg1$ is nog niet ingevuld",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "Geen tekst beschikbaar om voor te lezen"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "Voorlezen"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "Toon een luidsprekerpictogram rechtsonder de vertaling in het vertaalpaneel. Klik erop om de vertaling door een AI-stem te laten voorlezen. Gebruikt je eigen API Key van het spraakplatform; kosten worden door het platform op basis van gebruik in rekening gebracht. Bij het voorlezen wordt de vertaling naar het gekozen spraakplatform gestuurd; de Key wordt alleen op dit apparaat opgeslagen."
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "Voorlezen inschakelen"
+  },
+  "m_c665f33012791546": {
+    "message": "Spraakplatform"
+  },
+  "m_41208d63861d1052": {
+    "message": "Site van je account"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "Internationaal (minimax.io)"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "Vasteland van China (minimaxi.com)"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "API Keys zijn niet uitwisselbaar tussen de twee sites. Kies de site waar je je Key hebt geregistreerd."
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "Stem"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "Voorbeeld"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "Natuurlijk klinkende Chinese stemmen tegen een lage prijs."
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "Veel stemmen, het meest menselijk, hogere prijs."
+  },
+  "m_901620f2b3b015f7": {
+    "message": "Ondersteunt de meeste talen, lage prijs."
+  },
+  "m_d37da622c20da2f3": {
+    "message": "Je kunt je Key van het ChatGPT-platform rechtstreeks gebruiken."
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "Laat leeg om automatisch een systeemstem te kiezen op basis van de taal van de vertaling; je kunt ook een MiniMax-stem-ID invoeren (hoofdlettergevoelig)."
+  },
+  "m_5718d0e746453948": {
+    "message": "Voer de stem-ID in die je hebt gekopieerd van de ElevenLabs-pagina \"Voices\"; laat leeg om de vooraf ingestelde stem George te gebruiken."
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Een vooraf ingestelde Gemini-stemnaam; laat leeg om Kore te gebruiken. De taal wordt automatisch door het model bepaald."
+  },
+  "m_7a7f92188387efdd": {
+    "message": "Een vooraf ingestelde OpenAI-stemnaam; laat leeg om alloy te gebruiken."
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "Ingeschakeld: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "De API Key voor $arg1$ is nog niet ingevuld: zodra deze is ingesteld, verschijnt de voorleesknop in het vertaalpaneel.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "ChatGPT-Key gebruiken"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "Laat leeg om je Key van het ChatGPT-platform te gebruiken."
+  },
+  "m_868fff11d7499b5b": {
+    "message": "Automatisch op basis van de taal van de vertaling"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "Spraak wordt gegenereerd…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "Hallo, dit is een voorbeeld van voorlezen met Huaci."
+  },
+  "m_c06c6ade414519ea": {
+    "message": "Wordt afgespeeld ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "Vertaling voorlezen"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "Voorlezen stoppen"
+  },
+  "m_565d527c2672a070": {
+    "message": "Kan deze audio niet afspelen"
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

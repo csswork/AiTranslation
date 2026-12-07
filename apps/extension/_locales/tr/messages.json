@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "Sürüm notlarını görüntüle"
   },
+  "m_a7810910676564ef": {
+    "message": "Konuşma modeli veya ses bulunamadı. Lütfen ayarlarınızı kontrol edin. $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "Konuşma sentezi başarısız oldu ($arg1$) $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "$arg1$ bağlantısı kurulamıyor: $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ ses döndürmedi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "$arg1$ için API Key henüz girilmedi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "Sesli okunacak metin yok"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "Sesli oku"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "Çeviri panelinde çevirinin sağ alt köşesinde bir hoparlör simgesi gösterin. Çeviriyi AI sesiyle okumak için tıklayın. Kendi konuşma platformu API Key'inizi kullanır; ücretler platform tarafından kullanıma göre alınır. Sesli okuma sırasında çeviri seçilen konuşma platformuna gönderilir; Key yalnızca bu cihazda saklanır."
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "Sesli okumayı etkinleştir"
+  },
+  "m_c665f33012791546": {
+    "message": "Konuşma platformu"
+  },
+  "m_41208d63861d1052": {
+    "message": "Hesap sitesi"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "Uluslararası (minimax.io)"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "Çin Anakarası (minimaxi.com)"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "İki sitenin API Key'leri birbiriyle uyumlu değildir. Key'inizi kaydettiğiniz siteyi seçin."
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "Ses"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "Önizle"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "Doğal Çince sesler, düşük fiyat."
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "Çok sayıda ses, en insana yakın, daha yüksek fiyat."
+  },
+  "m_901620f2b3b015f7": {
+    "message": "En çok dili destekler, düşük fiyat."
+  },
+  "m_d37da622c20da2f3": {
+    "message": "ChatGPT platformu Key'inizi doğrudan kullanabilirsiniz."
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "Boş bırakırsanız çevirinin diline göre sistem sesi otomatik seçilir; MiniMax ses ID'si de girebilirsiniz (büyük/küçük harfe duyarlı)."
+  },
+  "m_5718d0e746453948": {
+    "message": "ElevenLabs \"Voices\" sayfasından kopyaladığınız ses ID'sini girin; boş bırakırsanız ön ayarlı George sesi kullanılır."
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Ön ayarlı Gemini ses adı; boş bırakırsanız Kore kullanılır. Dil model tarafından otomatik algılanır."
+  },
+  "m_7a7f92188387efdd": {
+    "message": "Ön ayarlı OpenAI ses adı; boş bırakırsanız alloy kullanılır."
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "Etkin: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "$arg1$ için API Key henüz girilmedi: ayarlandığında çeviri panelinde sesli okuma düğmesi görünecek.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "ChatGPT Key'ini kullan"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "Boş bırakırsanız ChatGPT platformu Key'iniz kullanılır."
+  },
+  "m_868fff11d7499b5b": {
+    "message": "Çevirinin diline göre otomatik seç"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "Konuşma oluşturuluyor…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "Merhaba, bu bir Huaci sesli okuma önizlemesidir."
+  },
+  "m_c06c6ade414519ea": {
+    "message": "Oynatılıyor ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "Çeviriyi sesli oku"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "Okumayı durdur"
+  },
+  "m_565d527c2672a070": {
+    "message": "Bu ses oynatılamıyor"
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

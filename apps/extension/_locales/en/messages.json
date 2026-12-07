@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "View release notes"
   },
+  "m_a7810910676564ef": {
+    "message": "Speech model or voice not found. Please check your settings. $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "Speech synthesis failed ($arg1$) $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "Cannot connect to $arg1$: $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ returned no audio",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "The API Key for $arg1$ has not been filled in yet",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "No text available to read aloud"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "Read aloud"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "Show a speaker icon at the bottom right of the translation in the translation panel. Click it to have the translation read aloud by AI voice. Uses your own speech platform API Key; fees are charged by the platform based on usage. When reading aloud, the translation is sent to the selected speech platform; the Key is stored only on this device."
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "Enable read aloud"
+  },
+  "m_c665f33012791546": {
+    "message": "Speech platform"
+  },
+  "m_41208d63861d1052": {
+    "message": "Account site"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "International (minimax.io)"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "Mainland China (minimaxi.com)"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "API Keys are not interchangeable between the two sites. Choose the one where you registered your Key."
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "Voice"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "Preview"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "Natural-sounding Chinese voices at a low price."
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "Many voices, the most human-like, higher price."
+  },
+  "m_901620f2b3b015f7": {
+    "message": "Supports the most languages, low price."
+  },
+  "m_d37da622c20da2f3": {
+    "message": "You can use your ChatGPT platform Key directly."
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "Leave blank to automatically select a system voice based on the translation's language; you can also enter a MiniMax voice ID (case-sensitive)."
+  },
+  "m_5718d0e746453948": {
+    "message": "Enter the voice ID copied from the ElevenLabs \"Voices\" page; leave blank to use the preset voice George."
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "A preset Gemini voice name; leave blank to use Kore. The language is detected automatically by the model."
+  },
+  "m_7a7f92188387efdd": {
+    "message": "A preset OpenAI voice name; leave blank to use alloy."
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "Enabled: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "The API Key for $arg1$ has not been filled in yet: the read-aloud button will appear in the translation panel once it is set.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "Use ChatGPT Key"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "Leave blank to use your ChatGPT platform Key."
+  },
+  "m_868fff11d7499b5b": {
+    "message": "Auto-select based on the translation's language"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "Generating speech…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "Hello, this is a Huaci read-aloud preview."
+  },
+  "m_c06c6ade414519ea": {
+    "message": "Playing ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "Read translation aloud"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "Stop reading"
+  },
+  "m_565d527c2672a070": {
+    "message": "Unable to play this audio"
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

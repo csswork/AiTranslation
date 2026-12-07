@@ -38,6 +38,7 @@
     error: $('error'),
     errorText: $('errorText'),
     settings: $('settings'),
+    speak: $('speak'),
   };
 
   /** 输入停止多久后自动翻译。给得比较宽，避免边打字边烧 token。 */
@@ -143,6 +144,7 @@
     el.source.disabled = busy;
     el.swap.disabled = busy || source === AUTO;
     el.provider.disabled = busy;
+    renderSpeak();
   }
 
   function showError(message, action) {
@@ -157,6 +159,82 @@
       button.addEventListener('click', () => chrome.runtime.openOptionsPage());
       el.error.appendChild(button);
     }
+  }
+
+  /* ---------------------------------------------------------------- 朗读 */
+
+  /**
+   * 译文右下角的小喇叭：设置里打开语音朗读、当前语音平台有 Key（AITrSettings.ttsReady），
+   * 且有翻完的译文时才出现。同一段译文再点不重新请求，直接重播上一次的音频。
+   */
+  const speech = { controller: null, audio: null, key: '', url: '' };
+
+  function setSpeakState(state) {
+    el.speak.dataset.state = state;
+    const label = state === 'playing' ? t("停止朗读") : state === 'loading' ? t("正在生成语音…") : t("朗读译文");
+    el.speak.title = label;
+    el.speak.setAttribute('aria-label', label);
+  }
+
+  function stopSpeech() {
+    speech.controller?.abort();
+    speech.controller = null;
+    speech.audio?.pause();
+    setSpeakState('idle');
+  }
+
+  function renderSpeak() {
+    const show = S.ttsReady(settings) && Boolean(translation.trim()) && !controller;
+    if (!show && !el.speak.hidden) stopSpeech();
+    el.speak.hidden = !show;
+  }
+
+  function playSpeech() {
+    const audio = speech.audio || (speech.audio = new Audio());
+    audio.onended = () => setSpeakState('idle');
+    audio.onerror = () => {
+      setSpeakState('idle');
+      showError(t("无法播放这段语音"));
+    };
+    audio.src = speech.url;
+    setSpeakState('playing');
+    audio.play().catch((err) => {
+      if (err?.name === 'AbortError') return;
+      setSpeakState('idle');
+      showError(String(err?.message || err));
+    });
+  }
+
+  async function speak() {
+    // 生成中再点是取消，播放中再点是停止
+    if (speech.controller || (speech.audio && !speech.audio.paused)) {
+      stopSpeech();
+      return;
+    }
+    const text = translation.trim();
+    if (!text) return;
+    el.error.hidden = true;
+    const key = AITrTts.cacheKey(settings, text, unitTarget);
+    if (key !== speech.key) {
+      const ctrl = new AbortController();
+      speech.controller = ctrl;
+      setSpeakState('loading');
+      try {
+        const { blob } = await AITrTts.synthesize({ settings, text, languageId: unitTarget, signal: ctrl.signal });
+        if (ctrl.signal.aborted) return;
+        if (speech.url) URL.revokeObjectURL(speech.url);
+        speech.url = URL.createObjectURL(blob);
+        speech.key = key;
+      } catch (err) {
+        if (ctrl.signal.aborted || err?.name === 'AbortError') return;
+        setSpeakState('idle');
+        showError(String(err?.message || err), err?.action);
+        return;
+      } finally {
+        if (speech.controller === ctrl) speech.controller = null;
+      }
+    }
+    playSpeech();
   }
 
   /* ---------------------------------------------------------------- 翻译 */
@@ -285,6 +363,8 @@
     el.input.focus();
   });
 
+  el.speak.addEventListener('click', speak);
+
   el.copy.addEventListener('click', copy);
   el.settings?.addEventListener('click', () => chrome.runtime.openOptionsPage());
   AITrLook.bindButton(document.getElementById('schemeButton'));
@@ -328,7 +408,15 @@
     renderTargetOptions();
   });
 
-  AITrI18n.onChange(() => { renderTargetOptions(); renderProviderOptions(); renderStatus(); });
+  AITrI18n.onChange(() => { renderTargetOptions(); renderProviderOptions(); renderStatus(); setSpeakState(el.speak.dataset.state); });
+
+  // 设置页里打开 / 关掉语音朗读、填了 Key，不用重开面板
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes.settings?.newValue) return;
+    settings = S.normalize(changes.settings.newValue);
+    renderProviderOptions();
+    renderSpeak();
+  });
 
   /* -------------------------------------------------------------- 初始化 */
 

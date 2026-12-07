@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "Xem ghi chú phát hành"
   },
+  "m_a7810910676564ef": {
+    "message": "Không tìm thấy mô hình giọng nói hoặc giọng đọc, vui lòng kiểm tra cài đặt $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "Tổng hợp giọng nói thất bại ($arg1$) $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "Không thể kết nối tới $arg1$: $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ không trả về âm thanh",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "Chưa điền API Key của $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "Không có văn bản nào để đọc"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "Đọc thành tiếng"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "Hiển thị biểu tượng loa ở góc dưới bên phải bản dịch trong bảng dịch, nhấp vào để AI đọc bản dịch thành tiếng. Sử dụng API Key của nền tảng giọng nói của bạn, chi phí do nền tảng thu theo mức sử dụng; khi đọc, bản dịch sẽ được gửi đến nền tảng giọng nói đã chọn, Key chỉ lưu trên máy này."
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "Bật đọc thành tiếng"
+  },
+  "m_c665f33012791546": {
+    "message": "Nền tảng giọng nói"
+  },
+  "m_41208d63861d1052": {
+    "message": "Trang web của tài khoản"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "Quốc tế (minimax.io)"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "Trung Quốc đại lục (minimaxi.com)"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "API Key của hai trang web không dùng chung được, hãy chọn trang mà bạn đã đăng ký Key."
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "Giọng đọc"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "Nghe thử"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "Giọng tiếng Trung tự nhiên, giá thấp."
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "Nhiều giọng đọc, giống người thật nhất, giá cao hơn."
+  },
+  "m_901620f2b3b015f7": {
+    "message": "Hỗ trợ nhiều ngôn ngữ nhất, giá thấp."
+  },
+  "m_d37da622c20da2f3": {
+    "message": "Có thể dùng trực tiếp Key của nền tảng ChatGPT."
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "Để trống sẽ tự động chọn giọng hệ thống theo ngôn ngữ của bản dịch; cũng có thể nhập ID giọng đọc của MiniMax (phân biệt chữ hoa chữ thường)."
+  },
+  "m_5718d0e746453948": {
+    "message": "Nhập ID giọng đọc sao chép từ trang \"Voices\" của ElevenLabs; để trống sẽ dùng giọng đọc mặc định George."
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Tên giọng đọc mặc định của Gemini, để trống sẽ dùng Kore. Ngôn ngữ do mô hình tự động nhận diện."
+  },
+  "m_7a7f92188387efdd": {
+    "message": "Tên giọng đọc mặc định của OpenAI, để trống sẽ dùng alloy."
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "Đã bật: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "Chưa điền API Key của $arg1$: sau khi điền xong, nút đọc thành tiếng mới xuất hiện trong bảng dịch.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "Dùng Key của ChatGPT"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "Để trống sẽ dùng Key của nền tảng ChatGPT."
+  },
+  "m_868fff11d7499b5b": {
+    "message": "Tự động chọn theo ngôn ngữ của bản dịch"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "Đang tạo giọng nói…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "Xin chào, đây là bản nghe thử đọc thành tiếng của Huaci."
+  },
+  "m_c06c6ade414519ea": {
+    "message": "Đang phát ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "Đọc bản dịch thành tiếng"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "Dừng đọc"
+  },
+  "m_565d527c2672a070": {
+    "message": "Không thể phát đoạn âm thanh này"
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

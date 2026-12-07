@@ -79,6 +79,71 @@
   };
 
   const PROVIDER_ORDER = ['hosted', 'local', 'openai', 'deepseek', 'deepl'];
+
+  /**
+   * 语音朗读：翻译面板译文右下角的小喇叭（请求见 tts.js）。与翻译平台无关，各语音平台单独保存 Key；
+   * 打开开关且当前语音平台有 Key 时才显示喇叭。模型与音色都可以手填，列表只是常用值。
+   */
+  const TTS_PROVIDERS = {
+    minimax: {
+      id: 'minimax',
+      label: 'MiniMax',
+      defaultModel: 'speech-2.8-turbo',
+      models: ['speech-2.8-turbo', 'speech-2.8-hd', 'speech-2.6-turbo', 'speech-2.6-hd', 'speech-02-turbo', 'speech-02-hd'],
+      // 音色留空时按译文的语言选（见 tts.js 的 MINIMAX_VOICES）
+      defaultVoice: '',
+      voices: [
+        'Chinese (Mandarin)_News_Anchor', 'Chinese (Mandarin)_Male_Announcer', 'Chinese (Mandarin)_Radio_Host',
+        'Chinese (Mandarin)_Gentleman', 'Chinese (Mandarin)_Sweet_Lady', 'English_Graceful_Lady',
+        'English_expressive_narrator', 'English_CalmWoman', 'Japanese_CalmLady', 'Japanese_KindLady', 'Korean_CalmLady',
+      ],
+      // 国际版与中国大陆版是两个平台，Key 不通用
+      regions: {
+        global: { baseUrl: 'https://api.minimax.io', keyUrl: 'https://platform.minimax.io/user-center/basic-information/interface-key' },
+        cn: { baseUrl: 'https://api.minimaxi.com', keyUrl: 'https://platform.minimaxi.com/user-center/basic-information/interface-key' },
+      },
+    },
+    elevenlabs: {
+      id: 'elevenlabs',
+      label: 'ElevenLabs',
+      defaultModel: 'eleven_flash_v2_5',
+      models: ['eleven_flash_v2_5', 'eleven_v4_turbo', 'eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'],
+      // 预置音色 George；音色 ID 在 ElevenLabs 的 Voices 页面复制
+      defaultVoice: 'JBFqnCBsd6RMkjVDRZzb',
+      voices: ['JBFqnCBsd6RMkjVDRZzb', 'EXAVITQu4vr4xnSDxMaL', '21m00Tcm4TlvDq8EDhwj', 'pNInz6obpgDQGcFmaJgB', 'XrExE9yKIg1WjnnlVkGX'],
+      baseUrl: 'https://api.elevenlabs.io',
+      keyUrl: 'https://elevenlabs.io/app/settings/api-keys',
+    },
+    gemini: {
+      id: 'gemini',
+      label: 'Google Gemini',
+      defaultModel: 'gemini-3.8-flash-lite-tts',
+      models: ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts'],
+      defaultVoice: 'Kore',
+      voices: [
+        'Kore', 'Puck', 'Charon', 'Zephyr', 'Fenrir', 'Leda', 'Orus', 'Aoede', 'Callirrhoe', 'Autonoe',
+        'Enceladus', 'Iapetus', 'Umbriel', 'Algieba', 'Despina', 'Erinome', 'Algenib', 'Rasalgethi', 'Laomedeia',
+        'Achernar', 'Alnilam', 'Schedar', 'Gacrux', 'Pulcherrima', 'Achird', 'Zubenelgenubi', 'Vindemiatrix',
+        'Sadachbia', 'Sadaltager', 'Sulafat',
+      ],
+      baseUrl: 'https://generativelanguage.googleapis.com',
+      keyUrl: 'https://aistudio.google.com/apikey',
+    },
+    openai: {
+      id: 'openai',
+      label: 'OpenAI',
+      // OpenAI 已公布这几个语音模型的下线日期（2027-01-06），到时在这里换成新模型
+      defaultModel: 'gpt-4o-mini-tts',
+      models: ['gpt-4o-mini-tts', 'tts-1', 'tts-1-hd'],
+      defaultVoice: 'alloy',
+      voices: ['alloy', 'ash', 'ballad', 'coral', 'echo', 'fable', 'nova', 'onyx', 'sage', 'shimmer', 'verse', 'marin', 'cedar'],
+      // Key 留空时用 ChatGPT 平台的 Key 与接口地址（见 resolveTts）
+      baseUrl: 'https://api.openai.com/v1',
+      keyUrl: 'https://platform.openai.com/api-keys',
+    },
+  };
+  const TTS_ORDER = ['minimax', 'elevenlabs', 'gemini', 'openai'];
+
   /** 需要用户自带 API Key 的平台（各自保存一份 Key / 模型 / 地址配置）。 */
   const KEY_PROVIDERS = PROVIDER_ORDER.filter((id) => !['hosted', 'local'].includes(PROVIDERS[id].kind));
   /** 平台名：品牌名（ChatGPT、DeepSeek、DeepL）原样显示；「点数翻译」「本机翻译」是界面文案，要翻译。 */
@@ -178,6 +243,21 @@
 
   const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
+  /** 语音朗读的配置：开关、当前语音平台，以及每个语音平台各自的 Key / 模型 / 音色。 */
+  function normalizeTts(raw) {
+    const input = raw && typeof raw === 'object' ? raw : {};
+    const out = {
+      enabled: input.enabled === true,
+      provider: TTS_PROVIDERS[input.provider] ? input.provider : TTS_ORDER[0],
+    };
+    for (const id of TTS_ORDER) {
+      const conf = input[id] && typeof input[id] === 'object' ? input[id] : {};
+      out[id] = { apiKey: str(conf.apiKey), model: str(conf.model), voice: str(conf.voice) };
+      if (TTS_PROVIDERS[id].regions) out[id].region = conf.region === 'cn' ? 'cn' : 'global';
+    }
+    return out;
+  }
+
   /** 把任意存储内容补齐成完整、可信的配置对象。 */
   function normalize(raw) {
     const input = raw && typeof raw === 'object' ? raw : {};
@@ -211,6 +291,7 @@
       siteProvider: PROVIDERS[input.siteProvider] ? input.siteProvider : '',
       siteCostConfirmed: input.siteCostConfirmed === true,
       shareUsage: input.shareUsage === true,
+      tts: normalizeTts(input.tts),
     };
     for (const id of KEY_PROVIDERS) {
       const conf = input[id] && typeof input[id] === 'object' ? input[id] : {};
@@ -284,6 +365,26 @@
       isCustomBaseUrl: Boolean(str(conf.baseUrl)) && str(conf.baseUrl) !== def.defaultBaseUrl,
     };
   }
+
+  /** 语音朗读当前平台「可以直接发请求」的参数。OpenAI 的 Key 留空时沿用 ChatGPT 平台的 Key 与接口地址。 */
+  function resolveTts(settings) {
+    const tts = settings?.tts || normalizeTts(null);
+    const def = TTS_PROVIDERS[tts.provider] || TTS_PROVIDERS[TTS_ORDER[0]];
+    const conf = tts[def.id] || {};
+    const region = def.regions ? def.regions[conf.region] || def.regions.global : null;
+    const chat = def.id === 'openai' && !conf.apiKey ? resolveProvider(settings, 'openai') : null;
+    return {
+      id: def.id,
+      label: def.label,
+      apiKey: str(conf.apiKey) || chat?.apiKey || '',
+      model: str(conf.model) || def.defaultModel,
+      voice: str(conf.voice) || def.defaultVoice,
+      baseUrl: region?.baseUrl || chat?.baseUrl || def.baseUrl,
+      keyUrl: region?.keyUrl || def.keyUrl,
+    };
+  }
+  /** 翻译面板显示朗读喇叭的条件：打开了开关，且当前语音平台有 Key。 */
+  const ttsReady = (settings) => Boolean(settings?.tts?.enabled && resolveTts(settings).apiKey);
 
   const target = (settings) => TARGETS[settings.target] || TARGETS[DEFAULTS.target];
   const targetPrompt = (settings) => target(settings).prompt;
@@ -362,6 +463,11 @@
     siteProvider,
     providerList,
     targetList,
+    TTS_PROVIDERS,
+    TTS_ORDER,
+    normalizeTts,
+    resolveTts,
+    ttsReady,
     VIDEO_LANGS,
     videoLang,
     videoLangById,

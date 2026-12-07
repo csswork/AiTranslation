@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "Zobacz informacje o wydaniu"
   },
+  "m_a7810910676564ef": {
+    "message": "Nie znaleziono modelu mowy ani głosu. Sprawdź ustawienia. $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "Synteza mowy nie powiodła się ($arg1$) $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "Nie można połączyć się z $arg1$: $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ nie zwrócił dźwięku",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "Nie wpisano jeszcze klucza API dla $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "Brak tekstu do odczytania na głos"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "Czytaj na głos"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "Pokazuj ikonę głośnika w prawym dolnym rogu tłumaczenia w panelu tłumaczeń. Kliknij ją, aby odczytać tłumaczenie na głos za pomocą AI. Używa własnego klucza API platformy mowy; opłaty pobiera platforma według zużycia. Podczas odczytywania tłumaczenie jest wysyłane do wybranej platformy mowy; klucz jest przechowywany tylko na tym urządzeniu."
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "Włącz czytanie na głos"
+  },
+  "m_c665f33012791546": {
+    "message": "Platforma mowy"
+  },
+  "m_41208d63861d1052": {
+    "message": "Witryna konta"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "Międzynarodowa (minimax.io)"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "Chiny kontynentalne (minimaxi.com)"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "Klucze API nie są wymienne między tymi witrynami. Wybierz tę, w której zarejestrowano klucz."
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "Głos"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "Odsłuchaj"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "Naturalne chińskie głosy w niskiej cenie."
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "Wiele głosów, najbardziej ludzkie, wyższa cena."
+  },
+  "m_901620f2b3b015f7": {
+    "message": "Obsługuje najwięcej języków, niska cena."
+  },
+  "m_d37da622c20da2f3": {
+    "message": "Możesz użyć bezpośrednio klucza platformy ChatGPT."
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "Pozostaw puste, aby automatycznie wybrać głos systemowy na podstawie języka tłumaczenia; możesz też wpisać identyfikator głosu MiniMax (z rozróżnianiem wielkości liter)."
+  },
+  "m_5718d0e746453948": {
+    "message": "Wpisz identyfikator głosu skopiowany ze strony „Voices” ElevenLabs; pozostaw puste, aby użyć predefiniowanego głosu George."
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Nazwa predefiniowanego głosu Gemini; pozostaw puste, aby użyć Kore. Język jest wykrywany automatycznie przez model."
+  },
+  "m_7a7f92188387efdd": {
+    "message": "Nazwa predefiniowanego głosu OpenAI; pozostaw puste, aby użyć alloy."
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "Włączono: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "Nie wpisano jeszcze klucza API dla $arg1$: po jego ustawieniu w panelu tłumaczeń pojawi się przycisk czytania na głos.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "Użyj klucza ChatGPT"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "Pozostaw puste, aby użyć klucza platformy ChatGPT."
+  },
+  "m_868fff11d7499b5b": {
+    "message": "Automatycznie na podstawie języka tłumaczenia"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "Generowanie mowy…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "Cześć, to jest odsłuch czytania na głos w Huaci."
+  },
+  "m_c06c6ade414519ea": {
+    "message": "Odtwarzanie ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "Czytaj tłumaczenie na głos"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "Zatrzymaj czytanie"
+  },
+  "m_565d527c2672a070": {
+    "message": "Nie można odtworzyć tego dźwięku"
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

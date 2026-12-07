@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "업데이트 노트 보기"
   },
+  "m_a7810910676564ef": {
+    "message": "음성 모델 또는 음색을 찾을 수 없습니다. 설정을 확인하세요. $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "음성 합성 실패($arg1$) $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "$arg1$에 연결할 수 없습니다: $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$이(가) 오디오를 반환하지 않았습니다",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "$arg1$의 API Key가 아직 입력되지 않았습니다",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "읽을 수 있는 텍스트가 없습니다"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "음성 읽기"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "번역 패널의 번역문 오른쪽 아래에 스피커 아이콘을 표시합니다. 클릭하면 AI 음성으로 번역문을 읽어 줍니다. 본인의 음성 플랫폼 API Key를 사용하며, 요금은 플랫폼이 사용량에 따라 부과합니다. 읽을 때 번역문이 선택한 음성 플랫폼으로 전송되며, Key는 이 기기에만 저장됩니다."
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "음성 읽기 사용"
+  },
+  "m_c665f33012791546": {
+    "message": "음성 플랫폼"
+  },
+  "m_41208d63861d1052": {
+    "message": "계정 사이트"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "국제판(minimax.io)"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "중국 본토판(minimaxi.com)"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "두 사이트의 API Key는 호환되지 않으니, Key를 등록한 사이트를 선택하세요."
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "음색"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "미리 듣기"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "중국어 음색이 자연스럽고 가격이 저렴합니다."
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "음색이 다양하고 가장 실제 사람에 가까우며 가격이 높습니다."
+  },
+  "m_901620f2b3b015f7": {
+    "message": "지원 언어가 가장 많고 가격이 저렴합니다."
+  },
+  "m_d37da622c20da2f3": {
+    "message": "ChatGPT 플랫폼의 Key를 바로 사용할 수 있습니다."
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "비워 두면 번역문의 언어에 따라 시스템 음색을 자동 선택합니다. MiniMax 음색 ID(대소문자 구분)를 입력할 수도 있습니다."
+  },
+  "m_5718d0e746453948": {
+    "message": "ElevenLabs \"Voices\" 페이지에서 복사한 음색 ID를 입력하세요. 비워 두면 기본 음색 George를 사용합니다."
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Gemini의 기본 음색 이름이며, 비워 두면 Kore를 사용합니다. 언어는 모델이 자동으로 판단합니다."
+  },
+  "m_7a7f92188387efdd": {
+    "message": "OpenAI의 기본 음색 이름이며, 비워 두면 alloy를 사용합니다."
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "사용 중: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "$arg1$의 API Key가 아직 입력되지 않았습니다. 입력하면 번역 패널에 읽기 버튼이 나타납니다.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "ChatGPT Key 사용"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "비워 두면 ChatGPT 플랫폼의 Key를 사용합니다."
+  },
+  "m_868fff11d7499b5b": {
+    "message": "번역문의 언어에 따라 자동 선택"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "음성 생성 중…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "안녕하세요, Huaci 음성 읽기 미리 듣기입니다."
+  },
+  "m_c06c6ade414519ea": {
+    "message": "재생 중($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "번역문 읽기"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "읽기 중지"
+  },
+  "m_565d527c2672a070": {
+    "message": "이 오디오를 재생할 수 없습니다"
+  },
   "extensionName": {
     "message": "Huaci – AI 번역 및 이중 언어 읽기"
   },

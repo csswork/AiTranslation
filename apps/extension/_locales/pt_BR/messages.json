@@ -3724,6 +3724,160 @@
   "m_00ed9eef1b6e0758": {
     "message": "Ver notas de versão"
   },
+  "m_a7810910676564ef": {
+    "message": "Modelo de fala ou voz não encontrado. Verifique suas configurações. $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7f21c6bc359952c9": {
+    "message": "Falha na síntese de fala ($arg1$) $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_b70923de98b9f2f9": {
+    "message": "Não foi possível conectar a $arg1$: $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_480742f81b5354d2": {
+    "message": "$arg1$ não retornou áudio",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_9c9869ecfc30ecb8": {
+    "message": "A API Key de $arg1$ ainda não foi preenchida",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_f4d4aaa8be9f7088": {
+    "message": "Nenhum texto disponível para leitura em voz alta"
+  },
+  "m_501d93ee802c6b47": {
+    "message": "Leitura em voz alta"
+  },
+  "m_a4522c85927c7f95": {
+    "message": "Mostra um ícone de alto-falante no canto inferior direito da tradução no painel de tradução. Clique nele para ouvir a tradução em voz alta com voz de IA. Usa sua própria API Key da plataforma de fala; as taxas são cobradas pela plataforma conforme o uso. Ao ler em voz alta, a tradução é enviada à plataforma de fala selecionada; a Key é armazenada apenas neste dispositivo."
+  },
+  "m_5ada4a3d9d3652b8": {
+    "message": "Ativar leitura em voz alta"
+  },
+  "m_c665f33012791546": {
+    "message": "Plataforma de fala"
+  },
+  "m_41208d63861d1052": {
+    "message": "Site da conta"
+  },
+  "m_5243ec0c2e9c5ed6": {
+    "message": "Internacional (minimax.io)"
+  },
+  "m_249b81eaf3216c88": {
+    "message": "China continental (minimaxi.com)"
+  },
+  "m_80d7bc5b30fea384": {
+    "message": "As API Keys não são intercambiáveis entre os dois sites. Escolha aquele onde você registrou sua Key."
+  },
+  "m_6ab9d2bde92cea4a": {
+    "message": "Voz"
+  },
+  "m_7f0a0fda741c6220": {
+    "message": "Prévia"
+  },
+  "m_b06de5651e9b1d5a": {
+    "message": "Vozes em chinês naturais a um preço baixo."
+  },
+  "m_ec621de9befe9ae2": {
+    "message": "Muitas vozes, as mais parecidas com humanos, preço mais alto."
+  },
+  "m_901620f2b3b015f7": {
+    "message": "Suporta o maior número de idiomas, preço baixo."
+  },
+  "m_d37da622c20da2f3": {
+    "message": "Você pode usar sua Key da plataforma ChatGPT diretamente."
+  },
+  "m_4794bf3a9587ff4e": {
+    "message": "Deixe em branco para selecionar automaticamente uma voz do sistema com base no idioma da tradução; você também pode inserir um ID de voz MiniMax (diferencia maiúsculas de minúsculas)."
+  },
+  "m_5718d0e746453948": {
+    "message": "Insira o ID de voz copiado da página \"Voices\" do ElevenLabs; deixe em branco para usar a voz predefinida George."
+  },
+  "m_dbbb81e57a33933f": {
+    "message": "Um nome de voz predefinida do Gemini; deixe em branco para usar Kore. O idioma é detectado automaticamente pelo modelo."
+  },
+  "m_7a7f92188387efdd": {
+    "message": "Um nome de voz predefinida da OpenAI; deixe em branco para usar alloy."
+  },
+  "m_293bb1956dfc75d7": {
+    "message": "Ativado: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_bfaa1eb8f8eaf95a": {
+    "message": "A API Key de $arg1$ ainda não foi preenchida: o botão de leitura em voz alta aparecerá no painel de tradução assim que for definida.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_ca00543ccc3e5078": {
+    "message": "Usar Key do ChatGPT"
+  },
+  "m_3dd9025786ea4bc3": {
+    "message": "Deixe em branco para usar sua Key da plataforma ChatGPT."
+  },
+  "m_868fff11d7499b5b": {
+    "message": "Selecionar automaticamente com base no idioma da tradução"
+  },
+  "m_016bf0c8b0f63431": {
+    "message": "Gerando fala…"
+  },
+  "m_3b7dad3379336cc9": {
+    "message": "Olá, esta é uma prévia da leitura em voz alta do Huaci."
+  },
+  "m_c06c6ade414519ea": {
+    "message": "Reproduzindo ($arg1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_6d5747e03cc75137": {
+    "message": "Ler tradução em voz alta"
+  },
+  "m_6113d2b22a57df3a": {
+    "message": "Parar leitura"
+  },
+  "m_565d527c2672a070": {
+    "message": "Não foi possível reproduzir este áudio"
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },
