@@ -1,6 +1,24 @@
 # 推广机会雷达（设计稿）
 
-> 状态：设计中，尚未实现。本文是动手前的方案，确认后再写代码。
+> 状态：**P0 已实现**（HN、Stack Exchange、预筛、打分起草、数据表、`npm run radar`、管理端「推广机会」页），只在本机手动运行，未部署到 VPS。V2EX、Bluesky、定时器与管理端设置属于 P1，尚未实现。
+
+## P0 现状与用法
+
+```sh
+npm --prefix apps/backend run migrate
+npm --prefix apps/backend run radar                      # 全部数据源，养号模式
+npm --prefix apps/backend run radar -- --promote         # 允许在合适的帖子里提产品
+npm --prefix apps/backend run radar -- --sources=hn      # 只跑指定数据源
+npm --prefix apps/backend run radar -- --no-score        # 只抓取入库，不调用模型
+```
+
+- 关键词、排除词、产品事实清单与产品名写在 `src/radar/catalog.js`（P1 再移到管理端设置）；产品功能变化时同步事实清单，否则草稿会说错话。
+- 养号模式用命令行参数切换（P1 改为设置项 `radar_quiet_mode`）。
+- 打分只用主力模型，不走备用；打分失败的条目留到下一轮（只回看 3 天内入库的条目），超出本轮上限（40 条）的同样留到下一轮。
+- 第一次运行回看 2 天；之后从该数据源上次成功运行看到的最新发布时间继续，失败的那次不推进游标。
+- Stack Exchange 每次运行约 75 次请求（5 个站点 × 15 个关键词），无 key 时每天最多跑两次；剩余配额低于 20 时停止本轮。
+- 管理端页面 `/radar`：默认显示待处理且相关度 ≥ 60 的条目；「标记已回复」可附实际发出的文字；状态修改写入 `admin_audit`（`radar.replied` / `radar.ignored` / `radar.new`）。
+- 代码：`src/radar/`（`catalog`、`text`、`filter`、`score`、`run`、`inbox`、`sources/`），`scripts/radar.mjs`，`ui/admin/radar.js`，`migrations/026_radar.sql`，`test/radar.test.mjs`。出站代理设置抽到 `src/http/proxy.js`，服务与脚本共用。
 
 ## 目标
 
@@ -104,7 +122,9 @@ CREATE TABLE radar_items (
   mention_ok  boolean,
   angle       text,
   draft       text,
+  scored_at   timestamptz,                -- 打分时间；为空表示还没打分
   status      text NOT NULL DEFAULT 'new',  -- new / replied / ignored
+  sent_text   text,                       -- 实际发出的文字（可选）
   acted_at    timestamptz,
   created_at  timestamptz NOT NULL DEFAULT now(),
   UNIQUE (source, external_id)

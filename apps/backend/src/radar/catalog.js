@@ -34,7 +34,7 @@ export const KEYWORDS = [
 
 /** 命中任一即丢弃（招聘、交易、成人内容等）。 */
 export const EXCLUDE = [
-  'hiring', 'job opening', 'freelance', 'upwork', 'fiverr', 'for sale', 'buy account', 'nsfw', 'porn', 'casino', 'crypto airdrop',
+  'hiring', 'wants to be hired', 'job opening', 'freelance', 'upwork', 'fiverr', 'for sale', 'buy account', 'nsfw', 'porn', 'casino', 'crypto airdrop',
 ];
 
 /** 产品名的各种写法：养号模式或判定不宜提产品时，草稿里出现任一个就作废。 */

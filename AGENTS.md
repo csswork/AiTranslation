@@ -88,6 +88,7 @@
 - 支付 Webhook 必须验签，事件处理必须幂等；订阅权益以已验证的服务端支付状态为准。
 - 用户管理界面的语言与官网相同（11 种，`apps/backend/i18n/`），中文文案即翻译键（`t('…')` / `k('…')`）。`npm --prefix apps/backend run i18n` 优先沿用官网同一句的译文，其余用 DeepSeek 补齐；缺失、错乱译文由 `check:i18n` 与测试拦截，不手改代替。
 - 后端技术栈：Node.js 22、Hono 服务端渲染（界面不使用浏览器脚本）、PostgreSQL（`pg`）、Arctic 处理 OAuth；会话、验证码与账号模型自行实现。同步维护 `migrations/`、`.env.example`、`test/` 与 `deploy/README.md`。
+- 推广机会雷达（P0，见 `docs/backend/opportunity-radar.md`）：`npm run radar` 从有公开 API 的社区（目前 HN、Stack Exchange）找相关讨论，用托管的 DeepSeek 配置打分起草，结果在管理端 `/radar`。只读取、不发帖、不保存社区账号；只存帖子链接、标题与摘要，不存发帖人资料；出站只允许写死的 API 主机。草稿依据 `src/radar/catalog.js` 的产品事实清单，功能变化时同步。目前只在本机手动运行，尚未部署定时任务。
 - 迁移只追加新文件，不修改已执行的迁移。后端测试会清空 `huaci_test` 库，不要把测试指向其他数据库。
 - 托管功能上线时，按实际数据处理更新隐私说明，并实测成本后确定点数与价格。
 
