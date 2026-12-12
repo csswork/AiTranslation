@@ -29,6 +29,7 @@ const NAV = [
   { href: '/subscriptions', label: '订阅与订单', key: 'subscriptions' },
   { href: '/ledger', label: '点数账本', key: 'ledger' },
   { href: '/settings', label: '规则与服务配置', key: 'settings' },
+  { href: '/radar', label: '推广机会', key: 'radar' },
   { href: '/events', label: '异常', key: 'events' },
   { href: '/audit', label: '操作审计', key: 'audit' },
 ];

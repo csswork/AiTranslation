@@ -23,11 +23,13 @@ import { adjustCredits } from '../../src/credits/ledger.js';
 import { creditsToUnits, displayCredits } from '../../src/credits/units.js';
 import { clearPreference, setPreference } from '../../src/http/cookies.js';
 import { clientAddress, createRateLimiter, limitBody } from '../../src/http/security.js';
+import { listRadarItems, radarCounts, readRadarFilters, recentRadarRuns, setRadarStatus, STATUSES as RADAR_STATUSES } from '../../src/radar/inbox.js';
 import { SETTINGS } from '../../src/settings/index.js';
 import { creditActivity } from '../../src/usage/activity.js';
 import { featureUsageForAccount, featureUsageRanking, recentFeatureUsagePeriod } from '../../src/usage/features.js';
 import { sharedUsageForAccount, sharedUsageRanking } from '../../src/usage/shared.js';
 import { THEMES, safePath } from '../account/context.js';
+import { radarPage, setRadarTimeZone } from './radar.js';
 import * as views from './views.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -37,6 +39,7 @@ const fail = (text) => ({ kind: 'error', text });
 export function adminRoutes({ config, pool, mailer, settings, creem = null, log = console }) {
   const app = new Hono();
   views.setTimeZone(config.reportTimeZone);
+  setRadarTimeZone(config.reportTimeZone);
   const secure = config.adminOrigin.startsWith('https://');
   const cookieName = secure ? '__Host-huaci_admin' : 'huaci_admin';
   const cookieBase = { httpOnly: true, secure, sameSite: 'Strict', path: '/' };
@@ -445,6 +448,26 @@ export function adminRoutes({ config, pool, mailer, settings, creem = null, log 
       pool.query('SELECT event_type, object_id, received_at, processed_at, error FROM payment_events ORDER BY received_at DESC LIMIT 100'),
     ]);
     return page(c, () => views.eventsPage({ admin: admin(c), failures: failures.rows, errorCounts: errorCounts.rows, payments: payments.rows }));
+  });
+
+  /* ---------- 推广机会雷达（docs/backend/opportunity-radar.md）：只展示与标记，不发帖 ---------- */
+
+  app.get('/radar', requireAdmin, async (c) => {
+    const filters = readRadarFilters(c.req.query());
+    const [items, counts, runs] = await Promise.all([listRadarItems(pool, filters), radarCounts(pool), recentRadarRuns(pool)]);
+    return page(c, () => radarPage({ admin: admin(c), filters, items, counts, runs, note: takeNote(c) }));
+  });
+
+  app.post('/radar/:id/status', requireAdmin, async (c) => {
+    const id = c.req.param('id');
+    if (!UUID.test(id)) return c.notFound();
+    const body = await c.req.parseBody();
+    const status = String(body.status || '');
+    if (!Object.hasOwn(RADAR_STATUSES, status)) return back(c, '/radar', fail('输入无效。'));
+    const previous = await setRadarStatus(pool, id, status, body.sent_text);
+    if (previous === null) return c.notFound();
+    await audit(pool, { adminId: admin(c).id, action: `radar.${status}`, targetType: 'radar_item', targetId: id, detail: { previous } });
+    return back(c, previous === 'new' ? '/radar' : `/radar?status=${previous}`, ok(`已标记为${RADAR_STATUSES[status]}。`));
   });
 
   /* ---------- A9 操作审计 ---------- */
