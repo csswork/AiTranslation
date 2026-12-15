@@ -7,40 +7,40 @@
 ## 演示视频（已就位）
 
 **首屏刻意不放视频**：那里用静态示意图（直接内联在 `index.html` 里的 SVG），第一眼就完整可读，
-也不和下面「02 划词翻译」那段视频重复。六个功能区块各放一段，`main.js` 自动接管，不需要改 HTML。
+也不和下面「02 划词翻译」那段视频重复。全部九个功能区块各放一段，`main.js` 自动接管，不需要改 HTML。
 
 **视频里不放任何语言的说明文字**：官网有 11 种语言，没法每种语言各做一版，所以视频只有画面、
 功能序号、数字、图标和 `huaci.app`，说明靠视频旁边已经按语言翻译好的功能文案。每段的结构相同：
-片头（标识 + 与官网区块一致的功能序号）→ 正片 → 片尾。
+片头（标识 + 与官网区块一致的功能序号 `01`–`09`）→ 正片（圆角画框 + 进度条）→ 片尾。
 
 | 文件名 | 出现在哪 | 正片内容 | 时长 |
 | --- | --- | --- | --- |
-| `demo-reader.mp4` | 功能 01 双语阅读 | 新闻页上右键 → 光带扫过、标题与正文点亮 → 阅读页逐段对照译文 → 点词换说法 → 切到深色 → 保存 | 26.3s |
-| `demo-selection.mp4` | 功能 02 划词翻译 | 在维基百科页面上划词 → 浮动按钮 → 弹窗里译文逐字出现 | 14.9s |
-| `demo-image.mp4` | 功能 03 图片翻译 | 单独编排：右键漫画页 → 扫描识字（计数、用时）→ 推近看按笔画勾出的文字形状 → 盖上译文 → 译文与原图对照 → 换页 → 弹窗的四个功能（对照、改单段、框选、导出） | 43.5s |
-| `demo-pdf.mp4` | 功能 04 整份 PDF 翻译 | 内置 PDF 阅读器里右键 → 翻译页骨架扫光 → 译文盖回原位 → 切到只看译文 | 21.0s |
-| `demo-element.mp4` | 功能 05 元素翻译 | 悬停区域出现按钮 → 点击就地翻译 | 13.4s |
-| `demo-panel.mp4` | 功能 06 翻译面板 | 输入原文 → 右侧逐字出译文 | 15.8s |
+| `demo-reader.mp4` | 功能 01 双语阅读 | 新闻页上右键 → 光带扫过、标题与正文点亮 → 纸色阅读页逐段对照译文 → 点词换说法 → 切到深色 → 保存 | 21.1s |
+| `demo-selection.mp4` | 功能 02 划词翻译 | 网页上划词 → 浮动按钮 → 弹窗里译文逐字出现 | 13.2s |
+| `demo-image.mp4` | 功能 03 图片翻译 | 漫画页上右键 → 光带扫描识字与译文（含音效字）→ 推近看结果 → 原图 / 译文对照 → 下载（Pepper&Carrot ep. 1，CC BY 4.0） | 19.7s |
+| `demo-pdf.mp4` | 功能 04 整份 PDF 翻译 | 内置 PDF 阅读器里右键 → 纸色 PDF 翻译页（含左侧历史列表）骨架扫光 → 译文盖回原位、保留表格 → 切到只看译文 | 17.6s |
+| `demo-video.mp4` | 功能 05 整份视频翻译 | 网页视频上右键 → 后台解码转写与整篇翻译 → 视频上同步双语字幕 → 打开纸色「视频翻译」页查看记录与完整字幕 | 20.3s |
+| `demo-stream.mp4` | 功能 06 在线视频双语字幕 | 含字幕轨的在线课程视频 → 切换双语字幕浮层 → 播放同步展示 → 点字幕里的词自动暂停换说法并记住偏好 | 18.5s |
+| `demo-screenshot.mp4` | 功能 07 截图翻译 | 网页空白处右键 → 定格压暗并框选海报 → 点「翻译」原位替换（含竖排）→ 红圈与蓝色箭头原地标注 → 原图 / 译文对照 → 下载 PNG | 25.7s |
+| `demo-element.mp4` | 功能 08 元素翻译 | 悬停区域出现按钮 → 点击就地翻译 | 11.8s |
+| `demo-panel.mp4` | 功能 09 翻译面板 | 纸色翻译面板输入原文 → 右侧逐字出译文 | 14.4s |
 
-全部 1280×800（16:10）、30fps、H.264 + faststart、**无音轨**，单文件 0.4–2.6 MB。首尾都淡入淡出，循环播放不会跳。
+全部 1280×800（16:10）、30fps、H.264 + faststart、**无音轨**，单文件 0.38–1.26 MB。首尾都淡入淡出，循环播放不会跳。
 
-- **图片翻译那段**是真实结果：图上的文字形状和译文由真实内容脚本加真实模型跑出来（日文译英文、英文界面），
-  弹窗画面是真实界面截图；右键菜单和镜头是后期编排的。漫画是 Pepper&Carrot 第 1 话日文版
-  （David Revoy，日文翻译 guruguru，CC BY 4.0），署名标在用到它的每个画面左下角和片尾，换素材时署名要跟着换。
-- **其余五段**的正片是原有的屏幕录制（界面和译文是中文，译文是预先写好的演示文案，界面、交互和请求链路是真的），
-  放进画框，下面一条进度线。原片留在 `tools/capture/film/source/`；要更新画面，先按旧流程重录
-  （`record-demos.mjs` → `compose_demos.py` → ffmpeg，见该目录里的脚本），把成片放进 `source/`，
-  删掉 `film/assets/clips/<名字>/` 再渲染。
+- 全部九段均为当前扩展的真实界面与交互链路录制（`tools/capture/`，不进 git），模型返回使用本地可复现的预设译文。
+- `demo-image.mp4` 使用 Pepper&Carrot 第 1 话日文版第 2 页（David Revoy，日文翻译 guruguru，CC BY 4.0），署名标在画面右下角和片尾，换素材时署名要跟着换。
+- `demo-video.mp4` 与 `demo-stream.mp4` 使用本地脚本自绘的无版权示例短片（`make-demo-videos.mjs`）。
 
-重新生成走仓库外的拍摄工具链（`tools/capture/film/`，不进 git）：
+重新生成走仓库外的拍摄工具链（`tools/capture/`，不进 git）：
 
 ```bash
-cd tools/capture
-node film/capture.mjs pc                 # 图片翻译：用真实模型跑漫画页，抓形状、译文和界面截图
-node film/render.mjs                     # 渲染图片翻译那段 → out/film/image-film-1280.mp4
-node film/render.mjs clip reader selection pdf element panel   # 其余五段 → out/film/<名字>-film-1280.mp4
-for c in reader selection image pdf element panel; do
-  cp out/film/$c-film-1280.mp4 ../../apps/web/public/assets/demo-$c.mp4
+node tools/capture/make-demo-videos.mjs
+node tools/capture/record-all-demos.mjs reader selection image pdf element panel
+node tools/capture/record-all-demos.mjs video stream
+node tools/capture/record-screenshot-demo.mjs
+node tools/capture/film/render-all.mjs
+for c in reader selection image pdf video stream screenshot element panel; do
+  cp tools/capture/out/film/demo-$c.mp4 apps/web/public/assets/demo-$c.mp4
 done
 ```
 
@@ -48,26 +48,8 @@ done
 就绪后视频淡入、转圈淡出再移除；加载失败则摘掉 video，占位层原样留着。切到「减少动态效果」时
 不转圈、不自动播放，改为显示播放控件。
 
-重新生成走仓库外的拍摄工具链（`tools/capture/`，不进 git）：
-
-```bash
-cd tools/capture
-node make-report-pdf.mjs                 # 只在改了 pages/report.html 时需要
-node make-ramen.mjs                      # 只在改了 pages/ramen-source.html 时需要
-node record-demos.mjs                    # 全部重录（可只录某几段：node record-demos.mjs pdf）
-# 8788 被本机官网预览占用时：CAPTURE_PORT=8790 node record-demos.mjs pdf
-/Users/haibo/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/python3 scripts/compose_demos.py
-for c in reader selection element pdf panel; do   # image 那段是单独的介绍短片，见上
-  node_modules/ffmpeg-static/ffmpeg -y -framerate 30 -i out/demo-frames/$c/frame_%06d.png \
-    -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -an -movflags +faststart \
-    ../../apps/web/public/assets/demo-$c.mp4
-done
-```
-
-录制环境、假接口与文案都在那套工具里，改完重跑即可；细节见 `tools/capture/lib/content.mjs` 的注释。
-
-> 注意：除 `demo-image.mp4` 外，示例里的译文是**预先写好的演示文案**（真实模型调用会消耗额度、且不可复现），
-> 界面、交互、请求与流式链路都是真的。
+> 录制环境、假接口与文案都在 `tools/capture/` 里，改完重跑即可。示例里的译文是**预先写好的演示文案**
+> （真实模型调用会消耗额度、且不可复现），界面、交互、请求与流式链路均为真实扩展运行结果。
 
 ## 静态图
 

@@ -10,7 +10,9 @@ node tools/content/make.mjs manga-zh --from=voice    # 改了 out/manga-zh/scrip
 node tools/content/make.mjs manga-zh --only=compose  # 只重做某一步：script / voice / record / compose / notes / copy
 ```
 
-产物在 `tools/content/out/manga-zh/`：`video-9x16.mp4`、`cover-9x16.png`、`cover-3x4.png`、`note-01…06.png`、`copy.md`（小红书、抖音两份和发布前检查）、`sources.md`、`script.json`、`voice/`。
+已有选题：`manga-zh`（看漫画：截图翻译）、`web-zh`（刷外网：9GAG 上的整站翻译、图片翻译与评论区）。
+
+产物在 `tools/content/out/<选题>/`：`video-9x16.mp4`、`cover-9x16.png`、`cover-3x4.png`、`note-01…06.png`、`copy.md`（小红书、抖音两份和发布前检查）、`sources.md`、`script.json`、`voice/`。
 
 实现要点：
 
@@ -19,6 +21,8 @@ node tools/content/make.mjs manga-zh --only=compose  # 只重做某一步：scri
 - 等模型的那段按状态条判断（显示后收起且清空才算完成，出错时直接报错、不录坏片），成片里压缩到 1.2 秒；每个镜头按旁白实际时长补足。
 - 录制用的 Chrome 配置每次清空，识图结果每次可能不同：发布前看 `note-04` / `note-05`，有漏字就 `--from=record` 重录。
 - 配音时网址读作「huaci 点 app」；文案里的网址一律替换成「huaci 官网」，也不引导去商店搜「划词」（商店里有别家同名插件）。
+- `web-zh` 用 9GAG 帖子 <https://9gag.com/gag/aj7rDOQ>（图文语录、无真人，图内署名 Infinite Mentalities）。9GAG 认出 `HeadlessChrome` 就不加载正文，录制时换成普通 Chrome UA；Cookie 提示框用样式隐藏、不点击；用户名与头像模糊，带图或标为敏感的评论在录制前移除。9GAG 正文栏固定 640 宽，窗口不能再窄，所以只推近到语录、标题、评论文字栏这些局部。**版权**：9GAG 内容是用户投稿、版权不明，比 CC BY 的漫画风险高；发布时在正文注明来源与原作者署名，收到投诉就下架。
+- 每个选题自己定义 `prepare` / `record` / `notes`（图文版式），可设 `view`（窗口尺寸）、`endUses`（结尾卡用途）、`coverShot`（视频封面取哪个镜头）。
 - 产品事实复用 `apps/backend/src/radar/catalog.js` 的 `FACTS`；配乐复用 `tools/capture` 之前合成的曲子（不是采样）。
 
 ## 为什么做这个

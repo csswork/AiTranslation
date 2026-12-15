@@ -1156,14 +1156,7 @@
       "index.html"
     ]
   },
-  "我们明天早上七点在车站见吧。": {
-    "kind": "text",
-    "tag": "p",
-    "pages": [
-      "index.html"
-    ]
-  },
-  "<i></i><span>视频字幕已准备好 · 点击观看</span>": {
+  "<a class=\"link\" href=\"assets/demo-video.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -1212,9 +1205,9 @@
       "index.html"
     ]
   },
-  "这就是我们今天要讲的第一个概念。": {
+  "<a class=\"link\" href=\"assets/demo-stream.mp4\">观看演示视频</a>": {
     "kind": "text",
-    "tag": "p",
+    "tag": "div",
     "pages": [
       "index.html"
     ]
@@ -1261,21 +1254,7 @@
       "index.html"
     ]
   },
-  "春季限定": {
-    "kind": "text",
-    "tag": "p",
-    "pages": [
-      "index.html"
-    ]
-  },
-  "新品八折 · 今天截止": {
-    "kind": "text",
-    "tag": "p",
-    "pages": [
-      "index.html"
-    ]
-  },
-  "<b>翻译</b><i></i><i></i><i></i><i></i><i></i><span class=\"sm-x\">✕</span><span class=\"sm-ok\">✓</span>": {
+  "<a class=\"link\" href=\"assets/demo-screenshot.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
