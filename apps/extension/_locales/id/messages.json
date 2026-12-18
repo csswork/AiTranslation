@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "Paragraf ini sudah $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Menerjemahkan…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "Platform penerjemahan menolak memproses paragraf ini (moderasi konten)."
+  },
+  "m_92332a850fe25789": {
+    "message": "Blok teks ini terlalu panjang. Silakan pilih bagian yang ingin diterjemahkan lalu coba lagi."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Terjemahan saat kursor melayang"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Arahkan kursor ke sebuah paragraf di halaman web, lalu tekan tombol yang telah ditetapkan saja. Terjemahan akan muncul di bawah paragraf tersebut tanpa mengubah teks asli; tekan lagi pada paragraf atau terjemahannya untuk menutupnya. Hanya paragraf ini yang diterjemahkan, menggunakan platform penerjemahan di atas."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Tombol untuk menerjemahkan paragraf di bawah kursor"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Option di Mac)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Tekan tombol ini tanpa menekan tombol lain; terjemahan dipicu saat tombol dilepas. Kombinasi tombol (seperti Ctrl + C) tidak akan memicunya."
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

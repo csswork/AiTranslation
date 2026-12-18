@@ -52,6 +52,7 @@
     cacheClear: $('cacheClear'),
     floating: $('floating'),
     imageMode: $('imageMode'),
+    hoverKey: $('hoverKey'),
     imageDirect: $('imageDirect'),
     imageSfx: $('imageSfx'),
     shortcut: $('shortcut'),
@@ -509,6 +510,7 @@
     el.shareUsage.checked = settings.shareUsage;
     el.floating.checked = settings.floating;
     el.imageMode.value = settings.imageMode;
+    el.hoverKey.value = settings.hoverKey;
     el.imageDirect.checked = !settings.imageReview;
     el.imageSfx.checked = settings.imageSfx;
     el.shortcut.checked = settings.shortcut;
@@ -808,6 +810,7 @@
   });
   el.floating.addEventListener('change', () => save({ floating: el.floating.checked }));
   el.imageMode.addEventListener('change', () => save({ imageMode: el.imageMode.value }));
+  el.hoverKey.addEventListener('change', () => save({ hoverKey: el.hoverKey.value }));
   el.imageDirect.addEventListener('change', () => save({ imageReview: !el.imageDirect.checked }));
   el.imageSfx.addEventListener('change', () => save({ imageSfx: el.imageSfx.checked }));
   el.shortcut.addEventListener('change', () => save({ shortcut: el.shortcut.checked }));

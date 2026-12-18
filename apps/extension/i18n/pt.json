@@ -949,5 +949,14 @@
   "清除": "Limpar",
   "按语言选的音色：$1": "Voz selecionada por idioma: $1",
   "默认（$1）": "Padrão ($1)",
-  "$1 的音色": "Voz para $1"
+  "$1 的音色": "Voz para $1",
+  "这一段已经是$1。": "Este parágrafo já é $1.",
+  "正在翻译…": "Traduzindo…",
+  "翻译平台拒绝处理这一段内容（内容审查）。": "A plataforma de tradução recusou processar este parágrafo (moderação de conteúdo).",
+  "这一块文字太长，请选中要翻译的部分再翻译。": "Este bloco de texto é muito longo. Selecione a parte que deseja traduzir e tente novamente.",
+  "悬停翻译": "Tradução ao passar o mouse",
+  "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Passe o mouse sobre um parágrafo na página da web e pressione a tecla configurada sozinha. A tradução aparece abaixo do parágrafo enquanto o texto original permanece inalterado; pressione-a novamente sobre o parágrafo ou sua tradução para recolhê-la. Apenas este parágrafo é traduzido, usando a plataforma de tradução acima.",
+  "翻译鼠标所在段落的按键": "Tecla para traduzir o parágrafo sob o mouse",
+  "Alt（Mac 上是 Option）": "Alt (Option no Mac)",
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Pressione a tecla sozinha, sem pressionar outras teclas; a tradução é acionada ao soltá-la. Combinações de teclas (como Ctrl + C) não a acionam."
 }

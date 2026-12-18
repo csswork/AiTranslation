@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "Deze alinea is al $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Bezig met vertalen…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "Het vertaalplatform weigerde deze alinea te verwerken (inhoudsmoderatie)."
+  },
+  "m_92332a850fe25789": {
+    "message": "Dit tekstblok is te lang. Selecteer het deel dat je wilt vertalen en probeer het opnieuw."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Vertalen bij aanwijzen"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Wijs met de muis een alinea op de webpagina aan en druk op de ingestelde toets. De vertaling verschijnt onder de alinea terwijl de originele tekst ongewijzigd blijft; druk nogmaals op de alinea of de vertaling om deze in te klappen. Alleen deze alinea wordt vertaald, met het vertaalplatform hierboven."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Toets om de alinea onder de muis te vertalen"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Option op Mac)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Druk de toets alleen in zonder andere toetsen; de vertaling start bij loslaten. Toetscombinaties (zoals Ctrl + C) activeren dit niet."
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

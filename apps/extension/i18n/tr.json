@@ -949,5 +949,14 @@
   "清除": "Temizle",
   "按语言选的音色：$1": "Dile göre seçilen ses: $1",
   "默认（$1）": "Varsayılan ($1)",
-  "$1 的音色": "$1 için ses"
+  "$1 的音色": "$1 için ses",
+  "这一段已经是$1。": "Bu paragraf zaten $1.",
+  "正在翻译…": "Çevriliyor…",
+  "翻译平台拒绝处理这一段内容（内容审查）。": "Çeviri platformu bu paragrafı işlemeyi reddetti (içerik denetimi).",
+  "这一块文字太长，请选中要翻译的部分再翻译。": "Bu metin bloğu çok uzun. Lütfen çevirmek istediğiniz kısmı seçip tekrar deneyin.",
+  "悬停翻译": "Üzerine gelince çeviri",
+  "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Fareyi web sayfasındaki bir paragrafın üzerine getirin ve ayarlanan tuşa tek başına basın. Çeviri, orijinal metin değişmeden paragrafın altında görünür; paragrafın veya çevirisinin üzerinde tekrar bastığınızda kapanır. Yalnızca bu paragraf çevrilir ve yukarıdaki çeviri platformu kullanılır.",
+  "翻译鼠标所在段落的按键": "Farenin altındaki paragrafı çevirme tuşu",
+  "Alt（Mac 上是 Option）": "Alt (Mac'te Option)",
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Başka bir tuşa basmadan yalnızca bu tuşa basın; bıraktığınızda çeviri tetiklenir. Tuş kombinasyonları (ör. Ctrl + C) tetiklemez."
 }

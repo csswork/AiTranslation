@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "Ten akapit jest już $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Tłumaczenie…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "Platforma tłumaczeniowa odmówiła przetworzenia tego akapitu (moderacja treści)."
+  },
+  "m_92332a850fe25789": {
+    "message": "Ten blok tekstu jest zbyt długi. Zaznacz część, którą chcesz przetłumaczyć, i spróbuj ponownie."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Tłumaczenie po najechaniu"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Najedź myszą na akapit na stronie i naciśnij samodzielnie skonfigurowany klawisz. Tłumaczenie pojawi się pod akapitem, a oryginalny tekst pozostanie bez zmian; naciśnij ponownie na akapicie lub jego tłumaczeniu, aby je zwinąć. Tłumaczony jest tylko ten akapit, przy użyciu platformy tłumaczeniowej powyżej."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Klawisz do tłumaczenia akapitu pod kursorem myszy"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Option na Macu)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Naciśnij sam ten klawisz, bez innych klawiszy; tłumaczenie uruchomi się po zwolnieniu. Kombinacje klawiszy (np. Ctrl + C) nie uruchomią go."
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

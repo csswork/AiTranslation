@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "Este párrafo ya está en $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Traduciendo…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "La plataforma de traducción rechazó procesar este párrafo (moderación de contenido)."
+  },
+  "m_92332a850fe25789": {
+    "message": "Este bloque de texto es demasiado largo. Selecciona la parte que quieres traducir e inténtalo de nuevo."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Traducción al pasar el cursor"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Coloca el cursor sobre un párrafo de la página web y pulsa solo la tecla configurada. La traducción aparece debajo del párrafo mientras el texto original permanece sin cambios; pulsa de nuevo sobre el párrafo o su traducción para contraerla. Solo se traduce este párrafo, usando la plataforma de traducción indicada arriba."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Tecla para traducir el párrafo bajo el cursor"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Option en Mac)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Pulsa la tecla sola, sin pulsar otras teclas; la traducción se activa al soltarla. Las combinaciones de teclas (como Ctrl + C) no la activan."
+  },
   "extensionName": {
     "message": "Huaci – Traductor de IA y lector bilingüe"
   },

@@ -950,7 +950,16 @@ globalThis.AITrMessageIds = {
   "清除": "m_bce2377283c2455a",
   "按语言选的音色：$1": "m_33d3b6311a00bb70",
   "默认（$1）": "m_3e0e4da66c481c9e",
-  "$1 的音色": "m_b2b40eb7421dcc48"
+  "$1 的音色": "m_b2b40eb7421dcc48",
+  "这一段已经是$1。": "m_c167dc607c2ef949",
+  "正在翻译…": "m_7dd03b4cde9c521a",
+  "翻译平台拒绝处理这一段内容（内容审查）。": "m_771a98206e4147b6",
+  "这一块文字太长，请选中要翻译的部分再翻译。": "m_92332a850fe25789",
+  "悬停翻译": "m_84f41f0b0c41982b",
+  "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "m_dfd65ff6149f44e2",
+  "翻译鼠标所在段落的按键": "m_16f1df37afe0c456",
+  "Alt（Mac 上是 Option）": "m_038b04fb727cbc65",
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "m_089cb046b801742f"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1903,5 +1912,14 @@ globalThis.AITrEnglish = {
   "清除": "Clear",
   "按语言选的音色：$1": "Voice selected by language: $1",
   "默认（$1）": "Default ($1)",
-  "$1 的音色": "Voice for $1"
+  "$1 的音色": "Voice for $1",
+  "这一段已经是$1。": "This paragraph is already $1.",
+  "正在翻译…": "Translating…",
+  "翻译平台拒绝处理这一段内容（内容审查）。": "The translation platform refused to process this paragraph (content moderation).",
+  "这一块文字太长，请选中要翻译的部分再翻译。": "This block of text is too long. Please select the part you want to translate and try again.",
+  "悬停翻译": "Hover translation",
+  "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Hover the mouse over a paragraph on the webpage and press the configured key by itself. The translation appears below the paragraph while the original text stays unchanged; press it again on the paragraph or its translation to collapse it. Only this paragraph is translated, using the translation platform above.",
+  "翻译鼠标所在段落的按键": "Key to translate the paragraph under the mouse",
+  "Alt（Mac 上是 Option）": "Alt (Option on Mac)",
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Press the key alone without pressing other keys; translation triggers on release. Key combinations (such as Ctrl + C) will not trigger it."
 };

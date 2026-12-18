@@ -40,6 +40,7 @@
         <a href="#selection">划词翻译</a>
         <a href="#termsSection">用词偏好</a>
         <a href="#ttsSection">语音朗读</a>
+        <a href="#hoverSection">悬停翻译</a>
         <a href="#siteSection">整站翻译</a>
         <a href="#rules">元素翻译规则</a>
         <p class="nav-group">图片与视频</p>
@@ -360,6 +361,26 @@
                 <span id="ttsResult" class="test-result"></span>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section class="card" id="hoverSection">
+          <h2>悬停翻译</h2>
+          <p class="desc">
+            鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动；
+            在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。
+          </p>
+          <div class="fields">
+            <label class="field">
+              <span class="label">翻译鼠标所在段落的按键</span>
+              <select id="hoverKey">
+                <option value="Alt">Alt（Mac 上是 Option）</option>
+                <option value="Control">Ctrl</option>
+                <option value="Shift">Shift</option>
+                <option value="off">关闭</option>
+              </select>
+              <span class="help">按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。</span>
+            </label>
           </div>
         </section>
 

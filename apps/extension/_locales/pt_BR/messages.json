@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "Este parágrafo já é $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Traduzindo…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "A plataforma de tradução recusou processar este parágrafo (moderação de conteúdo)."
+  },
+  "m_92332a850fe25789": {
+    "message": "Este bloco de texto é muito longo. Selecione a parte que deseja traduzir e tente novamente."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Tradução ao passar o mouse"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Passe o mouse sobre um parágrafo na página da web e pressione a tecla configurada sozinha. A tradução aparece abaixo do parágrafo enquanto o texto original permanece inalterado; pressione-a novamente sobre o parágrafo ou sua tradução para recolhê-la. Apenas este parágrafo é traduzido, usando a plataforma de tradução acima."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Tecla para traduzir o parágrafo sob o mouse"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Option no Mac)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Pressione a tecla sozinha, sem pressionar outras teclas; a tradução é acionada ao soltá-la. Combinações de teclas (como Ctrl + C) não a acionam."
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

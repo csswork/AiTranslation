@@ -203,6 +203,8 @@
     cache: true,
     floating: true, // 划词后在选区旁显示浮动按钮
     shortcut: true, // 快捷键翻译选中文字
+    // 悬停单段翻译：鼠标停在一段上、单独轻点这个键就翻译这一段（content/hover.js）；off 关闭
+    hoverKey: 'Alt',
     // 视频字幕是实验功能，默认关闭：关着的时候入口、菜单项与设置都不出现
     videoEnabled: false,
     // 识别语言：auto 按网页的语言选（9GAG 这类英文网站就是英语）；也可以固定一种。设备端识别不会自己判断语种
@@ -240,6 +242,7 @@
   };
 
   const IMAGE_FILLS = ['auto', 'dark', 'white', 'black', 'custom'];
+  const HOVER_KEYS = ['Alt', 'Control', 'Shift', 'off']; // 与 lib/hover.js 的 KEYS 一致
 
   const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
@@ -279,6 +282,7 @@
       cache: input.cache !== false,
       floating: input.floating !== false,
       shortcut: input.shortcut !== false,
+      hoverKey: HOVER_KEYS.includes(input.hoverKey) ? input.hoverKey : DEFAULTS.hoverKey,
       videoEnabled: input.videoEnabled === true && !globalThis.AITrEnv?.firefox,
       videoLang: input.videoLang === 'auto' || VIDEO_LANGS[input.videoLang] ? input.videoLang : langFor(input.videoLang)?.id || DEFAULTS.videoLang,
       videoCloud: input.videoCloud === true,

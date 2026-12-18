@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "Đoạn này đã là $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Đang dịch…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "Nền tảng dịch đã từ chối xử lý đoạn nội dung này (kiểm duyệt nội dung)."
+  },
+  "m_92332a850fe25789": {
+    "message": "Khối văn bản này quá dài. Vui lòng chọn phần bạn muốn dịch rồi thử lại."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Dịch khi di chuột"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Di chuột lên một đoạn trên trang web và chỉ nhấn phím đã cài đặt. Bản dịch sẽ hiện bên dưới đoạn đó trong khi văn bản gốc giữ nguyên; nhấn lại trên đoạn đó hoặc bản dịch để thu gọn. Chỉ đoạn này được dịch, sử dụng nền tảng dịch ở trên."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Phím dịch đoạn dưới con trỏ chuột"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Option trên Mac)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Nhấn phím này mà không nhấn phím khác; bản dịch kích hoạt khi nhả phím. Tổ hợp phím (như Ctrl + C) sẽ không kích hoạt."
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

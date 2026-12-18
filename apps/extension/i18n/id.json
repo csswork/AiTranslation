@@ -949,5 +949,14 @@
   "清除": "Hapus",
   "按语言选的音色：$1": "Suara yang dipilih berdasarkan bahasa: $1",
   "默认（$1）": "Default ($1)",
-  "$1 的音色": "Suara untuk $1"
+  "$1 的音色": "Suara untuk $1",
+  "这一段已经是$1。": "Paragraf ini sudah $1.",
+  "正在翻译…": "Menerjemahkan…",
+  "翻译平台拒绝处理这一段内容（内容审查）。": "Platform penerjemahan menolak memproses paragraf ini (moderasi konten).",
+  "这一块文字太长，请选中要翻译的部分再翻译。": "Blok teks ini terlalu panjang. Silakan pilih bagian yang ingin diterjemahkan lalu coba lagi.",
+  "悬停翻译": "Terjemahan saat kursor melayang",
+  "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Arahkan kursor ke sebuah paragraf di halaman web, lalu tekan tombol yang telah ditetapkan saja. Terjemahan akan muncul di bawah paragraf tersebut tanpa mengubah teks asli; tekan lagi pada paragraf atau terjemahannya untuk menutupnya. Hanya paragraf ini yang diterjemahkan, menggunakan platform penerjemahan di atas.",
+  "翻译鼠标所在段落的按键": "Tombol untuk menerjemahkan paragraf di bawah kursor",
+  "Alt（Mac 上是 Option）": "Alt (Option di Mac)",
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Tekan tombol ini tanpa menekan tombol lain; terjemahan dipicu saat tombol dilepas. Kombinasi tombol (seperti Ctrl + C) tidak akan memicunya."
 }

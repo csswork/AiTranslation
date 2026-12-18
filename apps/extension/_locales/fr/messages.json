@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "Ce paragraphe est déjà $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Traduction en cours…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "La plateforme de traduction a refusé de traiter ce paragraphe (modération de contenu)."
+  },
+  "m_92332a850fe25789": {
+    "message": "Ce bloc de texte est trop long. Veuillez sélectionner la partie à traduire et réessayer."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Traduction au survol"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Survolez un paragraphe de la page web avec la souris et appuyez seul sur la touche configurée : la traduction s'affiche sous le paragraphe, le texte original reste inchangé ; appuyez à nouveau sur le paragraphe ou sa traduction pour la replier. Seul ce paragraphe est traduit, avec la plateforme de traduction ci-dessus."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Touche pour traduire le paragraphe sous la souris"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Option sur Mac)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Appuyez sur la touche seule sans appuyer sur d'autres touches ; la traduction se déclenche au relâchement. Les combinaisons de touches (comme Ctrl + C) ne la déclenchent pas."
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },

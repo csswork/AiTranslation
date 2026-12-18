@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "This paragraph is already $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Translating…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "The translation platform refused to process this paragraph (content moderation)."
+  },
+  "m_92332a850fe25789": {
+    "message": "This block of text is too long. Please select the part you want to translate and try again."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Hover translation"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Hover the mouse over a paragraph on the webpage and press the configured key by itself. The translation appears below the paragraph while the original text stays unchanged; press it again on the paragraph or its translation to collapse it. Only this paragraph is translated, using the translation platform above."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Key to translate the paragraph under the mouse"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Option on Mac)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Press the key alone without pressing other keys; translation triggers on release. Key combinations (such as Ctrl + C) will not trigger it."
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

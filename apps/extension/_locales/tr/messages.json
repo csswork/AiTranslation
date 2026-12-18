@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "Bu paragraf zaten $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Çevriliyor…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "Çeviri platformu bu paragrafı işlemeyi reddetti (içerik denetimi)."
+  },
+  "m_92332a850fe25789": {
+    "message": "Bu metin bloğu çok uzun. Lütfen çevirmek istediğiniz kısmı seçip tekrar deneyin."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Üzerine gelince çeviri"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Fareyi web sayfasındaki bir paragrafın üzerine getirin ve ayarlanan tuşa tek başına basın. Çeviri, orijinal metin değişmeden paragrafın altında görünür; paragrafın veya çevirisinin üzerinde tekrar bastığınızda kapanır. Yalnızca bu paragraf çevrilir ve yukarıdaki çeviri platformu kullanılır."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Farenin altındaki paragrafı çevirme tuşu"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Mac'te Option)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Başka bir tuşa basmadan yalnızca bu tuşa basın; bıraktığınızda çeviri tetiklenir. Tuş kombinasyonları (ör. Ctrl + C) tetiklemez."
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

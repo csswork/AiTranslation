@@ -949,5 +949,14 @@
   "清除": "Xóa",
   "按语言选的音色：$1": "Giọng đọc theo ngôn ngữ: $1",
   "默认（$1）": "Mặc định ($1)",
-  "$1 的音色": "Giọng đọc cho $1"
+  "$1 的音色": "Giọng đọc cho $1",
+  "这一段已经是$1。": "Đoạn này đã là $1.",
+  "正在翻译…": "Đang dịch…",
+  "翻译平台拒绝处理这一段内容（内容审查）。": "Nền tảng dịch đã từ chối xử lý đoạn nội dung này (kiểm duyệt nội dung).",
+  "这一块文字太长，请选中要翻译的部分再翻译。": "Khối văn bản này quá dài. Vui lòng chọn phần bạn muốn dịch rồi thử lại.",
+  "悬停翻译": "Dịch khi di chuột",
+  "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Di chuột lên một đoạn trên trang web và chỉ nhấn phím đã cài đặt. Bản dịch sẽ hiện bên dưới đoạn đó trong khi văn bản gốc giữ nguyên; nhấn lại trên đoạn đó hoặc bản dịch để thu gọn. Chỉ đoạn này được dịch, sử dụng nền tảng dịch ở trên.",
+  "翻译鼠标所在段落的按键": "Phím dịch đoạn dưới con trỏ chuột",
+  "Alt（Mac 上是 Option）": "Alt (Option trên Mac)",
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Nhấn phím này mà không nhấn phím khác; bản dịch kích hoạt khi nhả phím. Tổ hợp phím (như Ctrl + C) sẽ không kích hoạt."
 }

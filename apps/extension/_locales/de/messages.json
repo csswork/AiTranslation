@@ -3908,6 +3908,38 @@
       }
     }
   },
+  "m_c167dc607c2ef949": {
+    "message": "Dieser Absatz ist bereits $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_7dd03b4cde9c521a": {
+    "message": "Wird übersetzt…"
+  },
+  "m_771a98206e4147b6": {
+    "message": "Die Übersetzungsplattform hat die Verarbeitung dieses Absatzes abgelehnt (Inhaltsmoderation)."
+  },
+  "m_92332a850fe25789": {
+    "message": "Dieser Textblock ist zu lang. Bitte wählen Sie den Teil aus, den Sie übersetzen möchten, und versuchen Sie es erneut."
+  },
+  "m_84f41f0b0c41982b": {
+    "message": "Übersetzung beim Überfahren"
+  },
+  "m_dfd65ff6149f44e2": {
+    "message": "Fahren Sie mit der Maus über einen Absatz auf der Webseite und drücken Sie die festgelegte Taste allein. Die Übersetzung erscheint unter dem Absatz, während der Originaltext unverändert bleibt; drücken Sie die Taste erneut auf dem Absatz oder seiner Übersetzung, um sie einzuklappen. Nur dieser Absatz wird übersetzt, und zwar mit der oben genannten Übersetzungsplattform."
+  },
+  "m_16f1df37afe0c456": {
+    "message": "Taste zum Übersetzen des Absatzes unter der Maus"
+  },
+  "m_038b04fb727cbc65": {
+    "message": "Alt (Option auf dem Mac)"
+  },
+  "m_089cb046b801742f": {
+    "message": "Drücken Sie die Taste allein, ohne andere Tasten zu drücken; die Übersetzung wird beim Loslassen ausgelöst. Tastenkombinationen (wie Ctrl + C) lösen sie nicht aus."
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },
