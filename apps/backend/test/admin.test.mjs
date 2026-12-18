@@ -318,7 +318,7 @@ test('运营概览：有数据的指标与图表才显示；按国家、语言�
   assert.equal((installs.match(/class="install-row"/g) || []).length, 4, '最近 7 天安装逐条列出');
   assert.match(installs, /<li class="install-day">今天<\/li>/);
   assert.match(installs, /日本 · 日语[\s\S]*?用了 \d+ 次/, '国家、界面语言与安装后的使用次数');
-  assert.match(installs, /#[0-9a-f]{8}<\/a><span class="install-tag guest">访客<\/span>/, '访客显示短 ID，状态标签说明是访客');
+  assert.match(installs, /guest_[a-z0-9]+<\/a><span class="install-tag guest">访客<\/span>/, '访客显示用户 ID，状态标签说明是访客');
   assert.match(installs, /<span class="install-ver" title="安装时的扩展版本">其他 2\.3\.0<\/span>/, '显示安装时的扩展版本');
   assert.ok(page.indexOf('id="installs"') < page.indexOf('id="api"'), '最近安装放在首页最上面');
   assert.match(page, /<a href="#installs">最近安装<\/a><a href="\/features">功能统计<\/a><a href="#api">/);
@@ -443,9 +443,10 @@ test('托管功能统计在管理端展示，用户端只保留常规用量页�
   assert.equal((await a.post(detail + '/feature-usage', {})).status, 404, '旧的授权查看入口已移除');
 
   // 访客也显示托管功能使用（访客合并进正式账户前就可能用过点数翻译）
+  // 写在一分钟前：报表上界是 Node 的毫秒级时间，与 now() 落在同一毫秒时会被排除，测试偶发失败。
   const { rows: [{ id: guest }] } = await pool.query("INSERT INTO users (kind, username) VALUES ('guest', 'feature-guest') RETURNING id");
   await pool.query(`INSERT INTO usage_events (user_id, kind, surface, status, chars, cost_units, created_at, ext_version)
-    VALUES ($1, 'image', NULL, 'ok', 0, 0, now(), '2.4.0'), ($1, 'text', 'image', 'ok', 0, 0, now(), '2.4.0')`, [guest]);
+    VALUES ($1, 'image', NULL, 'ok', 0, 0, now() - interval '1 minute', '2.4.0'), ($1, 'text', 'image', 'ok', 0, 0, now() - interval '1 minute', '2.4.0')`, [guest]);
   const guestPage = await a.text(`/users/${guest}`);
   const guestTable = guestPage.match(/<table data-user-feature-usage>[\s\S]*?<\/table>/)?.[0];
   // 请求明细逐条列出功能与扩展版本
@@ -604,13 +605,14 @@ test('每位用户的 API 使用都有记录：成功、失败与被拒（点数
 
   const { a } = await adminLogin(app, config, mailbox);
   const list = await a.text('/api-usage?days=7');
-  assert.match(list, /API 用量[\s\S]*访客[\s\S]*<td class="num">2<\/td><td class="num">1<\/td><td class="num">2<\/td>/, '请求 2（含失败 1）、被拒 2');
+  assert.match(list, /API 用量[\s\S]*>guest_[a-z0-9]+<\/a>[\s\S]*<td class="num">2<\/td><td class="num">1<\/td><td class="num">2<\/td>/, '请求 2（含失败 1）、被拒 2');
   assert.match(await a.text('/api-usage?days=7&sort=rejected'), /被拒 ↓/);
   const { rows: [g] } = await pool.query(`SELECT id FROM users WHERE kind = 'guest'`);
   const detail = await a.text(`/users/${g.id}`);
   assert.match(detail, /API 消耗[\s\S]*近 30 天[\s\S]*全部/);
   assert.match(detail, /用过的模型[\s\S]*deepseek-flash/);
   assert.match(detail, /被拒绝的请求[\s\S]*点数不足[\s\S]*超过单次字数上限/);
+  assert.match(detail, /失败（已返还） <span class="muted" title="timeout">模型响应超时<\/span>/, '错误码显示中文说明，原码放在悬停提示里');
   const overview = await a.text('/?days=7');
   assert.match(overview, /<h2 class="section-title">API 消耗[\s\S]*查看每位用户[\s\S]*被拒绝的请求/);
   assert.ok(overview.indexOf('API 消耗') < overview.indexOf('用户与使用'), 'API 消耗在首页最前面');

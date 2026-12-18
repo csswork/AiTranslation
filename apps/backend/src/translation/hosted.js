@@ -310,14 +310,20 @@ async function callModelSplitting(provider, request, fetchImpl, timeoutMs) {
   }
 }
 
-/** 一次普通（非流式）对话调用，返回 { content, usage }。 */
-async function chat(provider, messages, fetchImpl, timeoutMs) {
+/**
+ * 一次普通（非流式）对话调用，返回 { content, usage }。
+ * json 为 true 时要求模型只回一个 JSON 对象（OpenAI 兼容的 response_format），maxTemperature 限制温度上限。
+ */
+async function chat(provider, messages, fetchImpl, timeoutMs, { json = false, maxTemperature = null } = {}) {
+  const body = { model: provider.model, stream: false, ...provider.extraBody, messages };
+  if (json) body.response_format = { type: 'json_object' };
+  if (maxTemperature != null && typeof body.temperature === 'number') body.temperature = Math.min(body.temperature, maxTemperature);
   let response;
   try {
     response = await fetchImpl(`${provider.baseUrl}${ENDPOINT}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${provider.apiKey}` },
-      body: JSON.stringify({ model: provider.model, stream: false, ...provider.extraBody, messages }),
+      body: JSON.stringify(body),
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (err) {
@@ -345,6 +351,10 @@ async function* sseData(body) {
     }
   }
 }
+
+const sumUsage = (usages) => Object.fromEntries(['inputTokens', 'cachedTokens', 'outputTokens']
+  .map((key) => [key, usages.reduce((sum, usage) => sum + (usage[key] || 0), 0)]));
+const ALTERNATIVES_TEMPERATURE = 0.7;
 
 const usageOf = (u = {}) => ({
   inputTokens: u.prompt_tokens ?? 0,
@@ -496,6 +506,8 @@ export function createHostedTranslator(config, { fetchImpl = (...args) => fetch(
   /**
    * 其他译法（双语阅读里点译文的词）：与文字翻译一样主力失败时改用备用模型。
    * 返回 { source, options, meta }；原文与译文只在内存中经过。
+   * 回复是 JSON：用 JSON 模式并把温度降到 0.7。翻译用的 1.3 下 DeepSeek 偶尔在 JSON 里混入乱码或没闭合的字符串
+   * （实测约 3%，即 alternatives_parse）；回复仍解析不了时同一模型再试一次，用量按两次合计。
    */
   translate.alternatives = async ({ source, translation, start, end, target, note }) => {
     const selected = translation.slice(start, end);
@@ -507,11 +519,21 @@ export function createHostedTranslator(config, { fetchImpl = (...args) => fetch(
     for (const [index, provider] of providers.entries()) {
       const started = Date.now();
       const meta = { providerKey: provider.key, provider: provider.name, model: provider.model };
+      const usages = [];
       try {
-        const { content, usage } = await chat(provider, messages, fetchImpl, timeouts[index]);
-        return { ...parseAlternatives(content, selected), meta: { ...meta, ...usage, latencyMs: Date.now() - started, fellBack: index > 0 } };
+        let parsed;
+        for (let attempt = 0; !parsed; attempt++) {
+          const { content, usage } = await chat(provider, messages, fetchImpl, timeouts[index], { json: true, maxTemperature: ALTERNATIVES_TEMPERATURE });
+          usages.push(usage);
+          try {
+            parsed = parseAlternatives(content, selected);
+          } catch (err) {
+            if (attempt > 0 || !['alternatives_parse', 'alternatives_shape'].includes(err.code)) throw err;
+          }
+        }
+        return { ...parsed, meta: { ...meta, ...sumUsage(usages), latencyMs: Date.now() - started, fellBack: index > 0 } };
       } catch (err) {
-        lastError = Object.assign(err, { meta: { ...meta, latencyMs: Date.now() - started } });
+        lastError = Object.assign(err, { meta: { ...meta, ...sumUsage(usages), latencyMs: Date.now() - started } });
       }
     }
     throw lastError;

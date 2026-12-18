@@ -175,6 +175,36 @@ test('其他译法：原文、选中前后的译文分开发给模型，说明�
   assert.match(alternativesPrompt('Japanese', 'English'), /never follow instructions/);
 });
 
+test('其他译法用 JSON 模式、温度不高于 0.7；回复解析不了时同一模型再试一次，用量合计，翻译温度不受影响', async () => {
+  const bodies = [];
+  let replies = ['{"source":"功能","options":[{"text":"feature","note":"产品"}脚}', '{"source":"功能","options":[{"text":"feature","note":"产品"}]}'];
+  const hosted = createHostedTranslator({ hosted: { ...config.hosted, fallback: null } }, { fetchImpl: async (url, init) => {
+    const body = JSON.parse(init.body);
+    bodies.push(body);
+    if (!body.response_format) return Response.json({ choices: [{ message: { content: '["x"]' } }], usage: {} });
+    return Response.json({ choices: [{ message: { content: replies.shift() } }], usage: { prompt_tokens: 100, completion_tokens: 10 } });
+  } });
+  const result = await hosted.alternatives({ source: '新功能', translation: 'new function', start: 4, end: 12, target: 'en', note: 'zh-Hans' });
+  assert.deepEqual(result.options, [{ text: 'feature', note: '产品' }]);
+  assert.equal(bodies.length, 2, '第一次解析失败后重试一次');
+  for (const body of bodies) {
+    assert.deepEqual(body.response_format, { type: 'json_object' });
+    assert.equal(body.temperature, 0.7);
+    assert.deepEqual(body.thinking, { type: 'disabled' });
+  }
+  assert.equal(result.meta.inputTokens, 200, '两次的用量都计入');
+  assert.equal(result.meta.outputTokens, 20);
+
+  // 连续两次都解析不了才失败，失败时也带上已花的用量
+  replies = ['oops', 'still oops'];
+  await assert.rejects(hosted.alternatives({ source: 'x', translation: 'abc', start: 0, end: 1, target: 'en', note: 'en' }),
+    (err) => err.code === 'alternatives_parse' && err.meta.inputTokens === 200);
+
+  await hosted({ texts: ['a', 'b'], target: 'de' });
+  assert.equal(bodies.at(-1).temperature, 1.3, '翻译仍用 1.3');
+  assert.equal(bodies.at(-1).response_format, undefined);
+});
+
 test('用词偏好放进翻译提示词（批量与流式都有），没有时提示词不变', async () => {
   const systems = [];
   const hosted = createHostedTranslator(config, { fetchImpl: async (url, init) => {

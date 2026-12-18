@@ -225,7 +225,7 @@ function recentInstallList(recent) {
   const rows = recent.rows.map((r) => {
     const store = browserLabel(r.extension_id);
     const status = !r.kind ? ['已移除', 'muted'] : r.subscribed ? ['订阅', 'sub'] : r.kind === 'member' ? ['已注册', 'member'] : ['访客', 'guest'];
-    const name = r.kind === 'member' ? r.username : r.kind === 'guest' ? `#${shortId(r.account_id)}` : '—';
+    const name = r.kind ? r.username || `#${shortId(r.account_id)}` : '—';
     const meta = [
       r.country ? regionNames.of(r.country) || r.country : '',
       r.ui_lang ? language(r.ui_lang) : '',
@@ -270,7 +270,29 @@ const clientSuffix = (row) => [row.browser_major ? `v${row.browser_major}` : '',
   .filter(Boolean).join(' · ');
 
 const PROVIDER = { primary: ['主力模型', 'c1'], cache: ['缓存命中', 'c2'], fallback: ['主力失败 · 备用成功', 'c4'], failed: ['失败（已返还）', 'c5'] };
-const ERRORS = { primary_failed: '主力失败、备用成功', timeout: '超时', network: '网络错误', empty: '模型无内容', batch_parse: '批量结果解析失败', batch_shape: '批量条数不符' };
+/** 托管请求的错误码（usage_events.error）对应的说明；没有收录的码原样显示。 */
+const ERRORS = {
+  primary_failed: '主力模型失败，已由备用模型完成',
+  timeout: '模型响应超时',
+  network: '连不上模型服务',
+  empty: '模型返回了空内容',
+  stream_error: '流式输出中途报错',
+  batch_parse: '批量翻译：模型回复不是 JSON 数组，无法解析',
+  batch_shape: '批量翻译：模型返回的条数与原文段数不一致',
+  alternatives_parse: '其他译法：模型回复不是合法 JSON，无法解析',
+  alternatives_shape: '其他译法：模型回复缺少候选列表',
+  image_parse: '图片识别：模型回复无法解析',
+  image_shape: '图片识别：模型回复格式不对',
+  image_failed: '图片识别失败',
+  error: '未知错误',
+};
+const errorLabel = (code) => {
+  if (!code) return '';
+  if (ERRORS[code]) return ERRORS[code];
+  const http = /^http_(\d{3})$/.exec(code);
+  if (http) return `模型服务返回 HTTP ${http[1]}${http[1] === '429' ? '（限流）' : http[1].startsWith('5') ? '（服务端错误）' : ''}`;
+  return code;
+};
 
 /** 环比：上一周期为 0 时只在有增长时显示「新」。 */
 function delta(cur, prev, { inverse = false } = {}) {
@@ -470,7 +492,7 @@ ${!r.countries.installs.length && !r.countries.usage.length && !geoConfigured &&
   ${panel('使用时段', hasUsage ? heatmap(r.heat, { timeZone: r.timeZone }) : emptyChart('暂无请求时段数据'), { wide: true, note: `星期 × 小时 · ${r.timeZone}` })}
   ${panel('响应耗时', latencyBuckets.length ? html`<dl class="stats"><div><dt>P50</dt><dd>${num(r.latency.p50)} ms</dd></div><div><dt>P90</dt><dd>${num(r.latency.p90)} ms</dd></div><div><dt>P95</dt><dd>${num(r.latency.p95)} ms</dd></div><div><dt>P99</dt><dd>${num(r.latency.p99)} ms</dd></div></dl>${histogram(latencyBuckets, { cls: 'c4' })}` : '')}
   ${panel('请求字数', hasUsage ? histogram(sizeBuckets, { cls: 'c1' }) : '', { note: '每次请求的字符数' })}
-  ${panel('异常与降级', r.errors.length ? barList(r.errors.map((e) => ({ label: ERRORS[e.key] || e.key, value: e.n })), { cls: 'c5' }) : '')}
+  ${panel('异常与降级', r.errors.length ? barList(r.errors.map((e) => ({ label: errorLabel(e.key), value: e.n })), { cls: 'c5' }) : '')}
 </div>
 ${r.speed.length ? html`<details class="dashboard-details" open><summary>响应速度<span>按国家、人群、场景与扩展版本 · 文字请求 · 少于 ${SPEED_MIN_SAMPLE} 条不计百分位</span></summary><div class="panels dashboard-grid">
   ${panel('按国家', speedTable(r.speed.filter((x) => x.dim === 'country').slice(0, 15), ['国家', (k) => (k ? country(k) : '未记录')]), { wide: true, note: '总耗时 = 收到请求到响应就绪（服务端，不含网络往返）；首字仅流式；准备 = 鉴权、额度检查与预扣' })}
@@ -480,7 +502,7 @@ ${r.speed.length ? html`<details class="dashboard-details" open><summary>响应�
 </div></details>` : ''}
 ${r.topUsers.length ? html`<details class="dashboard-details"><summary>用量最高的用户<span>按翻译字数排序 · 前 10 位</span></summary><div class="table-wrap"><table>
     <thead><tr><th>用户</th><th>类型</th><th class="num">请求</th><th class="num">字数</th><th class="num">成本</th></tr></thead>
-    <tbody>${r.topUsers.map((u) => html`<tr><td><a href="/users/${u.user_id}">${u.kind === 'guest' ? '访客' : u.username}</a></td><td>${KIND[u.audience] || KIND[u.kind]}</td><td class="num">${num(u.requests)}</td><td class="num">${num(u.chars)}</td><td class="num">${usd(u.cost_micros)}</td></tr>`)}</tbody>
+    <tbody>${r.topUsers.map((u) => html`<tr><td><a href="/users/${u.user_id}">${u.username || shortId(u.user_id)}</a></td><td>${KIND[u.audience] || KIND[u.kind]}</td><td class="num">${num(u.requests)}</td><td class="num">${num(u.chars)}</td><td class="num">${usd(u.cost_micros)}</td></tr>`)}</tbody>
   </table></div></details>` : ''}
 </section>
 <p class="dashboard-note">日期与时段均按 ${r.timeZone} 统计；环比为上一个等长周期。模型成本与手续费为估算，收入为 USD 税前金额，其他币种单列。</p>
@@ -753,7 +775,7 @@ ${data.users.length ? html`<section class="kpis">
 <section class="card"><div class="table-wrap"><table>
   <thead><tr><th>用户</th><th>类型</th>${head('requests', '请求')}<th class="num">失败</th>${head('rejected', '被拒')}${head('chars', '字数')}${head('tokens', 'token（入 / 出）')}<th class="num">扣点</th>${head('cost', '成本（估算）')}${head('last', '最近使用')}</tr></thead>
   <tbody>${data.users.map((u) => html`<tr>
-    <td><a href="/users/${u.user_id}">${u.kind === 'guest' ? '访客' : u.username}</a>${u.kind === 'member' ? html` <span class="muted" dir="ltr">${u.email}</span>` : ''}${u.hosted_frozen_at ? html` <span class="tag warn">已冻结</span>` : ''}</td>
+    <td><a href="/users/${u.user_id}">${u.username || shortId(u.user_id)}</a>${u.kind === 'member' ? html` <span class="muted" dir="ltr">${u.email}</span>` : ''}${u.hosted_frozen_at ? html` <span class="tag warn">已冻结</span>` : ''}</td>
     <td>${KIND[u.audience] || KIND[u.kind]}</td>
     <td class="num">${num(u.ok + u.failed)}</td><td class="num">${u.failed ? num(u.failed) : '—'}</td><td class="num">${u.rejected ? num(u.rejected) : '—'}</td>
     <td class="num">${num(u.chars)}</td><td class="num">${num(u.input_tokens)} / ${num(u.output_tokens)}</td><td class="num">${u.audience === 'subscriber' ? '订阅' : displayCredits(u.credit_units)}</td>
@@ -886,7 +908,7 @@ const requestDetails = (events, showUser = false) => html`<details class="card a
       <td data-feature>${eventFeature(e)}</td><td dir="ltr">${e.ext_version || '—'}</td><td>${KIND[e.audience] || '—'}</td><td class="num">${num(e.chars)}</td><td class="num">${e.audience === 'subscriber' ? '订阅' : displayCredits(e.status === 'failed' ? 0n : e.cost_units)}</td><td>${e.model || '—'}</td>
       <td class="num">${e.input_tokens != null ? num(e.input_tokens) : '—'}</td><td class="num">${e.output_tokens != null ? num(e.output_tokens) : '—'}</td>
       <td class="num">${e.cost_micros != null ? usd(e.cost_micros) : '—'}</td><td class="num">${e.latency_ms ?? '—'}</td><td>${e.target_lang ? language(e.target_lang) : '—'}</td>
-      <td>${e.status === 'ok' ? '成功' : e.status === 'failed' ? '失败（已返还）' : e.status}${e.error ? html` <span class="muted">${ERRORS[e.error] || e.error}</span>` : ''}</td></tr>`)}</tbody>
+      <td>${e.status === 'ok' ? '成功' : e.status === 'failed' ? '失败（已返还）' : e.status}${e.error ? html` <span class="muted" title="${e.error}">${errorLabel(e.error)}</span>` : ''}</td></tr>`)}</tbody>
   </table></div>` : html`<p class="muted">暂无托管请求。</p>`}
 </details>`;
 

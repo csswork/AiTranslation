@@ -347,7 +347,7 @@
 
   /** @param {boolean} minimal 只发必需字段，用于调参被拒后的重试 */
   /** json：要求模型只回一个 JSON 对象（OpenAI 兼容的 response_format）；参数被拒时随最小请求体一起去掉。 */
-  function buildBody({ provider, text, image, targetLanguage, system, stream, minimal, json, temperature }) {
+  function buildBody({ provider, text, image, targetLanguage, system, stream, minimal, json, temperature, maxTemperature }) {
     // 带图时 user 内容改成数组（OpenAI 兼容格式）。图片只能出现在 user 消息里。
     const userContent = image
       ? [
@@ -369,6 +369,8 @@
     if (json) tuned.response_format = { type: 'json_object' };
     // 调用方指定的温度只替换平台本来就发的温度（推理模型不收温度，不加）
     if (temperature != null && 'temperature' in tuned) tuned.temperature = temperature;
+    // 只压低、不抬高平台本来的温度
+    if (maxTemperature != null && typeof tuned.temperature === 'number') tuned.temperature = Math.min(tuned.temperature, maxTemperature);
     // 识图要的是稳定的坐标，不要翻译场景那种随机性
     if (image && 'temperature' in tuned) tuned.temperature = 0;
     return tuned;
@@ -444,9 +446,9 @@
     }
   }
 
-  async function request({ provider, text, image, targetLanguage, system, stream, signal, json, temperature }) {
+  async function request({ provider, text, image, targetLanguage, system, stream, signal, json, temperature, maxTemperature }) {
     const url = endpointOf(provider.baseUrl);
-    const args = { provider, text, image, targetLanguage, system, stream, json, temperature };
+    const args = { provider, text, image, targetLanguage, system, stream, json, temperature, maxTemperature };
 
     let response = await fetchOnce({ url, provider, body: buildBody(args), signal });
     if (response.ok) return response;
@@ -924,7 +926,8 @@
       const [hit] = await cache.getMany([material]);
       if (Array.isArray(hit?.options) && hit.options.length) return hit;
     }
-    const response = await request({ provider, text, system, stream: false, signal });
+    // 回复是 JSON：用 JSON 模式、温度最高 0.7（与后台 hosted.js 一致）。翻译用的 1.3 下 DeepSeek 偶尔回出解析不了的 JSON。
+    const response = await request({ provider, text, system, stream: false, signal, json: true, maxTemperature: 0.7 });
     const data = await response.json();
     const result = parseAlternatives(data?.choices?.[0]?.message?.content, selected);
     if (material && result.options.length && !signal?.aborted) cache.setMany([[material, result]]);
