@@ -112,6 +112,7 @@ Creem 在审核通过前不会真正收款，所以不需要「假收费」：�
    - 切到 live 模式，建立月付、年付两个订阅商品，把商品 ID 填入 `CREEM_PRODUCT_MONTHLY`、`CREEM_PRODUCT_YEARLY`。
    - 创建 live API Key 填入 `CREEM_API_KEY`（不设 `CREEM_TEST_MODE`）。
    - 注册 Webhook `https://app.huaci.app/webhooks/creem`，签名密钥填入 `CREEM_WEBHOOK_SECRET`。
+   - 设置 → 账单 → 订阅取消选「在周期结束时取消」（live 与测试模式各设一次）。默认的「立即取消」会让用户一取消就失去已付的剩余时长，与用户端「本期结束前仍可使用」的说明不符。
 7. **提交审核**：Creem 后台 Balance → Payout Account → Set up Payout Account，填写姓名或主体、产品名、产品网址 `https://huaci.app`、业务与产品说明、税务居住国家。通常 1–2 个工作日出结果；要求修改时改完点 Request re-review。
 
 审核通过前用户点「立即订阅」时 Creem 可能拒绝创建结账，用户端会提示「暂时无法打开结账页面」，不会出错或扣款。
