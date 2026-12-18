@@ -408,6 +408,47 @@ test('订阅：回调先后不定也能认出账户；实收金额按交易税�
   assert.equal((await api(app, '/me', { token }).then((r) => r.json())).subscription, null);
 });
 
+test('付款后回调晚到：账单页显示「确认中」并自动刷新，回调写入后提示已确认；超时停止刷新并提示联系客服', async () => {
+  const creem = fakeCreem();
+  const { app, mailbox } = buildApp({ pool, config, hosted: fakeHosted(), creem });
+  const { browser: web } = await extensionLogin(app, mailbox, 'wait@example.com');
+  const { rows: [{ id: userId }] } = await pool.query(`SELECT id FROM users WHERE email = 'wait@example.com'`);
+
+  await web.post('/billing/checkout', { plan: 'monthly' });
+  let res = await web.get('/billing/success?checkout_id=ch_forged&subscription_id=sub_forged');
+  assert.equal(res.headers.get('location'), '/billing');
+  let page = await web.text('/billing');
+  assert.match(page, /<meta http-equiv="refresh" content="5">/);
+  assert.match(page, /data-payment-pending>[^<]*正在确认订阅/);
+  assert.match(page, /data-order-pending[\s\S]*月付[\s\S]*确认中/);
+  assert.match(page, /订阅确认中，确认后自动生效/);
+  assert.equal((await pool.query('SELECT count(*)::int AS n FROM subscriptions')).rows[0].n, 0, '跳回地址上的参数不开通任何东西');
+
+  // 回调到达后：提示已确认，不再刷新，确认中的占位行消失
+  await webhook(app, creem, {
+    id: 'e_wait', eventType: 'subscription.paid', created_at: Date.now(),
+    object: { id: 'sub_w', product: { id: PRODUCTS.monthly, price: 299, currency: 'USD' }, customer: 'cust_w', status: 'active', metadata: { userId },
+      current_period_end_date: new Date(Date.now() + 30 * 86400_000).toISOString(), last_transaction_id: 'tran_w', last_transaction_date: new Date().toISOString() },
+  });
+  page = await web.text('/billing');
+  assert.match(page, /付款已确认，订阅已生效/);
+  assert.doesNotMatch(page, /http-equiv="refresh"|data-order-pending|data-payment-pending/);
+  assert.doesNotMatch(await web.text('/billing'), /付款已确认/, '只提示一次');
+
+  // 超过 10 分钟仍没有回调：停止刷新，提示联系客服
+  web.jar.set('paying', `${Date.now() - 11 * 60_000}.yearly`);
+  await pool.query('DELETE FROM orders'); await pool.query('DELETE FROM subscriptions');
+  page = await web.text('/billing');
+  assert.match(page, /data-payment-pending="late"[^>]*>[^<]*support@huaci\.app/);
+  assert.doesNotMatch(page, /http-equiv="refresh"/);
+  assert.match(page, /data-order-pending[\s\S]*年付/);
+
+  // 没走本站结账就跳回（例如换了浏览器）：照旧显示一次性提示
+  web.jar.delete('paying');
+  res = await web.get('/billing/success');
+  assert.match(await web.text('/billing'), /付款完成。订阅确认后会自动生效/);
+});
+
 test('订阅用户的隐藏每月字数上限；冻结托管服务后拒绝请求', async () => {
   const creem = fakeCreem();
   const { app, mailbox, settings } = buildApp({ pool, config, hosted: fakeHosted(), creem });

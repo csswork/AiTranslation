@@ -58,6 +58,7 @@ const FLASH = {
   portal_failed: fail(k('暂时无法打开订阅管理页面，请稍后再试。')),
   already_subscribed: ok(k('你已经订阅，可以直接无限使用。')),
   checkout_done: ok(k('付款完成。订阅确认后会自动生效，通常只需几秒；刷新页面即可看到。')),
+  payment_confirmed: ok(k('付款已确认，订阅已生效。')),
   shared_usage_deleted: ok(k('已删除你分享的全部功能使用记录。')),
 };
 
@@ -434,6 +435,28 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
     user: user(c), state: await accountState(pool, user(c)), pricing: await pricing(), checkoutEnabled: Boolean(creem), notice: takeFlash(c),
   }));
 
+  /*
+   * 付款确认中：Creem 跳回本站时回调可能还没到（通常晚几秒）。结账时在 Cookie 里记下开始时间与方案，
+   * 跳回后改记为「确认中」；账单页据此显示一行「确认中」并自动刷新，直到回调写入这次付款后的订阅或订单。
+   * Cookie 只影响本人页面上的提示，不作为开通依据；权益仍只由已验签的回调写入。
+   */
+  const PAYMENT_WAIT_MS = 10 * 60_000;
+  const CHECKOUT_MARK = /^(\d{13})\.(monthly|yearly)$/;
+  const readMark = (c, name) => {
+    const m = CHECKOUT_MARK.exec(getTemp(c, name) || '');
+    return m ? { startedAt: Number(m[1]), plan: m[2] } : null;
+  };
+  const paymentArrived = async (userId, startedAt) => {
+    // 这次结账之后新建的订阅（每次结账都是新订阅）或新订单。订单时间来自 Creem，留 2 分钟余量容忍时钟偏差。
+    const since = new Date(startedAt - 120_000);
+    const { rowCount } = await pool.query(
+      `SELECT 1 FROM subscriptions WHERE user_id = $1 AND created_at >= $2
+       UNION ALL SELECT 1 FROM orders WHERE user_id = $1 AND created_at >= $2 LIMIT 1`,
+      [userId, since],
+    );
+    return rowCount > 0;
+  };
+
   // 结账：在 Creem 的结账页付款，订阅由已验签的回调开通；这里只负责创建结账会话并跳转。
   app.post('/billing/checkout', requireUser, async (c) => {
     if (!creem) return c.notFound();
@@ -444,6 +467,7 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
       const url = await creem.createCheckout({
         plan, userId: user(c).id, email: user(c).email, requestId: randomUUID(), successUrl: `${config.appOrigin}/billing/success`,
       });
+      setTemp(c, config, 'checkout', `${Date.now()}.${plan}`, 2 * 3600);
       return c.redirect(url, 303);
     } catch (err) {
       log.warn(`创建 Creem 结账失败：${err.message}`);
@@ -452,7 +476,13 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
   });
 
   // 付款后 Creem 跳回这里。订阅以回调为准，不信任这个地址上的参数。
-  app.get('/billing/success', requireUser, (c) => back(c, 'checkout_done', '/billing'));
+  app.get('/billing/success', requireUser, (c) => {
+    const mark = readMark(c, 'checkout');
+    if (!mark) return back(c, 'checkout_done', '/billing');
+    clearTemp(c, config, 'checkout');
+    setTemp(c, config, 'paying', `${mark.startedAt}.${mark.plan}`, 30 * 60);
+    return c.redirect('/billing', 303);
+  });
 
   // Creem 客户门户：取消订阅、更换付款方式、下载发票。
   app.post('/billing/portal', requireUser, async (c) => {
@@ -467,12 +497,23 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
   });
 
   app.get('/billing', requireUser, async (c) => {
+    let notice = takeFlash(c);
+    let pending = null;
+    const paying = readMark(c, 'paying');
+    if (paying) {
+      if (await paymentArrived(user(c).id, paying.startedAt)) {
+        clearTemp(c, config, 'paying');
+        notice = FLASH.payment_confirmed;
+      } else {
+        pending = { plan: paying.plan, startedAt: new Date(paying.startedAt), late: Date.now() - paying.startedAt > PAYMENT_WAIT_MS };
+      }
+    }
     const { rows: orders } = await pool.query(
       `SELECT plan, amount, currency, refunded_amount, status, created_at FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 50`,
       [user(c).id],
     );
     return render(c, views.billingPage, {
-      user: user(c), subscription: await latestSubscription(pool, user(c).id), orders, portalEnabled: Boolean(creem), notice: takeFlash(c),
+      user: user(c), subscription: await latestSubscription(pool, user(c).id), orders, pending, portalEnabled: Boolean(creem), notice,
     });
   });
   app.get('/usage', requireUser, async (c) => {

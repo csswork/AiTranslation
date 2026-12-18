@@ -363,14 +363,36 @@ ${sub
 
 const ORDER_STATUS_LABELS = { paid: k('已付款'), refunded: k('已退款'), partially_refunded: k('部分退款'), disputed: k('争议处理中') };
 
-export function billingPage(ui, { user, subscription, orders, portalEnabled, notice }) {
+/**
+ * 刚付款、回调还没到时的提示：页面每 5 秒刷新一次（不用脚本），回调写入后由路由换成「已确认」。
+ * 超过 10 分钟仍未确认时停止刷新，提示稍后再看或联系客服。
+ */
+function pendingPayment(ui, pending) {
   const { t } = ui;
+  if (!pending) return '';
+  return pending.late
+    ? html`<p class="notice notice-error" role="status" data-payment-pending="late">${t('还没有收到这笔付款的确认。如果已经扣款，请稍后刷新本页；仍未生效请联系 {email}。', { email: ui.links.support })}</p>`
+    : html`<p class="notice notice-ok" role="status" data-payment-pending>${t('付款成功，正在确认订阅，通常只需几秒。本页会自动刷新，无需重复付款。')}</p>`;
+}
+
+export function billingPage(ui, { user, subscription, orders, pending = null, portalEnabled, notice }) {
+  const { t } = ui;
+  const pendingRow = pending
+    ? html`<tr data-order-pending>
+      <td>${ui.dateTime(pending.startedAt)}</td>
+      <td>${t(PLAN_LABELS[pending.plan])}</td>
+      <td class="num">—</td>
+      <td>${t('确认中')}</td>
+    </tr>`
+    : '';
   return layout(ui, {
     title: t('订单与账单'),
     user,
     active: 'billing',
     notice,
+    head: pending && !pending.late ? html`<meta http-equiv="refresh" content="5">` : '',
     body: html`<h1>${t('订单与账单')}</h1>
+${pendingPayment(ui, pending)}
 <section class="card">
   <h2>${t('订阅')}</h2>
   ${subscription
@@ -383,13 +405,15 @@ export function billingPage(ui, { user, subscription, orders, portalEnabled, not
       ? html`<form method="post" action="/billing/portal"><button class="button" type="submit">${t('管理订阅、付款方式与发票')}</button></form>
     <p class="fine">${t('将打开 Creem 的订阅管理页面，可以取消续订、更换付款方式和下载发票。')}</p>`
       : ''}`
-    : html`<p class="muted">${t('暂无订阅。')}</p><a href="/plans">${t('查看订阅方案')}</a>`}
+    : pending
+      ? html`<p class="muted">${t('订阅确认中，确认后自动生效。')}</p>`
+      : html`<p class="muted">${t('暂无订阅。')}</p><a href="/plans">${t('查看订阅方案')}</a>`}
 </section>
 <section class="card">
   <h2>${t('付款记录')}</h2>
-  ${orders.length ? html`<div class="table-wrap"><table>
+  ${orders.length || pending ? html`<div class="table-wrap"><table>
     <thead><tr><th>${t('时间')}</th><th>${t('方案')}</th><th class="num">${t('金额（税前）')}</th><th>${t('状态')}</th></tr></thead>
-    <tbody>${orders.map((o) => html`<tr>
+    <tbody>${pendingRow}${orders.map((o) => html`<tr>
       <td>${ui.dateTime(o.created_at)}</td>
       <td>${o.plan ? t(PLAN_LABELS[o.plan]) : '—'}</td>
       <td class="num" dir="ltr">${minorMoney(ui, o.amount, o.currency)}</td>
