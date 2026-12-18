@@ -204,7 +204,7 @@ export function verifyPage(ui, { title, email, action, resendAction, backHref, n
 
 /* ---------- U2 账户总览 ---------- */
 
-/** 按当前界面语言显示金额，例如 $3.99。amount 是十进制字符串。 */
+/** 按当前界面语言显示金额，例如 $2.99。amount 是十进制字符串。 */
 const money = (ui, amount, currency) => new Intl.NumberFormat(ui.locale.htmlLang, { style: 'currency', currency }).format(Number(amount));
 /** 订单金额是最小货币单位的整数。 */
 const minorMoney = (ui, minor, currency) => money(ui, (minor / 100).toFixed(2), currency || 'USD');

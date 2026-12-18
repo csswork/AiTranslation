@@ -143,7 +143,7 @@ test('管理端：修改规则写审计并立即生效；补发点数、冻结�
   assert.equal((await settings.all()).guest_credits, '60.00');
   assert.equal((await settings.all()).signup_credits, '250.00');
   await a.post('/settings', { price_monthly: 'abc', reason: 'x' });
-  assert.equal((await settings.all()).price_monthly, '3.99', '无效值不保存');
+  assert.equal((await settings.all()).price_monthly, '2.99', '无效值不保存');
 
   // 新注册用户按新的赠送点数
   await signInWithEmail(app, config, mailbox, 'new@example.com');

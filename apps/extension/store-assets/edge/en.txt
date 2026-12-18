@@ -37,7 +37,7 @@ ACCOUNTS, FREE TRIAL AND OPTIONAL SUBSCRIPTIONS
 
 Hosted translation needs no API key. A new eligible browser installation receives a guest trial; signing in with an email verification code or Google provides an account and additional trial credits. Trial credits do not expire and are deducted by the amount of text translated (1 credit per 500 characters); failed translations are not charged. Your balance, subscription and usage are shared with the user center at https://app.huaci.app/.
 
-After trial credits run out, hosted translation requires an active subscription. Current plans are US$3.99 per month or US$29.99 per year, plus applicable taxes. Subscriptions renew automatically until cancelled. Cancel future renewal in the user center; access continues until the paid period ends. Hosted use is subject to reasonable-use and abuse-prevention limits. Creem processes payments. Confirm the current price and terms on the plans page before purchase: https://app.huaci.app/plans.
+After trial credits run out, hosted translation requires an active subscription. Current plans are US$2.99 per month or US$29.99 per year, plus applicable taxes. Subscriptions renew automatically until cancelled. Cancel future renewal in the user center; access continues until the paid period ends. Hosted use is subject to reasonable-use and abuse-prevention limits. Creem processes payments. Confirm the current price and terms on the plans page before purchase: https://app.huaci.app/plans.
 
 Installing the extension and using your own API key are free. Your selected API provider may charge separately. A subscription to this extension is not required for bring-your-own-key mode. DeepL does not provide image recognition.
 

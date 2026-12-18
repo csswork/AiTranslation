@@ -362,7 +362,7 @@ test('订阅：验签的回调开通订阅，托管翻译不扣点并显示无�
   // 退款与取消
   await webhook(app, creem, {
     id: 'evt_3', eventType: 'refund.created', created_at: Date.now() + 2,
-    object: { id: 'ref_1', refund_amount: 3629, transaction: { id: 'tran_1', amount: 2999, amount_paid: 3629, refunded_amount: 3629, currency: 'USD', subscription: 'sub_1' }, subscription: { ...subscription, status: 'canceled' } },
+    object: { id: 'ref_1', refund_amount: 3629, transaction: { id: 'tran_1', amount: 2999, amount_paid: 3629, tax_amount: 630, refunded_amount: 3629, currency: 'USD', subscription: 'sub_1' }, subscription: { ...subscription, status: 'canceled' } },
   });
   const { rows: [refunded] } = await pool.query('SELECT refunded_amount, status FROM orders');
   assert.deepEqual(refunded, { refunded_amount: 2999, status: 'refunded' }, '退款按税前折算');
@@ -373,6 +373,39 @@ test('订阅：验签的回调开通订阅，托管翻译不扣点并显示无�
   // 较早的事件不会覆盖较新的状态
   await handleCreemEvent(pool, creem, { id: 'evt_old', eventType: 'subscription.active', created_at: Date.now() - 86400_000, object: subscription });
   assert.equal((await pool.query('SELECT status FROM subscriptions')).rows[0].status, 'canceled');
+});
+
+test('订阅：回调先后不定也能认出账户；实收金额按交易税前计（折扣码 0 元订单记 0）；expired 事件记为已到期', async () => {
+  const creem = fakeCreem();
+  const { app, mailbox } = buildApp({ pool, config, hosted: fakeHosted(), creem });
+  const { token } = await extensionLogin(app, mailbox, 'order@example.com');
+  const { rows: [{ id: userId }] } = await pool.query(`SELECT id FROM users WHERE email = 'order@example.com'`);
+  const now = Date.now();
+  // Creem 文档里的样例：subscription.* 的 product、customer 是完整对象，metadata 可能缺失
+  const subscription = {
+    id: 'sub_o', object: 'subscription', product: { id: PRODUCTS.monthly, price: 399, currency: 'USD' }, customer: { id: 'cust_o', country: 'DE' },
+    status: 'active', current_period_end_date: new Date(now + 30 * 86400_000).toISOString(),
+    last_transaction_id: 'tran_o', last_transaction_date: new Date(now).toISOString(),
+    last_transaction: { id: 'tran_o', amount: 399, amount_paid: 0, tax_amount: 0, discount_amount: 399, currency: 'USD', customer: null },
+  };
+  // subscription.active 与 subscription.paid 先到，且比 checkout.completed 晚创建
+  await webhook(app, creem, { id: 'e_active', eventType: 'subscription.active', created_at: now + 5, object: subscription });
+  await webhook(app, creem, { id: 'e_paid', eventType: 'subscription.paid', created_at: now + 6, object: subscription });
+  assert.equal((await api(app, '/me', { token }).then((r) => r.json())).subscription, null, '还不知道是谁的订阅');
+  const res = await webhook(app, creem, {
+    id: 'e_checkout', eventType: 'checkout.completed', created_at: now,
+    object: { id: 'ch_o', status: 'completed', metadata: { userId }, order: { id: 'ord_o', type: 'recurring', product: PRODUCTS.monthly, amount: 399, amount_paid: 0, tax_amount: 0, currency: 'USD' }, subscription: { ...subscription, status: 'trialing', metadata: { userId } }, customer: { id: 'cust_o', country: 'DE' } },
+  });
+  assert.equal(res.status, 200);
+  const { rows: [sub] } = await pool.query('SELECT user_id, status FROM subscriptions');
+  assert.deepEqual(sub, { user_id: userId, status: 'active' }, '较早的结账事件补上归属，但不覆盖较新的状态');
+  const { rows: orders } = await pool.query('SELECT user_id, amount, country FROM orders');
+  assert.deepEqual(orders, [{ user_id: userId, amount: 0, country: 'DE' }], '100% 折扣按实收 0 记');
+  assert.equal((await api(app, '/me', { token }).then((r) => r.json())).subscription.unlimited, true);
+
+  await webhook(app, creem, { id: 'e_expired', eventType: 'subscription.expired', created_at: now + 7, object: { ...subscription, last_transaction: undefined } });
+  assert.equal((await pool.query('SELECT status FROM subscriptions')).rows[0].status, 'expired');
+  assert.equal((await api(app, '/me', { token }).then((r) => r.json())).subscription, null);
 });
 
 test('订阅用户的隐藏每月字数上限；冻结托管服务后拒绝请求', async () => {

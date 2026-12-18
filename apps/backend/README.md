@@ -70,9 +70,10 @@ Creem 作为 Merchant of Record 处理付款、税费与收据，适配器在 `s
 - **结账**：`POST /billing/checkout`（月付或年付）调用 Creem 创建结账会话，元数据只放内部用户 ID，然后跳转到 Creem 结账页。
 - **回调**：`POST /webhooks/creem` 用原始请求体验签（`creem-signature`，HMAC-SHA256）。
   - 事件按平台事件 ID 去重；同一订阅只接受不早于已处理事件的状态。处理失败返回 500，由 Creem 重试。
-  - 回调里的姓名、邮箱、国家不入库，只保存订阅、客户与交易 ID、状态、税前金额与币种。
+  - Creem 不保证事件顺序，`subscription.*` 的 metadata 也可能为空：任何事件认出用户后，都补上还没有归属的订阅及其订单（归属不受状态先后限制）。`subscription.expired` 不改对象里的 status，记为 `expired`。
+  - 回调里的姓名、邮箱不入库，只保存订阅、客户与交易 ID、状态、税前金额与币种；订单另存账单国家（两位代码）。
 - **权益**：以下状态在本期结束前有效：`active`、`trialing`、`paid`、`scheduled_cancel`（已取消续订）、`past_due`（扣款重试中）。
-- **收入记录**：订阅收入按 `subscription.paid` 记录，首期不与 `checkout.completed` 重复计算；退款按交易的税前比例折算回写。
+- **收入记录**：订阅收入按 `subscription.paid` 记录，首期不与 `checkout.completed` 重复计算。金额取这次交易的实收税前金额（`amount_paid − tax_amount`，已扣折扣码，100% 折扣记 0），缺少交易详情时退回商品价；退款按交易的税前实收比例折算回写。
 - **客户门户**：`POST /billing/portal` 打开 Creem 客户门户（取消续订、换卡、发票）。
 
 ## 管理员界面（A1–A9）

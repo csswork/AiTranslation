@@ -1604,14 +1604,14 @@
       "index.html"
     ]
   },
-  "$3.99<span>/ 月</span>": {
+  "$2.99<span>/ 月</span>": {
     "kind": "text",
     "tag": "p",
     "pages": [
       "index.html"
     ]
   },
-  "或 $29.99 / 年，比月付省 37%": {
+  "或 $29.99 / 年，比月付省 16%": {
     "kind": "text",
     "tag": "p",
     "pages": [

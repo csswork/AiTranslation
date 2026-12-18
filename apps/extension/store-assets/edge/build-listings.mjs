@@ -26,7 +26,7 @@ const separateUrls = (text) => text.replace(/https:\/\/[a-z\d./:_?&=%#-]+/gi, (m
 const issues = (text) => typeof text !== 'string' ? ['missing text'] : [
   ...(text.length < (firefox ? 700 : 1000) || text.length > 10000 ? [`length ${text.length}`] : []),
   ...(urls(text) !== urls(english) ? ['URL mismatch: ' + urls(text).replaceAll('\n', ', ')] : []),
-  ...['support@huaci.app', '3.99', '29.99', '6,000', '24', 'GPL-3.0'].filter((token) => english.includes(token) && !text.includes(token)),
+  ...['support@huaci.app', '2.99', '29.99', '6,000', '24', 'GPL-3.0'].filter((token) => english.includes(token) && !text.includes(token)),
 ];
 function valid(text) {
   return !issues(text).length;
@@ -47,7 +47,7 @@ function parseTranslation(content) {
 }
 if (!valid(english)) throw new Error('Invalid English listing');
 // Protect literal prices and URLs before translation; locales may otherwise rewrite decimal separators.
-const protectedValues = [...new Set([...urls(english).split('\n'), 'support@huaci.app', 'GPL-3.0', '3.99', '29.99', '6,000', '24'])]
+const protectedValues = [...new Set([...urls(english).split('\n'), 'support@huaci.app', 'GPL-3.0', '2.99', '29.99', '6,000', '24'])]
   .sort((a, b) => b.length - a.length);
 const tokens = protectedValues.map((value, index) => ({ value, token: `__HUACI_${String.fromCharCode(65 + index)}__` }));
 const input = tokens.reduce((text, { value, token }) => text.replaceAll(value, token), english);

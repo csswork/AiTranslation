@@ -23,7 +23,7 @@ export const SETTINGS = [
   { key: 'subscriber_monthly_chars', type: 'int', group: 'hosted', label: '订阅用户每月字数上限（隐藏）', help: '界面显示无限使用；超过后返回「本月用量较高，请稍后再试」。0 表示不限制', def: () => 0 },
 
   { key: 'price_currency', type: 'text', group: 'pricing', label: '展示币种', def: () => 'USD' },
-  { key: 'price_monthly', type: 'money', group: 'pricing', label: '月付现价', help: '只用于展示；实际扣款以 Creem 商品价格为准，两边需保持一致', def: () => '3.99' },
+  { key: 'price_monthly', type: 'money', group: 'pricing', label: '月付现价', help: '只用于展示；实际扣款以 Creem 商品价格为准，两边需保持一致', def: () => '2.99' },
   { key: 'price_monthly_original', type: 'money', group: 'pricing', label: '月付原价（划线价）', help: '留空不显示。只有过去确实按这个价格卖过才能填，否则可能被认定为虚假信息', def: () => '', optional: true },
   { key: 'price_yearly', type: 'money', group: 'pricing', label: '年付现价', def: () => '29.99' },
   { key: 'price_yearly_original', type: 'money', group: 'pricing', label: '年付原价（划线价）', help: '留空不显示', def: () => '', optional: true },

@@ -1,5 +1,5 @@
 {
- "$3.99<span>/ 月</span>": "$3.99<span> / mois</span>",
+ "$2.99<span>/ 月</span>": "$2.99<span> / mois</span>",
  "1. 服务说明": "1. Description du service",
  "10. 服务变更与终止": "10. Modification et résiliation du service",
  "11. 免责与责任限制": "11. Exclusion de garantie et limitation de responsabilité",
@@ -284,7 +284,7 @@
  "我们可以调整赠送数量和扣点规则，调整不影响已经发放的点数。": "Nous pouvons ajuster le nombre de points offerts et les règles de déduction ; ces ajustements n'affectent pas les points déjà attribués.",
  "我们的服务器，再转给 DeepSeek": "Notre serveur, puis transmis à DeepSeek",
  "我们的服务器，再转给模型服务商": "Notre serveur, puis transmis au fournisseur de modèles",
- "或 $29.99 / 年，比月付省 37%": "Ou $29.99 / an, soit 37 % d'économie par rapport au paiement mensuel",
+ "或 $29.99 / 年，比月付省 16%": "Ou $29.99 / an, soit 16 % d'économie par rapport au paiement mensuel",
  "截图翻译": "Traduction de capture",
  "截图翻译<span class=\"new\">新功能</span>": "Traduction par capture d'écran<span class=\"new\">Nouveau</span>",
  "截图翻译里你框选的那部分截图": "La partie de la capture que vous sélectionnez dans la traduction de capture",

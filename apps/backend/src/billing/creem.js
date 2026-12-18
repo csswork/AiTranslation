@@ -63,6 +63,17 @@ export function createCreemClient(config, { fetchImpl = (...args) => fetch(...ar
 
 const idOf = (value) => (typeof value === 'string' ? value : value?.id || null);
 const dateOf = (value) => (value ? new Date(value) : null);
+const int = (value) => (Number.isInteger(Number(value)) && value !== null && value !== '' ? Number(value) : null);
+
+/**
+ * 交易或订单实际收到的税前金额：amount_paid（含税、已扣折扣）减 tax_amount。amount 是折扣前的商品价，
+ * 用了折扣码（含审核用的 100% 折扣）时不是实收金额，只在缺少前两项时退回用它。
+ */
+function netOf(tx) {
+  const paid = int(tx?.amount_paid);
+  if (paid !== null) return Math.max(0, paid - (int(tx.tax_amount) || 0));
+  return int(tx?.amount);
+}
 
 async function userFromMetadata(client, metadata) {
   const id = metadata?.userId;
@@ -71,8 +82,12 @@ async function userFromMetadata(client, metadata) {
   return row?.id || null;
 }
 
-/** 写入订阅状态；比已处理事件更早的事件不覆盖新状态。 */
-async function upsertSubscription(client, creem, sub, eventAt, fallbackUserId = null) {
+/**
+ * 写入订阅状态；比已处理事件更早的事件不覆盖新状态。
+ * 账户归属不受先后限制：Creem 不保证 checkout.completed 先于 subscription.* 送达，而后者的 metadata 可能为空，
+ * 所以任何事件认出用户后都补上还没有归属的订阅，以及这个订阅下还没有归属的订单。
+ */
+async function upsertSubscription(client, creem, sub, eventAt, fallbackUserId = null, status = null) {
   if (!sub?.id) return;
   const userId = (await userFromMetadata(client, sub.metadata)) || fallbackUserId;
   const productId = idOf(sub.product);
@@ -91,9 +106,19 @@ async function upsertSubscription(client, creem, sub, eventAt, fallbackUserId = 
        last_event_at = EXCLUDED.last_event_at,
        updated_at = now()
      WHERE subscriptions.last_event_at <= EXCLUDED.last_event_at`,
-    [userId, sub.id, idOf(sub.customer), productId, creem.planOf(productId), sub.status || 'active',
+    [userId, sub.id, idOf(sub.customer), productId, creem.planOf(productId), status || sub.status || 'active',
       dateOf(sub.current_period_end_date), dateOf(sub.canceled_at), eventAt],
   );
+  if (userId) {
+    await client.query(
+      `UPDATE subscriptions SET user_id = $2, updated_at = now() WHERE provider = 'creem' AND provider_subscription_id = $1 AND user_id IS NULL`,
+      [sub.id, userId],
+    );
+    await client.query(
+      `UPDATE orders SET user_id = $2 WHERE provider = 'creem' AND provider_subscription_id = $1 AND user_id IS NULL`,
+      [sub.id, userId],
+    );
+  }
 }
 
 /** 记录一笔付款（金额按税前，最小货币单位）。同一交易只记一次。 */
@@ -139,31 +164,36 @@ export async function handleCreemEvent(pool, creem, event) {
         // 订阅的首次付款也会收到 subscription.paid，收入只按 subscription.paid 计，避免重复；一次性订单在这里记。
         if (obj.order && obj.order.type !== 'recurring') {
           await recordPayment(client, creem, {
-            orderId: obj.order.id, productId: idOf(obj.order.product), amount: obj.order.amount,
+            orderId: obj.order.id, productId: idOf(obj.order.product), amount: netOf(obj.order),
             currency: obj.order.currency, userId, createdAt: dateOf(obj.order.created_at) || eventAt, country: obj.customer?.country,
           });
         }
         if (obj.subscription) await upsertSubscription(client, creem, { ...obj.subscription, metadata: obj.subscription.metadata || obj.metadata }, eventAt, userId);
       } else if (type.startsWith('subscription.')) {
-        await upsertSubscription(client, creem, obj, eventAt, await subscriptionUser(client, obj.id));
+        // subscription.expired 不改对象里的 status（仍是到期前的值），这里显式记为 expired。
+        await upsertSubscription(client, creem, obj, eventAt, await subscriptionUser(client, obj.id), type === 'subscription.expired' ? 'expired' : null);
         if (type === 'subscription.paid' && obj.last_transaction_id) {
           const product = typeof obj.product === 'object' ? obj.product : {};
+          // 金额按这次交易的实收税前金额；没有交易详情时退回商品价。
+          const tx = typeof obj.last_transaction === 'object' && obj.last_transaction ? obj.last_transaction : null;
+          const txAmount = tx ? netOf(tx) : null;
           await recordPayment(client, creem, {
             orderId: obj.last_transaction_id, subscriptionId: obj.id, productId: idOf(obj.product),
-            amount: product.price, currency: product.currency,
+            amount: txAmount ?? int(product.price), currency: (txAmount !== null && tx.currency) || product.currency,
             userId: (await userFromMetadata(client, obj.metadata)) || await subscriptionUser(client, obj.id),
             createdAt: dateOf(obj.last_transaction_date) || eventAt, country: obj.customer?.country,
           });
         }
       } else if (type === 'refund.created') {
         const tx = obj.transaction || {};
-        // 退款金额含税，按交易的税前比例折算，和订单金额口径一致。
-        const paid = Number(tx.amount_paid) || 0;
-        const refunded = paid ? Math.round((Number(tx.refunded_amount ?? obj.refund_amount) || 0) * (Number(tx.amount) || paid) / paid) : 0;
+        // 退款金额含税，按交易的税前实收比例折算，和订单金额口径一致。
+        const paid = int(tx.amount_paid) || 0;
+        const net = netOf(tx) ?? 0;
+        const refunded = paid ? Math.round((Number(tx.refunded_amount ?? obj.refund_amount) || 0) * net / paid) : 0;
         const subscriptionId = idOf(tx.subscription) || idOf(obj.subscription);
         await recordPayment(client, creem, {
           orderId: tx.id, subscriptionId, productId: idOf(obj.subscription?.product) || idOf(obj.order?.product),
-          amount: Number(tx.amount), currency: tx.currency, userId: await subscriptionUser(client, subscriptionId), createdAt: dateOf(tx.created_at) || eventAt,
+          amount: net, currency: tx.currency, userId: await subscriptionUser(client, subscriptionId), createdAt: dateOf(tx.created_at) || eventAt,
           country: tx.tax_country || obj.customer?.country,
         });
         await client.query(
