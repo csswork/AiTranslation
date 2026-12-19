@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>画像翻訳プラグイン：漫画とウェブ画像をその場で翻訳 · Huaci</title>
+<meta name="description" content="画像翻訳ブラウザ拡張機能：Webページ上の画像を右クリックし、文字の形状に沿って認識し、訳文を原文の位置に配置します。日本語漫画の縦書き文字は縦書きのまま保持され、各訳文はドラッグや文字修正の後にダウンロードできます。画像のアップロード、貼り付け、画像URLの入力にも対応。Chrome、Edge、Firefoxをサポート。" />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/ja/image-translation.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/image-translation.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:url" content="https://huaci.app/ja/image-translation.html" />
+<meta property="og:title" content="画像翻訳プラグイン：漫画とWebページ画像の原位翻訳 · Huaci" />
+<meta property="og:description" content="画像翻訳ブラウザ拡張機能：Webページ上の画像を右クリックし、文字の形状に沿って認識し、訳文を原文の位置に配置します。日本語漫画の縦書き文字は縦書きのまま保持され、各訳文はドラッグや文字修正の後にダウンロードできます。画像のアップロード、貼り付け、画像URLの入力にも対応。Chrome、Edge、Firefoxをサポート。" />
+<meta property="og:image" content="https://huaci.app/assets/poster-image.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/ja/image-translation.html#webpage","url":"https://huaci.app/ja/image-translation.html","name":"画像翻訳プラグイン：漫画とウェブ画像をその場で翻訳 · Huaci","headline":"画像翻訳：漫画やWebページ画像内の文字を、元の位置に訳文で置き換える","description":"画像翻訳ブラウザ拡張機能：Webページ上の画像を右クリックし、文字の形状に沿って認識し、訳文を原文の位置に配置します。日本語漫画の縦書き文字は縦書きのまま保持され、各訳文はドラッグや文字修正の後にダウンロードできます。画像のアップロード、貼り付け、画像URLの入力にも対応。Chrome、Edge、Firefoxをサポート。","inLanguage":"ja","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/ja/#app"},"breadcrumb":{"@id":"https://huaci.app/ja/image-translation.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-image.jpg","video":{"@id":"https://huaci.app/ja/image-translation.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/ja/image-translation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/ja/"},{"@type":"ListItem","position":2,"name":"機能","item":"https://huaci.app/ja/#features"},{"@type":"ListItem","position":3,"name":"画像翻訳","item":"https://huaci.app/ja/image-translation.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/ja/image-translation.html#video","name":"画像翻訳：漫画やWebページ画像内の文字を、元の位置に訳文で置き換える","description":"画像翻訳ブラウザ拡張機能：Webページ上の画像を右クリックし、文字の形状に沿って認識し、訳文を原文の位置に配置します。日本語漫画の縦書き文字は縦書きのまま保持され、各訳文はドラッグや文字修正の後にダウンロードできます。画像のアップロード、貼り付け、画像URLの入力にも対応。Chrome、Edge、Firefoxをサポート。","thumbnailUrl":"https://huaci.app/assets/poster-image.jpg","contentUrl":"https://huaci.app/assets/demo-image.mp4","uploadDate":"2026-12-19","duration":"PT20S","inLanguage":"ja"},{"@type":"FAQPage","@id":"https://huaci.app/ja/image-translation.html#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"画像を翻訳できるプラットフォームはどれですか？","acceptedAnswer":{"@type":"Answer","text":"画像を認識できるプラットフォームが必要です：ポイント翻訳、ChatGPT、または DeepSeek。DeepL とローカル翻訳はテキストのみ対応しており、これらを選択した場合は画像翻訳の入口が表示されません。"}},{"@type":"Question","name":"日本語の漫画を翻訳できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。漫画のページで右クリックして「画像内の文字を翻訳」を選ぶだけです。縦書きのセリフは、中国語・日本語・韓国語に翻訳する際に縦書きのまま維持されます。画面内の擬音語は、設定でオンにすると一緒に翻訳できます。"}},{"@type":"Question","name":"訳文の位置や文字サイズが合わない場合はどうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"その翻訳文をクリックすると、文字の修正、フォントサイズの調整、その段落だけの再翻訳ができます。ドラッグで位置を移動できます。設定で「直接翻訳」をオフにし、認識された文字の形を先に調整してから翻訳することもできます。"}},{"@type":"Question","name":"翻訳した画像は保存できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。「ダウンロード」をクリックして新しい画像として保存するか、「画像をコピー」をクリックしてそのまま別の場所に貼り付けます。行った変更はすべて保持されます。"}},{"@type":"Question","name":"パソコン内の画像も翻訳できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。拡張機能の「画像翻訳」ページを開き、画像をアップロードするかスクリーンショットを直接貼り付けてください。"}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/ja/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>機能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/ja/selection-translation.html">選択翻訳</a></li>
+          <li><a href="/ja/image-translation.html">画像翻訳</a></li>
+          <li><a href="/ja/pdf-translation.html">PDF 翻訳</a></li>
+          <li><a href="/ja/bilingual-reading.html">バイリンガル読書</a></li>
+          <li><a href="/ja/screenshot-translation.html">スクリーンショット翻訳</a></li>
+          <li><a href="/ja/video-subtitles.html">オンライン動画の二言語字幕</a></li>
+          <li><a href="/ja/video-translation.html">動画全体の翻訳</a></li>
+          <li><a href="/ja/website-translation.html">サイト全体の翻訳</a></li>
+          <li><a href="/ja/element-translation.html">要素の翻訳</a></li>
+          <li><a href="/ja/translation-panel.html">翻訳パネル</a></li>
+          <li><a href="/ja/local-translation.html">ローカル翻訳</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/ja/#features">すべての機能</a>
+        </div>
+      </details>
+      <a href="/ja/#privacy">プライバシー</a>
+      <a href="/ja/#pricing">料金</a>
+      <a href="/ja/#install" class="hide-sm">インストール</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="配色を切り替える" title="配色を切り替える">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>ログイン</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="現在の位置"><a href="/ja/">Huaci</a> <span aria-hidden="true">/</span> <a href="/ja/#features">機能</a> <span aria-hidden="true">/</span> <span data-crumb>画像翻訳</span></nav>
+        <h1>画像翻訳：漫画やWebページ画像内の文字を、元の位置に訳文で置き換える</h1>
+        <p class="fp-lead">Webページ上の画像を右クリックし、「画像内の文字を翻訳」を選択します。拡張機能は文字の形状から各段落を検出し、訳文を原文の位置に配置します。背景には文字周囲の色を使用するため、元の画像が最初からその言語だったように見えます。漫画、ポスター、商品画像、文字入りのスクリーンショットなどに対応します。</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Chrome にインストール</span> <span data-for-browser="edge" hidden>Edge にインストール</span> <span data-for-browser="firefox" hidden>Firefox にインストール</span> </a> <a class="btn btn-ghost btn-lg" href="/ja/#features">すべての機能</a></div>
+        <p class="install-note" data-install-note hidden>このブラウザには拡張機能をインストールできません。パソコンで Chrome、Edge、Firefox またはその他の Chromium ベースのブラウザを使ってこのページを開いてください。</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="/assets/demo-image.mp4" data-video-date="2026-12-19" data-video-duration="PT20S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="/assets/poster-image.jpg" alt="画像翻訳デモ動画の画面" width="1280" height="800" loading="eager" />
+            <div class="ph"><a class="link" href="/assets/demo-image.mp4">デモ動画を見る</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>使い方</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>画像を右クリック</b> <span>Webページの画像または漫画ページ上で右クリックし、「画像内の文字を翻訳」を選択します。</span></div>
+        </div>
+        <div class="step">
+          <div><b>自動認識</b> <span>拡張機能が画像内の各文字段落とその形状を検出し、横書きと縦書きをそれぞれ処理します。範囲を先に選択して一部だけ翻訳することもできます。</span></div>
+        </div>
+        <div class="step">
+          <div><b>対照表示</b> <span>訳文は原文の位置に配置され、「訳文」と「元画像」をワンクリックで切り替えられます。ポップアップ内では同じページの他の画像にも移動できます。</span></div>
+        </div>
+        <div class="step">
+          <div><b>編集と書き出し</b> <span>ドラッグ、文字修正、文字サイズ調整、特定の段落の再翻訳を行い、新しい画像をダウンロードまたはコピーできます。編集内容は保持されます。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>機能の詳細</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>文字の形状に沿ったレイアウト</h3>
+          <p>原文の上に四角い枠を重ねるのではなく、拡張機能が筆画に沿って各文字段落の形状を抽出し、訳文をその形状内に配置します。隣り合うセリフが互いに押し合うことはありません。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>漫画の縦書きを縦書きのまま保持</h3>
+          <p>日本語漫画の縦書きセリフを中国語、日本語、韓国語に翻訳する場合も縦書きのままとなり、原作と同じように読みやすくなります。その他の言語に翻訳する場合は横書きに切り替わります。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>背景色を選択可能</h3>
+          <p>既定では文字周囲の近い色を背景に敷くため、修正の痕跡が見えません。暗色半透明、白、黒、カスタム色にも変更でき、複雑な画面でも読みやすくなります。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>効果音文字の翻訳を選択可能</h3>
+          <p>画面内に描かれた擬音語（効果音文字）も一緒に翻訳できます。訳文は小さな文字で横に添えられ、元の絵を覆いません。既定ではオフで、設定から有効にします。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>各段落を個別に編集可能</h3>
+          <p>各段落の訳文は、位置をドラッグして移動したり、文字を修正したり、文字サイズを大きくしたり小さくしたり、その段落だけを再翻訳したりできます。いつでも元に戻せます。ダウンロードやコピーした画像にはこれらの修正が反映されます。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>範囲選択と形状の調整</h3>
+          <p>翻訳したい領域を先に範囲選択（矩形または円形）できます。設定で「直接翻訳」をオフにすると、認識された文字の形状を先に確認し、移動・削除・追加してから翻訳することもできます。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>アップロード、貼り付け、またはアドレス入力</h3>
+          <p>ウェブページ上にない画像は、拡張機能の「画像翻訳」ページを開き、アップロード、スクリーンショットの直接貼り付け、または画像アドレスの入力で利用できます。範囲選択、背景色、エクスポートにも対応しています。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>同じ画像で二重に課金しない</h3>
+          <p>同じページで同じ画像を再度右クリックすると、前回の結果がそのまま表示されます。対象言語を変更した場合は、文字の再認識は行わず、文字の翻訳のみをやり直します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>こんな場面に</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use"><b>日本語の漫画を読む</b> <span>縦書きのセリフや擬音語も翻訳できます。</span></div>
+        <div class="fp-use"><b>ポスターやインフォグラフィックを見る</b> <span>イベントのポスターや図表内の説明文。</span></div>
+        <div class="fp-use"><b>海外ショッピング</b> <span>商品画像の仕様、サイズ、説明。</span></div>
+        <div class="fp-use"><b>スクリーンショットを見る</b> <span>他人から送られてきた外国語の画面キャプチャやチャット履歴。</span></div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>使用前に知っておくこと</h3>
+          <ul>
+          <li>画像翻訳には画像を認識できるプラットフォームが必要です：ポイント翻訳、ChatGPT、または DeepSeek。DeepL とローカル翻訳はテキストのみ対応です。</li>
+          <li>新しい画像はローカルで合成されます。拡張機能がピクセルを読み取れないクロスオリジン画像は翻訳と表示はできますが、ダウンロードやコピーはできません。</li>
+          <li>ブラウザの内部ページや拡張機能ストアのページでは拡張機能が動作しないため、これらのページ上の画像は右クリック翻訳できません。</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>ブラウザ外に送信されるデータ</h3>
+          <p>画像は翻訳をクリックした後にのみ送信されます。自分の Key を使う場合は選択したプラットフォームに直接送信され、ポイント翻訳の場合は当社のサーバーを経由してモデルプロバイダーに転送されます。サーバーは画像と訳文を保存しません。範囲選択、レイアウト、エクスポートはすべてローカルで行われます。</p>
+          <p><a class="link" href="/ja/privacy.html">プライバシーポリシー全文を読む</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>よくある質問</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>画像を翻訳できるプラットフォームはどれですか？</summary>
+          <div class="faq-a"><p>画像を認識できるプラットフォームが必要です：ポイント翻訳、ChatGPT、または DeepSeek。DeepL とローカル翻訳はテキストのみ対応しており、これらを選択した場合は画像翻訳の入口が表示されません。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>日本語の漫画を翻訳できますか？</summary>
+          <div class="faq-a"><p>できます。漫画のページで右クリックして「画像内の文字を翻訳」を選ぶだけです。縦書きのセリフは、中国語・日本語・韓国語に翻訳する際に縦書きのまま維持されます。画面内の擬音語は、設定でオンにすると一緒に翻訳できます。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>訳文の位置や文字サイズが合わない場合はどうすればよいですか？</summary>
+          <div class="faq-a"><p>その翻訳文をクリックすると、文字の修正、フォントサイズの調整、その段落だけの再翻訳ができます。ドラッグで位置を移動できます。設定で「直接翻訳」をオフにし、認識された文字の形を先に調整してから翻訳することもできます。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>翻訳した画像は保存できますか？</summary>
+          <div class="faq-a"><p>できます。「ダウンロード」をクリックして新しい画像として保存するか、「画像をコピー」をクリックしてそのまま別の場所に貼り付けます。行った変更はすべて保持されます。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>パソコン内の画像も翻訳できますか？</summary>
+          <div class="faq-a"><p>できます。拡張機能の「画像翻訳」ページを開き、画像をアップロードするかスクリーンショットを直接貼り付けてください。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>組み合わせて使う</h2>
+        </div>
+      <div class="related reveal"><a href="/ja/screenshot-translation.html"> <b>スクリーンショット翻訳</b> <span>画面上の任意の範囲を選択し、注釈を付けて翻訳・ダウンロードします。</span> </a> <a href="/ja/pdf-translation.html"> <b>PDF 翻訳</b> <span>文書全体を翻訳し、レイアウトはそのまま、ファイルはアップロードしません。</span> </a> <a href="/ja/selection-translation.html"> <b>選択テキスト翻訳</b> <span>テキストを選択して右クリックまたはショートカットキーを押すと、翻訳文がポップアップに表示されます。</span> </a></div>
+      <nav class="fp-all reveal" aria-label="すべての機能">
+        <p>その他の機能</p>
+        <ul>
+          <li><a href="/ja/selection-translation.html">選択翻訳</a></li>
+          <li><a href="/ja/pdf-translation.html">PDF 翻訳</a></li>
+          <li><a href="/ja/bilingual-reading.html">バイリンガル読書</a></li>
+          <li><a href="/ja/screenshot-translation.html">スクリーンショット翻訳</a></li>
+          <li><a href="/ja/video-subtitles.html">オンライン動画の二言語字幕</a></li>
+          <li><a href="/ja/video-translation.html">動画全体の翻訳</a></li>
+          <li><a href="/ja/website-translation.html">サイト全体の翻訳</a></li>
+          <li><a href="/ja/element-translation.html">要素の翻訳</a></li>
+          <li><a href="/ja/translation-panel.html">翻訳パネル</a></li>
+          <li><a href="/ja/local-translation.html">ローカル翻訳</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>今すぐインストールして試す</h2>
+      <p>登録もキーの入力も不要で、インストールすればすぐに翻訳できます。</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Chrome に追加</span><span data-for-browser="edge" hidden>Edge に追加</span><span data-for-browser="firefox" hidden>Firefox に追加</span></a> <a class="btn btn-ghost" href="/ja/#install">インストール手順</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · GPL-3.0 で公開</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/ja/privacy.html">プライバシーポリシー</a> <a href="/ja/terms.html">利用規約</a> <a href="/ja/changelog.html">更新履歴</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">問題を報告</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">本プロジェクトは独立したオープンソース作品であり、OpenAI、DeepSeek、DeepL およびその関連会社と提携・許諾・協力関係には一切ありません。ChatGPT、DeepSeek、DeepL などの名称はそれぞれの権利者の商標であり、ここでは本拡張機能が接続できる API を説明する目的でのみ用いています。</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

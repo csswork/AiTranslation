@@ -56,7 +56,26 @@
   <div class="nav-in">
     <a class="brand" href="/ru/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
     <nav class="nav-links">
-      <a href="#features">Возможности</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Возможности</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/ru/selection-translation.html">Перевод выделенного текста</a></li>
+          <li><a href="/ru/image-translation.html">Перевод изображений</a></li>
+          <li><a href="/ru/pdf-translation.html">Перевод PDF</a></li>
+          <li><a href="/ru/bilingual-reading.html">Двуязычное чтение</a></li>
+          <li><a href="/ru/screenshot-translation.html">Перевод скриншотов</a></li>
+          <li><a href="/ru/video-subtitles.html">Двуязычные субтитры для онлайн-видео</a></li>
+          <li><a href="/ru/video-translation.html">Перевод видео целиком</a></li>
+          <li><a href="/ru/website-translation.html">Перевод сайтов целиком</a></li>
+          <li><a href="/ru/element-translation.html">Перевод элементов</a></li>
+          <li><a href="/ru/translation-panel.html">Панель перевода</a></li>
+          <li><a href="/ru/local-translation.html">Локальный перевод</a></li>
+          </ul>
+          <a class="nav-sub-all" href="#features">Все функции</a>
+        </div>
+      </details>
       <a href="#privacy">Конфиденциальность</a>
       <a href="#pricing">Цены</a>
       <a href="#install" class="hide-sm">Установка</a>
@@ -520,7 +539,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>От одного предложения до целого сайта — перевод через контекстное меню</h2>
-          <p>Есть демонстрации Huaci, изображений, PDF и двуязычного чтения; веб-видео можно целиком перевести в двуязычные субтитры, на онлайн-видео вроде YouTube готовые субтитры отображаются сразу на двух языках, а увиденное на экране можно перевести через скриншот. Отметив в контекстном меню «Переводить этот сайт», можно также автоматически переводить текст страницы при прокрутке.</p>
+          <p>Для перевода выделенного текста, изображений, PDF и двуязычного чтения есть демонстрации; видео на веб-страницах можно перевести целиком в двуязычные субтитры, для онлайн-видео вроде YouTube используются готовые субтитры с двуязычным отображением, а то, что видно на экране, тоже можно перевести через скриншот. Отметив в контекстном меню «Переводить этот сайт», можно также автоматически переводить текст веб-страницы при прокрутке (<a class="link" href="/ru/website-translation.html">перевод всего сайта</a>).</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -532,6 +551,7 @@
               <li>Нажатие на слово в переводе позволяет выбрать другой вариант перевода; выбранный вариант в дальнейшем будет использоваться в приоритетном порядке</li>
               <li>Статья и перевод могут храниться локально, поэтому при следующем открытии не нужно переводить заново</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ru/bilingual-reading.html">Подробнее о двуязычном чтении</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-reader.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -558,6 +578,7 @@
               <li>Нажатие на слово в переводе позволяет выбрать другой вариант перевода</li>
               <li>Горячие клавиши: <span class="mono">Alt+Shift+T</span> (в macOS — <span class="mono">Command+Shift+Y</span>)</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ru/selection-translation.html">Подробнее о переводе выделенного текста</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-selection.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -584,6 +605,7 @@
               <li>Можно выделить рамкой только нужную часть для перевода или сначала скорректировать распознанные текстовые области, а затем перевести</li>
               <li>Также можно загрузить или вставить изображение либо указать адрес изображения</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ru/image-translation.html">Подробнее о переводе изображений</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-image.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -611,6 +633,7 @@
               <li>Переведённые PDF вместе с переводом остаются на этом устройстве — при следующем открытии из списка переводить заново не нужно</li>
               <li>Файл обрабатывается только локально, передаётся лишь извлечённый текст. Сканированные документы пока не поддерживаются</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ru/pdf-translation.html">Подробнее о переводе PDF</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-pdf.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -638,6 +661,7 @@
               <li>Переведённое видео и субтитры остаются на этом устройстве, их можно пересматривать, а перевод — править напрямую</li>
               <li>Подходит для видео до 10 минут и до 100 МБ, которые можно скачать напрямую; видео с сегментированной потоковой передачей, такие как YouTube, не поддерживаются, в Firefox пока не поддерживается</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ru/video-translation.html">Подробнее о переводе видео целиком</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-video.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -665,6 +689,7 @@
               <li>Нажатие на слово в субтитрах приостанавливает воспроизведение и позволяет посмотреть другие варианты перевода</li>
               <li>Видео с дорожкой субтитров на других сайтах также можно включить через всплывающее окно иконки расширения или через правый клик «Перевести это видео»; работает в Chrome, Edge и Firefox</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ru/video-subtitles.html">Подробнее о двуязычных субтитрах для онлайн-видео</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-stream.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -692,6 +717,7 @@
               <li>Скачайте в PNG или скопируйте в буфер обмена и вставьте; снимок и пометки создаются локально</li>
               <li>Для перевода нужна платформа с распознаванием изображений (перевод за баллы, ChatGPT или DeepSeek); для снимков, пометок и скачивания подойдёт любая платформа</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ru/screenshot-translation.html">Подробнее о переводе скриншотов</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-screenshot.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -718,6 +744,7 @@
               <li>Длинный текст переводится частями: готовый фрагмент отображается сразу</li>
               <li>Добавленные кнопки можно просмотреть и удалить на странице управления</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ru/element-translation.html">Подробнее о переводе элементов</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-element.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -743,6 +770,7 @@
               <li>Язык оригинала определяется автоматически или задаётся вручную</li>
               <li>После смены платформы или целевого языка можно сразу перевести заново</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ru/translation-panel.html">Подробнее о панели перевода</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-panel.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -802,6 +830,7 @@
         <p>В браузерах и на устройствах со встроенными возможностями перевода выберите «Локальный перевод» и загрузите языковой пакет в настройках. После этого перевод текста не требует ключа и не расходует баллы, оригинал не отправляется.</p>
       </div>
       <p class="after-facts reveal">Поддерживается перевод выделенного текста, областей, всего сайта, панели перевода, PDF, двуязычного чтения и текста субтитров. Локальный перевод обрабатывает только текст, не поддерживает распознавание изображений и замену формулировок по клику на слово; доступные языки зависят от браузера и загруженных языковых пакетов. В неподдерживаемых браузерах эта платформа не отображается.</p>
+      <p class="after-facts reveal"><a class="link" href="/ru/local-translation.html">Подробнее о локальном переводе</a></p>
     </div>
   </section>
 

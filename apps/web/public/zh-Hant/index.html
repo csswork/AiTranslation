@@ -56,7 +56,26 @@
   <div class="nav-in">
     <a class="brand" href="/zh-Hant/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>劃詞</span></a>
     <nav class="nav-links">
-      <a href="#features">功能</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>功能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/zh-Hant/selection-translation.html">選取翻譯</a></li>
+          <li><a href="/zh-Hant/image-translation.html">圖片翻譯</a></li>
+          <li><a href="/zh-Hant/pdf-translation.html">PDF 翻譯</a></li>
+          <li><a href="/zh-Hant/bilingual-reading.html">雙語閱讀</a></li>
+          <li><a href="/zh-Hant/screenshot-translation.html">截圖翻譯</a></li>
+          <li><a href="/zh-Hant/video-subtitles.html">線上影片雙語字幕</a></li>
+          <li><a href="/zh-Hant/video-translation.html">整部影片翻譯</a></li>
+          <li><a href="/zh-Hant/website-translation.html">整站翻譯</a></li>
+          <li><a href="/zh-Hant/element-translation.html">元素翻譯</a></li>
+          <li><a href="/zh-Hant/translation-panel.html">翻譯面板</a></li>
+          <li><a href="/zh-Hant/local-translation.html">本機翻譯</a></li>
+          </ul>
+          <a class="nav-sub-all" href="#features">全部功能</a>
+        </div>
+      </details>
       <a href="#privacy">隱私權</a>
       <a href="#pricing">價格</a>
       <a href="#install" class="hide-sm">安裝</a>
@@ -520,7 +539,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>從一句話到整個網站，按右鍵就能翻譯</h2>
-          <p>劃詞、圖片、PDF 和雙語閱讀都有演示；網頁影片能整份翻成雙語字幕，YouTube 等線上影片直接用現成字幕顯示雙語，螢幕上看到的也能截圖翻譯。右鍵勾選「翻譯這個網站」，還可在捲動時自動翻譯網頁文字。</p>
+          <p>劃詞、圖片、PDF 和雙語閱讀都有示範；網頁影片能整份翻成雙語字幕，YouTube 等線上影片直接用現成字幕顯示雙語，螢幕上看到的也能截圖翻譯。右鍵勾選「翻譯這個網站」，還可在捲動時自動翻譯網頁文字（<a class="link" href="/zh-Hant/website-translation.html">整站翻譯</a>）。</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -532,6 +551,7 @@
               <li>點譯文裡的詞能換一種譯法，換過的說法之後會優先使用</li>
               <li>文章和譯文可以存在本機，下次開啟不用重新翻譯</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/zh-Hant/bilingual-reading.html">詳細了解雙語閱讀</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-reader.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -558,6 +578,7 @@
               <li>點譯文裡的詞能換一種譯法</li>
               <li>快速鍵：<span class="mono">Alt+Shift+T</span>（macOS 為 <span class="mono">Command+Shift+Y</span>）</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/zh-Hant/selection-translation.html">詳細了解選取翻譯</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-selection.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -584,6 +605,7 @@
               <li>可以只框選要翻譯的部分，也可以先調整辨識出的文字區域再翻譯</li>
               <li>也能上傳、貼上圖片，或輸入圖片網址</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/zh-Hant/image-translation.html">詳細了解圖片翻譯</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-image.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -611,6 +633,7 @@
               <li>翻譯過的 PDF 連同譯文留在本機，下次從列表開啟不用重新翻譯</li>
               <li>檔案只在本機解析，送出的只有擷取出的文字。暫不支援掃描件</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/zh-Hant/pdf-translation.html">詳細了解 PDF 翻譯</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-pdf.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -638,6 +661,7 @@
               <li>翻好的影片和字幕留在本機，可以重看，譯文可以直接修改</li>
               <li>適合 10 分鐘、100 MB 以內能直接下載的影片；YouTube 這類分段串流的影片不支援，Firefox 暫不支援</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/zh-Hant/video-translation.html">詳細了解整份影片翻譯</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-video.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -665,6 +689,7 @@
               <li>點字幕裡的詞會暫停播放，可以查看其他譯法</li>
               <li>其他網站上帶字幕軌的影片，也能從擴充功能圖示彈窗或右鍵「翻譯這個影片」開啟；Chrome、Edge、Firefox 都能用</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/zh-Hant/video-subtitles.html">詳細了解線上影片雙語字幕</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-stream.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -692,6 +717,7 @@
               <li>下載成 PNG，或複製到剪貼簿直接貼上；截圖與標註都在本機合成</li>
               <li>翻譯需要能辨識圖像的平台（點數翻譯、ChatGPT 或 DeepSeek）；截圖、標註與下載用什麼平台都可以</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/zh-Hant/screenshot-translation.html">詳細了解截圖翻譯</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-screenshot.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -718,6 +744,7 @@
               <li>內容較長時分批翻譯，譯好一段顯示一段</li>
               <li>新增過的按鈕可在管理頁面檢視和刪除</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/zh-Hant/element-translation.html">詳細了解元素翻譯</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-element.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -743,6 +770,7 @@
               <li>原文語言可自動辨識，也可手動指定</li>
               <li>更換平台或目標語言後可直接重新翻譯</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/zh-Hant/translation-panel.html">詳細了解翻譯面板</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-panel.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -802,6 +830,7 @@
         <p>在提供內建翻譯能力的瀏覽器與裝置上，選擇「本機翻譯」，並在設定中下載語言套件。之後翻譯文字不需要 Key、不消耗點數，原文不會上傳。</p>
       </div>
       <p class="after-facts reveal">支援劃詞、區域、整站、翻譯面板、PDF、雙語閱讀與字幕文字。本機翻譯只處理文字，不支援圖片辨識與點詞換說法；可用語言取決於瀏覽器與已下載的語言套件。不支援的瀏覽器不會顯示這個平台。</p>
+      <p class="after-facts reveal"><a class="link" href="/zh-Hant/local-translation.html">詳細了解本機翻譯</a></p>
     </div>
   </section>
 

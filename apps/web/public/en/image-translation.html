@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-locale="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Image Translation Extension: In-place Translation of Comics and Web Images · Huaci</title>
+<meta name="description" content="Image translation browser extension: right-click an image on a web page, detect text by its shape, and place the translation where the original text was; vertical text in Japanese manga stays vertical, and each translated segment can be dragged, edited, and downloaded. You can also upload, paste, or enter an image URL. Supports Chrome, Edge, and Firefox." />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/en/image-translation.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/image-translation.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://huaci.app/en/image-translation.html" />
+<meta property="og:title" content="Image translation extension: in-place translation for manga and web images · Huaci" />
+<meta property="og:description" content="Image translation browser extension: right-click an image on a web page, detect text by its shape, and place the translation where the original text was; vertical text in Japanese manga stays vertical, and each translated segment can be dragged, edited, and downloaded. You can also upload, paste, or enter an image URL. Supports Chrome, Edge, and Firefox." />
+<meta property="og:image" content="https://huaci.app/assets/poster-image.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/en/image-translation.html#webpage","url":"https://huaci.app/en/image-translation.html","name":"Image Translation Extension: In-place Translation of Comics and Web Images · Huaci","headline":"Image translation: text in manga and web images replaced with translations in its original position","description":"Image translation browser extension: right-click an image on a web page, detect text by its shape, and place the translation where the original text was; vertical text in Japanese manga stays vertical, and each translated segment can be dragged, edited, and downloaded. You can also upload, paste, or enter an image URL. Supports Chrome, Edge, and Firefox.","inLanguage":"en","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/en/#app"},"breadcrumb":{"@id":"https://huaci.app/en/image-translation.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-image.jpg","video":{"@id":"https://huaci.app/en/image-translation.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/en/image-translation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://huaci.app/en/#features"},{"@type":"ListItem","position":3,"name":"Image translation","item":"https://huaci.app/en/image-translation.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/en/image-translation.html#video","name":"Image translation: text in manga and web images replaced with translations in its original position","description":"Image translation browser extension: right-click an image on a web page, detect text by its shape, and place the translation where the original text was; vertical text in Japanese manga stays vertical, and each translated segment can be dragged, edited, and downloaded. You can also upload, paste, or enter an image URL. Supports Chrome, Edge, and Firefox.","thumbnailUrl":"https://huaci.app/assets/poster-image.jpg","contentUrl":"https://huaci.app/assets/demo-image.mp4","uploadDate":"2026-12-19","duration":"PT20S","inLanguage":"en"},{"@type":"FAQPage","@id":"https://huaci.app/en/image-translation.html#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which translation platforms can translate images?","acceptedAnswer":{"@type":"Answer","text":"Requires a platform that supports image recognition: credit-based translation, ChatGPT, or DeepSeek. DeepL and local translation can only translate text, so the image translation entry is not shown when they are selected."}},{"@type":"Question","name":"Can it translate Japanese manga?","acceptedAnswer":{"@type":"Answer","text":"Yes. Right-click on a manga page and choose \"Translate text in image\"; vertical dialogue stays vertical when translated into Chinese, Japanese, or Korean. Onomatopoeia in the artwork can be translated too by enabling it in settings."}},{"@type":"Question","name":"What should I do if the translation's position or font size is not suitable?","acceptedAnswer":{"@type":"Answer","text":"Click a translated segment to edit the text, adjust the font size, or re-translate just that segment; drag to move it. You can also turn off \"Direct translation\" in settings to adjust the shape of the recognized text before translating."}},{"@type":"Question","name":"Can translated images be saved?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click \"Download\" to save as a new image, or click \"Copy image\" to paste it elsewhere directly. Your edits are preserved."}},{"@type":"Question","name":"Can images on my computer be translated?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the extension's \"Image translation\" page, then upload an image or paste a screenshot directly."}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/en/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Features</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/en/selection-translation.html">Selection translation</a></li>
+          <li><a href="/en/image-translation.html">Image translation</a></li>
+          <li><a href="/en/pdf-translation.html">PDF translation</a></li>
+          <li><a href="/en/bilingual-reading.html">Bilingual reading</a></li>
+          <li><a href="/en/screenshot-translation.html">Screenshot translation</a></li>
+          <li><a href="/en/video-subtitles.html">Bilingual subtitles for online videos</a></li>
+          <li><a href="/en/video-translation.html">Full video translation</a></li>
+          <li><a href="/en/website-translation.html">Full website translation</a></li>
+          <li><a href="/en/element-translation.html">Element translation</a></li>
+          <li><a href="/en/translation-panel.html">Translation panel</a></li>
+          <li><a href="/en/local-translation.html">On-device translation</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/en/#features">All features</a>
+        </div>
+      </details>
+      <a href="/en/#privacy">Privacy</a>
+      <a href="/en/#pricing">Pricing</a>
+      <a href="/en/#install" class="hide-sm">Install</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color scheme" title="Switch color scheme">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="Current location"><a href="/en/">Huaci</a> <span aria-hidden="true">/</span> <a href="/en/#features">Features</a> <span aria-hidden="true">/</span> <span data-crumb>Image translation</span></nav>
+        <h1>Image translation: text in manga and web images replaced with translations in its original position</h1>
+        <p class="fp-lead">Right-click an image on a web page and choose "Translate text in image". The extension detects each text segment by its shape and lays the translation over the original text, using the colors around the text as the background, so it looks as if the image was originally in that language. Works on manga, posters, product images, and screenshots with text.</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Install for Chrome</span> <span data-for-browser="edge" hidden>Install for Edge</span> <span data-for-browser="firefox" hidden>Install for Firefox</span> </a> <a class="btn btn-ghost btn-lg" href="/en/#features">All features</a></div>
+        <p class="install-note" data-install-note hidden>This browser cannot install extensions: open this page on a computer using Chrome, Edge, Firefox, or another Chromium-based browser.</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="/assets/demo-image.mp4" data-video-date="2026-12-19" data-video-duration="PT20S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="/assets/poster-image.jpg" alt="Frame from the image translation demo video" width="1280" height="800" loading="eager" />
+            <div class="ph"><a class="link" href="/assets/demo-image.mp4">Watch demo video</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>How to use</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>Right-click the image</b> <span>Right-click a web image or manga page and choose "Translate text in image".</span></div>
+        </div>
+        <div class="step">
+          <div><b>Automatic detection</b> <span>The extension finds each text segment and its shape in the image and handles horizontal and vertical text separately; you can also select an area first to translate only part of it.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Compare views</b> <span>Translations are placed where the original text was, with one-click switching between "Translation" and "Original"; in the popup you can also browse other images on the same page.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Edit and export</b> <span>Drag, edit text, adjust font size, or re-translate a single segment, then download or copy the new image; all edits are kept.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>Feature details</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Layout by text shape</h3>
+          <p>This is not a box placed over the original text: the extension traces the shape of each text segment along its strokes, and the translation is laid out within that shape, so adjacent dialogue does not crowd each other.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Vertical manga text stays vertical</h3>
+          <p>Vertical dialogue in Japanese manga remains vertical when translated into Chinese, Japanese, or Korean, reading as smoothly as the original; it switches to horizontal for other languages.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Selectable background color</h3>
+          <p>By default, similar colors around the text are used as the background, leaving no visible trace of patching; you can also switch to dark translucent, white, black, or a custom color for readability on complex images.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Optional sound effect translation</h3>
+          <p>Onomatopoeia drawn into the artwork (sound effects) can be translated as well, with the translation shown in small text beside it without covering the original art. Off by default; enable it in settings.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Every segment is editable</h3>
+          <p>For each translated paragraph, you can drag to reposition it, edit the text, increase or decrease the font size, or re-translate just that paragraph, and restore it at any time. Downloaded and copied images include these edits.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Selecting a region and adjusting its shape</h3>
+          <p>You can first select the region to translate (rectangle or circle); alternatively, turn off "Direct translation" in settings to see the detected text shapes first, then move, delete, or add them before translating.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Upload, paste, or enter a URL</h3>
+          <p>For images that are not on a web page, open the extension's "Image translation" page and upload, paste a screenshot directly, or enter an image URL; region selection, background color, and export are also supported.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>No repeated charges for the same image</h3>
+          <p>Right-click the same image again on the same page to show the previous result directly; when switching the target language, only the text is re-translated, not re-recognized.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>Good for these situations</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use"><b>Reading Japanese manga</b> <span>Vertical dialogue and sound effects can both be translated.</span></div>
+        <div class="fp-use"><b>Reading posters and infographics</b> <span>Event posters and explanatory text in charts.</span></div>
+        <div class="fp-use"><b>Overseas shopping</b> <span>Specifications, sizes, and descriptions on product images.</span></div>
+        <div class="fp-use"><b>Reading screenshots</b> <span>Foreign-language interface screenshots and chat logs sent by others.</span></div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>Before you start</h3>
+          <ul>
+          <li>Image translation requires a platform that can recognize images: credit-based translation, ChatGPT, or DeepSeek. DeepL and local translation can only translate text.</li>
+          <li>New images are composited locally; cross-origin images whose pixels the extension cannot read can be translated and viewed, but cannot be downloaded or copied.</li>
+          <li>Browser internal pages and extension store pages do not allow extensions to run, so images on these pages cannot be translated via right-click.</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>What leaves the browser</h3>
+          <p>Images are sent only after you click translate: with your own Key, they go directly to the platform you selected; with point-based translation, they are relayed through our server to the model provider, and the server does not store images or translations. Selection, layout, and export are all done locally.</p>
+          <p><a class="link" href="/en/privacy.html">Read the full privacy policy</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>FAQ</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>Which translation platforms can translate images?</summary>
+          <div class="faq-a"><p>Requires a platform that supports image recognition: credit-based translation, ChatGPT, or DeepSeek. DeepL and local translation can only translate text, so the image translation entry is not shown when they are selected.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can it translate Japanese manga?</summary>
+          <div class="faq-a"><p>Yes. Right-click on a manga page and choose "Translate text in image"; vertical dialogue stays vertical when translated into Chinese, Japanese, or Korean. Onomatopoeia in the artwork can be translated too by enabling it in settings.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What should I do if the translation's position or font size is not suitable?</summary>
+          <div class="faq-a"><p>Click a translated segment to edit the text, adjust the font size, or re-translate just that segment; drag to move it. You can also turn off "Direct translation" in settings to adjust the shape of the recognized text before translating.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can translated images be saved?</summary>
+          <div class="faq-a"><p>Yes. Click "Download" to save as a new image, or click "Copy image" to paste it elsewhere directly. Your edits are preserved.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can images on my computer be translated?</summary>
+          <div class="faq-a"><p>Yes. Open the extension's "Image translation" page, then upload an image or paste a screenshot directly.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>Use together</h2>
+        </div>
+      <div class="related reveal"><a href="/en/screenshot-translation.html"> <b>Screenshot translation</b> <span>Select any area on the screen, annotate, translate, and download.</span> </a> <a href="/en/pdf-translation.html"> <b>PDF translation</b> <span>Translate the whole document with the layout preserved; files are not uploaded.</span> </a> <a href="/en/selection-translation.html"> <b>Selection translation</b> <span>Select text, then right-click or press a shortcut; the translation appears in a popup.</span> </a></div>
+      <nav class="fp-all reveal" aria-label="All features">
+        <p>Other features</p>
+        <ul>
+          <li><a href="/en/selection-translation.html">Selection translation</a></li>
+          <li><a href="/en/pdf-translation.html">PDF translation</a></li>
+          <li><a href="/en/bilingual-reading.html">Bilingual reading</a></li>
+          <li><a href="/en/screenshot-translation.html">Screenshot translation</a></li>
+          <li><a href="/en/video-subtitles.html">Bilingual subtitles for online videos</a></li>
+          <li><a href="/en/video-translation.html">Full video translation</a></li>
+          <li><a href="/en/website-translation.html">Full website translation</a></li>
+          <li><a href="/en/element-translation.html">Element translation</a></li>
+          <li><a href="/en/translation-panel.html">Translation panel</a></li>
+          <li><a href="/en/local-translation.html">On-device translation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>Try it now</h2>
+      <p>No sign-up and no API Key required. Translate right after installation.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Add to Chrome</span><span data-for-browser="edge" hidden>Add to Edge</span><span data-for-browser="firefox" hidden>Add to Firefox</span></a> <a class="btn btn-ghost" href="/en/#install">Installation guide</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · Released under GPL-3.0</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/en/privacy.html">Privacy Policy</a> <a href="/en/terms.html">Terms of Service</a> <a href="/en/changelog.html">Changelog</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">Report an issue</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">This project is an independent open-source work, not affiliated with, authorised by, or partnered with OpenAI, DeepSeek, DeepL or their affiliates. ChatGPT, DeepSeek, DeepL and other names are trademarks of their respective owners, named here only to describe the APIs this extension can talk to.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

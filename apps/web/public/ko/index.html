@@ -56,7 +56,26 @@
   <div class="nav-in">
     <a class="brand" href="/ko/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
     <nav class="nav-links">
-      <a href="#features">기능</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>기능</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/ko/selection-translation.html">선택 번역</a></li>
+          <li><a href="/ko/image-translation.html">이미지 번역</a></li>
+          <li><a href="/ko/pdf-translation.html">PDF 번역</a></li>
+          <li><a href="/ko/bilingual-reading.html">이중 언어 읽기</a></li>
+          <li><a href="/ko/screenshot-translation.html">스크린샷 번역</a></li>
+          <li><a href="/ko/video-subtitles.html">온라인 동영상 이중 자막</a></li>
+          <li><a href="/ko/video-translation.html">동영상 전체 번역</a></li>
+          <li><a href="/ko/website-translation.html">웹사이트 전체 번역</a></li>
+          <li><a href="/ko/element-translation.html">요소 번역</a></li>
+          <li><a href="/ko/translation-panel.html">번역 패널</a></li>
+          <li><a href="/ko/local-translation.html">로컬 번역</a></li>
+          </ul>
+          <a class="nav-sub-all" href="#features">모든 기능</a>
+        </div>
+      </details>
       <a href="#privacy">개인정보</a>
       <a href="#pricing">가격</a>
       <a href="#install" class="hide-sm">설치</a>
@@ -520,7 +539,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>한 문장부터 웹사이트 전체까지, 마우스 오른쪽 버튼으로 번역</h2>
-          <p>Huaci, 이미지, PDF, 이중 언어 읽기 모두 데모가 있습니다. 웹 동영상은 전체를 이중 자막으로 번역할 수 있고, YouTube 등 온라인 동영상은 기존 자막을 그대로 사용해 이중 자막을 표시하며, 화면에 보이는 내용도 스크린샷 번역할 수 있습니다. 마우스 오른쪽 버튼에서 「이 웹사이트 번역」을 체크하면 스크롤할 때 웹페이지 텍스트를 자동으로 번역할 수도 있습니다.</p>
+          <p>선택 번역, 이미지, PDF, 이중 언어 읽기 모두 데모가 있습니다. 웹 동영상은 전체를 이중 언어 자막으로 번역할 수 있고, YouTube 등 온라인 동영상은 기존 자막을 그대로 이중 언어로 표시하며, 화면에 보이는 내용도 스크린샷으로 번역할 수 있습니다. 우클릭에서 「이 웹사이트 번역」을 선택하면 스크롤할 때 웹페이지 텍스트를 자동으로 번역할 수도 있습니다(<a class="link" href="/ko/website-translation.html">웹사이트 전체 번역</a>).</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -532,6 +551,7 @@
               <li>번역문의 단어를 클릭하면 다른 번역 표현으로 바꿀 수 있으며, 변경한 표현은 이후에 우선 사용됩니다</li>
               <li>글과 번역문을 로컬에 저장할 수 있어 다음에 열 때 다시 번역할 필요가 없습니다</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ko/bilingual-reading.html">이중 언어 읽기 자세히 보기</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-reader.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -558,6 +578,7 @@
               <li>번역문의 단어를 클릭하면 다른 번역 표현으로 바꿀 수 있습니다</li>
               <li>단축키: <span class="mono">Alt+Shift+T</span> (macOS는 <span class="mono">Command+Shift+Y</span>)</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ko/selection-translation.html">선택 번역 자세히 보기</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-selection.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -584,6 +605,7 @@
               <li>번역할 부분만 선택하거나 인식된 텍스트 영역을 먼저 조정한 후 번역할 수 있습니다</li>
               <li>이미지를 업로드하거나 붙여넣거나 이미지 주소를 입력할 수도 있습니다</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ko/image-translation.html">이미지 번역 자세히 보기</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-image.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -611,6 +633,7 @@
               <li>번역한 PDF는 번역문과 함께 로컬에 보관되어 다음에 목록에서 열어도 다시 번역할 필요가 없습니다</li>
               <li>파일은 로컬에서만 분석되며 전송되는 것은 추출된 텍스트뿐입니다. 스캔 문서는 아직 지원하지 않습니다</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ko/pdf-translation.html">PDF 번역 자세히 보기</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-pdf.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -638,6 +661,7 @@
               <li>번역된 영상과 자막은 로컬에 보관되어 다시 볼 수 있고 번역문은 직접 수정할 수 있습니다</li>
               <li>10분 이내, 100 MB 이하로 직접 다운로드할 수 있는 동영상에 적합합니다. YouTube처럼 분할 스트리밍하는 동영상은 지원하지 않으며, Firefox는 아직 지원하지 않습니다.</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ko/video-translation.html">동영상 전체 번역 자세히 보기</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-video.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -665,6 +689,7 @@
               <li>자막 속 단어를 클릭하면 재생이 일시정지되고 다른 번역을 확인할 수 있습니다</li>
               <li>자막 트랙이 있는 다른 사이트의 동영상도 확장 프로그램 아이콘 팝업이나 마우스 오른쪽 버튼 「이 동영상 번역」에서 켤 수 있으며, Chrome, Edge, Firefox에서 모두 사용할 수 있습니다</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ko/video-subtitles.html">온라인 동영상 이중 언어 자막 자세히 보기</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-stream.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -692,6 +717,7 @@
               <li>PNG로 다운로드하거나 클립보드에 복사해 바로 붙여넣을 수 있습니다. 스크린샷과 주석은 모두 로컬에서 합성됩니다</li>
               <li>번역에는 이미지 인식이 가능한 플랫폼(포인트 번역, ChatGPT 또는 DeepSeek)이 필요합니다. 스크린샷, 주석, 다운로드는 어떤 플랫폼에서든 사용할 수 있습니다</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ko/screenshot-translation.html">스크린샷 번역 자세히 보기</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-screenshot.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -718,6 +744,7 @@
               <li>내용이 길면 나누어 번역하고, 번역된 부분부터 차례로 표시합니다</li>
               <li>추가한 버튼은 관리 페이지에서 확인하고 삭제할 수 있습니다</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ko/element-translation.html">요소 번역 자세히 보기</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-element.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -743,6 +770,7 @@
               <li>원문 언어는 자동으로 인식하거나 직접 지정할 수 있습니다</li>
               <li>플랫폼이나 대상 언어를 바꾼 후 바로 다시 번역할 수 있습니다</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ko/translation-panel.html">번역 패널 자세히 보기</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-panel.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -802,6 +830,7 @@
         <p>내장 번역 기능을 제공하는 브라우저와 기기에서 「기기 내 번역」을 선택하고 설정에서 언어 팩을 다운로드하세요. 이후 텍스트 번역에 Key가 필요 없고 포인트를 소모하지 않으며 원문이 업로드되지 않습니다.</p>
       </div>
       <p class="after-facts reveal">선택, 영역, 사이트 전체, 번역 패널, PDF, 이중 언어 읽기 및 자막 텍스트를 지원합니다. 기기 내 번역은 텍스트만 처리하며 이미지 인식과 단어 클릭 표현 변경은 지원하지 않습니다. 사용 가능한 언어는 브라우저와 다운로드된 언어 팩에 따라 다릅니다. 지원되지 않는 브라우저에서는 이 플랫폼이 표시되지 않습니다.</p>
+      <p class="after-facts reveal"><a class="link" href="/ko/local-translation.html">로컬 번역 자세히 보기</a></p>
     </div>
   </section>
 

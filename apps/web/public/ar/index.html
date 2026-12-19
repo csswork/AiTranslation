@@ -56,7 +56,26 @@
   <div class="nav-in">
     <a class="brand" href="/ar/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
     <nav class="nav-links">
-      <a href="#features">الميزات</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>الميزات</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/ar/selection-translation.html">ترجمة التحديد</a></li>
+          <li><a href="/ar/image-translation.html">ترجمة الصور</a></li>
+          <li><a href="/ar/pdf-translation.html">ترجمة PDF</a></li>
+          <li><a href="/ar/bilingual-reading.html">القراءة ثنائية اللغة</a></li>
+          <li><a href="/ar/screenshot-translation.html">ترجمة لقطات الشاشة</a></li>
+          <li><a href="/ar/video-subtitles.html">ترجمة مزدوجة للفيديو عبر الإنترنت</a></li>
+          <li><a href="/ar/video-translation.html">ترجمة الفيديو بالكامل</a></li>
+          <li><a href="/ar/website-translation.html">ترجمة الموقع بالكامل</a></li>
+          <li><a href="/ar/element-translation.html">ترجمة العناصر</a></li>
+          <li><a href="/ar/translation-panel.html">لوحة الترجمة</a></li>
+          <li><a href="/ar/local-translation.html">الترجمة المحلية</a></li>
+          </ul>
+          <a class="nav-sub-all" href="#features">جميع الميزات</a>
+        </div>
+      </details>
       <a href="#privacy">الخصوصية</a>
       <a href="#pricing">الأسعار</a>
       <a href="#install" class="hide-sm">التثبيت</a>
@@ -520,7 +539,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>من جملة واحدة إلى موقع كامل، ترجم بالنقر بزر الفأرة الأيمن</h2>
-          <p>تتوفر عروض توضيحية لـ Huaci والصور وملفات PDF والقراءة المزدوجة؛ ويمكن ترجمة فيديوهات الويب كاملةً إلى ترجمة مزدوجة، وتعرض الفيديوهات عبر الإنترنت مثل YouTube الترجمة المزدوجة باستخدام الترجمة الجاهزة، ويمكن أيضًا ترجمة ما يظهر على الشاشة. وبوضع علامة على «ترجمة هذا الموقع» بزر الفأرة الأيمن، يمكن ترجمة نص الصفحة تلقائيًا أثناء التمرير.</p>
+          <p>تتوفر عروض توضيحية لـ Huaci والصور وPDF والقراءة ثنائية اللغة؛ ويمكن ترجمة فيديوهات الويب كاملة إلى ترجمات ثنائية اللغة، وتعرض الفيديوهات عبر الإنترنت مثل YouTube ترجمات ثنائية اللغة باستخدام الترجمات الجاهزة، كما يمكن ترجمة ما يظهر على الشاشة عبر لقطة شاشة. وعند تحديد «ترجمة هذا الموقع» من قائمة الزر الأيمن، يمكن أيضًا ترجمة نصوص صفحات الويب تلقائيًا أثناء التمرير (<a class="link" href="/ar/website-translation.html">ترجمة الموقع كاملًا</a>).</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -532,6 +551,7 @@
               <li>النقر على كلمة في الترجمة يتيح اختيار صيغة أخرى، وستُعطى الصيغة المختارة الأولوية لاحقاً</li>
               <li>يمكن حفظ المقال والترجمة محلياً، فلا حاجة لإعادة الترجمة عند الفتح التالي</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ar/bilingual-reading.html">تعرّف على القراءة ثنائية اللغة بالتفصيل</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-reader.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -558,6 +578,7 @@
               <li>النقر على كلمة في الترجمة يتيح اختيار صيغة أخرى</li>
               <li>اختصار لوحة المفاتيح: <span class="mono">Alt+Shift+T</span> (في macOS: <span class="mono">Command+Shift+Y</span>)</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ar/selection-translation.html">تعرّف على ترجمة التحديد بالتفصيل</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-selection.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -584,6 +605,7 @@
               <li>يمكن تحديد جزء فقط للترجمة، أو تعديل مناطق النص المتعرّف عليها قبل الترجمة</li>
               <li>يمكن أيضاً رفع صورة أو لصقها، أو إدخال رابط الصورة</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ar/image-translation.html">تعرّف على ترجمة الصور بالتفصيل</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-image.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -611,6 +633,7 @@
               <li>يبقى ملف PDF المترجم مع ترجمته على جهازك، وعند فتحه من القائمة لاحقًا لا حاجة لإعادة الترجمة</li>
               <li>يُحلَّل الملف محلياً فقط، ولا يُرسل سوى النص المستخرج. الملفات الممسوحة ضوئياً غير مدعومة حالياً</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ar/pdf-translation.html">تعرّف على ترجمة PDF بالتفصيل</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-pdf.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -638,6 +661,7 @@
               <li>يبقى الفيديو المترجم والترجمة على جهازك، ويمكن إعادة المشاهدة وتعديل الترجمة مباشرة</li>
               <li>مناسب للمقاطع التي يمكن تنزيلها مباشرة خلال 10 دقائق وبحجم لا يتجاوز 100 ميغابايت؛ أما المقاطع المقسّمة إلى بث متقطع مثل YouTube فهي غير مدعومة، وFirefox غير مدعوم حالياً</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ar/video-translation.html">تعرّف على ترجمة الفيديو كاملًا بالتفصيل</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-video.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -665,6 +689,7 @@
               <li>النقر على كلمة في الترجمة يوقف التشغيل مؤقتًا لعرض ترجمات بديلة</li>
               <li>يمكن تفعيل الفيديوهات ذات مسارات الترجمة على مواقع أخرى من نافذة أيقونة الامتداد أو بالنقر بزر الفأرة الأيمن على «ترجمة هذا الفيديو»؛ ويعمل على Chrome وEdge وFirefox</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ar/video-subtitles.html">تعرّف على الترجمات ثنائية اللغة للفيديوهات عبر الإنترنت بالتفصيل</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-stream.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -692,6 +717,7 @@
               <li>نزّله بصيغة PNG، أو انسخه إلى الحافظة والصقه مباشرة؛ تُركّب لقطة الشاشة والملاحظات على جهازك</li>
               <li>تتطلب الترجمة منصة قادرة على التعرف على الصور (الترجمة بالنقاط أو ChatGPT أو DeepSeek)؛ أما لقطة الشاشة والملاحظات والتنزيل فتعمل مع أي منصة</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ar/screenshot-translation.html">تعرّف على ترجمة لقطات الشاشة بالتفصيل</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-screenshot.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -718,6 +744,7 @@
               <li>عندما يكون المحتوى طويلًا، تتم الترجمة على دفعات، وتُعرض كل فقرة مترجمة فور اكتمالها</li>
               <li>يمكن عرض الأزرار المضافة وحذفها من صفحة الإدارة</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ar/element-translation.html">تعرّف على ترجمة العناصر بالتفصيل</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-element.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -743,6 +770,7 @@
               <li>يمكن التعرف على لغة النص الأصلي تلقائيًا أو تحديدها يدويًا</li>
               <li>بعد تغيير المنصة أو اللغة الهدف، يمكن إعادة الترجمة مباشرة</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ar/translation-panel.html">تعرّف على لوحة الترجمة بالتفصيل</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-panel.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -802,6 +830,7 @@
         <p>في المتصفحات والأجهزة التي توفر قدرة ترجمة مدمجة، اختر «الترجمة المحلية» ونزّل حزمة اللغة من الإعدادات. بعد ذلك لا تحتاج ترجمة النصوص إلى مفتاح ولا تستهلك نقاطًا، ولا تُرفع النصوص الأصلية.</p>
       </div>
       <p class="after-facts reveal">تدعم تحديد النص والمناطق والموقع بالكامل ولوحة الترجمة وPDF والقراءة ثنائية اللغة ونصوص الترجمة المصاحبة. تتعامل الترجمة المحلية مع النصوص فقط، ولا تدعم التعرف على الصور وإعادة الصياغة بالنقر على الكلمات؛ وتتوقف اللغات المتاحة على المتصفح وحزم اللغة المنزّلة. ولا تظهر هذه المنصة في المتصفحات غير المدعومة.</p>
+      <p class="after-facts reveal"><a class="link" href="/ar/local-translation.html">تعرّف على الترجمة المحلية بالتفصيل</a></p>
     </div>
   </section>
 

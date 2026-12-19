@@ -56,7 +56,26 @@
   <div class="nav-in">
     <a class="brand" href="/pt/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
     <nav class="nav-links">
-      <a href="#features">Recursos</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Recursos</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/pt/selection-translation.html">Tradução por seleção</a></li>
+          <li><a href="/pt/image-translation.html">Tradução de imagens</a></li>
+          <li><a href="/pt/pdf-translation.html">Tradução de PDF</a></li>
+          <li><a href="/pt/bilingual-reading.html">Leitura bilíngue</a></li>
+          <li><a href="/pt/screenshot-translation.html">Tradução de capturas de ecrã</a></li>
+          <li><a href="/pt/video-subtitles.html">Legendas bilingues para vídeos online</a></li>
+          <li><a href="/pt/video-translation.html">Tradução de vídeos completos</a></li>
+          <li><a href="/pt/website-translation.html">Tradução de sites completos</a></li>
+          <li><a href="/pt/element-translation.html">Tradução de elementos</a></li>
+          <li><a href="/pt/translation-panel.html">Painel de tradução</a></li>
+          <li><a href="/pt/local-translation.html">Tradução local</a></li>
+          </ul>
+          <a class="nav-sub-all" href="#features">Todos os recursos</a>
+        </div>
+      </details>
       <a href="#privacy">Privacidade</a>
       <a href="#pricing">Preço</a>
       <a href="#install" class="hide-sm">Instalar</a>
@@ -520,7 +539,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>De uma frase a um site inteiro, traduza com o botão direito</h2>
-          <p>Há demonstrações de Huaci, imagens, PDF e leitura bilíngue; vídeos da web podem ser traduzidos por completo em legendas bilíngues, vídeos online como no YouTube exibem legendas bilíngues usando as legendas existentes, e o que aparece na tela também pode ser traduzido por captura. Ao marcar «Traduzir este site» no menu de contexto, o texto da página também pode ser traduzido automaticamente durante a rolagem.</p>
+          <p>Há demonstrações de seleção de texto, imagens, PDF e leitura bilíngue; vídeos da web podem ser traduzidos por completo em legendas bilíngues, vídeos online como o YouTube exibem legendas bilíngues usando as legendas existentes, e o que aparece na tela também pode ser traduzido por captura de tela. Ao marcar «Traduzir este site» no menu de contexto, também é possível traduzir automaticamente o texto da página durante a rolagem (<a class="link" href="/pt/website-translation.html">tradução de sites inteiros</a>).</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -532,6 +551,7 @@
               <li>Clique numa palavra da tradução para escolher outra forma de traduzir; as escolhas anteriores passam a ser preferidas</li>
               <li>O artigo e a tradução podem ser guardados localmente, sem necessidade de traduzir novamente na próxima abertura</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/pt/bilingual-reading.html">Saiba mais sobre a leitura bilíngue</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-reader.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -558,6 +578,7 @@
               <li>Clique numa palavra da tradução para escolher outra forma de traduzir</li>
               <li>Atalho: <span class="mono">Alt+Shift+T</span> (no macOS, <span class="mono">Command+Shift+Y</span>)</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/pt/selection-translation.html">Saiba mais sobre a tradução por seleção</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-selection.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -584,6 +605,7 @@
               <li>Pode selecionar apenas a parte a traduzir ou ajustar primeiro as áreas de texto reconhecidas antes de traduzir</li>
               <li>Também pode carregar, colar imagens ou introduzir o endereço de uma imagem</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/pt/image-translation.html">Saiba mais sobre a tradução de imagens</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-image.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -611,6 +633,7 @@
               <li>Os PDFs traduzidos, com a respetiva tradução, ficam no dispositivo; ao abri-los novamente a partir da lista, não é necessário traduzir de novo</li>
               <li>O ficheiro é processado apenas localmente; só o texto extraído é enviado. Documentos digitalizados ainda não são suportados</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/pt/pdf-translation.html">Saiba mais sobre a tradução de PDF</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-pdf.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -638,6 +661,7 @@
               <li>Os vídeos traduzidos e as legendas ficam no dispositivo, podem ser revistos e a tradução pode ser editada diretamente</li>
               <li>Adequado para vídeos de até 10 minutos e 100 MB que possam ser baixados diretamente; vídeos com streaming segmentado como o YouTube não são suportados, e o Firefox ainda não é suportado</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/pt/video-translation.html">Saiba mais sobre a tradução de vídeos completos</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-video.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -665,6 +689,7 @@
               <li>Clicar em uma palavra da legenda pausa a reprodução e permite ver outras traduções</li>
               <li>Vídeos com faixa de legenda em outros sites também podem ser ativados pelo popup do ícone da extensão ou pelo menu de contexto «Traduzir este vídeo»; funciona no Chrome, Edge e Firefox</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/pt/video-subtitles.html">Saiba mais sobre legendas bilíngues em vídeos online</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-stream.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -692,6 +717,7 @@
               <li>Baixe como PNG ou copie para a área de transferência e cole diretamente; capturas e anotações são compostas localmente</li>
               <li>A tradução requer uma plataforma capaz de interpretar imagens (tradução por pontos, ChatGPT ou DeepSeek); capturas, anotações e downloads funcionam com qualquer plataforma</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/pt/screenshot-translation.html">Saiba mais sobre a tradução de capturas de tela</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-screenshot.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -718,6 +744,7 @@
               <li>Conteúdos muito longos são traduzidos em partes, exibindo cada trecho assim que fica pronto</li>
               <li>Os botões adicionados podem ser vistos e removidos na página de gerenciamento</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/pt/element-translation.html">Saiba mais sobre a tradução de elementos</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-element.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -743,6 +770,7 @@
               <li>O idioma de origem pode ser detectado automaticamente ou especificado manualmente</li>
               <li>Após trocar de plataforma ou de idioma de destino, é possível traduzir novamente de imediato</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/pt/translation-panel.html">Saiba mais sobre o painel de tradução</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-panel.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -802,6 +830,7 @@
         <p>Em navegadores e dispositivos que oferecem tradução integrada, selecione «Tradução local» e baixe o pacote de idioma nas configurações. A partir daí, a tradução de texto não exige chave nem consome pontos, e o original não é enviado.</p>
       </div>
       <p class="after-facts reveal">Compatível com seleção de texto, região, site inteiro, painel de tradução, PDF, leitura bilíngue e legendas. A tradução local processa apenas texto e não oferece reconhecimento de imagem nem reformulação por clique na palavra; os idiomas disponíveis dependem do navegador e dos pacotes de idioma baixados. Navegadores não compatíveis não exibem essa plataforma.</p>
+      <p class="after-facts reveal"><a class="link" href="/pt/local-translation.html">Saiba mais sobre a tradução local</a></p>
     </div>
   </section>
 

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>選択翻訳プラグイン：Web ページの文字を選択して右クリックで翻訳 · Huaci</title>
+<meta name="description" content="選択翻訳ブラウザプラグイン：Web ページ上で文字を選択し、翻訳ボタンをクリックするか右クリックまたはショートカットキーを押すと、訳文がページ中央のポップアップにすぐ表示されます。原文との対照を展開したり、一時的に翻訳先言語を変更したり、単語をクリックして別の訳語を選び、その用語を記憶させたりできます。Chrome、Edge、Firefox と 24 言語に対応しています。" />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/ja/selection-translation.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/selection-translation.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:url" content="https://huaci.app/ja/selection-translation.html" />
+<meta property="og:title" content="選択翻訳プラグイン：Web ページの文字を選択して右クリックで翻訳 · Huaci" />
+<meta property="og:description" content="選択翻訳ブラウザプラグイン：Web ページ上で文字を選択し、翻訳ボタンをクリックするか右クリックまたはショートカットキーを押すと、訳文がページ中央のポップアップにすぐ表示されます。原文との対照を展開したり、一時的に翻訳先言語を変更したり、単語をクリックして別の訳語を選び、その用語を記憶させたりできます。Chrome、Edge、Firefox と 24 言語に対応しています。" />
+<meta property="og:image" content="https://huaci.app/assets/poster-selection.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/ja/selection-translation.html#webpage","url":"https://huaci.app/ja/selection-translation.html","name":"選択翻訳プラグイン：Web ページの文字を選択して右クリックで翻訳 · Huaci","headline":"選択翻訳：Web ページ上の文字を選択し、右クリックで訳文を表示","description":"選択翻訳ブラウザプラグイン：Web ページ上で文字を選択し、翻訳ボタンをクリックするか右クリックまたはショートカットキーを押すと、訳文がページ中央のポップアップにすぐ表示されます。原文との対照を展開したり、一時的に翻訳先言語を変更したり、単語をクリックして別の訳語を選び、その用語を記憶させたりできます。Chrome、Edge、Firefox と 24 言語に対応しています。","inLanguage":"ja","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/ja/#app"},"breadcrumb":{"@id":"https://huaci.app/ja/selection-translation.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-selection.jpg","video":{"@id":"https://huaci.app/ja/selection-translation.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/ja/selection-translation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/ja/"},{"@type":"ListItem","position":2,"name":"機能","item":"https://huaci.app/ja/#features"},{"@type":"ListItem","position":3,"name":"選択翻訳","item":"https://huaci.app/ja/selection-translation.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/ja/selection-translation.html#video","name":"選択翻訳：Web ページ上の文字を選択し、右クリックで訳文を表示","description":"選択翻訳ブラウザプラグイン：Web ページ上で文字を選択し、翻訳ボタンをクリックするか右クリックまたはショートカットキーを押すと、訳文がページ中央のポップアップにすぐ表示されます。原文との対照を展開したり、一時的に翻訳先言語を変更したり、単語をクリックして別の訳語を選び、その用語を記憶させたりできます。Chrome、Edge、Firefox と 24 言語に対応しています。","thumbnailUrl":"https://huaci.app/assets/poster-selection.jpg","contentUrl":"https://huaci.app/assets/demo-selection.mp4","uploadDate":"2026-12-19","duration":"PT13S","inLanguage":"ja"},{"@type":"FAQPage","@id":"https://huaci.app/ja/selection-translation.html#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"選択翻訳のショートカットは変更できますか？","acceptedAnswer":{"@type":"Answer","text":"変更できます。設定ページの「選択翻訳」で「変更」をクリックし、使いやすい組み合わせキーに変更してください。既定は Alt+Shift+T、macOS では Command+Shift+Y です。"}},{"@type":"Question","name":"テキストを選択したときに翻訳ボタンを表示させたくない場合は？","acceptedAnswer":{"@type":"Answer","text":"設定ページで「選択時のフローティングボタン」をオフにすると、以降は右クリックメニューとショートカットからのみ翻訳できます。"}},{"@type":"Question","name":"どの言語に翻訳できますか？","acceptedAnswer":{"@type":"Answer","text":"対象言語は 24 種類に対応しています。既定の対象言語を設定すると、右クリックメニューに「翻訳先」とその言語が表示されます。ポップアップ内でも一時的に変更できます。実際に翻訳できる言語は、選択した翻訳プラットフォームによって異なります。"}},{"@type":"Question","name":"API Key を入力しなくても使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えます。インストール後は試用ポイントでそのまま翻訳できます。対応ブラウザでは言語パックをダウンロードし、ローカル翻訳で無料でテキストを翻訳できます。"}},{"@type":"Question","name":"PDF 内のテキストも選択翻訳できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。Chrome または Edge 標準の PDF ビューアでテキストを選択すれば、同様に右クリックで翻訳できます。文書全体は PDF 翻訳で翻訳できます。"}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/ja/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>機能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/ja/selection-translation.html">選択翻訳</a></li>
+          <li><a href="/ja/image-translation.html">画像翻訳</a></li>
+          <li><a href="/ja/pdf-translation.html">PDF 翻訳</a></li>
+          <li><a href="/ja/bilingual-reading.html">バイリンガル読書</a></li>
+          <li><a href="/ja/screenshot-translation.html">スクリーンショット翻訳</a></li>
+          <li><a href="/ja/video-subtitles.html">オンライン動画の二言語字幕</a></li>
+          <li><a href="/ja/video-translation.html">動画全体の翻訳</a></li>
+          <li><a href="/ja/website-translation.html">サイト全体の翻訳</a></li>
+          <li><a href="/ja/element-translation.html">要素の翻訳</a></li>
+          <li><a href="/ja/translation-panel.html">翻訳パネル</a></li>
+          <li><a href="/ja/local-translation.html">ローカル翻訳</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/ja/#features">すべての機能</a>
+        </div>
+      </details>
+      <a href="/ja/#privacy">プライバシー</a>
+      <a href="/ja/#pricing">料金</a>
+      <a href="/ja/#install" class="hide-sm">インストール</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="配色を切り替える" title="配色を切り替える">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>ログイン</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="現在の位置"><a href="/ja/">Huaci</a> <span aria-hidden="true">/</span> <a href="/ja/#features">機能</a> <span aria-hidden="true">/</span> <span data-crumb>選択翻訳</span></nav>
+        <h1>選択翻訳：Web ページ上の文字を選択し、右クリックで訳文を表示</h1>
+        <p class="fp-lead">外国語の Web ページを読んでいて意味の分からない文に出会ったら、それを選択し、選択範囲の横にある翻訳ボタンをクリックするか右クリックまたはショートカットキーを押すと、訳文がページ中央のポップアップに表示されます。コピー＆ペーストもタブの切り替えも不要で、読み終えたらポップアップを閉じてそのまま読み進められます。</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Chrome にインストール</span> <span data-for-browser="edge" hidden>Edge にインストール</span> <span data-for-browser="firefox" hidden>Firefox にインストール</span> </a> <a class="btn btn-ghost btn-lg" href="/ja/#features">すべての機能</a></div>
+        <p class="install-note" data-install-note hidden>このブラウザには拡張機能をインストールできません。パソコンで Chrome、Edge、Firefox またはその他の Chromium ベースのブラウザを使ってこのページを開いてください。</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="/assets/demo-selection.mp4" data-video-date="2026-12-19" data-video-duration="PT13S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="/assets/poster-selection.jpg" alt="選択翻訳のデモ動画の画面" width="1280" height="800" loading="eager" />
+            <div class="ph"><a class="link" href="/assets/demo-selection.mp4">デモ動画を見る</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>使い方</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>文字を選択</b> <span>Web ページ上で単語、文、または段落全体をドラッグして選択します。内蔵 PDF リーダー内の文字も対象です。</span></div>
+        </div>
+        <div class="step">
+          <div><b>翻訳を開く</b> <span>選択範囲の横にある翻訳ボタンをクリックするか、右クリックメニューで「翻訳先」と目的の言語を選びます。ショートカットキー <span class="mono">Alt+Shift+T</span>（macOS では <span class="mono">Command+Shift+Y</span>）も使えます。</span></div>
+        </div>
+        <div class="step">
+          <div><b>訳文を読む</b> <span>訳文はポップアップに一文字ずつ表示されるため、長い段落でも全部の翻訳を待つ必要はありません。ポップアップは内容を隠さない位置にドラッグできます。</span></div>
+        </div>
+        <div class="step">
+          <div><b>表現を調整</b> <span>訳文内の単語をクリックすると、いくつかの別の訳語が表示されるので、より自然なものを選べます。選んだ用語はこの端末に記憶され、以降の翻訳に自動で適用されます。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>機能の詳細</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>3 つの入口、どれを使っても構いません</h3>
+          <p>文字を選択すると、選択範囲の横に小さな翻訳ボタンが表示されます。表示したくない場合は設定でオフにし、右クリックメニューまたはショートカットキー <span class="mono">Alt+Shift+T</span>（macOS では <span class="mono">Command+Shift+Y</span>）を使用できます。ショートカットキーは設定ページの「選択翻訳」で「変更」をクリックすると変更できます。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>原文は訳文のすぐ下に</h3>
+          <p>ポップアップ内の原文は既定で訳文の下に折りたたまれており、展開すると文ごとに照合できます。設定で「ポップアップ内に原文を残す」をオフにすると、ポップアップには訳文のみが表示されます。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>一時的に別の翻訳先言語に切り替える</h3>
+          <p>既定では設定で選んだ翻訳先言語に翻訳します。別の言語に翻訳したい場合はポップアップで直接切り替え、その場で再翻訳します。既定の設定は変更されません。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>単語をクリックして言い換え、用語の好みを記憶</h3>
+          <p>訳文内の任意の単語をクリックすると、他の訳し方と簡単な説明がいくつか表示されます。選んだ表現はこの端末の用語の好みとして保存され、同じ原文を翻訳する際に優先して使われます。選択翻訳のポップアップ、バイリンガル読書、PDF、翻訳パネルのすべてで適用されます。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>ストリーミング出力で待ち時間を短縮</h3>
+          <p>大規模言語モデルで翻訳する場合、訳文は生成されながら表示されるため、長い段落でもすぐに読み始められます。設定でストリーミング出力をオフにし、段落全体の翻訳が完了してから表示することもできます。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>5つの翻訳プラットフォームをいつでも切り替え</h3>
+          <p>ポイント翻訳は API Key の申請が不要です。ブラウザのローカル翻訳は無料で、テキストは端末から出ません。OpenAI（ChatGPT）、DeepSeek、DeepL の Key を自分で入力することもできます。プラットフォームを切り替えても他の設定には影響しません。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>同じ内容で無駄な費用をかけない</h3>
+          <p>自分の Key を使う場合、訳文はこのブラウザに暗号化してキャッシュされ、同じ内容を再翻訳するとそのまま表示され、API の使用量を消費しません。必要に応じて設定でキャッシュを削除したり、ポップアップで再翻訳したりできます。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>訳文のスタイルをより自然に</h3>
+          <p>翻訳プロンプトには翻訳先言語ごとのスタイルガイドを用意しています。中国語の訳文は中国語の習慣に沿って文を区切り、語を選び、翻訳調を抑えます。誤訳しやすい語には別の語義のヒントも付けています。プロンプトを変更する前には必ず翻訳品質の評価を行います。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>こんな場面に</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use"><b>海外の情報を読む</b> <span>ニュース、ブログ、フォーラムでたまに分からない一文。</span></div>
+        <div class="fp-use"><b>技術ドキュメントを調べる</b> <span>英語のドキュメント、エラーメッセージ、API リファレンス。</span></div>
+        <div class="fp-use"><b>SNS を見る</b> <span>海外の投稿、コメント、返信。</span></div>
+        <div class="fp-use"><b>外国語を学ぶ</b> <span>原文と照らし合わせ、一文を他にどう訳せるかを見る。</span></div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>使用前に知っておくこと</h3>
+          <ul>
+          <li>ブラウザの内部ページ（設定ページなど）と拡張機能ストアのページでは拡張機能を実行できないため、これらのページでは選択翻訳を利用できません。</li>
+          <li>単語をクリックして言い換える機能は大規模言語モデルのプラットフォーム（ポイント翻訳、ChatGPT、DeepSeek）が必要です。DeepL とローカル翻訳には対応していません。</li>
+          <li>ローカル翻訳は、組み込みの翻訳機能を備えたブラウザにのみ表示されます。事前に設定で言語パックをダウンロードする必要があります。</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>ブラウザ外に送信されるデータ</h3>
+          <p>送信されるのは、選択して翻訳を指示したテキストのみです。自分の Key を使う場合は選択したプラットフォームに直接送信されます。ポイント翻訳を使う場合は当社のサーバーを経由してモデルサービス事業者に転送され、サーバーは原文と訳文を保存しません。ローカル翻訳を使う場合はテキストが端末から出ません。</p>
+          <p><a class="link" href="/ja/privacy.html">プライバシーポリシー全文を読む</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>よくある質問</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>選択翻訳のショートカットは変更できますか？</summary>
+          <div class="faq-a"><p>変更できます。設定ページの「選択翻訳」で「変更」をクリックし、使いやすい組み合わせキーに変更してください。既定は Alt+Shift+T、macOS では Command+Shift+Y です。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>テキストを選択したときに翻訳ボタンを表示させたくない場合は？</summary>
+          <div class="faq-a"><p>設定ページで「選択時のフローティングボタン」をオフにすると、以降は右クリックメニューとショートカットからのみ翻訳できます。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>どの言語に翻訳できますか？</summary>
+          <div class="faq-a"><p>対象言語は 24 種類に対応しています。既定の対象言語を設定すると、右クリックメニューに「翻訳先」とその言語が表示されます。ポップアップ内でも一時的に変更できます。実際に翻訳できる言語は、選択した翻訳プラットフォームによって異なります。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>API Key を入力しなくても使えますか？</summary>
+          <div class="faq-a"><p>使えます。インストール後は試用ポイントでそのまま翻訳できます。対応ブラウザでは言語パックをダウンロードし、ローカル翻訳で無料でテキストを翻訳できます。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>PDF 内のテキストも選択翻訳できますか？</summary>
+          <div class="faq-a"><p>できます。Chrome または Edge 標準の PDF ビューアでテキストを選択すれば、同様に右クリックで翻訳できます。文書全体は PDF 翻訳で翻訳できます。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>組み合わせて使う</h2>
+        </div>
+      <div class="related reveal"><a href="/ja/image-translation.html"> <b>画像翻訳</b> <span>文字の形状から認識し、訳文を原文の位置に配置します。</span> </a> <a href="/ja/bilingual-reading.html"> <b>バイリンガル読書</b> <span>原文の段落と訳文の段落が交互に並び、広告の邪魔がありません。</span> </a> <a href="/ja/translation-panel.html"> <b>翻訳パネル</b> <span>独立した翻訳ページで、左に原文、右に訳文を表示します。</span> </a></div>
+      <nav class="fp-all reveal" aria-label="すべての機能">
+        <p>その他の機能</p>
+        <ul>
+          <li><a href="/ja/image-translation.html">画像翻訳</a></li>
+          <li><a href="/ja/pdf-translation.html">PDF 翻訳</a></li>
+          <li><a href="/ja/bilingual-reading.html">バイリンガル読書</a></li>
+          <li><a href="/ja/screenshot-translation.html">スクリーンショット翻訳</a></li>
+          <li><a href="/ja/video-subtitles.html">オンライン動画の二言語字幕</a></li>
+          <li><a href="/ja/video-translation.html">動画全体の翻訳</a></li>
+          <li><a href="/ja/website-translation.html">サイト全体の翻訳</a></li>
+          <li><a href="/ja/element-translation.html">要素の翻訳</a></li>
+          <li><a href="/ja/translation-panel.html">翻訳パネル</a></li>
+          <li><a href="/ja/local-translation.html">ローカル翻訳</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>今すぐインストールして試す</h2>
+      <p>登録もキーの入力も不要で、インストールすればすぐに翻訳できます。</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Chrome に追加</span><span data-for-browser="edge" hidden>Edge に追加</span><span data-for-browser="firefox" hidden>Firefox に追加</span></a> <a class="btn btn-ghost" href="/ja/#install">インストール手順</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · GPL-3.0 で公開</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/ja/privacy.html">プライバシーポリシー</a> <a href="/ja/terms.html">利用規約</a> <a href="/ja/changelog.html">更新履歴</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">問題を報告</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">本プロジェクトは独立したオープンソース作品であり、OpenAI、DeepSeek、DeepL およびその関連会社と提携・許諾・協力関係には一切ありません。ChatGPT、DeepSeek、DeepL などの名称はそれぞれの権利者の商標であり、ここでは本拡張機能が接続できる API を説明する目的でのみ用いています。</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

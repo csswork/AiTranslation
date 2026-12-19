@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-locale="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Video bilingual subtitles extension: YouTube, Bilibili, Netflix bilingual subtitles · Huaci</title>
+<meta name="description" content="Bilingual subtitle browser extension for online video: click once on the player on YouTube, Bilibili, Netflix, Coursera, Udemy, or TED to read the video's own subtitles, translate them, and display them alongside the original text; only the area near the playback position is translated, and clicking a word in the subtitles shows other translations. Supports Chrome, Edge, and Firefox." />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/en/video-subtitles.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/video-subtitles.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://huaci.app/en/video-subtitles.html" />
+<meta property="og:title" content="Video bilingual subtitles extension: YouTube, Bilibili, Netflix bilingual subtitles · Huaci" />
+<meta property="og:description" content="Bilingual subtitle browser extension for online video: click once on the player on YouTube, Bilibili, Netflix, Coursera, Udemy, or TED to read the video's own subtitles, translate them, and display them alongside the original text; only the area near the playback position is translated, and clicking a word in the subtitles shows other translations. Supports Chrome, Edge, and Firefox." />
+<meta property="og:image" content="https://huaci.app/assets/poster-stream.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/en/video-subtitles.html#webpage","url":"https://huaci.app/en/video-subtitles.html","name":"Video bilingual subtitles extension: YouTube, Bilibili, Netflix bilingual subtitles · Huaci","headline":"Online video bilingual subtitles: watch the original and translation together on YouTube, Bilibili, and Netflix","description":"Bilingual subtitle browser extension for online video: click once on the player on YouTube, Bilibili, Netflix, Coursera, Udemy, or TED to read the video's own subtitles, translate them, and display them alongside the original text; only the area near the playback position is translated, and clicking a word in the subtitles shows other translations. Supports Chrome, Edge, and Firefox.","inLanguage":"en","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/en/#app"},"breadcrumb":{"@id":"https://huaci.app/en/video-subtitles.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-stream.jpg","video":{"@id":"https://huaci.app/en/video-subtitles.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/en/video-subtitles.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://huaci.app/en/#features"},{"@type":"ListItem","position":3,"name":"Online video bilingual subtitles","item":"https://huaci.app/en/video-subtitles.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/en/video-subtitles.html#video","name":"Online video bilingual subtitles: watch the original and translation together on YouTube, Bilibili, and Netflix","description":"Bilingual subtitle browser extension for online video: click once on the player on YouTube, Bilibili, Netflix, Coursera, Udemy, or TED to read the video's own subtitles, translate them, and display them alongside the original text; only the area near the playback position is translated, and clicking a word in the subtitles shows other translations. Supports Chrome, Edge, and Firefox.","thumbnailUrl":"https://huaci.app/assets/poster-stream.jpg","contentUrl":"https://huaci.app/assets/demo-stream.mp4","uploadDate":"2026-12-19","duration":"PT19S","inLanguage":"en"},{"@type":"FAQPage","@id":"https://huaci.app/en/video-subtitles.html#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which video sites are supported?","acceptedAnswer":{"@type":"Answer","text":"YouTube, Bilibili, Netflix, Coursera, Udemy, and TED are supported directly; videos with native subtitle tracks on other sites can also be enabled."}},{"@type":"Question","name":"Can YouTube auto-generated subtitles be translated?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both auto-generated and manual subtitles can be translated."}},{"@type":"Question","name":"Will it use a lot of credits or API usage?","acceptedAnswer":{"@type":"Answer","text":"The extension only translates subtitles near the playback position, not the entire video as soon as it opens; when using your own Key, it also caches translated content."}},{"@type":"Question","name":"Can I show only the translation?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can switch between bilingual, translation only, and original only, and adjust the font size."}},{"@type":"Question","name":"Does it work on Firefox?","acceptedAnswer":{"@type":"Answer","text":"Yes. Online video bilingual subtitles work on Chrome, Edge, and Firefox."}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/en/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Features</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/en/selection-translation.html">Selection translation</a></li>
+          <li><a href="/en/image-translation.html">Image translation</a></li>
+          <li><a href="/en/pdf-translation.html">PDF translation</a></li>
+          <li><a href="/en/bilingual-reading.html">Bilingual reading</a></li>
+          <li><a href="/en/screenshot-translation.html">Screenshot translation</a></li>
+          <li><a href="/en/video-subtitles.html">Bilingual subtitles for online videos</a></li>
+          <li><a href="/en/video-translation.html">Full video translation</a></li>
+          <li><a href="/en/website-translation.html">Full website translation</a></li>
+          <li><a href="/en/element-translation.html">Element translation</a></li>
+          <li><a href="/en/translation-panel.html">Translation panel</a></li>
+          <li><a href="/en/local-translation.html">On-device translation</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/en/#features">All features</a>
+        </div>
+      </details>
+      <a href="/en/#privacy">Privacy</a>
+      <a href="/en/#pricing">Pricing</a>
+      <a href="/en/#install" class="hide-sm">Install</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color scheme" title="Switch color scheme">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="Current location"><a href="/en/">Huaci</a> <span aria-hidden="true">/</span> <a href="/en/#features">Features</a> <span aria-hidden="true">/</span> <span data-crumb>Online video bilingual subtitles</span></nav>
+        <h1>Online video bilingual subtitles: watch the original and translation together on YouTube, Bilibili, and Netflix</h1>
+        <p class="fp-lead">On supported video sites, click the bilingual subtitles button on the player controls. The extension reads the video's own subtitles (including auto-generated ones), translates them, and displays them alongside the original text on the video. It does not download videos or recognize audio, so it works as soon as you open it, with no waiting even for long videos.</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Install for Chrome</span> <span data-for-browser="edge" hidden>Install for Edge</span> <span data-for-browser="firefox" hidden>Install for Firefox</span> </a> <a class="btn btn-ghost btn-lg" href="/en/#features">All features</a></div>
+        <p class="install-note" data-install-note hidden>This browser cannot install extensions: open this page on a computer using Chrome, Edge, Firefox, or another Chromium-based browser.</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="/assets/demo-stream.mp4" data-video-date="2026-12-19" data-video-duration="PT19S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="/assets/poster-stream.jpg" alt="Screenshot of the online video bilingual subtitles demo video" width="1280" height="800" loading="eager" />
+            <div class="ph"><a class="link" href="/assets/demo-stream.mp4">Watch demo video</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>How to use</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>Open a video</b> <span>Open a video with subtitles on YouTube, Bilibili, Netflix, Coursera, Udemy, or TED.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Turn on bilingual subtitles</b> <span>Click the bilingual subtitles button on the player controls; for videos with subtitle tracks on other sites, turn it on from the extension icon popup or by right-clicking and choosing "Translate this video".</span></div>
+        </div>
+        <div class="step">
+          <div><b>Translate while watching</b> <span>The extension only translates subtitles near the playback position, and keeps up when you drag the progress bar.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Click a word for alternatives</b> <span>Click a word in the subtitles to pause the video automatically and view other translations.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>Feature details</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Six video sites, ready out of the box</h3>
+          <p>A bilingual subtitle button appears directly in the players of YouTube (including auto-generated subtitles), Bilibili, Netflix, Coursera, Udemy and TED; a one-time onboarding tip is shown the first time.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Any web page with a subtitle track</h3>
+          <p>For videos on other sites, as long as the page has a native subtitle track, you can enable it from the extension icon popup or the right-click menu item "Translate this video".</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Three display modes</h3>
+          <p>Switch freely between bilingual, translation only and original only; subtitle font size can be adjusted from 0.7 to 1.6 times, and the setting is remembered.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Translate only nearby, save usage</h3>
+          <p>Pre-translate in batches based on playback progress: 3 minutes ahead and 30 seconds behind, rather than translating the whole video on open; after dragging the progress bar, it continues from the new position.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Click a word to pause and switch wording</h3>
+          <p>Click a word in the subtitles to pause the video automatically and show other translations of that word; the chosen wording is saved locally and used automatically in later translations.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>No extra permissions required</h3>
+          <p>Reads existing subtitle text directly, without recording audio or downloading video; works in Chrome, Edge and Firefox.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>Good for these situations</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use"><b>Watch foreign-language courses</b> <span>Foreign-language courses on Coursera and Udemy.</span></div>
+        <div class="fp-use"><b>Watch talks</b> <span>TED talks and conference recordings.</span></div>
+        <div class="fp-use"><b>Watch shows and documentaries</b> <span>Foreign-language content on Netflix.</span></div>
+        <div class="fp-use"><b>Learn a language</b> <span>Read the original and translation together, learning as you watch.</span></div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>Before you start</h3>
+          <ul>
+          <li>Only translates subtitles that come with the video; for videos without subtitles, try full-video translation.</li>
+          <li>The button on the player control bar can be turned off in settings.</li>
+          <li>Auto-generated subtitles may contain recognition errors, which will affect the translation.</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>What leaves the browser</h3>
+          <p>The extension only reads subtitle text that video sites provide publicly; it does not download videos or record audio. Only the subtitle text to be translated is sent to the platform you choose.</p>
+          <p><a class="link" href="/en/privacy.html">Read the full privacy policy</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>FAQ</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>Which video sites are supported?</summary>
+          <div class="faq-a"><p>YouTube, Bilibili, Netflix, Coursera, Udemy, and TED are supported directly; videos with native subtitle tracks on other sites can also be enabled.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can YouTube auto-generated subtitles be translated?</summary>
+          <div class="faq-a"><p>Yes. Both auto-generated and manual subtitles can be translated.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Will it use a lot of credits or API usage?</summary>
+          <div class="faq-a"><p>The extension only translates subtitles near the playback position, not the entire video as soon as it opens; when using your own Key, it also caches translated content.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I show only the translation?</summary>
+          <div class="faq-a"><p>Yes. You can switch between bilingual, translation only, and original only, and adjust the font size.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work on Firefox?</summary>
+          <div class="faq-a"><p>Yes. Online video bilingual subtitles work on Chrome, Edge, and Firefox.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>Use together</h2>
+        </div>
+      <div class="related reveal"><a href="/en/video-translation.html"> <b>Full video translation</b> <span>For videos without subtitles, recognize the speech and translate the whole video.</span> </a> <a href="/en/bilingual-reading.html"> <b>Bilingual reading</b> <span>One paragraph of original text, one paragraph of translation, with no ads.</span> </a> <a href="/en/selection-translation.html"> <b>Selection translation</b> <span>Select text, right-click or press a shortcut, and the translation appears in a popup.</span> </a></div>
+      <nav class="fp-all reveal" aria-label="All features">
+        <p>Other features</p>
+        <ul>
+          <li><a href="/en/selection-translation.html">Selection translation</a></li>
+          <li><a href="/en/image-translation.html">Image translation</a></li>
+          <li><a href="/en/pdf-translation.html">PDF translation</a></li>
+          <li><a href="/en/bilingual-reading.html">Bilingual reading</a></li>
+          <li><a href="/en/screenshot-translation.html">Screenshot translation</a></li>
+          <li><a href="/en/video-translation.html">Full video translation</a></li>
+          <li><a href="/en/website-translation.html">Full website translation</a></li>
+          <li><a href="/en/element-translation.html">Element translation</a></li>
+          <li><a href="/en/translation-panel.html">Translation panel</a></li>
+          <li><a href="/en/local-translation.html">On-device translation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>Try it now</h2>
+      <p>No sign-up and no API Key required. Translate right after installation.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Add to Chrome</span><span data-for-browser="edge" hidden>Add to Edge</span><span data-for-browser="firefox" hidden>Add to Firefox</span></a> <a class="btn btn-ghost" href="/en/#install">Installation guide</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · Released under GPL-3.0</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/en/privacy.html">Privacy Policy</a> <a href="/en/terms.html">Terms of Service</a> <a href="/en/changelog.html">Changelog</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">Report an issue</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">This project is an independent open-source work, not affiliated with, authorised by, or partnered with OpenAI, DeepSeek, DeepL or their affiliates. ChatGPT, DeepSeek, DeepL and other names are trademarks of their respective owners, named here only to describe the APIs this extension can talk to.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

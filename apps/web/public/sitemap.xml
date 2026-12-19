@@ -1,6 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://huaci.app/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/bilingual-reading.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+  </url>
+  <url>
     <loc>https://huaci.app/changelog.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/changelog.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/changelog.html" />
@@ -153,6 +307,314 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/changelog.html" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/changelog.html" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/changelog.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/element-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/element-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/element-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/image-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
   </url>
   <url>
     <loc>https://huaci.app/</loc>
@@ -309,6 +771,314 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/" />
   </url>
   <url>
+    <loc>https://huaci.app/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/local-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/pdf-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
     <loc>https://huaci.app/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/privacy.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/privacy.html" />
@@ -463,6 +1233,314 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/privacy.html" />
   </url>
   <url>
+    <loc>https://huaci.app/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/screenshot-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/screenshot-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/screenshot-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/selection-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/selection-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/selection-translation.html" />
+  </url>
+  <url>
     <loc>https://huaci.app/terms.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/terms.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/terms.html" />
@@ -615,5 +1693,621 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/terms.html" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/terms.html" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/terms.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/translation-panel.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/translation-panel.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/translation-panel.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/video-subtitles.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/video-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/website-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/website-translation.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/website-translation.html" />
   </url>
 </urlset>

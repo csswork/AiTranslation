@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr" data-locale="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Extension de traduction d'images : traduction sur place des mangas et des images web · Huaci</title>
+<meta name="description" content="Extension de navigateur pour la traduction d'images : clic droit sur une image web, reconnaissance selon la forme du texte, traduction placée à l'emplacement de l'original ; le texte vertical des mangas japonais reste vertical, chaque traduction peut être déplacée, modifiée puis téléchargée. Permet aussi d'importer, coller une image ou saisir une URL d'image. Compatible Chrome, Edge, Firefox." />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/fr/image-translation.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/image-translation.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/image-translation.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/image-translation.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/image-translation.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/image-translation.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/image-translation.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/image-translation.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/image-translation.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/image-translation.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/image-translation.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/image-translation.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/image-translation.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:url" content="https://huaci.app/fr/image-translation.html" />
+<meta property="og:title" content="Extension de traduction d'images : traduction sur place des mangas et images web · Huaci" />
+<meta property="og:description" content="Extension de navigateur pour la traduction d'images : clic droit sur une image web, reconnaissance selon la forme du texte, traduction placée à l'emplacement de l'original ; le texte vertical des mangas japonais reste vertical, chaque traduction peut être déplacée, modifiée puis téléchargée. Permet aussi d'importer, coller une image ou saisir une URL d'image. Compatible Chrome, Edge, Firefox." />
+<meta property="og:image" content="https://huaci.app/assets/poster-image.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/fr/image-translation.html#webpage","url":"https://huaci.app/fr/image-translation.html","name":"Extension de traduction d'images : traduction sur place des mangas et des images web · Huaci","headline":"Traduction d'images : le texte des mangas et des images web remplacé par sa traduction à l'emplacement d'origine","description":"Extension de navigateur pour la traduction d'images : clic droit sur une image web, reconnaissance selon la forme du texte, traduction placée à l'emplacement de l'original ; le texte vertical des mangas japonais reste vertical, chaque traduction peut être déplacée, modifiée puis téléchargée. Permet aussi d'importer, coller une image ou saisir une URL d'image. Compatible Chrome, Edge, Firefox.","inLanguage":"fr","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/fr/#app"},"breadcrumb":{"@id":"https://huaci.app/fr/image-translation.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-image.jpg","video":{"@id":"https://huaci.app/fr/image-translation.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/fr/image-translation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/fr/"},{"@type":"ListItem","position":2,"name":"Fonctionnalités","item":"https://huaci.app/fr/#features"},{"@type":"ListItem","position":3,"name":"Traduction d'images","item":"https://huaci.app/fr/image-translation.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/fr/image-translation.html#video","name":"Traduction d'images : le texte des mangas et des images web remplacé par sa traduction à l'emplacement d'origine","description":"Extension de navigateur pour la traduction d'images : clic droit sur une image web, reconnaissance selon la forme du texte, traduction placée à l'emplacement de l'original ; le texte vertical des mangas japonais reste vertical, chaque traduction peut être déplacée, modifiée puis téléchargée. Permet aussi d'importer, coller une image ou saisir une URL d'image. Compatible Chrome, Edge, Firefox.","thumbnailUrl":"https://huaci.app/assets/poster-image.jpg","contentUrl":"https://huaci.app/assets/demo-image.mp4","uploadDate":"2026-12-19","duration":"PT20S","inLanguage":"fr"},{"@type":"FAQPage","@id":"https://huaci.app/fr/image-translation.html#faq","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Quelles plateformes de traduction peuvent traduire les images ?","acceptedAnswer":{"@type":"Answer","text":"Il faut une plateforme capable de reconnaître les images : traduction par points, ChatGPT ou DeepSeek. DeepL et la traduction locale ne traduisent que le texte ; l'entrée de traduction d'images n'est pas affichée lorsqu'elles sont sélectionnées."}},{"@type":"Question","name":"Peut-on traduire des mangas japonais ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Sur la page du manga, faites un clic droit sur « Traduire le texte des images » ; les dialogues verticaux restent verticaux lorsqu'ils sont traduits en chinois, en japonais ou en coréen. Les onomatopées de l'image peuvent être traduites aussi en activant l'option dans les paramètres."}},{"@type":"Question","name":"Que faire si la position ou la taille de police de la traduction ne convient pas ?","acceptedAnswer":{"@type":"Answer","text":"Cliquez sur un segment traduit pour modifier le texte, ajuster la taille de police ou retraduire uniquement ce segment ; faites-le glisser pour le déplacer. Vous pouvez aussi désactiver « Traduction directe » dans les paramètres pour ajuster d'abord la forme du texte reconnu avant de traduire."}},{"@type":"Question","name":"Peut-on enregistrer une image traduite ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Cliquez sur « Télécharger » pour l'enregistrer comme nouvelle image, ou sur « Copier l'image » pour la coller directement ailleurs ; vos modifications sont conservées."}},{"@type":"Question","name":"Peut-on traduire des images sur l'ordinateur ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Ouvrez la page « Traduction d'images » de l'extension, puis importez une image ou collez directement une capture d'écran."}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/fr/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Fonctionnalités</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/fr/selection-translation.html">Traduction par sélection</a></li>
+          <li><a href="/fr/image-translation.html">Traduction d'images</a></li>
+          <li><a href="/fr/pdf-translation.html">Traduction de PDF</a></li>
+          <li><a href="/fr/bilingual-reading.html">Lecture bilingue</a></li>
+          <li><a href="/fr/screenshot-translation.html">Traduction de captures d'écran</a></li>
+          <li><a href="/fr/video-subtitles.html">Sous-titres bilingues pour vidéos en ligne</a></li>
+          <li><a href="/fr/video-translation.html">Traduction de vidéos complètes</a></li>
+          <li><a href="/fr/website-translation.html">Traduction de sites entiers</a></li>
+          <li><a href="/fr/element-translation.html">Traduction d'éléments</a></li>
+          <li><a href="/fr/translation-panel.html">Panneau de traduction</a></li>
+          <li><a href="/fr/local-translation.html">Traduction locale</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/fr/#features">Toutes les fonctionnalités</a>
+        </div>
+      </details>
+      <a href="/fr/#privacy">Confidentialité</a>
+      <a href="/fr/#pricing">Tarifs</a>
+      <a href="/fr/#install" class="hide-sm">Installation</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Changer de thème" title="Changer de thème">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>Connexion</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="Emplacement actuel"><a href="/fr/">Huaci</a> <span aria-hidden="true">/</span> <a href="/fr/#features">Fonctionnalités</a> <span aria-hidden="true">/</span> <span data-crumb>Traduction d'images</span></nav>
+        <h1>Traduction d'images : le texte des mangas et des images web remplacé par sa traduction à l'emplacement d'origine</h1>
+        <p class="fp-lead">Faites un clic droit sur une image d'une page web et choisissez « Traduire le texte de l'image ». L'extension repère chaque bloc de texte d'après sa forme, place la traduction à l'emplacement de l'original et reprend la couleur du fond autour du texte, si bien que l'image semble avoir été rédigée dans cette langue. Fonctionne pour les mangas, affiches, images de produits et captures d'écran contenant du texte.</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Installer sur Chrome</span> <span data-for-browser="edge" hidden>Installer sur Edge</span> <span data-for-browser="firefox" hidden>Installer sur Firefox</span> </a> <a class="btn btn-ghost btn-lg" href="/fr/#features">Toutes les fonctionnalités</a></div>
+        <p class="install-note" data-install-note hidden>Ce navigateur ne permet pas d'installer des extensions : ouvrez cette page sur un ordinateur avec Chrome, Edge, Firefox ou un autre navigateur basé sur Chromium.</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="/assets/demo-image.mp4" data-video-date="2026-12-19" data-video-duration="PT20S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="/assets/poster-image.jpg" alt="Image de la vidéo de démonstration de la traduction d'images" width="1280" height="800" loading="eager" />
+            <div class="ph"><a class="link" href="/assets/demo-image.mp4">Voir la vidéo de démonstration</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>Comment l'utiliser</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>Clic droit sur l'image</b> <span>Sur une image web ou une page de manga, faites un clic droit et choisissez « Traduire le texte de l'image ».</span></div>
+        </div>
+        <div class="step">
+          <div><b>Reconnaissance automatique</b> <span>L'extension repère chaque bloc de texte et sa forme, en traitant séparément l'écriture horizontale et verticale ; vous pouvez aussi sélectionner une zone pour ne traduire qu'une partie.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Vue comparative</b> <span>La traduction est disposée à l'emplacement de l'original ; basculez d'un clic entre « Traduction » et « Image d'origine », et parcourez dans la fenêtre les autres images de la même page.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Modifier et exporter</b> <span>Déplacez, modifiez le texte, ajustez la taille ou retraduisez un bloc isolé, puis téléchargez ou copiez la nouvelle image ; toutes les modifications sont conservées.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>Détails des fonctionnalités</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Mise en page selon la forme du texte</h3>
+          <p>Il ne s'agit pas de recouvrir l'original d'un rectangle : l'extension détoure chaque bloc de texte le long des traits, et la traduction s'inscrit dans cette forme, sans que les dialogues voisins se chevauchent.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Le texte vertical des mangas reste vertical</h3>
+          <p>Les dialogues verticaux des mangas japonais restent verticaux lorsqu'ils sont traduits en chinois, en japonais ou en coréen, pour une lecture aussi fluide que l'original ; dans les autres langues, ils passent à l'horizontale.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Couleur de fond au choix</h3>
+          <p>Par défaut, la couleur proche autour du texte sert de fond, sans trace visible de retouche ; vous pouvez aussi choisir un fond sombre semi-transparent, blanc, noir ou une couleur personnalisée, pour une lecture plus confortable sur les images complexes.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Traduction optionnelle des onomatopées</h3>
+          <p>Les onomatopées dessinées dans l'image peuvent être traduites aussi ; leur traduction est indiquée en petits caractères à côté, sans recouvrir le dessin. Désactivé par défaut, à activer dans les paramètres.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Chaque bloc est modifiable</h3>
+          <p>Sur chaque segment traduit, vous pouvez faire glisser sa position, modifier le texte, agrandir ou réduire la taille de police, ou retraduire uniquement ce segment, et tout restaurer à tout moment. Les images téléchargées et copiées conservent ces modifications.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Sélection par cadre et ajustement de la forme</h3>
+          <p>Vous pouvez d'abord sélectionner la zone à traduire (rectangle ou cercle) ; vous pouvez aussi désactiver « Traduction directe » dans les paramètres pour voir d'abord la forme du texte reconnu, puis déplacer, supprimer ou ajouter des zones avant de traduire.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Téléverser, coller ou saisir une adresse</h3>
+          <p>Pour une image qui n'est pas sur une page web, ouvrez la page « Traduction d'images » de l'extension : téléversez-la, collez directement une capture d'écran ou saisissez l'adresse de l'image. La sélection par cadre, la couleur d'arrière-plan et l'export sont également pris en charge.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Ne pas payer deux fois pour la même image</h3>
+          <p>Sur la même page, un nouveau clic droit sur la même image affiche directement le résultat précédent ; en changeant de langue cible, seul le texte est retraduit, sans nouvelle reconnaissance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>Idéal dans ces situations</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use"><b>Lire des mangas japonais</b> <span>Les dialogues verticaux et les onomatopées sont traduits.</span></div>
+        <div class="fp-use"><b>Lire des affiches et des infographies</b> <span>Les textes explicatifs des affiches d'événements et des graphiques.</span></div>
+        <div class="fp-use"><b>Achats à l'étranger</b> <span>Les spécifications, tailles et descriptions sur les images de produits.</span></div>
+        <div class="fp-use"><b>Lire des captures d'écran</b> <span>Les captures d'interface et les conversations en langue étrangère envoyées par d'autres.</span></div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>À savoir avant utilisation</h3>
+          <ul>
+          <li>La traduction d'images nécessite une plateforme capable de reconnaître les images : traduction par points, ChatGPT ou DeepSeek. DeepL et la traduction locale ne traduisent que le texte.</li>
+          <li>Les nouvelles images sont composées localement ; les images inter-domaines dont l'extension ne peut pas lire les pixels peuvent être traduites et consultées, mais pas téléchargées ni copiées.</li>
+          <li>Les pages internes du navigateur et les pages de la boutique d'extensions n'autorisent pas l'exécution des extensions ; les images de ces pages ne peuvent pas être traduites par clic droit.</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>Quelles données quittent le navigateur</h3>
+          <p>Les images ne sont envoyées qu'après votre clic sur traduire : avec votre propre Key, elles sont envoyées directement à la plateforme choisie ; avec la traduction par points, elles transitent par notre serveur vers le fournisseur de modèles, et le serveur ne conserve ni les images ni les traductions. La sélection, la mise en page et l'export sont effectués localement.</p>
+          <p><a class="link" href="/fr/privacy.html">Lire la politique de confidentialité complète</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>Questions fréquentes</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>Quelles plateformes de traduction peuvent traduire les images ?</summary>
+          <div class="faq-a"><p>Il faut une plateforme capable de reconnaître les images : traduction par points, ChatGPT ou DeepSeek. DeepL et la traduction locale ne traduisent que le texte ; l'entrée de traduction d'images n'est pas affichée lorsqu'elles sont sélectionnées.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Peut-on traduire des mangas japonais ?</summary>
+          <div class="faq-a"><p>Oui. Sur la page du manga, faites un clic droit sur « Traduire le texte des images » ; les dialogues verticaux restent verticaux lorsqu'ils sont traduits en chinois, en japonais ou en coréen. Les onomatopées de l'image peuvent être traduites aussi en activant l'option dans les paramètres.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Que faire si la position ou la taille de police de la traduction ne convient pas ?</summary>
+          <div class="faq-a"><p>Cliquez sur un segment traduit pour modifier le texte, ajuster la taille de police ou retraduire uniquement ce segment ; faites-le glisser pour le déplacer. Vous pouvez aussi désactiver « Traduction directe » dans les paramètres pour ajuster d'abord la forme du texte reconnu avant de traduire.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Peut-on enregistrer une image traduite ?</summary>
+          <div class="faq-a"><p>Oui. Cliquez sur « Télécharger » pour l'enregistrer comme nouvelle image, ou sur « Copier l'image » pour la coller directement ailleurs ; vos modifications sont conservées.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Peut-on traduire des images sur l'ordinateur ?</summary>
+          <div class="faq-a"><p>Oui. Ouvrez la page « Traduction d'images » de l'extension, puis importez une image ou collez directement une capture d'écran.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>Utilisation combinée</h2>
+        </div>
+      <div class="related reveal"><a href="/fr/screenshot-translation.html"> <b>Traduction de captures d'écran</b> <span>Sélectionnez n'importe quelle zone de l'écran, annotez, traduisez, téléchargez.</span> </a> <a href="/fr/pdf-translation.html"> <b>Traduction PDF</b> <span>Traduction du document entier, mise en page conservée, fichier non envoyé.</span> </a> <a href="/fr/selection-translation.html"> <b>Traduction par sélection</b> <span>Sélectionnez du texte, clic droit ou raccourci clavier, la traduction s'affiche dans une fenêtre contextuelle.</span> </a></div>
+      <nav class="fp-all reveal" aria-label="Toutes les fonctionnalités">
+        <p>Autres fonctionnalités</p>
+        <ul>
+          <li><a href="/fr/selection-translation.html">Traduction par sélection</a></li>
+          <li><a href="/fr/pdf-translation.html">Traduction de PDF</a></li>
+          <li><a href="/fr/bilingual-reading.html">Lecture bilingue</a></li>
+          <li><a href="/fr/screenshot-translation.html">Traduction de captures d'écran</a></li>
+          <li><a href="/fr/video-subtitles.html">Sous-titres bilingues pour vidéos en ligne</a></li>
+          <li><a href="/fr/video-translation.html">Traduction de vidéos complètes</a></li>
+          <li><a href="/fr/website-translation.html">Traduction de sites entiers</a></li>
+          <li><a href="/fr/element-translation.html">Traduction d'éléments</a></li>
+          <li><a href="/fr/translation-panel.html">Panneau de traduction</a></li>
+          <li><a href="/fr/local-translation.html">Traduction locale</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>Installez-le et essayez dès maintenant</h2>
+      <p>Aucune inscription ni saisie de clé n'est nécessaire : la traduction fonctionne dès l'installation.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Ajouter à Chrome</span><span data-for-browser="edge" hidden>Ajouter à Edge</span><span data-for-browser="firefox" hidden>Ajouter à Firefox</span></a> <a class="btn btn-ghost" href="/fr/#install">Instructions d'installation</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · Publié sous GPL-3.0</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/fr/privacy.html">Politique de confidentialité</a> <a href="/fr/terms.html">Conditions de service</a> <a href="/fr/changelog.html">Journal des modifications</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">Signaler un problème</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">Ce projet est une œuvre open source indépendante, sans aucune affiliation, autorisation ni partenariat avec OpenAI, DeepSeek, DeepL ou leurs sociétés affiliées. ChatGPT, DeepSeek, DeepL et les autres noms cités sont des marques de leurs propriétaires respectifs, mentionnées ici uniquement pour désigner les API auxquelles cette extension peut se connecter.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

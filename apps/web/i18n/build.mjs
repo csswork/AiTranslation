@@ -163,7 +163,9 @@ function applyEdits(html, edits, valueOf) {
   let out = '';
   let at = 0;
   for (const e of edits) {
-    out += html.slice(at, e.start) + valueOf(e);
+    // 属性值里的直引号会提前结束属性（译文常带 "…" 引用菜单名），写成 &quot;
+    const value = valueOf(e);
+    out += html.slice(at, e.start) + (e.kind === 'attr' ? String(value).replace(/"/g, '&quot;') : value);
     at = e.end;
   }
   return out + html.slice(at);

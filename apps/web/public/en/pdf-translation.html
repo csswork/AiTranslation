@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-locale="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PDF Translation Extension: Translate the Whole Document, Keep the Layout, No File Upload · Huaci</title>
+<meta name="description" content="PDF translation browser extension: open a PDF in Chrome or Edge, right-click to translate the whole document, with the translation overlaid on the original text while the layout, figures and tables stay unchanged; view the original and translation side by side, or save as PDF. Files are parsed locally and are not uploaded." />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/en/pdf-translation.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/pdf-translation.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://huaci.app/en/pdf-translation.html" />
+<meta property="og:title" content="PDF Translation Extension: Translate the Whole Document, Keep the Layout, No File Upload · Huaci" />
+<meta property="og:description" content="PDF translation browser extension: open a PDF in Chrome or Edge, right-click to translate the whole document, with the translation overlaid on the original text while the layout, figures and tables stay unchanged; view the original and translation side by side, or save as PDF. Files are parsed locally and are not uploaded." />
+<meta property="og:image" content="https://huaci.app/assets/poster-pdf.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/en/pdf-translation.html#webpage","url":"https://huaci.app/en/pdf-translation.html","name":"PDF Translation Extension: Translate the Whole Document, Keep the Layout, No File Upload · Huaci","headline":"PDF Translation: Translate the Whole Document in One Go, Keep the Layout, No File Upload","description":"PDF translation browser extension: open a PDF in Chrome or Edge, right-click to translate the whole document, with the translation overlaid on the original text while the layout, figures and tables stay unchanged; view the original and translation side by side, or save as PDF. Files are parsed locally and are not uploaded.","inLanguage":"en","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/en/#app"},"breadcrumb":{"@id":"https://huaci.app/en/pdf-translation.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-pdf.jpg","video":{"@id":"https://huaci.app/en/pdf-translation.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/en/pdf-translation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://huaci.app/en/#features"},{"@type":"ListItem","position":3,"name":"PDF Translation","item":"https://huaci.app/en/pdf-translation.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/en/pdf-translation.html#video","name":"PDF Translation: Translate the Whole Document in One Go, Keep the Layout, No File Upload","description":"PDF translation browser extension: open a PDF in Chrome or Edge, right-click to translate the whole document, with the translation overlaid on the original text while the layout, figures and tables stay unchanged; view the original and translation side by side, or save as PDF. Files are parsed locally and are not uploaded.","thumbnailUrl":"https://huaci.app/assets/poster-pdf.jpg","contentUrl":"https://huaci.app/assets/demo-pdf.mp4","uploadDate":"2026-12-19","duration":"PT18S","inLanguage":"en"},{"@type":"FAQPage","@id":"https://huaci.app/en/pdf-translation.html#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does translating a PDF upload the file?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is parsed locally in the browser, and only the extracted text is sent to the translation platform you choose. With local translation, the text does not leave your computer either."}},{"@type":"Question","name":"Can scanned PDFs be translated?","acceptedAnswer":{"@type":"Answer","text":"Not at the moment. Scanned documents are images with no text layer to extract. For single-page content, take a screenshot and use screenshot translation."}},{"@type":"Question","name":"How do I save a translated PDF?","acceptedAnswer":{"@type":"Answer","text":"On the PDF translation page, use the browser's print function and choose \"Save as PDF\". In the exported file, the translation remains selectable and searchable text."}},{"@type":"Question","name":"Can PDF files on my computer be translated?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag the file into the extension's PDF translation page, or select the file at the top of the page."}},{"@type":"Question","name":"Can Firefox use PDF translation?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select a local PDF file in the extension popup on the toolbar; translation, side-by-side view, and export work the same as in Chrome."}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/en/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Features</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/en/selection-translation.html">Selection translation</a></li>
+          <li><a href="/en/image-translation.html">Image translation</a></li>
+          <li><a href="/en/pdf-translation.html">PDF translation</a></li>
+          <li><a href="/en/bilingual-reading.html">Bilingual reading</a></li>
+          <li><a href="/en/screenshot-translation.html">Screenshot translation</a></li>
+          <li><a href="/en/video-subtitles.html">Bilingual subtitles for online videos</a></li>
+          <li><a href="/en/video-translation.html">Full video translation</a></li>
+          <li><a href="/en/website-translation.html">Full website translation</a></li>
+          <li><a href="/en/element-translation.html">Element translation</a></li>
+          <li><a href="/en/translation-panel.html">Translation panel</a></li>
+          <li><a href="/en/local-translation.html">On-device translation</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/en/#features">All features</a>
+        </div>
+      </details>
+      <a href="/en/#privacy">Privacy</a>
+      <a href="/en/#pricing">Pricing</a>
+      <a href="/en/#install" class="hide-sm">Install</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color scheme" title="Switch color scheme">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="Current location"><a href="/en/">Huaci</a> <span aria-hidden="true">/</span> <a href="/en/#features">Features</a> <span aria-hidden="true">/</span> <span data-crumb>PDF Translation</span></nav>
+        <h1>PDF Translation: Translate the Whole Document in One Go, Keep the Layout, No File Upload</h1>
+        <p class="fp-lead">Open a PDF in Chrome or Edge and right-click to choose "Translate entire PDF". The translation is overlaid on the original text, with headings, paragraphs, figures and tables all in place. When reading papers, manuals, contracts and reports, you no longer need to switch back and forth between two files.</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Install for Chrome</span> <span data-for-browser="edge" hidden>Install for Edge</span> <span data-for-browser="firefox" hidden>Install for Firefox</span> </a> <a class="btn btn-ghost btn-lg" href="/en/#features">All features</a></div>
+        <p class="install-note" data-install-note hidden>This browser cannot install extensions: open this page on a computer using Chrome, Edge, Firefox, or another Chromium-based browser.</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="/assets/demo-pdf.mp4" data-video-date="2026-12-19" data-video-duration="PT18S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="/assets/poster-pdf.jpg" alt="Frame from the PDF translation demo video" width="1280" height="800" loading="eager" />
+            <div class="ph"><a class="link" href="/assets/demo-pdf.mp4">Watch demo video</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>How to use</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>Open a PDF</b> <span>Open a PDF on a web page in Chrome or Edge, or drag a file from your computer into the extension's PDF translation page; in Firefox, select the PDF file in the toolbar popup.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Right-click to translate</b> <span>Right-click on the PDF and choose "Translate entire PDF". The extension parses the file locally and translates it page by page.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Compare and read</b> <span>View the original and translation side by side, or show only the translation or only the original, switching at any time.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Save and export</b> <span>Translated PDFs are kept on your device together with the translation, so you do not need to translate them again next time; use the browser's print function to save as PDF.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>Feature details</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Layout preserved as is</h3>
+          <p>The translation is laid out according to the position and extent of the original text, with the font size automatically reduced to fit the original space; figures, images and table lines stay unchanged. When resizing the window or switching views, everything scales proportionally without misalignment.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Files are not uploaded</h3>
+          <p>PDFs are parsed locally in the browser, and only the extracted text is sent to the translation platform you choose; with local translation, the text does not leave your computer either.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Three view modes</h3>
+          <p>Original and translation side by side, translation only, or original only, switched with one click at the top of the page.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Export searchable translations</h3>
+          <p>Use the browser's print function to save as PDF; the translation in the exported file remains selectable, copyable and searchable text, not an image.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Translate once, no need to translate again</h3>
+          <p>Translation records are stored locally (up to 30 entries, 500 MB). The list on the left lets you reopen or delete them, and a deletion can be undone within a few seconds. If you drag the same file in again, it is recognized and the saved translation is used directly.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Click a word for alternatives</h3>
+          <p>Words in the translation can also be clicked to choose a different rendering. Your chosen wording is reused automatically afterward, and selection translation and bilingual reading share the same wording preferences.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Files on your computer can be translated too</h3>
+          <p>Drag a local PDF into the extension's PDF translation page, or select a file at the top of the page. If a website's built-in PDF reader has no context menu, you can also download the file and drag it in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>Good for these situations</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use"><b>Reading papers</b> <span>Foreign-language papers, technical reports, and white papers.</span></div>
+        <div class="fp-use"><b>Reading manuals</b> <span>Device manuals, product specifications, and installation guides.</span></div>
+        <div class="fp-use"><b>Handling work documents</b> <span>Contracts, financial reports, and policy documents.</span></div>
+        <div class="fp-use"><b>Study materials</b> <span>Textbooks, lecture notes, and exercises.</span></div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>Before you start</h3>
+          <ul>
+          <li>Scanned documents (PDFs without a text layer) are not supported yet; for single-page content, take a screenshot and use screenshot translation.</li>
+          <li>Only the browser's built-in PDF reader is supported. A website's own PDF viewer has no context menu; you can download the file and drag it into the PDF translation page.</li>
+          <li>Long documents contain a lot of text, so using points or your own Key consumes more; local translation is free.</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>What leaves the browser</h3>
+          <p>PDF files are parsed locally and are not uploaded; only the extracted text is sent out. Translated files and translations are stored only in this browser's own storage, and incognito windows do not record them.</p>
+          <p><a class="link" href="/en/privacy.html">Read the full privacy policy</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>FAQ</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>Does translating a PDF upload the file?</summary>
+          <div class="faq-a"><p>No. The PDF is parsed locally in the browser, and only the extracted text is sent to the translation platform you choose. With local translation, the text does not leave your computer either.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can scanned PDFs be translated?</summary>
+          <div class="faq-a"><p>Not at the moment. Scanned documents are images with no text layer to extract. For single-page content, take a screenshot and use screenshot translation.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I save a translated PDF?</summary>
+          <div class="faq-a"><p>On the PDF translation page, use the browser's print function and choose "Save as PDF". In the exported file, the translation remains selectable and searchable text.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can PDF files on my computer be translated?</summary>
+          <div class="faq-a"><p>Yes. Drag the file into the extension's PDF translation page, or select the file at the top of the page.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can Firefox use PDF translation?</summary>
+          <div class="faq-a"><p>Yes. Select a local PDF file in the extension popup on the toolbar; translation, side-by-side view, and export work the same as in Chrome.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>Use together</h2>
+        </div>
+      <div class="related reveal"><a href="/en/bilingual-reading.html"> <b>Bilingual reading</b> <span>One paragraph of the original, one paragraph of the translation, with no ads.</span> </a> <a href="/en/screenshot-translation.html"> <b>Screenshot translation</b> <span>Select any area on the screen, annotate, translate, and download.</span> </a> <a href="/en/local-translation.html"> <b>On-device translation</b> <span>Built-in browser translation, free, and text never leaves your computer.</span> </a></div>
+      <nav class="fp-all reveal" aria-label="All features">
+        <p>Other features</p>
+        <ul>
+          <li><a href="/en/selection-translation.html">Selection translation</a></li>
+          <li><a href="/en/image-translation.html">Image translation</a></li>
+          <li><a href="/en/bilingual-reading.html">Bilingual reading</a></li>
+          <li><a href="/en/screenshot-translation.html">Screenshot translation</a></li>
+          <li><a href="/en/video-subtitles.html">Bilingual subtitles for online videos</a></li>
+          <li><a href="/en/video-translation.html">Full video translation</a></li>
+          <li><a href="/en/website-translation.html">Full website translation</a></li>
+          <li><a href="/en/element-translation.html">Element translation</a></li>
+          <li><a href="/en/translation-panel.html">Translation panel</a></li>
+          <li><a href="/en/local-translation.html">On-device translation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>Try it now</h2>
+      <p>No sign-up and no API Key required. Translate right after installation.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Add to Chrome</span><span data-for-browser="edge" hidden>Add to Edge</span><span data-for-browser="firefox" hidden>Add to Firefox</span></a> <a class="btn btn-ghost" href="/en/#install">Installation guide</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · Released under GPL-3.0</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/en/privacy.html">Privacy Policy</a> <a href="/en/terms.html">Terms of Service</a> <a href="/en/changelog.html">Changelog</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">Report an issue</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">This project is an independent open-source work, not affiliated with, authorised by, or partnered with OpenAI, DeepSeek, DeepL or their affiliates. ChatGPT, DeepSeek, DeepL and other names are trademarks of their respective owners, named here only to describe the APIs this extension can talk to.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

@@ -49,7 +49,26 @@
   <div class="nav-in">
     <a class="brand" href="/ar/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
     <nav class="nav-links">
-      <a href="/ar/#features">الميزات</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>الميزات</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/ar/selection-translation.html">ترجمة التحديد</a></li>
+          <li><a href="/ar/image-translation.html">ترجمة الصور</a></li>
+          <li><a href="/ar/pdf-translation.html">ترجمة PDF</a></li>
+          <li><a href="/ar/bilingual-reading.html">القراءة ثنائية اللغة</a></li>
+          <li><a href="/ar/screenshot-translation.html">ترجمة لقطات الشاشة</a></li>
+          <li><a href="/ar/video-subtitles.html">ترجمة مزدوجة للفيديو عبر الإنترنت</a></li>
+          <li><a href="/ar/video-translation.html">ترجمة الفيديو بالكامل</a></li>
+          <li><a href="/ar/website-translation.html">ترجمة الموقع بالكامل</a></li>
+          <li><a href="/ar/element-translation.html">ترجمة العناصر</a></li>
+          <li><a href="/ar/translation-panel.html">لوحة الترجمة</a></li>
+          <li><a href="/ar/local-translation.html">الترجمة المحلية</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/ar/#features">جميع الميزات</a>
+        </div>
+      </details>
       <a href="/ar/#privacy">الخصوصية</a>
       <a href="/ar/#pricing">الأسعار</a>
       <a href="/ar/#install" class="hide-sm">التثبيت</a>

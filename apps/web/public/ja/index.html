@@ -56,7 +56,26 @@
   <div class="nav-in">
     <a class="brand" href="/ja/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
     <nav class="nav-links">
-      <a href="#features">機能</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>機能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/ja/selection-translation.html">選択翻訳</a></li>
+          <li><a href="/ja/image-translation.html">画像翻訳</a></li>
+          <li><a href="/ja/pdf-translation.html">PDF 翻訳</a></li>
+          <li><a href="/ja/bilingual-reading.html">バイリンガル読書</a></li>
+          <li><a href="/ja/screenshot-translation.html">スクリーンショット翻訳</a></li>
+          <li><a href="/ja/video-subtitles.html">オンライン動画の二言語字幕</a></li>
+          <li><a href="/ja/video-translation.html">動画全体の翻訳</a></li>
+          <li><a href="/ja/website-translation.html">サイト全体の翻訳</a></li>
+          <li><a href="/ja/element-translation.html">要素の翻訳</a></li>
+          <li><a href="/ja/translation-panel.html">翻訳パネル</a></li>
+          <li><a href="/ja/local-translation.html">ローカル翻訳</a></li>
+          </ul>
+          <a class="nav-sub-all" href="#features">すべての機能</a>
+        </div>
+      </details>
       <a href="#privacy">プライバシー</a>
       <a href="#pricing">料金</a>
       <a href="#install" class="hide-sm">インストール</a>
@@ -520,7 +539,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>一文からサイト全体まで、右クリックで翻訳</h2>
-          <p>Huaci、画像、PDF、二言語リーディングのデモを用意しています。Web ページの動画は全体を二言語字幕に翻訳でき、YouTube などのオンライン動画は既存の字幕をそのまま使って二言語表示し、画面に表示されている内容もスクリーンショット翻訳できます。右クリックで「このサイトを翻訳」にチェックを入れると、スクロール時に Web ページのテキストを自動翻訳することもできます。</p>
+          <p>Huaci、画像、PDF、バイリンガル読書にはいずれもデモがあります。ウェブ動画は全体をバイリンガル字幕に翻訳でき、YouTube などのオンライン動画は既存の字幕をそのまま使ってバイリンガル表示できます。画面上に見えているものもスクリーンショット翻訳できます。右クリックで「このサイトを翻訳」にチェックを入れると、スクロール時にウェブページのテキストを自動翻訳することもできます（<a class="link" href="/ja/website-translation.html">サイト全体の翻訳</a>）。</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -532,6 +551,7 @@
               <li>訳文中の語をクリックすると別の訳し方に変更でき、変更した表現は以後優先的に使われます</li>
               <li>記事と訳文は本機に保存でき、次回開くときに再翻訳は不要です</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ja/bilingual-reading.html">バイリンガル読書の詳細を見る</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-reader.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -558,6 +578,7 @@
               <li>訳文中の語をクリックすると別の訳し方に変更できます</li>
               <li>ショートカット：<span class="mono">Alt+Shift+T</span>（macOS では <span class="mono">Command+Shift+Y</span>）</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ja/selection-translation.html">選択テキスト翻訳の詳細を見る</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-selection.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -584,6 +605,7 @@
               <li>翻訳する部分だけを範囲選択したり、認識された文字領域を調整してから翻訳したりできます</li>
               <li>画像のアップロード、貼り付け、画像アドレスの入力にも対応しています</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ja/image-translation.html">画像翻訳の詳細を見る</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-image.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -611,6 +633,7 @@
               <li>翻訳した PDF は訳文とともに端末内に保存され、次回一覧から開く際に再翻訳は不要</li>
               <li>ファイルは本機でのみ解析され、送信されるのは抽出された文字だけです。スキャン文書には現在対応していません</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ja/pdf-translation.html">PDF 翻訳の詳細を見る</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-pdf.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -638,6 +661,7 @@
               <li>翻訳済みの動画と字幕は端末内に保存され、再視聴でき、訳文は直接編集可能</li>
               <li>10分以内、100 MB以内で直接ダウンロードできる動画に適しています。YouTubeのようなセグメント配信の動画には対応しておらず、Firefoxは未対応です</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ja/video-translation.html">動画全体の翻訳の詳細を見る</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-video.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -665,6 +689,7 @@
               <li>字幕内の単語をクリックすると再生が一時停止し、他の訳語を確認できます</li>
               <li>字幕トラック付きの動画がある他のサイトでも、拡張機能アイコンのポップアップまたは右クリックの「この動画を翻訳」から有効にできます。Chrome、Edge、Firefox で利用できます</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ja/video-subtitles.html">オンライン動画のバイリンガル字幕の詳細を見る</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-stream.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -692,6 +717,7 @@
               <li>PNG としてダウンロードするか、クリップボードにコピーしてそのまま貼り付けられます。スクリーンショットと注釈はすべて本機で合成されます</li>
               <li>翻訳には画像を認識できるプラットフォーム（ポイント翻訳、ChatGPT または DeepSeek）が必要です。スクリーンショット、注釈、ダウンロードはどのプラットフォームでも利用できます</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ja/screenshot-translation.html">スクリーンショット翻訳の詳細を見る</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-screenshot.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -718,6 +744,7 @@
               <li>内容が長い場合は分割して翻訳し、訳ができた部分から順に表示します</li>
               <li>追加したボタンは管理ページで確認・削除できます</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ja/element-translation.html">要素翻訳の詳細を見る</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-element.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -743,6 +770,7 @@
               <li>原文の言語は自動認識のほか、手動で指定することもできます</li>
               <li>プラットフォームや翻訳先の言語を変更した後、そのまま再翻訳できます</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/ja/translation-panel.html">翻訳パネルの詳細を見る</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-panel.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -802,6 +830,7 @@
         <p>内蔵翻訳機能を提供するブラウザと端末では、「本機翻訳」を選択し、設定で言語パックをダウンロードします。以後、テキストの翻訳にキーは不要で、ポイントも消費せず、原文は送信されません。</p>
       </div>
       <p class="after-facts reveal">選択範囲、領域、サイト全体、翻訳パネル、PDF、対訳読書、字幕テキストに対応します。本機翻訳はテキストのみを処理し、画像認識や単語クリックによる言い換えには対応しません。利用可能な言語はブラウザとダウンロード済みの言語パックによって異なります。非対応のブラウザではこのプラットフォームは表示されません。</p>
+      <p class="after-facts reveal"><a class="link" href="/ja/local-translation.html">ローカル翻訳の詳細を見る</a></p>
     </div>
   </section>
 

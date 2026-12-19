@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-locale="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Local translation: free, offline browser translation that keeps text on your computer · Huaci</title>
+<meta name="description" content="Huaci local translation: uses the browser's built-in translation capability. After downloading a language pack, you can translate text for free without an API Key or credits, and the original text is not uploaded. Supports selection translation, web page regions, whole sites, the translation panel, PDF, bilingual reading, and subtitle text." />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/en/local-translation.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/local-translation.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/local-translation.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/local-translation.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/local-translation.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/local-translation.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/local-translation.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/local-translation.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/local-translation.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/local-translation.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/local-translation.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://huaci.app/en/local-translation.html" />
+<meta property="og:title" content="Local translation: free, offline browser translation that keeps text on your computer · Huaci" />
+<meta property="og:description" content="Huaci local translation: uses the browser's built-in translation capability. After downloading language packs, translate text for free with no API Key and no points consumed, and the original text is not uploaded. Supports selection translation, page regions, whole sites, the translation panel, PDF, bilingual reading, and subtitle text." />
+<meta property="og:image" content="https://huaci.app/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/en/local-translation.html#webpage","url":"https://huaci.app/en/local-translation.html","name":"Local translation: free, offline browser translation that keeps text on your computer · Huaci","headline":"Local translation: free, no Key needed, and text never leaves your computer","description":"Huaci local translation: uses the browser's built-in translation capability. After downloading a language pack, you can translate text for free without an API Key or credits, and the original text is not uploaded. Supports selection translation, web page regions, whole sites, the translation panel, PDF, bilingual reading, and subtitle text.","inLanguage":"en","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/en/#app"},"breadcrumb":{"@id":"https://huaci.app/en/local-translation.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/en/local-translation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://huaci.app/en/#features"},{"@type":"ListItem","position":3,"name":"Local translation","item":"https://huaci.app/en/local-translation.html"}]},{"@type":"FAQPage","@id":"https://huaci.app/en/local-translation.html#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is local translation really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Translation is performed by the browser's built-in capabilities; no API Key is required and no credits are consumed."}},{"@type":"Question","name":"Why is local translation not available in my browser?","acceptedAnswer":{"@type":"Answer","text":"Local translation relies on the browser's built-in translation capabilities; if your browser or device does not provide them, the extension will not list this platform."}},{"@type":"Question","name":"Can local translation translate images?","acceptedAnswer":{"@type":"Answer","text":"No. Local translation handles text only; image and screenshot translation require credit-based translation, ChatGPT, or DeepSeek."}},{"@type":"Question","name":"How do I download more languages?","acceptedAnswer":{"@type":"Answer","text":"Click Download in the Local translation section of the settings page; \"Download more languages…\" at the end of the language dropdown will also take you there."}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/en/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Features</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/en/selection-translation.html">Selection translation</a></li>
+          <li><a href="/en/image-translation.html">Image translation</a></li>
+          <li><a href="/en/pdf-translation.html">PDF translation</a></li>
+          <li><a href="/en/bilingual-reading.html">Bilingual reading</a></li>
+          <li><a href="/en/screenshot-translation.html">Screenshot translation</a></li>
+          <li><a href="/en/video-subtitles.html">Bilingual subtitles for online videos</a></li>
+          <li><a href="/en/video-translation.html">Full video translation</a></li>
+          <li><a href="/en/website-translation.html">Full website translation</a></li>
+          <li><a href="/en/element-translation.html">Element translation</a></li>
+          <li><a href="/en/translation-panel.html">Translation panel</a></li>
+          <li><a href="/en/local-translation.html">On-device translation</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/en/#features">All features</a>
+        </div>
+      </details>
+      <a href="/en/#privacy">Privacy</a>
+      <a href="/en/#pricing">Pricing</a>
+      <a href="/en/#install" class="hide-sm">Install</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color scheme" title="Switch color scheme">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="Current location"><a href="/en/">Huaci</a> <span aria-hidden="true">/</span> <a href="/en/#features">Features</a> <span aria-hidden="true">/</span> <span data-crumb>Local translation</span></nav>
+        <h1>Local translation: free, no Key needed, and text never leaves your computer</h1>
+        <p class="fp-lead">On browsers and devices that provide built-in translation capability, select "Local translation" and download the language packs in settings. After that, translating text requires no API Key, consumes no points, and does not upload the original text.</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Install for Chrome</span> <span data-for-browser="edge" hidden>Install for Edge</span> <span data-for-browser="firefox" hidden>Install for Firefox</span> </a> <a class="btn btn-ghost btn-lg" href="/en/#features">All features</a></div>
+        <p class="install-note" data-install-note hidden>This browser cannot install extensions: open this page on a computer using Chrome, Edge, Firefox, or another Chromium-based browser.</p>
+      </div>
+      <div class="fp-media">
+        <ul class="fp-keyfacts reveal">
+          <li>Free, no API Key needed</li>
+          <li>No points consumed</li>
+          <li>Text never leaves your computer</li>
+          <li>Works offline after downloading language packs</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>How to use</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>Select the platform</b> <span>In the extension settings, choose "Local translation" under translation platform.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Download language packs</b> <span>In settings, click to download the language pairs you need. They are ready to use once downloaded.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Translate as usual</b> <span>Selection translation, whole sites, PDF, bilingual reading, and more work as usual, with translation done locally.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Switch as needed</b> <span>When you need image recognition or alternative wording, switch back to points-based translation or your own Key at any time.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>Feature details</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Truly free</h3>
+          <p>Translation is performed by the browser's built-in capability. No API Key application is required, and no points are deducted.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Text never leaves your computer</h3>
+          <p>Both the original text and the translation are processed locally. They do not pass through our servers or get sent to any translation platform.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Covers most features</h3>
+          <p>Supports selection translation, element translation, whole-site translation, the translation panel, PDF translation, bilingual reading, and subtitle text.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Lists only downloaded languages</h3>
+          <p>When using local translation, the language dropdown lists only downloaded languages. The "Download more languages…" item at the end jumps directly to the settings page to download.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Term preferences still apply</h3>
+          <p>Terms you have selected on other platforms will be replaced with your preferred wording in local translation output.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>A great companion for full-site translation</h3>
+          <p>Full-site translation involves a lot of text, so you can assign local translation to it separately while still using large models for everyday selection translation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>Good for these situations</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use"><b>Don't want to apply for a Key</b> <span>Install the extension and translate for free.</span></div>
+        <div class="fp-use"><b>Care about privacy</b> <span>Internal materials and private text are not uploaded.</span></div>
+        <div class="fp-use"><b>Heavy translation</b> <span>Full-site translation and long documents at no cost.</span></div>
+        <div class="fp-use"><b>Poor network</b> <span>After downloading language packs, no network is required.</span></div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>Before you start</h3>
+          <ul>
+          <li>Appears only on browsers and devices that provide built-in translation capabilities; if the browser does not support it, this platform will not be listed.</li>
+          <li>Handles text only; image recognition and click-to-rephrase are not supported, and these entry points are hidden under local translation.</li>
+          <li>Available languages depend on the browser and downloaded language packs; translations are somewhat more literal than those from large models.</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>What leaves the browser</h3>
+          <p>With local translation, text is processed only on your computer, does not pass through our servers, and is not sent to any translation platform.</p>
+          <p><a class="link" href="/en/privacy.html">Read the full privacy policy</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>FAQ</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>Is local translation really free?</summary>
+          <div class="faq-a"><p>Yes. Translation is performed by the browser's built-in capabilities; no API Key is required and no credits are consumed.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why is local translation not available in my browser?</summary>
+          <div class="faq-a"><p>Local translation relies on the browser's built-in translation capabilities; if your browser or device does not provide them, the extension will not list this platform.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can local translation translate images?</summary>
+          <div class="faq-a"><p>No. Local translation handles text only; image and screenshot translation require credit-based translation, ChatGPT, or DeepSeek.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I download more languages?</summary>
+          <div class="faq-a"><p>Click Download in the Local translation section of the settings page; "Download more languages…" at the end of the language dropdown will also take you there.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>Use together</h2>
+        </div>
+      <div class="related reveal"><a href="/en/website-translation.html"> <b>Full-site translation</b> <span>Check once and all pages on this website are translated automatically.</span> </a> <a href="/en/translation-panel.html"> <b>Translation panel</b> <span>A standalone translation page with the original on the left and the translation on the right.</span> </a> <a href="/en/pdf-translation.html"> <b>PDF translation</b> <span>Translate the whole document with the layout unchanged; files are not uploaded.</span> </a></div>
+      <nav class="fp-all reveal" aria-label="All features">
+        <p>Other features</p>
+        <ul>
+          <li><a href="/en/selection-translation.html">Selection translation</a></li>
+          <li><a href="/en/image-translation.html">Image translation</a></li>
+          <li><a href="/en/pdf-translation.html">PDF translation</a></li>
+          <li><a href="/en/bilingual-reading.html">Bilingual reading</a></li>
+          <li><a href="/en/screenshot-translation.html">Screenshot translation</a></li>
+          <li><a href="/en/video-subtitles.html">Bilingual subtitles for online videos</a></li>
+          <li><a href="/en/video-translation.html">Full video translation</a></li>
+          <li><a href="/en/website-translation.html">Full website translation</a></li>
+          <li><a href="/en/element-translation.html">Element translation</a></li>
+          <li><a href="/en/translation-panel.html">Translation panel</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>Try it now</h2>
+      <p>No sign-up and no API Key required. Translate right after installation.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Add to Chrome</span><span data-for-browser="edge" hidden>Add to Edge</span><span data-for-browser="firefox" hidden>Add to Firefox</span></a> <a class="btn btn-ghost" href="/en/#install">Installation guide</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · Released under GPL-3.0</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/en/privacy.html">Privacy Policy</a> <a href="/en/terms.html">Terms of Service</a> <a href="/en/changelog.html">Changelog</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">Report an issue</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">This project is an independent open-source work, not affiliated with, authorised by, or partnered with OpenAI, DeepSeek, DeepL or their affiliates. ChatGPT, DeepSeek, DeepL and other names are trademarks of their respective owners, named here only to describe the APIs this extension can talk to.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

@@ -49,7 +49,26 @@
   <div class="nav-in">
     <a class="brand" href="/ru/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
     <nav class="nav-links">
-      <a href="/ru/#features">Возможности</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Возможности</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/ru/selection-translation.html">Перевод выделенного текста</a></li>
+          <li><a href="/ru/image-translation.html">Перевод изображений</a></li>
+          <li><a href="/ru/pdf-translation.html">Перевод PDF</a></li>
+          <li><a href="/ru/bilingual-reading.html">Двуязычное чтение</a></li>
+          <li><a href="/ru/screenshot-translation.html">Перевод скриншотов</a></li>
+          <li><a href="/ru/video-subtitles.html">Двуязычные субтитры для онлайн-видео</a></li>
+          <li><a href="/ru/video-translation.html">Перевод видео целиком</a></li>
+          <li><a href="/ru/website-translation.html">Перевод сайтов целиком</a></li>
+          <li><a href="/ru/element-translation.html">Перевод элементов</a></li>
+          <li><a href="/ru/translation-panel.html">Панель перевода</a></li>
+          <li><a href="/ru/local-translation.html">Локальный перевод</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/ru/#features">Все функции</a>
+        </div>
+      </details>
       <a href="/ru/#privacy">Конфиденциальность</a>
       <a href="/ru/#pricing">Цены</a>
       <a href="/ru/#install" class="hide-sm">Установка</a>

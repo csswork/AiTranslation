@@ -28,7 +28,8 @@ for (const loc of enabled) {
   const dir = ROOT + 'public' + prefix;
 
   // 每一页的页头都有功能子菜单，按清单顺序列出全部功能页
-  for (const page of [...OTHER, ...FEATURES]) {
+  // 404 只有根目录一份（构建不按语言生成）
+  for (const page of [...OTHER.filter((p) => !loc.path || p !== '404.html'), ...FEATURES]) {
     const html = fs.readFileSync(dir + page, 'utf8');
     const menu = /<details class="nav-menu"[\s\S]*?<\/details>/.exec(html)?.[0] || '';
     assert.ok(menu, loc.code + '/' + page + ' 页头缺功能子菜单');

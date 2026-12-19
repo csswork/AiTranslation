@@ -56,7 +56,26 @@
   <div class="nav-in">
     <a class="brand" href="/de/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
     <nav class="nav-links">
-      <a href="#features">Funktionen</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Funktionen</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/de/selection-translation.html">Auswahlübersetzung</a></li>
+          <li><a href="/de/image-translation.html">Bildübersetzung</a></li>
+          <li><a href="/de/pdf-translation.html">PDF-Übersetzung</a></li>
+          <li><a href="/de/bilingual-reading.html">Zweisprachiges Lesen</a></li>
+          <li><a href="/de/screenshot-translation.html">Screenshot-Übersetzung</a></li>
+          <li><a href="/de/video-subtitles.html">Zweisprachige Untertitel für Online-Videos</a></li>
+          <li><a href="/de/video-translation.html">Übersetzung ganzer Videos</a></li>
+          <li><a href="/de/website-translation.html">Website-Übersetzung</a></li>
+          <li><a href="/de/element-translation.html">Element-Übersetzung</a></li>
+          <li><a href="/de/translation-panel.html">Übersetzungsbereich</a></li>
+          <li><a href="/de/local-translation.html">Lokale Übersetzung</a></li>
+          </ul>
+          <a class="nav-sub-all" href="#features">Alle Funktionen</a>
+        </div>
+      </details>
       <a href="#privacy">Datenschutz</a>
       <a href="#pricing">Preise</a>
       <a href="#install" class="hide-sm">Installation</a>
@@ -520,7 +539,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>Vom einzelnen Satz bis zur ganzen Website – per Kontextmenü übersetzen</h2>
-          <p>Für Huaci, Bilder, PDFs und bilinguales Lesen gibt es Demos; Webvideos lassen sich vollständig in bilinguale Untertitel übersetzen, Online-Videos wie auf YouTube zeigen die vorhandenen Untertitel direkt zweisprachig an, und auch Bildschirminhalte lassen sich per Screenshot übersetzen. Mit einem Rechtsklick auf „Diese Website übersetzen“ werden Webseitentexte beim Scrollen automatisch übersetzt.</p>
+          <p>Für Huaci, Bilder, PDF und zweisprachiges Lesen gibt es Demos; Webvideos lassen sich vollständig in zweisprachige Untertitel übersetzen, bei Online-Videos wie YouTube werden vorhandene Untertitel direkt zweisprachig angezeigt, und auch das, was auf dem Bildschirm zu sehen ist, lässt sich per Screenshot übersetzen. Mit „Diese Website übersetzen“ im Rechtsklick-Menü können Webtexte beim Scrollen automatisch übersetzt werden (<a class="link" href="/de/website-translation.html">Website-Übersetzung</a>).</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -532,6 +551,7 @@
               <li>Ein Klick auf ein Wort in der Übersetzung wählt eine andere Übersetzungsvariante; die geänderte Variante wird künftig bevorzugt verwendet</li>
               <li>Artikel und Übersetzung können lokal gespeichert werden, beim nächsten Öffnen ist keine erneute Übersetzung nötig</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/de/bilingual-reading.html">Mehr zum zweisprachigen Lesen</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-reader.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -558,6 +578,7 @@
               <li>Ein Klick auf ein Wort in der Übersetzung wählt eine andere Übersetzungsvariante</li>
               <li>Tastenkürzel: <span class="mono">Alt+Shift+T</span> (unter macOS <span class="mono">Command+Shift+Y</span>)</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/de/selection-translation.html">Mehr zur Auswahlübersetzung</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-selection.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -584,6 +605,7 @@
               <li>Es kann nur ein Teilbereich ausgewählt oder zuerst der erkannte Textbereich angepasst und dann übersetzt werden</li>
               <li>Bilder können auch hochgeladen, eingefügt oder per Bildadresse eingegeben werden</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/de/image-translation.html">Mehr zur Bildübersetzung</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-image.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -611,6 +633,7 @@
               <li>Übersetzte PDFs bleiben samt Übersetzung lokal; beim nächsten Öffnen aus der Liste ist keine erneute Übersetzung nötig</li>
               <li>Die Datei wird nur lokal verarbeitet, übertragen wird ausschließlich der extrahierte Text. Gescannte Dokumente werden derzeit nicht unterstützt</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/de/pdf-translation.html">Mehr zur PDF-Übersetzung</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-pdf.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -638,6 +661,7 @@
               <li>Übersetzte Videos und Untertitel bleiben lokal, können erneut angesehen und die Übersetzungen direkt bearbeitet werden</li>
               <li>Geeignet für Videos, die innerhalb von 10 Minuten und bis zu 100 MB direkt heruntergeladen werden können; segmentierte Streaming-Videos wie auf YouTube werden nicht unterstützt, Firefox wird derzeit nicht unterstützt</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/de/video-translation.html">Mehr zur vollständigen Videoübersetzung</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-video.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -665,6 +689,7 @@
               <li>Ein Klick auf ein Wort im Untertitel pausiert die Wiedergabe, sodass andere Übersetzungsvarianten angezeigt werden können</li>
               <li>Videos mit Untertitelspur auf anderen Websites lassen sich über das Popup des Erweiterungssymbols oder per Rechtsklick auf „Dieses Video übersetzen“ aktivieren; funktioniert in Chrome, Edge und Firefox</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/de/video-subtitles.html">Mehr zu zweisprachigen Untertiteln für Online-Videos</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-stream.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -692,6 +717,7 @@
               <li>Als PNG herunterladen oder in die Zwischenablage kopieren und direkt einfügen; Screenshot und Anmerkungen werden lokal zusammengesetzt</li>
               <li>Für die Übersetzung wird eine Plattform mit Bilderkennung benötigt (Punkte-Übersetzung, ChatGPT oder DeepSeek); für Screenshot, Anmerkungen und Download ist jede Plattform geeignet</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/de/screenshot-translation.html">Mehr zur Screenshot-Übersetzung</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-screenshot.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -718,6 +744,7 @@
               <li>Bei sehr langen Inhalten wird abschnittsweise übersetzt; jeder fertige Abschnitt wird sofort angezeigt</li>
               <li>Hinzugefügte Schaltflächen lassen sich auf der Verwaltungsseite anzeigen und löschen</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/de/element-translation.html">Mehr zur Elementübersetzung</a></p>
           </div>
           <div class="frame parallax-slow" data-video="/assets/demo-element.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -743,6 +770,7 @@
               <li>Die Ausgangssprache kann automatisch erkannt oder manuell festgelegt werden</li>
               <li>Nach einem Wechsel der Plattform oder der Zielsprache kann direkt neu übersetzt werden</li>
             </ul>
+            <p class="feature-more"><a class="link" href="/de/translation-panel.html">Mehr zum Übersetzungsbereich</a></p>
           </div>
           <div class="frame parallax-fast" data-video="/assets/demo-panel.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -802,6 +830,7 @@
         <p>In Browsern und auf Geräten mit integrierter Übersetzungsfunktion „Lokale Übersetzung“ wählen und in den Einstellungen das Sprachpaket herunterladen. Danach ist die Textübersetzung ohne Key und ohne Punkteverbrauch möglich, der Originaltext wird nicht hochgeladen.</p>
       </div>
       <p class="after-facts reveal">Unterstützt Huaci, Bereich, ganze Website, Übersetzungsfenster, PDF, bilinguales Lesen und Untertiteltext. Die lokale Übersetzung verarbeitet nur Text, keine Bilderkennung und keine Wortvarianten; die verfügbaren Sprachen hängen vom Browser und den heruntergeladenen Sprachpaketen ab. In nicht unterstützten Browsern wird diese Plattform nicht angezeigt.</p>
+      <p class="after-facts reveal"><a class="link" href="/de/local-translation.html">Mehr zur lokalen Übersetzung</a></p>
     </div>
   </section>
 

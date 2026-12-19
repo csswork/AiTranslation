@@ -49,7 +49,26 @@
   <div class="nav-in">
     <a class="brand" href="/fr/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
     <nav class="nav-links">
-      <a href="/fr/#features">Fonctionnalités</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Fonctionnalités</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/fr/selection-translation.html">Traduction par sélection</a></li>
+          <li><a href="/fr/image-translation.html">Traduction d'images</a></li>
+          <li><a href="/fr/pdf-translation.html">Traduction de PDF</a></li>
+          <li><a href="/fr/bilingual-reading.html">Lecture bilingue</a></li>
+          <li><a href="/fr/screenshot-translation.html">Traduction de captures d'écran</a></li>
+          <li><a href="/fr/video-subtitles.html">Sous-titres bilingues pour vidéos en ligne</a></li>
+          <li><a href="/fr/video-translation.html">Traduction de vidéos complètes</a></li>
+          <li><a href="/fr/website-translation.html">Traduction de sites entiers</a></li>
+          <li><a href="/fr/element-translation.html">Traduction d'éléments</a></li>
+          <li><a href="/fr/translation-panel.html">Panneau de traduction</a></li>
+          <li><a href="/fr/local-translation.html">Traduction locale</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/fr/#features">Toutes les fonctionnalités</a>
+        </div>
+      </details>
       <a href="/fr/#privacy">Confidentialité</a>
       <a href="/fr/#pricing">Tarifs</a>
       <a href="/fr/#install" class="hide-sm">Installation</a>

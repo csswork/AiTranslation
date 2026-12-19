@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru" data-locale="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Расширение для двуязычных субтитров к видео: YouTube, Bilibili, Netflix · Huaci</title>
+<meta name="description" content="Браузерное расширение для двуязычных субтитров к онлайн-видео: нажмите один раз на плеере YouTube, Bilibili, Netflix, Coursera, Udemy или TED — расширение прочитает встроенные субтитры видео, переведёт их и покажет вместе с оригиналом; переводится только участок рядом с текущей позицией воспроизведения, а по нажатию на слово в субтитре можно посмотреть другие варианты перевода. Поддерживает Chrome, Edge, Firefox." />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/ru/video-subtitles.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/video-subtitles.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:url" content="https://huaci.app/ru/video-subtitles.html" />
+<meta property="og:title" content="Расширение для двуязычных субтитров к видео: YouTube, Bilibili, Netflix · Huaci" />
+<meta property="og:description" content="Браузерное расширение для двуязычных субтитров к онлайн-видео: нажмите один раз на плеере YouTube, Bilibili, Netflix, Coursera, Udemy или TED — расширение прочитает встроенные субтитры видео, переведёт их и покажет вместе с оригиналом; переводится только участок рядом с текущей позицией воспроизведения, а по нажатию на слово в субтитре можно посмотреть другие варианты перевода. Поддерживает Chrome, Edge, Firefox." />
+<meta property="og:image" content="https://huaci.app/assets/poster-stream.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/ru/video-subtitles.html#webpage","url":"https://huaci.app/ru/video-subtitles.html","name":"Расширение для двуязычных субтитров к видео: YouTube, Bilibili, Netflix · Huaci","headline":"Двуязычные субтитры к онлайн-видео: оригинал и перевод вместе на YouTube, Bilibili, Netflix","description":"Браузерное расширение для двуязычных субтитров к онлайн-видео: нажмите один раз на плеере YouTube, Bilibili, Netflix, Coursera, Udemy или TED — расширение прочитает встроенные субтитры видео, переведёт их и покажет вместе с оригиналом; переводится только участок рядом с текущей позицией воспроизведения, а по нажатию на слово в субтитре можно посмотреть другие варианты перевода. Поддерживает Chrome, Edge, Firefox.","inLanguage":"ru","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/ru/#app"},"breadcrumb":{"@id":"https://huaci.app/ru/video-subtitles.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-stream.jpg","video":{"@id":"https://huaci.app/ru/video-subtitles.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/ru/video-subtitles.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/ru/"},{"@type":"ListItem","position":2,"name":"Функции","item":"https://huaci.app/ru/#features"},{"@type":"ListItem","position":3,"name":"Двуязычные субтитры к онлайн-видео","item":"https://huaci.app/ru/video-subtitles.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/ru/video-subtitles.html#video","name":"Двуязычные субтитры к онлайн-видео: оригинал и перевод вместе на YouTube, Bilibili, Netflix","description":"Браузерное расширение для двуязычных субтитров к онлайн-видео: нажмите один раз на плеере YouTube, Bilibili, Netflix, Coursera, Udemy или TED — расширение прочитает встроенные субтитры видео, переведёт их и покажет вместе с оригиналом; переводится только участок рядом с текущей позицией воспроизведения, а по нажатию на слово в субтитре можно посмотреть другие варианты перевода. Поддерживает Chrome, Edge, Firefox.","thumbnailUrl":"https://huaci.app/assets/poster-stream.jpg","contentUrl":"https://huaci.app/assets/demo-stream.mp4","uploadDate":"2026-12-19","duration":"PT19S","inLanguage":"ru"},{"@type":"FAQPage","@id":"https://huaci.app/ru/video-subtitles.html#faq","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Какие видеосайты поддерживаются?","acceptedAnswer":{"@type":"Answer","text":"YouTube, Bilibili, Netflix, Coursera, Udemy и TED поддерживаются напрямую; на других сайтах также можно включить перевод для видео с нативной дорожкой субтитров."}},{"@type":"Question","name":"Можно ли переводить автоматически сгенерированные субтитры YouTube?","acceptedAnswer":{"@type":"Answer","text":"Да. Переводить можно как автоматически сгенерированные, так и созданные вручную субтитры."}},{"@type":"Question","name":"Не будет ли это слишком затратно по баллам или квоте API?","acceptedAnswer":{"@type":"Answer","text":"Расширение переводит только субтитры рядом с текущей позицией воспроизведения и не переводит всё видео сразу при открытии; при использовании собственного ключа уже переведённое содержимое также кэшируется."}},{"@type":"Question","name":"Можно ли показывать только перевод?","acceptedAnswer":{"@type":"Answer","text":"Да. Можно переключаться между двуязычным режимом, только переводом и только оригиналом, а также регулировать размер шрифта."}},{"@type":"Question","name":"Работает ли в Firefox?","acceptedAnswer":{"@type":"Answer","text":"Да. Двуязычные субтитры для онлайн-видео работают в Chrome, Edge и Firefox."}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">Перейти к основному содержанию</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/ru/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Возможности</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/ru/selection-translation.html">Перевод выделенного текста</a></li>
+          <li><a href="/ru/image-translation.html">Перевод изображений</a></li>
+          <li><a href="/ru/pdf-translation.html">Перевод PDF</a></li>
+          <li><a href="/ru/bilingual-reading.html">Двуязычное чтение</a></li>
+          <li><a href="/ru/screenshot-translation.html">Перевод скриншотов</a></li>
+          <li><a href="/ru/video-subtitles.html">Двуязычные субтитры для онлайн-видео</a></li>
+          <li><a href="/ru/video-translation.html">Перевод видео целиком</a></li>
+          <li><a href="/ru/website-translation.html">Перевод сайтов целиком</a></li>
+          <li><a href="/ru/element-translation.html">Перевод элементов</a></li>
+          <li><a href="/ru/translation-panel.html">Панель перевода</a></li>
+          <li><a href="/ru/local-translation.html">Локальный перевод</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/ru/#features">Все функции</a>
+        </div>
+      </details>
+      <a href="/ru/#privacy">Конфиденциальность</a>
+      <a href="/ru/#pricing">Цены</a>
+      <a href="/ru/#install" class="hide-sm">Установка</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Сменить цветовую схему" title="Сменить цветовую схему">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>Войти</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="Текущее расположение"><a href="/ru/">Huaci</a> <span aria-hidden="true">/</span> <a href="/ru/#features">Функции</a> <span aria-hidden="true">/</span> <span data-crumb>Двуязычные субтитры к онлайн-видео</span></nav>
+        <h1>Двуязычные субтитры к онлайн-видео: оригинал и перевод вместе на YouTube, Bilibili, Netflix</h1>
+        <p class="fp-lead">На поддерживаемых видеосайтах нажмите кнопку двуязычных субтитров на панели управления плеером — расширение напрямую прочитает встроенные субтитры видео (включая автоматически сгенерированные), переведёт их и покажет поверх видео вместе с оригиналом. Видео не скачивается, звук не распознаётся: включили и смотрите, даже для длинных видео не нужно ждать.</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Установить в Chrome</span> <span data-for-browser="edge" hidden>Установить в Edge</span> <span data-for-browser="firefox" hidden>Установить в Firefox</span> </a> <a class="btn btn-ghost btn-lg" href="/ru/#features">Все возможности</a></div>
+        <p class="install-note" data-install-note hidden>В этом браузере расширения недоступны: откройте эту страницу на компьютере в Chrome, Edge, Firefox или другом браузере на базе Chromium.</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="/assets/demo-stream.mp4" data-video-date="2026-12-19" data-video-duration="PT19S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="/assets/poster-stream.jpg" alt="Кадр демонстрационного видео двуязычных субтитров к онлайн-видео" width="1280" height="800" loading="eager" />
+            <div class="ph"><a class="link" href="/assets/demo-stream.mp4">Смотреть демонстрационное видео</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>Как пользоваться</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>Откройте видео</b> <span>Откройте видео с субтитрами на YouTube, Bilibili, Netflix, Coursera, Udemy или TED.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Включите двуязычные субтитры</b> <span>Нажмите кнопку двуязычных субтитров на панели управления плеером; на других сайтах для видео с дорожкой субтитров включите их через всплывающее окно значка расширения или правой кнопкой мыши «Перевести это видео».</span></div>
+        </div>
+        <div class="step">
+          <div><b>Перевод во время просмотра</b> <span>Расширение переводит только субтитры рядом с позицией воспроизведения и успевает за перетаскиванием полосы прокрутки.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Нажмите на слово, чтобы узнать варианты</b> <span>Нажмите на слово в субтитрах — видео автоматически встанет на паузу, и вы сможете посмотреть другие варианты перевода.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>Подробности о возможностях</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Шесть видеосайтов, готовых к работе сразу</h3>
+          <p>В плеерах YouTube (включая автоматически сгенерированные субтитры), Bilibili, Netflix, Coursera, Udemy и TED сразу появляется кнопка двуязычных субтитров; при первом появлении показывается одноразовая подсказка.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Любая веб-страница с дорожкой субтитров</h3>
+          <p>Видео на других сайтах тоже можно переводить, если на странице есть нативная дорожка субтитров: через всплывающее окно значка расширения или пункт контекстного меню «Перевести это видео».</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Три режима отображения</h3>
+          <p>Режимы «двуязычный», «только перевод» и «только оригинал» переключаются в любой момент; размер шрифта субтитров настраивается от 0.7 до 1.6 раза, настройки запоминаются.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Перевод только рядом, экономия лимита</h3>
+          <p>Предварительный перевод идёт партиями по ходу воспроизведения: на 3 минуты вперёд и на 30 секунд назад, а не всё видео целиком при открытии; после перетаскивания полосы прокрутки перевод продолжается с новой позиции.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Нажмите на слово — пауза и другие варианты</h3>
+          <p>Нажмите на слово в субтитрах — видео автоматически встанет на паузу и покажет другие варианты перевода этого слова; выбранный вариант сохраняется на устройстве и автоматически используется в дальнейшем переводе.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Без дополнительных разрешений</h3>
+          <p>Текст субтитров читается напрямую, звук не записывается, видео не скачивается; работает в Chrome, Edge и Firefox.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>Подходит для таких случаев</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use"><b>Иностранные курсы</b> <span>Курсы на иностранном языке на Coursera и Udemy.</span></div>
+        <div class="fp-use"><b>Выступления</b> <span>Выступления TED и записи конференций.</span></div>
+        <div class="fp-use"><b>Сериалы и документальные фильмы</b> <span>Иноязычный контент на Netflix.</span></div>
+        <div class="fp-use"><b>Изучение языков</b> <span>Оригинал и перевод рядом — учитесь во время просмотра.</span></div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>Что нужно знать перед использованием</h3>
+          <ul>
+          <li>Переводятся только субтитры, встроенные в видео; для видео без субтитров можно попробовать перевод всего видео.</li>
+          <li>Кнопку на панели управления плеером можно отключить в настройках.</li>
+          <li>Автоматически сгенерированные субтитры могут содержать ошибки распознавания, что повлияет на перевод.</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>Какие данные покидают браузер</h3>
+          <p>Расширение читает только публично доступный текст субтитров видео, не скачивает видео и не записывает звук; на выбранную вами платформу отправляется только текст субтитров, подлежащий переводу.</p>
+          <p><a class="link" href="/ru/privacy.html">Прочитать полную политику конфиденциальности</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>Частые вопросы</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>Какие видеосайты поддерживаются?</summary>
+          <div class="faq-a"><p>YouTube, Bilibili, Netflix, Coursera, Udemy и TED поддерживаются напрямую; на других сайтах также можно включить перевод для видео с нативной дорожкой субтитров.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли переводить автоматически сгенерированные субтитры YouTube?</summary>
+          <div class="faq-a"><p>Да. Переводить можно как автоматически сгенерированные, так и созданные вручную субтитры.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Не будет ли это слишком затратно по баллам или квоте API?</summary>
+          <div class="faq-a"><p>Расширение переводит только субтитры рядом с текущей позицией воспроизведения и не переводит всё видео сразу при открытии; при использовании собственного ключа уже переведённое содержимое также кэшируется.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли показывать только перевод?</summary>
+          <div class="faq-a"><p>Да. Можно переключаться между двуязычным режимом, только переводом и только оригиналом, а также регулировать размер шрифта.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Работает ли в Firefox?</summary>
+          <div class="faq-a"><p>Да. Двуязычные субтитры для онлайн-видео работают в Chrome, Edge и Firefox.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>Совместное использование</h2>
+        </div>
+      <div class="related reveal"><a href="/ru/video-translation.html"> <b>Перевод видео целиком</b> <span>Для видео без субтитров: распознавание речи и перевод всего текста.</span> </a> <a href="/ru/bilingual-reading.html"> <b>Двуязычное чтение</b> <span>Абзац оригинала, абзац перевода, без рекламы.</span> </a> <a href="/ru/selection-translation.html"> <b>Перевод выделенного текста</b> <span>Выделите текст, нажмите правой кнопкой мыши или используйте сочетание клавиш — перевод появится во всплывающем окне.</span> </a></div>
+      <nav class="fp-all reveal" aria-label="Все функции">
+        <p>Другие функции</p>
+        <ul>
+          <li><a href="/ru/selection-translation.html">Перевод выделенного текста</a></li>
+          <li><a href="/ru/image-translation.html">Перевод изображений</a></li>
+          <li><a href="/ru/pdf-translation.html">Перевод PDF</a></li>
+          <li><a href="/ru/bilingual-reading.html">Двуязычное чтение</a></li>
+          <li><a href="/ru/screenshot-translation.html">Перевод скриншотов</a></li>
+          <li><a href="/ru/video-translation.html">Перевод видео целиком</a></li>
+          <li><a href="/ru/website-translation.html">Перевод сайтов целиком</a></li>
+          <li><a href="/ru/element-translation.html">Перевод элементов</a></li>
+          <li><a href="/ru/translation-panel.html">Панель перевода</a></li>
+          <li><a href="/ru/local-translation.html">Локальный перевод</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>Установите и попробуйте</h2>
+      <p>Без регистрации и без ключа — перевод доступен сразу после установки.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Добавить в Chrome</span><span data-for-browser="edge" hidden>Добавить в Edge</span><span data-for-browser="firefox" hidden>Добавить в Firefox</span></a> <a class="btn btn-ghost" href="/ru/#install">Инструкция по установке</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · Выпущено под лицензией GPL-3.0</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/ru/privacy.html">Политика конфиденциальности</a> <a href="/ru/terms.html">Условия обслуживания</a> <a href="/ru/changelog.html">История изменений</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">Сообщить о проблеме</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">Этот проект — независимая открытая разработка, не связанная с OpenAI, DeepSeek, DeepL и их аффилированными компаниями отношениями принадлежности, лицензирования или партнёрства. Названия ChatGPT, DeepSeek, DeepL и другие являются товарными знаками соответствующих правообладателей и упомянуты здесь только для описания API, к которым может подключаться расширение.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
