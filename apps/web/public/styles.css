@@ -201,6 +201,8 @@ main, .nav, .foot { position: relative; z-index: 1; }
   transition: border-color .2s ease, color .2s ease;
 }
 .release-pill:hover { border-color: var(--line-strong); color: var(--text); }
+/* 版本说明永远一行：放不下时末尾显示省略号（各语言长短不同） */
+.release-pill > span:not(.release-ver) { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .release-pill .release-ver {
   flex: none; padding: .1rem .55rem; border-radius: 999px;
   background: var(--surface-2); color: var(--text); font-weight: 600; font-size: .74rem;
@@ -217,6 +219,9 @@ main, .nav, .foot { position: relative; z-index: 1; }
   text-wrap: balance;
 }
 .hero h1 .dim { color: var(--text-3); font-weight: 500; }
+/* 大标题永远两行（<br> 分开）：main.js 加上 is-fit 后不再自动换行，
+   某一行在当前宽度放不下时按比例缩小字号。没有脚本时照常换行，不会溢出。 */
+.hero h1.is-fit { white-space: nowrap; }
 .hero-sub {
   margin-top: var(--s3); max-width: 30ch;
   color: var(--text-2); font-size: 1.15em; line-height: 1.75; text-wrap: pretty;

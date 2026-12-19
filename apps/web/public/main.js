@@ -386,6 +386,34 @@
   if (document.querySelector('.lang select')) enhanceLangMenu();
   else document.addEventListener('DOMContentLoaded', enhanceLangMenu);
 
+  /* ------------------------------------------------ 首屏大标题：永远两行 */
+
+  /*
+   * 标题由 <br> 分成两行。各语言长短差很多（英语、俄语的第一行常常比中文宽两三倍），
+   * 这里禁止自动换行，再看最宽的一行放不放得下：放不下就按比例缩小字号，放得下就用样式表里的字号（上限）。
+   * 栏宽变化（窗口缩放、横竖屏）时重新算；只看宽度，改字号不会再触发自己。
+   */
+  const heroTitle = document.querySelector('.hero h1');
+  if (heroTitle) {
+    const MIN_SIZE = 20;
+    let lastWidth = -1;
+    const fitTitle = () => {
+      const width = heroTitle.clientWidth;
+      if (!width || width === lastWidth) return;
+      lastWidth = width;
+      heroTitle.style.fontSize = '';
+      heroTitle.classList.add('is-fit');
+      const need = heroTitle.scrollWidth;
+      if (need <= width) return;
+      const size = parseFloat(getComputedStyle(heroTitle).fontSize);
+      heroTitle.style.fontSize = Math.max(MIN_SIZE, Math.floor((size * width) / need * 10) / 10) + 'px';
+    };
+    fitTitle();
+    if ('ResizeObserver' in window) new ResizeObserver(fitTitle).observe(heroTitle);
+    else window.addEventListener('resize', fitTitle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lastWidth = -1; fitTitle(); });
+  }
+
   /* ------------------------------------------------ 首屏示意图：译文逐段流出 */
 
   /*
