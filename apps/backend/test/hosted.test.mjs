@@ -77,6 +77,19 @@ test('空图、错误坐标与非 JSON 回复；错误不包含识别内容，�
   assert.equal(calls - before, 1);
 });
 
+test('只有一块时模型直接给对象（或包在对象里）也能取出文字块，不会截成 box 坐标', async () => {
+  let content;
+  const hosted = createHostedTranslator(config, { fetchImpl: async () => Response.json({ choices: [{ message: { content } }] }) });
+  const one = { text: 'they cant hurt me.', box: [170, 640, 830, 810], vertical: false };
+  for (content of [JSON.stringify(one), `\`\`\`json\n${JSON.stringify(one)}\n\`\`\``, JSON.stringify({ regions: [one] }), `See [1]: ${JSON.stringify([one])}`]) {
+    assert.deepEqual(JSON.parse((await hosted.readImageText({ image, purpose: 'regions' })).raw), [one], content);
+  }
+  content = `${JSON.stringify(one)}\n${JSON.stringify({ text: 'B', box: [0, 0, 10, 10] })}`;
+  assert.equal(JSON.parse((await hosted.readImageText({ image })).raw).length, 2);
+  content = '[170,640,830,810]';
+  await assert.rejects(hosted.readImageText({ image }), { code: 'image_parse' });
+});
+
 test('托管文字仍可在主力失败后改用备用模型', async () => {
   const hosted = createHostedTranslator(config, { fetchImpl: async (url) => url.startsWith('https://api.deepseek.com')
     ? new Response(null, { status: 500 })

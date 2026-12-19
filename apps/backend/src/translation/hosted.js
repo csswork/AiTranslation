@@ -12,6 +12,7 @@ const VISION_MODEL = 'deepseek-flash';
 // 竖排漫画上比逐行给坐标准得多。与扩展自带 Key 识图用同一份提示词。
 const IMAGE_PROMPT = [
   'Recognize all text in the image and return only a JSON array.',
+  'Always return an array, even when there is only one block: [{...}].',
   'Return one item per text block: a speech bubble, caption, title, label or paragraph.',
   'Each item: {"text":"full text of the block in reading order","box":[x0,y0,x1,y1],"vertical":true|false}.',
   'box tightly encloses every character of the block. Coordinates are integers normalized to 0-1000; x is horizontal (0 = left edge, 1000 = right edge) and y is vertical (0 = top, 1000 = bottom).',
@@ -24,6 +25,7 @@ const IMAGE_PROMPT = [
 // 与扩展自带 Key 识图用同一份提示词。
 const REGION_PROMPT = [
   'Find the regions of the image that contain text worth translating and return only a JSON array.',
+  'Always return an array, even when there is only one block: [{...}].',
   'Return one item per text block: a speech bubble, caption, title, label or paragraph. All lines or columns of one block belong to the same item.',
   'Each item: {"text":"full text of the block in reading order","box":[x0,y0,x1,y1],"vertical":true|false}.',
   'vertical is true when the block is written in vertical columns (read top to bottom, columns right to left), as in Japanese manga.',
@@ -230,6 +232,46 @@ function parseBatch(content, expected) {
   return list;
 }
 
+/**
+ * 识图回复里的文字块列表；取不到时返回 null。与扩展 providers.js 的 imageItems 同一套规则。
+ * 模型偶尔不包成数组：只有一块时直接给 {…}，或包在 {"regions":[…]} 里，也有一行一个对象的。
+ * 不能从第一个 `[` 截到最后一个 `]`：单个对象时截到的是 box 坐标。
+ */
+export function imageItems(content) {
+  let text = String(content || '').trim();
+  const fence = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+  if (fence) text = fence[1];
+  // 逐个取出顶层的 JSON 值（按括号配对，跳过字符串里的括号）；说明文字里解析不了的整段跳过
+  const values = [];
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] !== '[' && text[i] !== '{') continue;
+    let depth = 0;
+    let quoted = false;
+    let end = -1;
+    for (let j = i; j < text.length && end < 0; j += 1) {
+      const ch = text[j];
+      if (quoted) {
+        if (ch === '\\') j += 1;
+        else if (ch === '"') quoted = false;
+      } else if (ch === '"') quoted = true;
+      else if (ch === '[' || ch === '{') depth += 1;
+      else if ((ch === ']' || ch === '}') && --depth === 0) end = j;
+    }
+    if (end < 0) break;
+    try { values.push(JSON.parse(text.slice(i, end + 1))); } catch { /* 不是 JSON */ }
+    i = end;
+  }
+  const isItem = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const isList = (v) => Array.isArray(v) && v.every(isItem);
+  // 先认数组（或包着数组的对象），坐标 [x0,y0,x1,y1] 这类数字数组不算
+  for (const v of values) {
+    const list = isList(v) ? v : isItem(v) && !('text' in v) ? Object.values(v).find(isList) : null;
+    if (list) return list;
+  }
+  const singles = values.filter((v) => isItem(v) && 'text' in v);
+  return singles.length ? singles : null;
+}
+
 /** 一次模型调用。返回 { translations, usage }；失败抛错（err.code 是不含内容的错误类别）。 */
 async function callModel(provider, { texts, target, source, image, purpose, glossary }, fetchImpl, timeoutMs) {
   const batch = texts?.length > 1;
@@ -271,8 +313,7 @@ async function callModel(provider, { texts, target, source, image, purpose, glos
   let translations;
   try {
     if (image) {
-      const raw = content.trim().replace(/^```(?:json)?\s*/i, '').replace(/```$/, '').trim();
-      const blocks = JSON.parse(raw.slice(raw.indexOf('['), raw.lastIndexOf(']') + 1));
+      const blocks = imageItems(content);
       if (!Array.isArray(blocks) || blocks.length > 1000 || blocks.some((b) =>
         typeof b?.text !== 'string' || (b.box != null && (!Array.isArray(b.box) || b.box.length !== 4 || b.box.some((n) => !Number.isFinite(n)))))) {
         throw new Error('image_shape');

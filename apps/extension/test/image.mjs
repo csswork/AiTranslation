@@ -137,6 +137,49 @@ await assert.rejects(
   (err) => { assert.match(err.message, /JSON/); assert.match(err.raw, /看不清/); return true; });
 console.log('✓ 解析失败时保留模型原始回复');
 
+// 模型偶尔不包成数组：只有一块时直接给对象（曾被截成 box 坐标 [170,640,830,810]，整张图变成「没有识别到文字」）
+const one = { text: 'they cant hurt me.', box: [170, 640, 830, 810], vertical: false };
+for (const content of [
+  JSON.stringify(one),
+  `\`\`\`json\n${JSON.stringify(one)}\n\`\`\``,
+  JSON.stringify({ regions: [one] }),
+  `Found 1 block:\n${JSON.stringify(one)}`,
+]) {
+  reply(content);
+  out = await P.readImageText({ image: 'x', settings, model: 'm' });
+  assert.deepEqual(out.blocks.map((b) => b.text), ['they cant hurt me.'], content);
+  assert.ok(near(out.blocks[0].box.x, 0.17) && near(out.blocks[0].box.h, 0.17), content);
+}
+// 一行一个对象
+reply(`${JSON.stringify(one)}\n${JSON.stringify({ text: 'B', box: [0, 0, 10, 10] })}`);
+out = await P.readImageText({ image: 'x', settings, model: 'm' });
+assert.deepEqual(out.blocks.map((b) => b.text), ['they cant hurt me.', 'B']);
+// 说明文字里的方括号不当成结果
+reply(`See [1]: ${JSON.stringify([one])}`);
+out = await P.readImageText({ image: 'x', settings, model: 'm' });
+assert.equal(out.blocks.length, 1);
+for (const content of ['{}', '[170,640,830,810]']) {
+  reply(content);
+  await assert.rejects(() => P.readImageText({ image: 'x', settings, model: 'm' }), /JSON/, content);
+}
+console.log('✓ 只有一块时模型直接给对象（或包在对象里）也能取出文字块');
+
+// 三种识图提示词与后台托管同一份，都要求只有一块时也返回数组
+{
+  const { createHostedTranslator } = await import('../../backend/src/translation/hosted.js');
+  let hostedBody;
+  const hosted = createHostedTranslator({ hosted: { apiKey: 'k', baseUrl: 'https://model.test', model: 'm' } },
+    { fetchImpl: async (url, init) => { hostedBody = JSON.parse(init.body); return Response.json({ choices: [{ message: { content: '[]' } }] }); } });
+  for (const purpose of ['text', 'regions', 'regions-sfx']) {
+    reply('[]');
+    await P.readImageText({ image: 'x', settings, model: 'm', purpose });
+    await hosted.readImageText({ image: 'x', purpose });
+    assert.equal(captured.body.messages[0].content, hostedBody.messages[0].content, purpose);
+    assert.match(hostedBody.messages[0].content, /even when there is only one block/, purpose);
+  }
+  console.log('✓ 识图提示词与后台一致');
+}
+
 /* ---- 3. 不能影响已有的文字翻译路径 ---- */
 reply(JSON.stringify(['译文一', '译文二']));
 const t = await P.translateBatch({ texts: ['a', 'b'], settings });
