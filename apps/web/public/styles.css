@@ -244,7 +244,14 @@ main, .nav, .foot { position: relative; z-index: 1; }
 /* 示意图：一扇安静的浏览器窗口，柔和的分层阴影，载入时轻轻浮上来 */
 .hero-stage { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-stage .frame { animation: stage-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+  /* 载入时整块浮上来；窗口平时平放，鼠标在上面时跟着换角度（main.js 写 --rx / --ry），移开后慢慢回正 */
+  .hero-stage { perspective: 1800px; animation: stage-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-stage .frame {
+    --ry: 0deg; --rx: 0deg;  /* 平时平放，只有鼠标在上面时才转 */
+    transform: rotateY(var(--ry)) rotateX(var(--rx));
+    transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+  }
+    .hero-stage .frame.is-tilting { transition-duration: .25s; transition-timing-function: ease-out; }
 }
 @keyframes stage-in { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
 

@@ -557,6 +557,41 @@
     startTimer();
   }
 
+  /* ------------------------------------------------ 首屏示意图：随鼠标换角度 */
+
+  /*
+   * 窗口平时平放，鼠标在上面移动时朝指针一侧压下去（styles.css 的 --ry / --rx），移开后回正。
+   * 位置按不随变换移动的父元素算，不然窗口一转，坐标跟着变，会来回抖。
+   * 只在有鼠标、没有要求减少动效时启用。
+   */
+  const tiltFrame = document.querySelector('.hero-stage .frame');
+  if (tiltFrame && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    const BASE_Y = 0;
+    const BASE_X = 0;
+    let raf = 0;
+    let px = 0;
+    let py = 0;
+    const apply = () => {
+      raf = 0;
+      tiltFrame.style.setProperty('--ry', (BASE_Y + px * 12).toFixed(2) + 'deg');
+      tiltFrame.style.setProperty('--rx', (BASE_X - py * 8).toFixed(2) + 'deg');
+    };
+    tiltFrame.addEventListener('pointermove', (event) => {
+      const box = tiltFrame.parentElement.getBoundingClientRect();
+      px = Math.max(-0.5, Math.min(0.5, (event.clientX - box.left) / box.width - 0.5));
+      py = Math.max(-0.5, Math.min(0.5, (event.clientY - box.top) / box.height - 0.5));
+      tiltFrame.classList.add('is-tilting');
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+    tiltFrame.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      tiltFrame.classList.remove('is-tilting');
+      tiltFrame.style.removeProperty('--ry');
+      tiltFrame.style.removeProperty('--rx');
+    });
+  }
+
   /* -------------------------------------------------------------- 演示视频 */
 
   const frames = document.querySelectorAll('.frame[data-video]');
