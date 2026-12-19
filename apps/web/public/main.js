@@ -386,6 +386,51 @@
   if (document.querySelector('.lang select')) enhanceLangMenu();
   else document.addEventListener('DOMContentLoaded', enhanceLangMenu);
 
+  /* ------------------------------------------------ 页头：功能子菜单 */
+
+  /*
+   * 子菜单是 <details>，没有脚本时点「功能」展开、再点收起（用户端也是这样）。这里补上：
+   *   · 有鼠标的设备悬停展开、移开稍等收起；这时点「功能」直接去首页的全部功能；
+   *   · 点菜单外面或按 Esc 收起；
+   *   · 标出当前所在的功能页。
+   */
+  document.querySelectorAll('[data-nav-menu]').forEach((menu) => {
+    const summary = menu.querySelector('summary');
+    const all = menu.querySelector('.nav-sub-all');
+    const here = location.pathname.split('/').pop();
+    menu.querySelectorAll('.nav-sub li a').forEach((link) => {
+      if (here && link.getAttribute('href').split('/').pop() === here) link.setAttribute('aria-current', 'page');
+    });
+    const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let closeTimer = 0;
+    menu.addEventListener('mouseenter', () => {
+      if (!hover.matches) return;
+      clearTimeout(closeTimer);
+      menu.open = true;
+    });
+    menu.addEventListener('mouseleave', () => {
+      if (!hover.matches) return;
+      closeTimer = setTimeout(() => {
+        menu.open = false;
+      }, 180);
+    });
+    summary.addEventListener('click', (event) => {
+      // 键盘（Enter / 空格，detail 为 0）照常展开，方便逐项 Tab；只有鼠标点击才直接跳转
+      if (!hover.matches || !all || event.detail === 0) return;
+      event.preventDefault();
+      menu.open = false;
+      location.href = all.href;
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      summary.focus();
+    });
+  });
+
   /* ------------------------------------------------ 首屏大标题：永远两行 */
 
   /*

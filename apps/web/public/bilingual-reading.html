@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>双语对照阅读插件：外文文章一段原文一段译文 · 划词</title>
+<meta name="description" content="双语对照阅读浏览器插件：在文章页面右键，打开只有正文的阅读页，原文和译文一段对一段，可并排或上下对照、只看译文，去掉导航和广告。文章连同译文可存在本机。支持 Chrome、Edge、Firefox。" />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/bilingual-reading.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/bilingual-reading.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/bilingual-reading.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/bilingual-reading.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/bilingual-reading.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/bilingual-reading.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/bilingual-reading.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/bilingual-reading.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/bilingual-reading.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/bilingual-reading.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/bilingual-reading.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/bilingual-reading.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/bilingual-reading.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="划词" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://huaci.app/bilingual-reading.html" />
+<meta property="og:title" content="双语对照阅读插件：外文文章一段原文一段译文 · 划词" />
+<meta property="og:description" content="双语对照阅读浏览器插件：在文章页面右键，打开只有正文的阅读页，原文和译文一段对一段，可并排或上下对照、只看译文，去掉导航和广告。文章连同译文可存在本机。支持 Chrome、Edge、Firefox。" />
+<meta property="og:image" content="https://huaci.app/assets/poster-reader.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"划词","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/bilingual-reading.html#webpage","url":"https://huaci.app/bilingual-reading.html","name":"双语对照阅读插件：外文文章一段原文一段译文 · 划词","headline":"双语阅读：把外文文章变成一段原文、一段译文的对照阅读页","description":"双语对照阅读浏览器插件：在文章页面右键，打开只有正文的阅读页，原文和译文一段对一段，可并排或上下对照、只看译文，去掉导航和广告。文章连同译文可存在本机。支持 Chrome、Edge、Firefox。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/#app"},"breadcrumb":{"@id":"https://huaci.app/bilingual-reading.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-reader.jpg","video":{"@id":"https://huaci.app/bilingual-reading.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/bilingual-reading.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"划词","item":"https://huaci.app/"},{"@type":"ListItem","position":2,"name":"功能","item":"https://huaci.app/#features"},{"@type":"ListItem","position":3,"name":"双语阅读","item":"https://huaci.app/bilingual-reading.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/bilingual-reading.html#video","name":"双语阅读：把外文文章变成一段原文、一段译文的对照阅读页","description":"双语对照阅读浏览器插件：在文章页面右键，打开只有正文的阅读页，原文和译文一段对一段，可并排或上下对照、只看译文，去掉导航和广告。文章连同译文可存在本机。支持 Chrome、Edge、Firefox。","thumbnailUrl":"https://huaci.app/assets/poster-reader.jpg","contentUrl":"https://huaci.app/assets/demo-reader.mp4","uploadDate":"2026-12-19","duration":"PT21S","inLanguage":"zh-Hans"},{"@type":"FAQPage","@id":"https://huaci.app/bilingual-reading.html#faq","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"哪些网页适合用双语阅读？","acceptedAnswer":{"@type":"Answer","text":"新闻、博客、技术文档等以正文为主的文章页效果最好。页面不太像一篇完整的文章时，扩展会先提示，你可以选择仍然打开。"}},{"@type":"Question","name":"双语阅读和整站翻译有什么区别？","acceptedAnswer":{"@type":"Answer","text":"双语阅读把一篇文章单独排成对照阅读页，原文和译文都在；整站翻译直接在原网页上把文字换成译文，适合浏览整个网站。"}},{"@type":"Question","name":"保存的文章在哪里？","acceptedAnswer":{"@type":"Answer","text":"存在这个浏览器里，不上传。在阅读页的「已保存」列表里打开，也可以从扩展图标进入双语阅读页查看。"}},{"@type":"Question","name":"能调整字体和配色吗？","acceptedAnswer":{"@type":"Answer","text":"能。点阅读页右上角的「Aa」，可以调外观、配色、字体、字号、行距、版心宽度和淡化，改动会记住，所有阅读页共用。"}},{"@type":"Question","name":"文章里的图片会保留吗？","acceptedAnswer":{"@type":"Answer","text":"会。正文里的图片保留在原来的位置。"}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="assets/icon128.png" />
+<link rel="apple-touch-icon" href="assets/icon128.png" />
+<link rel="stylesheet" href="styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="./">
+      <img src="assets/icon128.png" alt="" width="26" height="26" />
+      <span>划词</span>
+    </a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>功能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="pdf-translation.html">PDF 翻译</a></li>
+          <li><a href="bilingual-reading.html">双语阅读</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-subtitles.html">在线视频双语字幕</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+          </ul>
+          <a class="nav-sub-all" href="./#features">全部功能</a>
+        </div>
+      </details>
+      <a href="./#privacy">隐私</a>
+      <a href="./#pricing">价格</a>
+      <a href="./#install" class="hide-sm">安装</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换配色" title="切换配色">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>登录</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="当前位置">
+          <a href="./">划词</a>
+          <span aria-hidden="true">/</span>
+          <a href="./#features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span data-crumb>双语阅读</span>
+        </nav>
+        <h1>双语阅读：把外文文章变成一段原文、一段译文的对照阅读页</h1>
+        <p class="fp-lead">读外文长文时，在文章页面的空白处右键，选「双语阅读这篇文章」。扩展只取出正文，在一个干净的阅读页里把原文和译文一段对一段排好，像读双语书一样，不被导航、广告和弹窗打断。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+            <span data-for-browser="chrome">安装到 Chrome</span>
+            <span data-for-browser="edge" hidden>安装到 Edge</span>
+            <span data-for-browser="firefox" hidden>安装到 Firefox</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="./#features">全部功能</a>
+        </div>
+        <p class="install-note" data-install-note hidden>这个浏览器装不了扩展：请在电脑上用 Chrome、Edge、Firefox 或其他 Chromium 内核浏览器打开本页。</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="assets/demo-reader.mp4" data-video-date="2026-12-19" data-video-duration="PT21S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="assets/poster-reader.jpg" alt="双语阅读演示视频的画面" width="1280" height="800" loading="eager" />
+            <div class="ph">
+              <a class="link" href="assets/demo-reader.mp4">观看演示视频</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>怎么用</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div>
+            <b>右键文章</b>
+            <span>在文章页面的空白处右键，选「双语阅读这篇文章」。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>打开阅读页</b>
+            <span>扩展识别出正文、去掉广告，在新的阅读页里逐段翻译。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>选择排版</b>
+            <span>原文译文并排、上下对照、只看译文或只看原文；字体、字号、行距和配色都能调。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>保存文章</b>
+            <span>点「保存」把文章连同译文存在这个浏览器里，下次打开不用重新翻译。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>功能细节</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>逐段对照</h3>
+          <p>每段原文旁边就是它的译文，并排时顶端对齐；窗口窄于 760 像素时自动换成上下对照，在侧边栏里也能读。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>干净的版面</h3>
+          <p>只保留标题、正文和图片，去掉导航、广告和推荐列表；页面不太像一篇完整文章时，会先提示再决定要不要打开。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>按自己的习惯读</h3>
+          <p>外观可以跟随系统或固定浅色、深色；配色有纸色、白色、米黄和护眼；字体可选无衬线、衬线或楷体，字号 13–26 像素，行距和版心宽度都能调，还能淡化原文或译文。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>点词换说法</h3>
+          <p>点译文里的词，看几种其他译法；选过的用词记在本机，之后的翻译自动沿用。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>存在本机，随时再读</h3>
+          <p>文章连同译文和你换过的说法存进这个浏览器，在「已保存」列表里打开、拖动排序或删除（几秒内可以撤销）。打开保存的文章不用再翻译，也不再扣点。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>同一篇不重复翻</h3>
+          <p>再次在同一网址上右键时，扩展认出已保存的文章；内容和目标语言都没变，就直接用保存的译文。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>本机翻译也能用</h3>
+          <p>在支持的浏览器上下载语言包后，可以用本机翻译免费翻整篇文章，文字不离开电脑。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>适合这些时候</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use">
+          <b>读外文长文</b>
+          <span>深度报道、专栏和长篇博客。</span>
+        </div>
+        <div class="fp-use">
+          <b>读技术文章</b>
+          <span>教程、设计文档和发布说明。</span>
+        </div>
+        <div class="fp-use">
+          <b>学外语</b>
+          <span>原文和译文逐段对照着读。</span>
+        </div>
+        <div class="fp-use">
+          <b>收藏好文章</b>
+          <span>连同译文存下来，以后再读。</span>
+        </div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>使用前要知道</h3>
+          <ul>
+          <li>最适合新闻、博客、文档这类以正文为主的页面；首页、列表页和应用界面不适合。</li>
+          <li>浏览器内部页面和扩展商店页面不允许扩展运行。</li>
+          <li>保存的文章只在这个浏览器里，不同步到其他设备。</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>哪些内容会离开浏览器</h3>
+          <p>正文在你的浏览器里识别，阅读页不加载原网页的脚本；只有要翻译的段落会发给你选的平台。保存的文章和译文存在扩展自己的存储里，不上传。</p>
+          <p><a class="link" href="privacy.html">阅读完整的隐私政策</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>常见问题</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>哪些网页适合用双语阅读？</summary>
+          <div class="faq-a"><p>新闻、博客、技术文档等以正文为主的文章页效果最好。页面不太像一篇完整的文章时，扩展会先提示，你可以选择仍然打开。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>双语阅读和整站翻译有什么区别？</summary>
+          <div class="faq-a"><p>双语阅读把一篇文章单独排成对照阅读页，原文和译文都在；整站翻译直接在原网页上把文字换成译文，适合浏览整个网站。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>保存的文章在哪里？</summary>
+          <div class="faq-a"><p>存在这个浏览器里，不上传。在阅读页的「已保存」列表里打开，也可以从扩展图标进入双语阅读页查看。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>能调整字体和配色吗？</summary>
+          <div class="faq-a"><p>能。点阅读页右上角的「Aa」，可以调外观、配色、字体、字号、行距、版心宽度和淡化，改动会记住，所有阅读页共用。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>文章里的图片会保留吗？</summary>
+          <div class="faq-a"><p>会。正文里的图片保留在原来的位置。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>搭配使用</h2>
+        </div>
+      <div class="related reveal">
+        <a href="website-translation.html">
+          <b>整站翻译</b>
+          <span>勾选一次，这个网站的页面都自动翻译。</span>
+        </a>
+        <a href="pdf-translation.html">
+          <b>PDF 翻译</b>
+          <span>整份翻译，版面不变，文件不上传。</span>
+        </a>
+        <a href="selection-translation.html">
+          <b>划词翻译</b>
+          <span>选中文字，右键或按快捷键，译文显示在弹窗里。</span>
+        </a>
+      </div>
+      <nav class="fp-all reveal" aria-label="全部功能">
+        <p>其他功能</p>
+        <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="pdf-translation.html">PDF 翻译</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-subtitles.html">在线视频双语字幕</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>现在装上试试</h2>
+      <p>不用注册，也不用填 Key，装好就能翻译。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">添加到 Chrome</span><span data-for-browser="edge" hidden>添加到 Edge</span><span data-for-browser="firefox" hidden>添加到 Firefox</span></a>
+        <a class="btn btn-ghost" href="./#install">安装说明</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · 以 GPL-3.0 发布</p>
+      <nav class="foot-links">
+        <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">反馈问题</a>
+        <a href="mailto:support@huaci.app">support@huaci.app</a>
+      </nav>
+    </div>
+    <p class="foot-note">
+      本项目为独立的开源作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。
+      ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。
+    </p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

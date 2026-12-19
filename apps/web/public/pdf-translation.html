@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PDF 翻译插件：整份翻译，版面不变，文件不上传 · 划词</title>
+<meta name="description" content="PDF 翻译浏览器插件：在 Chrome 或 Edge 里打开 PDF，右键翻译整份文档，译文盖在原文位置，版面、图表和表格不变；可原文译文并排对照、另存为 PDF。文件在本机解析，不上传。" />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/pdf-translation.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pdf-translation.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/pdf-translation.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pdf-translation.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pdf-translation.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pdf-translation.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/pdf-translation.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pdf-translation.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pdf-translation.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/pdf-translation.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="划词" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://huaci.app/pdf-translation.html" />
+<meta property="og:title" content="PDF 翻译插件：整份翻译，版面不变，文件不上传 · 划词" />
+<meta property="og:description" content="PDF 翻译浏览器插件：在 Chrome 或 Edge 里打开 PDF，右键翻译整份文档，译文盖在原文位置，版面、图表和表格不变；可原文译文并排对照、另存为 PDF。文件在本机解析，不上传。" />
+<meta property="og:image" content="https://huaci.app/assets/poster-pdf.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"划词","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/pdf-translation.html#webpage","url":"https://huaci.app/pdf-translation.html","name":"PDF 翻译插件：整份翻译，版面不变，文件不上传 · 划词","headline":"PDF 翻译：整份文档一次翻完，版面不变，文件不上传","description":"PDF 翻译浏览器插件：在 Chrome 或 Edge 里打开 PDF，右键翻译整份文档，译文盖在原文位置，版面、图表和表格不变；可原文译文并排对照、另存为 PDF。文件在本机解析，不上传。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/#app"},"breadcrumb":{"@id":"https://huaci.app/pdf-translation.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-pdf.jpg","video":{"@id":"https://huaci.app/pdf-translation.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/pdf-translation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"划词","item":"https://huaci.app/"},{"@type":"ListItem","position":2,"name":"功能","item":"https://huaci.app/#features"},{"@type":"ListItem","position":3,"name":"PDF 翻译","item":"https://huaci.app/pdf-translation.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/pdf-translation.html#video","name":"PDF 翻译：整份文档一次翻完，版面不变，文件不上传","description":"PDF 翻译浏览器插件：在 Chrome 或 Edge 里打开 PDF，右键翻译整份文档，译文盖在原文位置，版面、图表和表格不变；可原文译文并排对照、另存为 PDF。文件在本机解析，不上传。","thumbnailUrl":"https://huaci.app/assets/poster-pdf.jpg","contentUrl":"https://huaci.app/assets/demo-pdf.mp4","uploadDate":"2026-12-19","duration":"PT18S","inLanguage":"zh-Hans"},{"@type":"FAQPage","@id":"https://huaci.app/pdf-translation.html#faq","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"翻译 PDF 会上传文件吗？","acceptedAnswer":{"@type":"Answer","text":"不会。PDF 在浏览器里本机解析，只把提取出的文字发给你选的翻译平台；用本机翻译时，文字也不离开电脑。"}},{"@type":"Question","name":"能翻译扫描版 PDF 吗？","acceptedAnswer":{"@type":"Answer","text":"暂时不能。扫描件是图片，没有可以提取的文字层。单页内容可以截图后用截图翻译。"}},{"@type":"Question","name":"怎么把翻译后的 PDF 保存下来？","acceptedAnswer":{"@type":"Answer","text":"在 PDF 翻译页用浏览器的打印功能，选择「另存为 PDF」。导出的文件里，译文仍是可以选中和搜索的文字。"}},{"@type":"Question","name":"电脑里的 PDF 文件能翻译吗？","acceptedAnswer":{"@type":"Answer","text":"能。把文件拖进扩展的 PDF 翻译页，或在页面顶部选择文件。"}},{"@type":"Question","name":"Firefox 能用 PDF 翻译吗？","acceptedAnswer":{"@type":"Answer","text":"能。在工具栏的扩展弹窗里选择本机 PDF 文件即可，翻译、对照和导出与 Chrome 相同。"}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="assets/icon128.png" />
+<link rel="apple-touch-icon" href="assets/icon128.png" />
+<link rel="stylesheet" href="styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="./">
+      <img src="assets/icon128.png" alt="" width="26" height="26" />
+      <span>划词</span>
+    </a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>功能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="pdf-translation.html">PDF 翻译</a></li>
+          <li><a href="bilingual-reading.html">双语阅读</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-subtitles.html">在线视频双语字幕</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+          </ul>
+          <a class="nav-sub-all" href="./#features">全部功能</a>
+        </div>
+      </details>
+      <a href="./#privacy">隐私</a>
+      <a href="./#pricing">价格</a>
+      <a href="./#install" class="hide-sm">安装</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换配色" title="切换配色">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>登录</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="当前位置">
+          <a href="./">划词</a>
+          <span aria-hidden="true">/</span>
+          <a href="./#features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span data-crumb>PDF 翻译</span>
+        </nav>
+        <h1>PDF 翻译：整份文档一次翻完，版面不变，文件不上传</h1>
+        <p class="fp-lead">在 Chrome 或 Edge 里打开一份 PDF，右键选「翻译整个 PDF」。译文盖在原文的位置，标题、段落、图表和表格都在原处。读论文、说明书、合同和报告时，不用在两份文件之间来回对照。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+            <span data-for-browser="chrome">安装到 Chrome</span>
+            <span data-for-browser="edge" hidden>安装到 Edge</span>
+            <span data-for-browser="firefox" hidden>安装到 Firefox</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="./#features">全部功能</a>
+        </div>
+        <p class="install-note" data-install-note hidden>这个浏览器装不了扩展：请在电脑上用 Chrome、Edge、Firefox 或其他 Chromium 内核浏览器打开本页。</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="assets/demo-pdf.mp4" data-video-date="2026-12-19" data-video-duration="PT18S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="assets/poster-pdf.jpg" alt="PDF 翻译演示视频的画面" width="1280" height="800" loading="eager" />
+            <div class="ph">
+              <a class="link" href="assets/demo-pdf.mp4">观看演示视频</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>怎么用</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div>
+            <b>打开 PDF</b>
+            <span>在 Chrome 或 Edge 里打开网页上的 PDF，或者把电脑里的文件拖进扩展的 PDF 翻译页；Firefox 在工具栏弹窗里选择 PDF 文件。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>右键翻译</b>
+            <span>在 PDF 上右键，选「翻译整个 PDF」。扩展在本机解析文件，逐页翻译。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>对照阅读</b>
+            <span>原文和译文并排对照，也可以只看译文或只看原文，随时切换。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>保存与导出</b>
+            <span>翻过的 PDF 连同译文留在本机，下次打开不用重翻；用浏览器的打印功能另存为 PDF。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>功能细节</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>版面原样保留</h3>
+          <p>译文按原文的位置和范围排版，字号自动缩小放进原来的空间，图表、图片和表格线都不动。缩放窗口、切换视图时按比例走，不会错位。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>文件不上传</h3>
+          <p>PDF 在浏览器里本机解析，只把提取出的文字发给你选的翻译平台；用本机翻译时，文字也不离开电脑。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>三种看法</h3>
+          <p>原文与译文并排对照、只看译文、只看原文，在页面顶部一键切换。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>导出可搜索的译文</h3>
+          <p>用浏览器的打印功能另存为 PDF，导出文件里的译文仍是可以选中、复制和搜索的文字，不是图片。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>翻过不用再翻</h3>
+          <p>翻译记录存在本机（最多 30 份、500 MB），左侧列表可以再次打开或删除，删除后几秒内可以撤销。同一个文件再拖进来也认得出，直接用存下的译文。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>点词换说法</h3>
+          <p>译文里的词也能点开换一种译法，选过的用词之后自动沿用，和划词翻译、双语阅读共用同一份用词偏好。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>电脑里的文件也能翻</h3>
+          <p>把本机 PDF 拖进扩展的 PDF 翻译页，或在页面顶部选择文件即可；网站自带的 PDF 阅读器里没有右键菜单时，也可以下载后拖进来。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>适合这些时候</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use">
+          <b>读论文</b>
+          <span>外文论文、技术报告和白皮书。</span>
+        </div>
+        <div class="fp-use">
+          <b>看说明书</b>
+          <span>设备手册、产品规格和安装指南。</span>
+        </div>
+        <div class="fp-use">
+          <b>处理工作文件</b>
+          <span>合同、财报和政策文件。</span>
+        </div>
+        <div class="fp-use">
+          <b>学习资料</b>
+          <span>教材、讲义和习题。</span>
+        </div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>使用前要知道</h3>
+          <ul>
+          <li>暂不支持扫描件（没有文字层的 PDF）；单页内容可以截图后用截图翻译。</li>
+          <li>只认浏览器自带的 PDF 阅读器；网站自己的 PDF 查看器里没有右键菜单，可以下载后拖进 PDF 翻译页。</li>
+          <li>长文档文字多，用点数或自己的 Key 时消耗也多；本机翻译免费。</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>哪些内容会离开浏览器</h3>
+          <p>PDF 文件在本机解析，不上传；发出去的只有提取出的文字。翻好的文件和译文只存在这个浏览器自己的存储里，无痕窗口不记录。</p>
+          <p><a class="link" href="privacy.html">阅读完整的隐私政策</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>常见问题</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>翻译 PDF 会上传文件吗？</summary>
+          <div class="faq-a"><p>不会。PDF 在浏览器里本机解析，只把提取出的文字发给你选的翻译平台；用本机翻译时，文字也不离开电脑。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>能翻译扫描版 PDF 吗？</summary>
+          <div class="faq-a"><p>暂时不能。扫描件是图片，没有可以提取的文字层。单页内容可以截图后用截图翻译。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>怎么把翻译后的 PDF 保存下来？</summary>
+          <div class="faq-a"><p>在 PDF 翻译页用浏览器的打印功能，选择「另存为 PDF」。导出的文件里，译文仍是可以选中和搜索的文字。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>电脑里的 PDF 文件能翻译吗？</summary>
+          <div class="faq-a"><p>能。把文件拖进扩展的 PDF 翻译页，或在页面顶部选择文件。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Firefox 能用 PDF 翻译吗？</summary>
+          <div class="faq-a"><p>能。在工具栏的扩展弹窗里选择本机 PDF 文件即可，翻译、对照和导出与 Chrome 相同。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>搭配使用</h2>
+        </div>
+      <div class="related reveal">
+        <a href="bilingual-reading.html">
+          <b>双语阅读</b>
+          <span>一段原文、一段译文，没有广告打扰。</span>
+        </a>
+        <a href="screenshot-translation.html">
+          <b>截图翻译</b>
+          <span>框选屏幕上的任意区域，标注、翻译、下载。</span>
+        </a>
+        <a href="local-translation.html">
+          <b>本机翻译</b>
+          <span>浏览器内置翻译，免费，文字不离开电脑。</span>
+        </a>
+      </div>
+      <nav class="fp-all reveal" aria-label="全部功能">
+        <p>其他功能</p>
+        <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="bilingual-reading.html">双语阅读</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-subtitles.html">在线视频双语字幕</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>现在装上试试</h2>
+      <p>不用注册，也不用填 Key，装好就能翻译。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">添加到 Chrome</span><span data-for-browser="edge" hidden>添加到 Edge</span><span data-for-browser="firefox" hidden>添加到 Firefox</span></a>
+        <a class="btn btn-ghost" href="./#install">安装说明</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · 以 GPL-3.0 发布</p>
+      <nav class="foot-links">
+        <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">反馈问题</a>
+        <a href="mailto:support@huaci.app">support@huaci.app</a>
+      </nav>
+    </div>
+    <p class="foot-note">
+      本项目为独立的开源作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。
+      ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。
+    </p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

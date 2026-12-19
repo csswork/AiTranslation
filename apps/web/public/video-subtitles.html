@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>视频双语字幕插件：YouTube、Bilibili、Netflix 双语字幕 · 划词</title>
+<meta name="description" content="在线视频双语字幕浏览器插件：在 YouTube、Bilibili、Netflix、Coursera、Udemy、TED 的播放器上点一下，读取视频自带的字幕翻译后与原文一起显示；只翻播放位置附近，点字幕里的词可查看其他译法。支持 Chrome、Edge、Firefox。" />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/video-subtitles.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/video-subtitles.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/video-subtitles.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/video-subtitles.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/video-subtitles.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/video-subtitles.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/video-subtitles.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/video-subtitles.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/video-subtitles.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/video-subtitles.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/video-subtitles.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/video-subtitles.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/video-subtitles.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="划词" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://huaci.app/video-subtitles.html" />
+<meta property="og:title" content="视频双语字幕插件：YouTube、Bilibili、Netflix 双语字幕 · 划词" />
+<meta property="og:description" content="在线视频双语字幕浏览器插件：在 YouTube、Bilibili、Netflix、Coursera、Udemy、TED 的播放器上点一下，读取视频自带的字幕翻译后与原文一起显示；只翻播放位置附近，点字幕里的词可查看其他译法。支持 Chrome、Edge、Firefox。" />
+<meta property="og:image" content="https://huaci.app/assets/poster-stream.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"划词","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/video-subtitles.html#webpage","url":"https://huaci.app/video-subtitles.html","name":"视频双语字幕插件：YouTube、Bilibili、Netflix 双语字幕 · 划词","headline":"在线视频双语字幕：YouTube、Bilibili、Netflix 上原文和译文一起看","description":"在线视频双语字幕浏览器插件：在 YouTube、Bilibili、Netflix、Coursera、Udemy、TED 的播放器上点一下，读取视频自带的字幕翻译后与原文一起显示；只翻播放位置附近，点字幕里的词可查看其他译法。支持 Chrome、Edge、Firefox。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/#app"},"breadcrumb":{"@id":"https://huaci.app/video-subtitles.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/poster-stream.jpg","video":{"@id":"https://huaci.app/video-subtitles.html#video"}},{"@type":"BreadcrumbList","@id":"https://huaci.app/video-subtitles.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"划词","item":"https://huaci.app/"},{"@type":"ListItem","position":2,"name":"功能","item":"https://huaci.app/#features"},{"@type":"ListItem","position":3,"name":"在线视频双语字幕","item":"https://huaci.app/video-subtitles.html"}]},{"@type":"VideoObject","@id":"https://huaci.app/video-subtitles.html#video","name":"在线视频双语字幕：YouTube、Bilibili、Netflix 上原文和译文一起看","description":"在线视频双语字幕浏览器插件：在 YouTube、Bilibili、Netflix、Coursera、Udemy、TED 的播放器上点一下，读取视频自带的字幕翻译后与原文一起显示；只翻播放位置附近，点字幕里的词可查看其他译法。支持 Chrome、Edge、Firefox。","thumbnailUrl":"https://huaci.app/assets/poster-stream.jpg","contentUrl":"https://huaci.app/assets/demo-stream.mp4","uploadDate":"2026-12-19","duration":"PT19S","inLanguage":"zh-Hans"},{"@type":"FAQPage","@id":"https://huaci.app/video-subtitles.html#faq","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"支持哪些视频网站？","acceptedAnswer":{"@type":"Answer","text":"YouTube、Bilibili、Netflix、Coursera、Udemy 和 TED 直接支持；其他网站上带原生字幕轨的视频也能开启。"}},{"@type":"Question","name":"YouTube 自动生成的字幕能翻译吗？","acceptedAnswer":{"@type":"Answer","text":"能。自动生成的字幕和人工字幕都可以翻译。"}},{"@type":"Question","name":"会不会很费点数或 API 用量？","acceptedAnswer":{"@type":"Answer","text":"扩展只翻译播放位置附近的字幕，不会一打开就翻完整部视频；用自己的 Key 时还会缓存已翻译的内容。"}},{"@type":"Question","name":"可以只显示译文吗？","acceptedAnswer":{"@type":"Answer","text":"可以。在双语、仅译文、仅原文之间切换即可，字号也能调。"}},{"@type":"Question","name":"Firefox 能用吗？","acceptedAnswer":{"@type":"Answer","text":"能。在线视频双语字幕在 Chrome、Edge 和 Firefox 上都可以用。"}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="assets/icon128.png" />
+<link rel="apple-touch-icon" href="assets/icon128.png" />
+<link rel="stylesheet" href="styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="./">
+      <img src="assets/icon128.png" alt="" width="26" height="26" />
+      <span>划词</span>
+    </a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>功能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="pdf-translation.html">PDF 翻译</a></li>
+          <li><a href="bilingual-reading.html">双语阅读</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-subtitles.html">在线视频双语字幕</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+          </ul>
+          <a class="nav-sub-all" href="./#features">全部功能</a>
+        </div>
+      </details>
+      <a href="./#privacy">隐私</a>
+      <a href="./#pricing">价格</a>
+      <a href="./#install" class="hide-sm">安装</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换配色" title="切换配色">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>登录</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="当前位置">
+          <a href="./">划词</a>
+          <span aria-hidden="true">/</span>
+          <a href="./#features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span data-crumb>在线视频双语字幕</span>
+        </nav>
+        <h1>在线视频双语字幕：YouTube、Bilibili、Netflix 上原文和译文一起看</h1>
+        <p class="fp-lead">在支持的视频网站上，点播放器控制条上的双语字幕按钮，扩展直接读取视频自带的字幕（包括自动生成的字幕），翻译后和原文一起显示在视频上。不下载视频，也不识别声音，打开就能看，长视频也不用等。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+            <span data-for-browser="chrome">安装到 Chrome</span>
+            <span data-for-browser="edge" hidden>安装到 Edge</span>
+            <span data-for-browser="firefox" hidden>安装到 Firefox</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="./#features">全部功能</a>
+        </div>
+        <p class="install-note" data-install-note hidden>这个浏览器装不了扩展：请在电脑上用 Chrome、Edge、Firefox 或其他 Chromium 内核浏览器打开本页。</p>
+      </div>
+      <div class="fp-media">
+        <div class="frame" data-video="assets/demo-stream.mp4" data-video-date="2026-12-19" data-video-duration="PT19S">
+          <div class="frame-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="addr"></span>
+          </div>
+          <div class="frame-body">
+            <img class="fp-poster" src="assets/poster-stream.jpg" alt="在线视频双语字幕演示视频的画面" width="1280" height="800" loading="eager" />
+            <div class="ph">
+              <a class="link" href="assets/demo-stream.mp4">观看演示视频</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>怎么用</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div>
+            <b>打开视频</b>
+            <span>在 YouTube、Bilibili、Netflix、Coursera、Udemy 或 TED 上打开一个有字幕的视频。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>开启双语字幕</b>
+            <span>点播放器控制条上的双语字幕按钮；其他网站上带字幕轨的视频，从扩展图标弹窗或右键「翻译这个视频」开启。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>边看边翻</b>
+            <span>扩展只翻译播放位置附近的字幕，拖动进度条也跟得上。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>点词查说法</b>
+            <span>点字幕里的词，视频自动暂停，可以查看其他译法。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>功能细节</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>六个视频网站，开箱即用</h3>
+          <p>YouTube（包括自动生成的字幕）、Bilibili、Netflix、Coursera、Udemy 和 TED 的播放器上直接出现双语字幕按钮；第一次看到时会有一次性的引导提示。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>任何带字幕轨的网页</h3>
+          <p>其他网站上的视频，只要页面里有原生字幕轨，也能从扩展图标弹窗或右键「翻译这个视频」开启。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>三种显示方式</h3>
+          <p>双语、仅译文、仅原文三种显示方式随时切换，字幕字号可以在 0.7 到 1.6 倍之间调整，设置会记住。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>只翻附近，省用量</h3>
+          <p>按播放进度分批预翻译：往后 3 分钟、往前 30 秒，不一打开就翻完整部视频；拖动进度条后从新位置继续。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>点词暂停，换说法</h3>
+          <p>点字幕里的词，视频自动暂停，弹出这个词的其他译法；选中的说法记在本机，之后的翻译自动沿用。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>不需要额外权限</h3>
+          <p>直接读取现成的字幕文字，不录制声音、不下载视频，Chrome、Edge 和 Firefox 都能用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>适合这些时候</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use">
+          <b>看外文课程</b>
+          <span>Coursera、Udemy 上的外文课。</span>
+        </div>
+        <div class="fp-use">
+          <b>看演讲</b>
+          <span>TED 演讲和会议录像。</span>
+        </div>
+        <div class="fp-use">
+          <b>看剧和纪录片</b>
+          <span>Netflix 上的外语内容。</span>
+        </div>
+        <div class="fp-use">
+          <b>学外语</b>
+          <span>原文和译文一起看，边看边学。</span>
+        </div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>使用前要知道</h3>
+          <ul>
+          <li>只翻译视频自带的字幕；没有字幕的视频，可以试试整份视频翻译。</li>
+          <li>播放器控制条上的按钮可以在设置里关掉。</li>
+          <li>自动生成的字幕本身可能有识别错误，译文会受影响。</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>哪些内容会离开浏览器</h3>
+          <p>扩展只读取视频网站公开提供的字幕文字，不下载视频、不录制声音；只有要翻译的字幕文字会发给你选的平台。</p>
+          <p><a class="link" href="privacy.html">阅读完整的隐私政策</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>常见问题</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>支持哪些视频网站？</summary>
+          <div class="faq-a"><p>YouTube、Bilibili、Netflix、Coursera、Udemy 和 TED 直接支持；其他网站上带原生字幕轨的视频也能开启。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>YouTube 自动生成的字幕能翻译吗？</summary>
+          <div class="faq-a"><p>能。自动生成的字幕和人工字幕都可以翻译。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>会不会很费点数或 API 用量？</summary>
+          <div class="faq-a"><p>扩展只翻译播放位置附近的字幕，不会一打开就翻完整部视频；用自己的 Key 时还会缓存已翻译的内容。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>可以只显示译文吗？</summary>
+          <div class="faq-a"><p>可以。在双语、仅译文、仅原文之间切换即可，字号也能调。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Firefox 能用吗？</summary>
+          <div class="faq-a"><p>能。在线视频双语字幕在 Chrome、Edge 和 Firefox 上都可以用。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>搭配使用</h2>
+        </div>
+      <div class="related reveal">
+        <a href="video-translation.html">
+          <b>整份视频翻译</b>
+          <span>没有字幕的视频，识别语音后整篇翻译。</span>
+        </a>
+        <a href="bilingual-reading.html">
+          <b>双语阅读</b>
+          <span>一段原文、一段译文，没有广告打扰。</span>
+        </a>
+        <a href="selection-translation.html">
+          <b>划词翻译</b>
+          <span>选中文字，右键或按快捷键，译文显示在弹窗里。</span>
+        </a>
+      </div>
+      <nav class="fp-all reveal" aria-label="全部功能">
+        <p>其他功能</p>
+        <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="pdf-translation.html">PDF 翻译</a></li>
+          <li><a href="bilingual-reading.html">双语阅读</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>现在装上试试</h2>
+      <p>不用注册，也不用填 Key，装好就能翻译。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">添加到 Chrome</span><span data-for-browser="edge" hidden>添加到 Edge</span><span data-for-browser="firefox" hidden>添加到 Firefox</span></a>
+        <a class="btn btn-ghost" href="./#install">安装说明</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · 以 GPL-3.0 发布</p>
+      <nav class="foot-links">
+        <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">反馈问题</a>
+        <a href="mailto:support@huaci.app">support@huaci.app</a>
+      </nav>
+    </div>
+    <p class="foot-note">
+      本项目为独立的开源作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。
+      ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。
+    </p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

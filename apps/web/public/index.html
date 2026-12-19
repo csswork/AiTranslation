@@ -59,7 +59,26 @@
       <span>划词</span>
     </a>
     <nav class="nav-links">
-      <a href="#features">功能</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>功能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="pdf-translation.html">PDF 翻译</a></li>
+          <li><a href="bilingual-reading.html">双语阅读</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-subtitles.html">在线视频双语字幕</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+          </ul>
+          <a class="nav-sub-all" href="#features">全部功能</a>
+        </div>
+      </details>
       <a href="#privacy">隐私</a>
       <a href="#pricing">价格</a>
       <a href="#install" class="hide-sm">安装</a>
@@ -545,7 +564,7 @@
         <div class="section-head wide reveal">
           <p class="kicker">Features</p>
           <h2>从一句话到整个网站，右键就能翻译</h2>
-          <p>划词、图片、PDF 和双语阅读都有演示；网页视频能整份翻成双语字幕，YouTube 等在线视频直接用现成字幕显示双语，屏幕上看到的也能截图翻译。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字。</p>
+          <p>划词、图片、PDF 和双语阅读都有演示；网页视频能整份翻成双语字幕，YouTube 等在线视频直接用现成字幕显示双语，屏幕上看到的也能截图翻译。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字（<a class="link" href="website-translation.html">整站翻译</a>）。</p>
         </div>
         <div class="feature-grid">
           <div class="feature-copy reveal">
@@ -557,6 +576,7 @@
               <li>点译文里的词能换一种译法，换过的说法之后会优先使用</li>
               <li>文章和译文可以存在本机，下次打开不用重新翻译</li>
             </ul>
+            <p class="feature-more"><a class="link" href="bilingual-reading.html">详细了解双语阅读</a></p>
           </div>
           <div class="frame parallax-fast" data-video="assets/demo-reader.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -585,6 +605,7 @@
               <li>点译文里的词能换一种译法</li>
               <li>快捷键：<span class="mono">Alt+Shift+T</span>（macOS 为 <span class="mono">Command+Shift+Y</span>）</li>
             </ul>
+            <p class="feature-more"><a class="link" href="selection-translation.html">详细了解划词翻译</a></p>
           </div>
           <div class="frame parallax-slow" data-video="assets/demo-selection.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -613,6 +634,7 @@
               <li>可以只框选要翻译的部分，也可以先调整识别出的文字区域再翻译</li>
               <li>也能上传、粘贴图片，或输入图片地址</li>
             </ul>
+            <p class="feature-more"><a class="link" href="image-translation.html">详细了解图片翻译</a></p>
           </div>
           <div class="frame parallax-fast" data-video="assets/demo-image.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -642,6 +664,7 @@
               <li>翻译过的 PDF 连同译文留在本机，下次从列表打开不用重新翻译</li>
               <li>文件只在本机解析，发出去的只有提取出的文字。暂不支持扫描件</li>
             </ul>
+            <p class="feature-more"><a class="link" href="pdf-translation.html">详细了解 PDF 翻译</a></p>
           </div>
           <div class="frame parallax-slow" data-video="assets/demo-pdf.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -671,6 +694,7 @@
               <li>翻好的视频和字幕留在本机，可以重看，译文可以直接修改</li>
               <li>适合 10 分钟、100 MB 以内能直接下载的视频；YouTube 这类分段串流的视频不支持，Firefox 暂不支持</li>
             </ul>
+            <p class="feature-more"><a class="link" href="video-translation.html">详细了解整份视频翻译</a></p>
           </div>
           <div class="frame parallax-fast" data-video="assets/demo-video.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -700,6 +724,7 @@
               <li>点字幕里的词会暂停播放，可以查看其他译法</li>
               <li>其他网站上带字幕轨的视频，也能从扩展图标弹窗或右键「翻译这个视频」开启；Chrome、Edge、Firefox 都能用</li>
             </ul>
+            <p class="feature-more"><a class="link" href="video-subtitles.html">详细了解在线视频双语字幕</a></p>
           </div>
           <div class="frame parallax-slow" data-video="assets/demo-stream.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -729,6 +754,7 @@
               <li>下载成 PNG，或复制到剪贴板直接粘贴；截图和标注都在本机合成</li>
               <li>翻译需要能识图的平台（点数翻译、ChatGPT 或 DeepSeek）；截图、标注和下载用什么平台都可以</li>
             </ul>
+            <p class="feature-more"><a class="link" href="screenshot-translation.html">详细了解截图翻译</a></p>
           </div>
           <div class="frame parallax-fast" data-video="assets/demo-screenshot.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -757,6 +783,7 @@
               <li>内容很长时分批翻译，译好一段显示一段</li>
               <li>加过的按钮可以在管理页查看和删除</li>
             </ul>
+            <p class="feature-more"><a class="link" href="element-translation.html">详细了解元素翻译</a></p>
           </div>
           <div class="frame parallax-slow" data-video="assets/demo-element.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -784,6 +811,7 @@
               <li>原文语言可以自动识别，也可以手动指定</li>
               <li>换平台或换目标语言后可以直接重新翻译</li>
             </ul>
+            <p class="feature-more"><a class="link" href="translation-panel.html">详细了解翻译面板</a></p>
           </div>
           <div class="frame parallax-fast" data-video="assets/demo-panel.mp4">
             <div class="frame-bar" aria-hidden="true">
@@ -845,6 +873,7 @@
         <p>在提供内置翻译能力的浏览器和设备上，选择「本机翻译」，在设置里下载语言包。之后翻译文字不需要 Key、不消耗点数，原文不上传。</p>
       </div>
       <p class="after-facts reveal">支持划词、区域、整站、翻译面板、PDF、双语阅读和字幕文字。本机翻译只处理文字，不支持图片识别和点词换说法；可用语言取决于浏览器与已下载的语言包。不支持的浏览器不会显示这个平台。</p>
+      <p class="after-facts reveal"><a class="link" href="local-translation.html">详细了解本机翻译</a></p>
     </div>
   </section>
 

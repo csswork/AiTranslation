@@ -52,7 +52,26 @@
       <span>划词</span>
     </a>
     <nav class="nav-links">
-      <a href="./#features">功能</a>
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>功能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="pdf-translation.html">PDF 翻译</a></li>
+          <li><a href="bilingual-reading.html">双语阅读</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-subtitles.html">在线视频双语字幕</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+          </ul>
+          <a class="nav-sub-all" href="./#features">全部功能</a>
+        </div>
+      </details>
       <a href="./#privacy">隐私</a>
       <a href="./#pricing">价格</a>
       <a href="./#install" class="hide-sm">安装</a>

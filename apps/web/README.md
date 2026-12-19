@@ -4,7 +4,18 @@
 
 扩展 2.1.0 已于 2026-10-22 上架 Chrome，后端已上线。首页、更新日志与隐私政策包含整份 PDF 翻译、图片翻译增强；免 Key 试用、账户与订阅按已开放状态介绍，同时保留自带 Key 的使用说明。Edge 首次发布仍在准备，不能提前放置无效的商店入口，见 `../../docs/extension/edge-release.md`。更新日志保留 2.0.0、1.1.0、1.0.0 等历史版本。
 
-`public/` 是部署目录，保留原来的 URL 与语言路径，例如 `/en/`、`/privacy.html`。`i18n/` 是网站专用的语言目录与页面生成工具，独立于扩展的 24 语言目录。当前网站启用 11 种语言。
+`public/` 是部署目录，保留原来的 URL 与语言路径，例如 `/en/`、`/privacy.html`。
+
+## 功能介绍页与 SEO
+
+每个已发布的功能有一个介绍页，主要用来承接搜索流量。清单与顺序在 `test/feature-pages.json`：划词翻译、图片翻译、PDF 翻译、双语阅读、截图翻译、在线视频双语字幕、整份视频翻译、整站翻译、元素翻译、翻译面板、本机翻译。
+
+- **页头子菜单**：「功能」是 `<details class="nav-menu">`，列出全部功能页，末尾「全部功能」回到首页 `#features`。没有脚本时点击展开；`main.js` 在有鼠标的设备上改成悬停展开，点「功能」直接去全部功能。用户端页头（`apps/backend/ui/account/views.js` 的 `FEATURE_PAGES`、`account.css`）结构、顺序相同，后端测试按顺序对照链接。
+- **页面结构**：面包屑与 h1、介绍、安装按钮、演示视频（没有视频的功能放要点）→ 怎么用 → 功能细节 → 适合这些时候 → 使用前要知道 / 哪些内容会离开浏览器 → 常见问题 → 搭配使用与其他功能 → 结尾安装。每页只有一个 h1，标题与描述写清功能名和搜索时常用的说法，不写竞品名称，不写还没发布的功能。
+- **演示视频**：`.frame` 上的 `data-video` 指向 `assets/demo-*.mp4`，同名 `assets/poster-*.jpg` 是封面（首屏先显示，视频就绪后替换，也是 og:image 与 VideoObject 的缩略图），`data-video-date`、`data-video-duration` 给结构化数据用。重录视频后用 ffmpeg 重新截一帧封面，时长变化时同步 `data-video-duration`。
+- **结构化数据**由 `i18n/build.mjs` 生成：首页是 SoftwareApplication；功能页是 WebPage、三级 BreadcrumbList（划词 › 功能 › 这一页，末项取 `data-crumb`）、有视频时加 VideoObject；页面里有 `details.faq-item` 时加 FAQPage。全部取自各语言页面上已经译好的文字，不另外维护。
+- 站点地图与 hreflang 由构建按 `public/*.html` 自动生成。`test/seo.mjs` 检查每种语言每个功能页的子菜单、标题、描述、canonical、hreflang、结构化数据、视频素材、互链与站点地图。
+- 改功能页内容：直接改中文源页，跑 `node i18n/build.mjs --translate <语言>` 补译文，再跑 `node i18n/build.mjs`。新增功能页时同时更新 `test/feature-pages.json`、所有页面的页头子菜单、用户端 `FEATURE_PAGES`，以及首页对应功能区块的「详细了解」链接。`i18n/` 是网站专用的语言目录与页面生成工具，独立于扩展的 24 语言目录。当前网站启用 11 种语言。
 
 ## 开发
 

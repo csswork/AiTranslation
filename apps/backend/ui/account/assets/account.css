@@ -78,6 +78,45 @@ p { margin: 0 0 var(--s2); }
 .nav-links a:hover { color: var(--text); }
 .brand, .nav-links a { white-space: nowrap; }
 .nav-links form { margin: 0; }
+/* 页头「功能」子菜单：与官网 apps/web/public/styles.css 的同名规则一致（用户端没有脚本，点击展开） */
+.nav-menu { position: relative; }
+.nav-menu summary {
+  display: flex; align-items: center; gap: .3rem; list-style: none; cursor: pointer;
+  color: var(--text-2); font-size: .92rem; white-space: nowrap; transition: color .18s ease;
+}
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu summary::after {
+  content: ""; width: .38rem; height: .38rem; margin-top: -.2rem;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); opacity: .7; transition: transform .2s ease, margin .2s ease;
+}
+.nav-menu[open] summary::after { transform: rotate(-135deg); margin-top: .2rem; }
+.nav-menu summary:hover, .nav-menu[open] summary { color: var(--text); }
+.nav-sub {
+  position: absolute; top: calc(100% + 14px); inset-inline-start: -1rem; z-index: 60;
+  width: max-content; min-width: 15rem; max-width: min(34rem, calc(100vw - 2rem));
+  padding: .6rem; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px -18px var(--shadow, rgba(60, 48, 28, .22)), 0 2px 6px rgba(60, 48, 28, .08);
+}
+/* 悬停打开时，鼠标从「功能」移到菜单的路上不能断开 */
+.nav-sub::before { content: ""; position: absolute; inset: -16px 0 auto; height: 16px; }
+.nav-sub ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .25rem; }
+.nav-sub li a, .nav-sub .nav-sub-all {
+  display: block; padding: .5rem .7rem; border-radius: 8px;
+  color: var(--text-2); font-size: .9rem; white-space: nowrap;
+}
+.nav-sub li a:hover, .nav-sub .nav-sub-all:hover, .nav-sub a[aria-current="page"] { background: var(--surface-2); color: var(--text); }
+.nav-sub .nav-sub-all { margin-top: .35rem; padding-top: .6rem; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; color: var(--accent-ink, var(--accent)); }
+@media (max-width: 620px) {
+  .nav-menu summary { font-size: .88rem; }
+  .nav-menu summary::after { display: none; }
+  .nav-sub { position: fixed; top: calc(var(--nav-h, 62px) + 6px); inset-inline: 1rem; width: auto; max-width: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-menu[open] .nav-sub { animation: nav-sub-in .18s ease-out; }
+}
+@keyframes nav-sub-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (max-width: 720px) { .nav-links .hide-sm { display: none; } }
 @media (max-width: 480px) {
   .nav-in { gap: .75rem; }

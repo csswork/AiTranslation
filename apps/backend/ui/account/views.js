@@ -24,6 +24,21 @@ const NAV = [
   { href: '/help', label: k('扩展与帮助'), key: 'help' },
 ];
 
+/** 页头「功能」子菜单：官网的功能介绍页，顺序与官网页头一致（test/web.test.mjs 对照）。 */
+const FEATURE_PAGES = [
+  { page: 'selection-translation.html', label: k('划词翻译') },
+  { page: 'image-translation.html', label: k('图片翻译') },
+  { page: 'pdf-translation.html', label: k('PDF 翻译') },
+  { page: 'bilingual-reading.html', label: k('双语阅读') },
+  { page: 'screenshot-translation.html', label: k('截图翻译') },
+  { page: 'video-subtitles.html', label: k('在线视频双语字幕') },
+  { page: 'video-translation.html', label: k('整份视频翻译') },
+  { page: 'website-translation.html', label: k('整站翻译') },
+  { page: 'element-translation.html', label: k('元素翻译') },
+  { page: 'translation-panel.html', label: k('翻译面板') },
+  { page: 'local-translation.html', label: k('本机翻译') },
+];
+
 /** 官网当前语言下的地址，例如 https://huaci.app/en/#features。 */
 const site = (ui, page = '') => `${ui.links.website.replace(/\/?$/, '/')}${ui.locale.path ? `${ui.locale.path}/` : ''}${page}`;
 
@@ -45,7 +60,13 @@ function header(ui, user) {
   <div class="nav-in">
     <a class="brand" href="${site(ui)}"><img src="${assetUrl('icon.png')}" alt="" width="26" height="26"><span>${t('划词')}</span></a>
     <nav class="nav-links">
-      <a href="${site(ui, '#features')}">${t('功能')}</a>
+      <details class="nav-menu">
+        <summary>${t('功能')}</summary>
+        <div class="nav-sub">
+          <ul>${FEATURE_PAGES.map((item) => html`<li><a href="${site(ui, item.page)}">${t(item.label)}</a></li>`)}</ul>
+          <a class="nav-sub-all" href="${site(ui, '#features')}">${t('全部功能')}</a>
+        </div>
+      </details>
       <a href="${site(ui, '#privacy')}">${t('隐私')}</a>
       <a href="${site(ui, '#pricing')}">${t('价格')}</a>
       <a href="${site(ui, '#install')}" class="hide-sm">${t('安装')}</a>

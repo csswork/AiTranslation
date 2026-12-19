@@ -15,13 +15,123 @@
   },
   "功能": {
     "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "404.html",
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"/selection-translation.html\">划词翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/image-translation.html\">图片翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/pdf-translation.html\">PDF 翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/bilingual-reading.html\">双语阅读</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/screenshot-translation.html\">截图翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/video-subtitles.html\">在线视频双语字幕</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/video-translation.html\">整份视频翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/website-translation.html\">整站翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/element-translation.html\">元素翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/translation-panel.html\">翻译面板</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/local-translation.html\">本机翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "全部功能": {
+    "kind": "text",
     "tag": "a",
     "pages": [
       "404.html",
+      "bilingual-reading.html",
       "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
       "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
       "privacy.html",
-      "terms.html"
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
     ]
   },
   "隐私": {
@@ -29,10 +139,21 @@
     "tag": "a",
     "pages": [
       "404.html",
+      "bilingual-reading.html",
       "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
       "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
       "privacy.html",
-      "terms.html"
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
     ]
   },
   "价格": {
@@ -40,10 +161,21 @@
     "tag": "a",
     "pages": [
       "404.html",
+      "bilingual-reading.html",
       "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
       "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
       "privacy.html",
-      "terms.html"
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
     ]
   },
   "安装": {
@@ -51,10 +183,21 @@
     "tag": "a",
     "pages": [
       "404.html",
+      "bilingual-reading.html",
       "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
       "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
       "privacy.html",
-      "terms.html"
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
     ]
   },
   "@aria-label|切换配色": {
@@ -62,10 +205,21 @@
     "tag": "button",
     "pages": [
       "404.html",
+      "bilingual-reading.html",
       "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
       "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
       "privacy.html",
-      "terms.html"
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
     ]
   },
   "@title|切换配色": {
@@ -73,10 +227,21 @@
     "tag": "button",
     "pages": [
       "404.html",
+      "bilingual-reading.html",
       "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
       "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
       "privacy.html",
-      "terms.html"
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
     ]
   },
   "登录": {
@@ -84,10 +249,21 @@
     "tag": "a",
     "pages": [
       "404.html",
+      "bilingual-reading.html",
       "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
       "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
       "privacy.html",
-      "terms.html"
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
     ]
   },
   "这个页面不存在": {
@@ -116,10 +292,21 @@
     "tag": "p",
     "pages": [
       "404.html",
+      "bilingual-reading.html",
       "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
       "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
       "privacy.html",
-      "terms.html"
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
     ]
   },
   "<a href=\"/\">首页</a> <a href=\"https://github.com/csswork/AiTranslation\" target=\"_blank\" rel=\"noopener\">GitHub</a> <a href=\"/privacy.html\">隐私政策</a> <a href=\"/terms.html\">服务条款</a> <a href=\"https://github.com/csswork/AiTranslation/issues\" target=\"_blank\" rel=\"noopener\">反馈问题</a> <a href=\"mailto:support@huaci.app\">support@huaci.app</a>": {
@@ -127,6 +314,935 @@
     "tag": "nav",
     "pages": [
       "404.html"
+    ]
+  },
+  "双语对照阅读插件：外文文章一段原文一段译文 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "@meta:description|双语对照阅读浏览器插件：在文章页面右键，打开只有正文的阅读页，原文和译文一段对一段，可并排或上下对照、只看译文，去掉导航和广告。文章连同译文可存在本机。支持 Chrome、Edge、Firefox。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "@meta:og:site_name|划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "@meta:og:title|双语对照阅读插件：外文文章一段原文一段译文 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "@meta:og:description|双语对照阅读浏览器插件：在文章页面右键，打开只有正文的阅读页，原文和译文一段对一段，可并排或上下对照、只看译文，去掉导航和广告。文章连同译文可存在本机。支持 Chrome、Edge、Firefox。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "跳到正文": {
+    "kind": "text",
+    "tag": "a",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<img src=\"assets/icon128.png\" alt=\"\" width=\"26\" height=\"26\" /> <span>划词</span>": {
+    "kind": "text",
+    "tag": "a",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"selection-translation.html\">划词翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"image-translation.html\">图片翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"pdf-translation.html\">PDF 翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"bilingual-reading.html\">双语阅读</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"screenshot-translation.html\">截图翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"video-subtitles.html\">在线视频双语字幕</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"video-translation.html\">整份视频翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"website-translation.html\">整站翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"element-translation.html\">元素翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"translation-panel.html\">翻译面板</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"local-translation.html\">本机翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "@aria-label|当前位置": {
+    "kind": "attr",
+    "tag": "nav",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>双语阅读</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "双语阅读：把外文文章变成一段原文、一段译文的对照阅读页": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "读外文长文时，在文章页面的空白处右键，选「双语阅读这篇文章」。扩展只取出正文，在一个干净的阅读页里把原文和译文一段对一段排好，像读双语书一样，不被导航、广告和弹窗打断。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "<a class=\"btn btn-primary btn-lg\" href=\"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj\" target=\"_blank\" rel=\"noopener\" data-install data-edge-href=\"https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe\" data-firefox-href=\"https://addons.mozilla.org/firefox/addon/huaci-ai-translator/\"> <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 10.5l5 5 5-5M5 20h14\"/></svg> <span data-for-browser=\"chrome\">安装到 Chrome</span> <span data-for-browser=\"edge\" hidden>安装到 Edge</span> <span data-for-browser=\"firefox\" hidden>安装到 Firefox</span> </a> <a class=\"btn btn-ghost btn-lg\" href=\"./#features\">全部功能</a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "这个浏览器装不了扩展：请在电脑上用 Chrome、Edge、Firefox 或其他 Chromium 内核浏览器打开本页。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "@alt|双语阅读演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "<a class=\"link\" href=\"assets/demo-reader.mp4\">观看演示视频</a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html",
+      "index.html"
+    ]
+  },
+  "怎么用": {
+    "kind": "text",
+    "tag": "h2",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<b>右键文章</b> <span>在文章页面的空白处右键，选「双语阅读这篇文章」。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "<b>打开阅读页</b> <span>扩展识别出正文、去掉广告，在新的阅读页里逐段翻译。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "<b>选择排版</b> <span>原文译文并排、上下对照、只看译文或只看原文；字体、字号、行距和配色都能调。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "<b>保存文章</b> <span>点「保存」把文章连同译文存在这个浏览器里，下次打开不用重新翻译。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "功能细节": {
+    "kind": "text",
+    "tag": "h2",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "逐段对照": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "每段原文旁边就是它的译文，并排时顶端对齐；窗口窄于 760 像素时自动换成上下对照，在侧边栏里也能读。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "干净的版面": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "只保留标题、正文和图片，去掉导航、广告和推荐列表；页面不太像一篇完整文章时，会先提示再决定要不要打开。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "按自己的习惯读": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "外观可以跟随系统或固定浅色、深色；配色有纸色、白色、米黄和护眼；字体可选无衬线、衬线或楷体，字号 13–26 像素，行距和版心宽度都能调，还能淡化原文或译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "点词换说法": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "bilingual-reading.html",
+      "pdf-translation.html",
+      "translation-panel.html"
+    ]
+  },
+  "点译文里的词，看几种其他译法；选过的用词记在本机，之后的翻译自动沿用。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "存在本机，随时再读": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "文章连同译文和你换过的说法存进这个浏览器，在「已保存」列表里打开、拖动排序或删除（几秒内可以撤销）。打开保存的文章不用再翻译，也不再扣点。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "同一篇不重复翻": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "再次在同一网址上右键时，扩展认出已保存的文章；内容和目标语言都没变，就直接用保存的译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "本机翻译也能用": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "在支持的浏览器上下载语言包后，可以用本机翻译免费翻整篇文章，文字不离开电脑。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "适合这些时候": {
+    "kind": "text",
+    "tag": "h2",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<b>读外文长文</b> <span>深度报道、专栏和长篇博客。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "<b>读技术文章</b> <span>教程、设计文档和发布说明。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "<b>学外语</b> <span>原文和译文逐段对照着读。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "<b>收藏好文章</b> <span>连同译文存下来，以后再读。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "使用前要知道": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "最适合新闻、博客、文档这类以正文为主的页面；首页、列表页和应用界面不适合。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "浏览器内部页面和扩展商店页面不允许扩展运行。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "screenshot-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "保存的文章只在这个浏览器里，不同步到其他设备。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "哪些内容会离开浏览器": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "正文在你的浏览器里识别，阅读页不加载原网页的脚本；只有要翻译的段落会发给你选的平台。保存的文章和译文存在扩展自己的存储里，不上传。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "<a class=\"link\" href=\"privacy.html\">阅读完整的隐私政策</a>": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "常见问题": {
+    "kind": "text",
+    "tag": "h2",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "哪些网页适合用双语阅读？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "新闻、博客、技术文档等以正文为主的文章页效果最好。页面不太像一篇完整的文章时，扩展会先提示，你可以选择仍然打开。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "双语阅读和整站翻译有什么区别？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "双语阅读把一篇文章单独排成对照阅读页，原文和译文都在；整站翻译直接在原网页上把文字换成译文，适合浏览整个网站。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "保存的文章在哪里？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "存在这个浏览器里，不上传。在阅读页的「已保存」列表里打开，也可以从扩展图标进入双语阅读页查看。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "能调整字体和配色吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "能。点阅读页右上角的「Aa」，可以调外观、配色、字体、字号、行距、版心宽度和淡化，改动会记住，所有阅读页共用。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "文章里的图片会保留吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "会。正文里的图片保留在原来的位置。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "搭配使用": {
+    "kind": "text",
+    "tag": "h2",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"website-translation.html\"> <b>整站翻译</b> <span>勾选一次，这个网站的页面都自动翻译。</span> </a> <a href=\"pdf-translation.html\"> <b>PDF 翻译</b> <span>整份翻译，版面不变，文件不上传。</span> </a> <a href=\"selection-translation.html\"> <b>划词翻译</b> <span>选中文字，右键或按快捷键，译文显示在弹窗里。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html"
+    ]
+  },
+  "@aria-label|全部功能": {
+    "kind": "attr",
+    "tag": "nav",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "其他功能": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "现在装上试试": {
+    "kind": "text",
+    "tag": "h2",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "不用注册，也不用填 Key，装好就能翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a class=\"btn btn-primary\" href=\"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj\" target=\"_blank\" rel=\"noopener\" data-install data-edge-href=\"https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe\" data-firefox-href=\"https://addons.mozilla.org/firefox/addon/huaci-ai-translator/\"><span data-for-browser=\"chrome\">添加到 Chrome</span><span data-for-browser=\"edge\" hidden>添加到 Edge</span><span data-for-browser=\"firefox\" hidden>添加到 Firefox</span></a> <a class=\"btn btn-ghost\" href=\"./#install\">安装说明</a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"https://github.com/csswork/AiTranslation\" target=\"_blank\" rel=\"noopener\">GitHub</a> <a href=\"privacy.html\">隐私政策</a> <a href=\"terms.html\">服务条款</a> <a href=\"changelog.html\">更新日志</a> <a href=\"https://github.com/csswork/AiTranslation/issues\" target=\"_blank\" rel=\"noopener\">反馈问题</a> <a href=\"mailto:support@huaci.app\">support@huaci.app</a>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "本项目为独立的开源作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。 ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html",
+      "element-translation.html",
+      "image-translation.html",
+      "index.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
     ]
   },
   "更新日志 · 划词": {
@@ -143,16 +1259,6 @@
       "changelog.html"
     ]
   },
-  "@meta:og:site_name|划词": {
-    "kind": "attr",
-    "tag": "meta",
-    "pages": [
-      "changelog.html",
-      "index.html",
-      "privacy.html",
-      "terms.html"
-    ]
-  },
   "@meta:og:title|更新日志 · 划词": {
     "kind": "attr",
     "tag": "meta",
@@ -165,16 +1271,6 @@
     "tag": "meta",
     "pages": [
       "changelog.html"
-    ]
-  },
-  "<img src=\"assets/icon128.png\" alt=\"\" width=\"26\" height=\"26\" /> <span>划词</span>": {
-    "kind": "text",
-    "tag": "a",
-    "pages": [
-      "changelog.html",
-      "index.html",
-      "privacy.html",
-      "terms.html"
     ]
   },
   "更新日志": {
@@ -768,6 +1864,618 @@
       "terms.html"
     ]
   },
+  "元素翻译插件：给网页某一块区域加翻译按钮 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "@meta:description|元素翻译浏览器插件：右键网页上的某一块区域，给它加一个翻译按钮；点一下这块文字换成译文，再点一下换回原文。按钮按网站记住，下次打开同一个网站自动出现，可以在规则管理页查看和删除。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "@meta:og:title|元素翻译插件：给网页某一块区域加翻译按钮 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "@meta:og:description|元素翻译浏览器插件：右键网页上的某一块区域，给它加一个翻译按钮；点一下这块文字换成译文，再点一下换回原文。按钮按网站记住，下次打开同一个网站自动出现，可以在规则管理页查看和删除。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>元素翻译</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "元素翻译：给网页上常看的那一块，加一个翻译按钮": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "有些网站只需要翻译固定的一块：评论区、商品详情、帖子正文。右键这块区域，给它加一个翻译按钮。以后打开同一个网站，鼠标移到这类区域上就会出现按钮，点一下翻译，再点一下换回原文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "@alt|元素翻译演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<a class=\"link\" href=\"assets/demo-element.mp4\">观看演示视频</a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html",
+      "index.html"
+    ]
+  },
+  "<b>右键区域</b> <span>在网页上想翻译的区域上右键，选「为这个区域添加翻译按钮」。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<b>确认范围</b> <span>扩展记住这类区域，按网站保存成一条规则。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<b>点按钮翻译</b> <span>鼠标移到这类区域上出现翻译按钮，点一下这块文字换成译文。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<b>再点还原</b> <span>再点一下按钮，换回原文。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "按网站记住": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "element-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "规则按网站保存，下次打开同一个网站，同类区域（比如每一条评论）都会出现翻译按钮。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "就地翻译，不打乱版面": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "译文直接替换这一块里的文字，链接、格式和排版都保持原样。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "长内容分批显示": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "内容很长时分批翻译，译好一段显示一段，不用等整块翻完。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "规则管理页": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "在「元素翻译规则」页查看所有规则，可以手动添加、删除或全部清空。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "不影响其他翻译": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "元素翻译和划词翻译、整站翻译各自独立，一个出问题不影响另一个。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<b>评论区</b> <span>外文评论和回复。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<b>商品详情</b> <span>海外商品的描述和规格。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<b>帖子正文</b> <span>论坛帖子、问答的正文。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<b>固定栏目</b> <span>每天都要看的某一栏。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "网站改版后区域的结构可能变化，需要重新添加规则。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "只翻译这一块里的文字，不翻译图片；图片请用图片翻译。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "规则只存在这个浏览器里。只有你点了翻译按钮的那一块文字会发给你选的平台。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "元素翻译和整站翻译有什么区别？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "元素翻译只翻你指定的区域，点了才翻；整站翻译会自动翻译整个网站的页面。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "怎么删除加过的翻译按钮？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "打开扩展的「元素翻译规则」页，删除对应的规则即可。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "网站改版后按钮不出现了怎么办？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "在新的区域上重新右键「为这个区域添加翻译按钮」，再删掉旧规则。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "可以手动添加规则吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "可以。在「元素翻译规则」页点「添加规则」。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "<a href=\"website-translation.html\"> <b>整站翻译</b> <span>勾选一次，这个网站的页面都自动翻译。</span> </a> <a href=\"selection-translation.html\"> <b>划词翻译</b> <span>选中文字，右键或按快捷键，译文显示在弹窗里。</span> </a> <a href=\"bilingual-reading.html\"> <b>双语阅读</b> <span>一段原文、一段译文，没有广告打扰。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "element-translation.html"
+    ]
+  },
+  "图片翻译插件：漫画与网页图片原位翻译 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "@meta:description|图片翻译浏览器插件：右键网页图片，按文字形状识别，把译文排在原文的位置；日文漫画的竖排文字保持竖排，每段译文可拖动、改字后下载。也能上传、粘贴图片或输入图片地址。支持 Chrome、Edge、Firefox。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "@meta:og:title|图片翻译插件：漫画与网页图片原位翻译 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "@meta:og:description|图片翻译浏览器插件：右键网页图片，按文字形状识别，把译文排在原文的位置；日文漫画的竖排文字保持竖排，每段译文可拖动、改字后下载。也能上传、粘贴图片或输入图片地址。支持 Chrome、Edge、Firefox。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>图片翻译</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "图片翻译：漫画和网页图片里的文字，按原来的位置换成译文": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "右键网页上的图片，选「翻译图片里的文字」。扩展按文字的形状找出每一段，把译文铺在原文的位置，背景取文字周围的颜色，看起来就像原图本来是这种语言。漫画、海报、商品图、带文字的截图都能翻。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "@alt|图片翻译演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<a class=\"link\" href=\"assets/demo-image.mp4\">观看演示视频</a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html",
+      "index.html"
+    ]
+  },
+  "<b>右键图片</b> <span>在网页图片或漫画页上右键，选「翻译图片里的文字」。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<b>自动识别</b> <span>扩展找出图里每一段文字和它的形状，横排、竖排分别处理；也可以先框选，只翻一部分。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<b>对照查看</b> <span>译文按原文的位置排好，在「译文」和「原图」之间一键切换，弹窗里还能翻到同一页面的其他图片。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<b>修改并导出</b> <span>拖动、改字、调字号或单独重翻某一段，然后下载或复制新图片，修改都会保留。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "按文字形状排版": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "不是在原文上盖一个方框：扩展沿着笔画勾出每段文字的形状，译文排在这个形状里，相邻的对白不会互相挤占。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "漫画竖排保持竖排": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "日文漫画的竖排对白译成中文、日文或韩文时仍然竖排，读起来和原作一样顺；译成其他语言时改为横排。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "背景颜色可选": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "默认取文字周围的相近颜色铺底，看不出修补的痕迹；也可以改成深色半透明、白色、黑色或自定义颜色，方便在复杂画面上阅读。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "音效字可选翻译": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "画在画面里的拟声词（音效字）可以一起翻译，译文用小字标在旁边，不覆盖原画。默认关闭，在设置里打开。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "每一段都能改": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "每段译文上都能拖动位置、修改文字、调大调小字号，或只重新翻译这一段，随时可以还原。下载和复制的图片带上这些修改。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "框选与调整形状": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "可以先框选要翻译的区域（矩形或圆形）；也可以在设置里取消「直接翻译」，先看识别出的文字形状，移动、删除或新增后再翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "上传、粘贴或输入地址": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "不在网页上的图片，打开扩展的「图片翻译」页，上传、直接粘贴截图或输入图片地址即可，同样支持框选、背景色和导出。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "同一张图不重复花钱": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "在同一个页面里再次右键同一张图，直接显示上次的结果；换目标语言时只重新翻译文字，不重新识别。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<b>看日文漫画</b> <span>竖排对白、拟声词都能翻。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<b>看海报和信息图</b> <span>活动海报、图表里的说明文字。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<b>海外购物</b> <span>商品图上的规格、尺码和说明。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<b>看截图</b> <span>别人发来的外文界面截图和聊天记录。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "图片翻译需要能识别图片的平台：点数翻译、ChatGPT 或 DeepSeek。DeepL 和本机翻译只能翻文字。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "新图片在本机合成；扩展读不到像素的跨域图片可以翻译和查看，但不能下载或复制。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "浏览器内部页面和扩展商店页面不允许扩展运行，这些页面上的图片无法右键翻译。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "图片只在你点了翻译后才发出：用自己的 Key 时直接发给你选的平台；用点数翻译时经我们的服务器转给模型服务商，服务器不保存图片和译文。框选、排版和导出都在本机完成。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "哪些翻译平台能翻译图片？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "需要能识别图片的平台：点数翻译、ChatGPT 或 DeepSeek。DeepL 和本机翻译只能翻文字，选它们时不会显示图片翻译的入口。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "能翻译日文漫画吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "能。在漫画页上右键「翻译图片里的文字」即可；竖排对白译成中文、日文或韩文时保持竖排。画面里的拟声词可以在设置里打开一起翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "译文的位置或字号不合适怎么办？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "点那段译文可以改字、调字号或只重新翻译这一段，拖动可以挪位置；也可以在设置里取消「直接翻译」，先调整识别出的文字形状再翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "翻译好的图片能保存吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "能。点「下载」保存成新图片，或点「复制图片」直接粘贴到别处，你做的修改都会保留。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "电脑里的图片能翻译吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "能。打开扩展的「图片翻译」页，上传图片或直接粘贴截图。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
+  "<a href=\"screenshot-translation.html\"> <b>截图翻译</b> <span>框选屏幕上的任意区域，标注、翻译、下载。</span> </a> <a href=\"pdf-translation.html\"> <b>PDF 翻译</b> <span>整份翻译，版面不变，文件不上传。</span> </a> <a href=\"selection-translation.html\"> <b>划词翻译</b> <span>选中文字，右键或按快捷键，译文显示在弹窗里。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "image-translation.html"
+    ]
+  },
   "划词 – AI 翻译与双语阅读 · 网页里的外文，选中右键就读懂": {
     "kind": "text",
     "tag": "title",
@@ -803,13 +2511,6 @@
       "index.html"
     ]
   },
-  "跳到正文": {
-    "kind": "text",
-    "tag": "a",
-    "pages": [
-      "index.html"
-    ]
-  },
   "<span class=\"mono release-ver\" data-extension-version>v2.6.0</span> <span>新版：在线视频双语字幕，截图翻译。</span> <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\"/></svg>": {
     "kind": "text",
     "tag": "a",
@@ -834,13 +2535,6 @@
   "<a class=\"btn btn-primary btn-lg\" href=\"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj\" target=\"_blank\" rel=\"noopener\" data-install data-edge-href=\"https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe\" data-firefox-href=\"https://addons.mozilla.org/firefox/addon/huaci-ai-translator/\"> <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 10.5l5 5 5-5M5 20h14\"/></svg> <span data-for-browser=\"chrome\">安装到 Chrome</span> <span data-for-browser=\"edge\" hidden>安装到 Edge</span> <span data-for-browser=\"firefox\" hidden>安装到 Firefox</span> </a> <a class=\"btn btn-ghost btn-lg\" href=\"https://github.com/csswork/AiTranslation\" target=\"_blank\" rel=\"noopener\">查看源码</a>": {
     "kind": "text",
     "tag": "div",
-    "pages": [
-      "index.html"
-    ]
-  },
-  "这个浏览器装不了扩展：请在电脑上用 Chrome、Edge、Firefox 或其他 Chromium 内核浏览器打开本页。": {
-    "kind": "text",
-    "tag": "p",
     "pages": [
       "index.html"
     ]
@@ -1182,7 +2876,7 @@
       "index.html"
     ]
   },
-  "划词、图片、PDF 和双语阅读都有演示；网页视频能整份翻成双语字幕，YouTube 等在线视频直接用现成字幕显示双语，屏幕上看到的也能截图翻译。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字。": {
+  "划词、图片、PDF 和双语阅读都有演示；网页视频能整份翻成双语字幕，YouTube 等在线视频直接用现成字幕显示双语，屏幕上看到的也能截图翻译。右键勾选「翻译这个网站」，还可在滚动时自动翻译网页文字（<a class=\"link\" href=\"website-translation.html\">整站翻译</a>）。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -1217,9 +2911,9 @@
       "index.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-reader.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"bilingual-reading.html\">详细了解双语阅读</a>": {
     "kind": "text",
-    "tag": "div",
+    "tag": "p",
     "pages": [
       "index.html"
     ]
@@ -1259,11 +2953,19 @@
       "index.html"
     ]
   },
+  "<a class=\"link\" href=\"selection-translation.html\">详细了解划词翻译</a>": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-selection.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
-      "index.html"
+      "index.html",
+      "selection-translation.html"
     ]
   },
   "图片翻译": {
@@ -1301,9 +3003,9 @@
       "index.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-image.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"image-translation.html\">详细了解图片翻译</a>": {
     "kind": "text",
-    "tag": "div",
+    "tag": "p",
     "pages": [
       "index.html"
     ]
@@ -1351,11 +3053,19 @@
       "index.html"
     ]
   },
+  "<a class=\"link\" href=\"pdf-translation.html\">详细了解 PDF 翻译</a>": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-pdf.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
-      "index.html"
+      "index.html",
+      "pdf-translation.html"
     ]
   },
   "整份视频翻译": {
@@ -1401,11 +3111,19 @@
       "index.html"
     ]
   },
+  "<a class=\"link\" href=\"video-translation.html\">详细了解整份视频翻译</a>": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-video.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
-      "index.html"
+      "index.html",
+      "video-translation.html"
     ]
   },
   "在线视频双语字幕<span class=\"new\">新功能</span>": {
@@ -1450,11 +3168,19 @@
       "index.html"
     ]
   },
+  "<a class=\"link\" href=\"video-subtitles.html\">详细了解在线视频双语字幕</a>": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-stream.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
-      "index.html"
+      "index.html",
+      "video-subtitles.html"
     ]
   },
   "截图翻译<span class=\"new\">新功能</span>": {
@@ -1499,11 +3225,19 @@
       "index.html"
     ]
   },
+  "<a class=\"link\" href=\"screenshot-translation.html\">详细了解截图翻译</a>": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-screenshot.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
-      "index.html"
+      "index.html",
+      "screenshot-translation.html"
     ]
   },
   "元素翻译": {
@@ -1541,9 +3275,9 @@
       "index.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-element.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"element-translation.html\">详细了解元素翻译</a>": {
     "kind": "text",
-    "tag": "div",
+    "tag": "p",
     "pages": [
       "index.html"
     ]
@@ -1576,11 +3310,19 @@
       "index.html"
     ]
   },
+  "<a class=\"link\" href=\"translation-panel.html\">详细了解翻译面板</a>": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-panel.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
-      "index.html"
+      "index.html",
+      "translation-panel.html"
     ]
   },
   "视频实时字幕": {
@@ -1675,6 +3417,13 @@
     ]
   },
   "支持划词、区域、整站、翻译面板、PDF、双语阅读和字幕文字。本机翻译只处理文字，不支持图片识别和点词换说法；可用语言取决于浏览器与已下载的语言包。不支持的浏览器不会显示这个平台。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<a class=\"link\" href=\"local-translation.html\">详细了解本机翻译</a>": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -1982,20 +3731,6 @@
       "index.html"
     ]
   },
-  "现在装上试试": {
-    "kind": "text",
-    "tag": "h2",
-    "pages": [
-      "index.html"
-    ]
-  },
-  "不用注册，也不用填 Key，装好就能翻译。": {
-    "kind": "text",
-    "tag": "p",
-    "pages": [
-      "index.html"
-    ]
-  },
   "<a class=\"btn btn-primary\" href=\"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj\" target=\"_blank\" rel=\"noopener\" data-install data-edge-href=\"https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe\" data-firefox-href=\"https://addons.mozilla.org/firefox/addon/huaci-ai-translator/\"><span data-for-browser=\"chrome\">添加到 Chrome</span><span data-for-browser=\"edge\" hidden>添加到 Edge</span><span data-for-browser=\"firefox\" hidden>添加到 Firefox</span></a> <a class=\"btn btn-ghost\" href=\"changelog.html\">更新日志</a>": {
     "kind": "text",
     "tag": "div",
@@ -2003,18 +3738,613 @@
       "index.html"
     ]
   },
-  "<a href=\"https://github.com/csswork/AiTranslation\" target=\"_blank\" rel=\"noopener\">GitHub</a> <a href=\"privacy.html\">隐私政策</a> <a href=\"terms.html\">服务条款</a> <a href=\"changelog.html\">更新日志</a> <a href=\"https://github.com/csswork/AiTranslation/issues\" target=\"_blank\" rel=\"noopener\">反馈问题</a> <a href=\"mailto:support@huaci.app\">support@huaci.app</a>": {
+  "本机翻译：免费、离线、文字不离开电脑的浏览器翻译 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "@meta:description|划词本机翻译：调用浏览器内置的翻译能力，下载语言包后免费翻译文字，不需要 API Key、不消耗点数，原文不上传。支持划词、网页区域、整站、翻译面板、PDF、双语阅读和字幕文字。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "@meta:og:title|本机翻译：免费、离线、文字不离开电脑的浏览器翻译 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "@meta:og:description|划词本机翻译：调用浏览器内置的翻译能力，下载语言包后免费翻译文字，不需要 API Key、不消耗点数，原文不上传。支持划词、网页区域、整站、翻译面板、PDF、双语阅读和字幕文字。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>本机翻译</span>": {
     "kind": "text",
     "tag": "nav",
     "pages": [
-      "index.html"
+      "local-translation.html"
     ]
   },
-  "本项目为独立的开源作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。 ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。": {
+  "本机翻译：免费、不需要 Key，文字不离开你的电脑": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "在提供内置翻译能力的浏览器和设备上，选择「本机翻译」，在设置里下载语言包。之后翻译文字不需要 API Key，不消耗点数，原文也不上传。": {
     "kind": "text",
     "tag": "p",
     "pages": [
-      "index.html"
+      "local-translation.html"
+    ]
+  },
+  "免费，不需要 API Key": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "不消耗点数": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "文字不离开电脑": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "下载语言包后可离线使用": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<b>选择平台</b> <span>在扩展设置的翻译平台里选「本机翻译」。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<b>下载语言包</b> <span>在设置里点下载需要的语言对，下载完成后就能用。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<b>照常翻译</b> <span>划词、整站、PDF、双语阅读等照常使用，翻译在本机完成。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<b>按需切换</b> <span>需要识图或换说法时，随时切回点数翻译或自己的 Key。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "真正免费": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "翻译由浏览器内置的能力完成，不需要申请任何 API Key，也不扣点数。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "原文和译文都在本机处理，不经过我们的服务器，也不发给任何翻译平台。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "覆盖大部分功能": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "支持划词翻译、元素翻译、整站翻译、翻译面板、PDF 翻译、双语阅读和字幕文字。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "只列出已下载的语言": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "用本机翻译时，语言下拉里只列出已下载的语言，末尾的「下载更多语言…」直接跳到设置页下载。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "用词偏好照样生效": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "你在其他平台选过的用词，本机翻译时会在译文里替换成你习惯的说法。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "整站翻译的好搭档": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "整站翻译文字多，可以单独给它选本机翻译，日常划词仍用大模型。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<b>不想申请 Key</b> <span>装好扩展就能免费翻译。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<b>在意隐私</b> <span>内部资料、私人文字不上传。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<b>大量翻译</b> <span>整站翻译、长文档不花钱。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<b>网络不好</b> <span>下载语言包后不依赖网络。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "只在提供内置翻译能力的浏览器和设备上出现；浏览器不支持时不会列出这个平台。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "只处理文字，不支持图片识别和点词换说法；这些入口在本机翻译下会隐藏。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "可用语言取决于浏览器和已下载的语言包；译文比大模型直白一些。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "用本机翻译时，文字只在你的电脑上处理，不经过我们的服务器，也不发给任何翻译平台。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "本机翻译真的免费吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "是。翻译由浏览器内置的能力完成，不需要 API Key，也不消耗点数。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "为什么我的浏览器里没有本机翻译？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "本机翻译依赖浏览器内置的翻译能力；浏览器或设备不提供时，扩展不会列出这个平台。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "本机翻译能翻图片吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "不能。本机翻译只处理文字；图片和截图翻译需要点数翻译、ChatGPT 或 DeepSeek。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "怎么下载更多语言？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "在设置页的本机翻译部分点下载；语言下拉末尾的「下载更多语言…」也会带你过去。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "<a href=\"website-translation.html\"> <b>整站翻译</b> <span>勾选一次，这个网站的页面都自动翻译。</span> </a> <a href=\"translation-panel.html\"> <b>翻译面板</b> <span>单独的翻译页面，左边原文、右边译文。</span> </a> <a href=\"pdf-translation.html\"> <b>PDF 翻译</b> <span>整份翻译，版面不变，文件不上传。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "PDF 翻译插件：整份翻译，版面不变，文件不上传 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "@meta:description|PDF 翻译浏览器插件：在 Chrome 或 Edge 里打开 PDF，右键翻译整份文档，译文盖在原文位置，版面、图表和表格不变；可原文译文并排对照、另存为 PDF。文件在本机解析，不上传。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "@meta:og:title|PDF 翻译插件：整份翻译，版面不变，文件不上传 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "@meta:og:description|PDF 翻译浏览器插件：在 Chrome 或 Edge 里打开 PDF，右键翻译整份文档，译文盖在原文位置，版面、图表和表格不变；可原文译文并排对照、另存为 PDF。文件在本机解析，不上传。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>PDF 翻译</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "PDF 翻译：整份文档一次翻完，版面不变，文件不上传": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "在 Chrome 或 Edge 里打开一份 PDF，右键选「翻译整个 PDF」。译文盖在原文的位置，标题、段落、图表和表格都在原处。读论文、说明书、合同和报告时，不用在两份文件之间来回对照。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "@alt|PDF 翻译演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<b>打开 PDF</b> <span>在 Chrome 或 Edge 里打开网页上的 PDF，或者把电脑里的文件拖进扩展的 PDF 翻译页；Firefox 在工具栏弹窗里选择 PDF 文件。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<b>右键翻译</b> <span>在 PDF 上右键，选「翻译整个 PDF」。扩展在本机解析文件，逐页翻译。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<b>对照阅读</b> <span>原文和译文并排对照，也可以只看译文或只看原文，随时切换。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<b>保存与导出</b> <span>翻过的 PDF 连同译文留在本机，下次打开不用重翻；用浏览器的打印功能另存为 PDF。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "版面原样保留": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "译文按原文的位置和范围排版，字号自动缩小放进原来的空间，图表、图片和表格线都不动。缩放窗口、切换视图时按比例走，不会错位。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "文件不上传": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "PDF 在浏览器里本机解析，只把提取出的文字发给你选的翻译平台；用本机翻译时，文字也不离开电脑。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "三种看法": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "原文与译文并排对照、只看译文、只看原文，在页面顶部一键切换。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "导出可搜索的译文": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "用浏览器的打印功能另存为 PDF，导出文件里的译文仍是可以选中、复制和搜索的文字，不是图片。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "翻过不用再翻": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "翻译记录存在本机（最多 30 份、500 MB），左侧列表可以再次打开或删除，删除后几秒内可以撤销。同一个文件再拖进来也认得出，直接用存下的译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "译文里的词也能点开换一种译法，选过的用词之后自动沿用，和划词翻译、双语阅读共用同一份用词偏好。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "电脑里的文件也能翻": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "把本机 PDF 拖进扩展的 PDF 翻译页，或在页面顶部选择文件即可；网站自带的 PDF 阅读器里没有右键菜单时，也可以下载后拖进来。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<b>读论文</b> <span>外文论文、技术报告和白皮书。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<b>看说明书</b> <span>设备手册、产品规格和安装指南。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<b>处理工作文件</b> <span>合同、财报和政策文件。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<b>学习资料</b> <span>教材、讲义和习题。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "暂不支持扫描件（没有文字层的 PDF）；单页内容可以截图后用截图翻译。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "只认浏览器自带的 PDF 阅读器；网站自己的 PDF 查看器里没有右键菜单，可以下载后拖进 PDF 翻译页。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "长文档文字多，用点数或自己的 Key 时消耗也多；本机翻译免费。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "PDF 文件在本机解析，不上传；发出去的只有提取出的文字。翻好的文件和译文只存在这个浏览器自己的存储里，无痕窗口不记录。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "翻译 PDF 会上传文件吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "不会。PDF 在浏览器里本机解析，只把提取出的文字发给你选的翻译平台；用本机翻译时，文字也不离开电脑。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "能翻译扫描版 PDF 吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "暂时不能。扫描件是图片，没有可以提取的文字层。单页内容可以截图后用截图翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "怎么把翻译后的 PDF 保存下来？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "在 PDF 翻译页用浏览器的打印功能，选择「另存为 PDF」。导出的文件里，译文仍是可以选中和搜索的文字。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "电脑里的 PDF 文件能翻译吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "能。把文件拖进扩展的 PDF 翻译页，或在页面顶部选择文件。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "Firefox 能用 PDF 翻译吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "能。在工具栏的扩展弹窗里选择本机 PDF 文件即可，翻译、对照和导出与 Chrome 相同。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "pdf-translation.html"
+    ]
+  },
+  "<a href=\"bilingual-reading.html\"> <b>双语阅读</b> <span>一段原文、一段译文，没有广告打扰。</span> </a> <a href=\"screenshot-translation.html\"> <b>截图翻译</b> <span>框选屏幕上的任意区域，标注、翻译、下载。</span> </a> <a href=\"local-translation.html\"> <b>本机翻译</b> <span>浏览器内置翻译，免费，文字不离开电脑。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "pdf-translation.html"
     ]
   },
   "隐私政策 · 划词": {
@@ -2942,6 +5272,615 @@
       "terms.html"
     ]
   },
+  "截图翻译插件：框选网页区域，原位翻译并标注 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "@meta:description|截图翻译浏览器插件：在网页上右键「截图翻译」，画面定格后框选区域或截取整个窗口，可加方框、圆圈、箭头和画笔标注，点「翻译」把选区文字原位换成译文，再下载 PNG 或复制到剪贴板。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "@meta:og:title|截图翻译插件：框选网页区域，原位翻译并标注 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "@meta:og:description|截图翻译浏览器插件：在网页上右键「截图翻译」，画面定格后框选区域或截取整个窗口，可加方框、圆圈、箭头和画笔标注，点「翻译」把选区文字原位换成译文，再下载 PNG 或复制到剪贴板。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>截图翻译</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "截图翻译：框选屏幕上的任意区域，标注、翻译，一步完成": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "网页上有些文字选不中：画布里的图表、视频画面、按钮上的字。在网页空白处右键「截图翻译」，画面定格后框选一块区域，或者一键截取整个窗口，在屏幕上原地标注、翻译，再下载或复制。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "@alt|截图翻译演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<b>右键截图</b> <span>在网页空白处右键，选「截图翻译」，当前画面定格。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<b>框选区域</b> <span>拖出要截的区域，或一键截取整个窗口；选区随时可以挪动、调整大小。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<b>标注与翻译</b> <span>加方框、圆圈、箭头、直线或画笔标注；点「翻译」把选区里的文字原位换成译文。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<b>下载或复制</b> <span>下载成 PNG，或复制到剪贴板直接粘贴到聊天、文档里。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "在屏幕上原地编辑": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "框选后不另开窗口，就在定格的画面上编辑；工具栏跟着选区走，随时可以挪动和调整选区。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "矢量标注，之后还能改": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "方框、圆圈、箭头、直线和画笔，颜色和粗细可选；标注是矢量的，画完之后还能选中修改或删除。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "点了才翻译": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "「翻译」按钮点了才识别并翻译选区里的文字，不点就保持原样，只当普通截图工具用。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "译文盖在原文位置": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "翻译复用图片翻译的识别链路：按文字形状排版，竖排文字保持竖排，背景取周围的相近颜色。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "本机合成": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "截图、标注和导出都在本机完成；下载的 PNG 与复制的图片都包含标注和译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "截图和标注不挑平台": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "截图、标注、下载用什么翻译平台都可以；只有「翻译」需要能识图的平台。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<b>选不中的文字</b> <span>画布图表、视频画面和按钮里的字。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<b>报告问题</b> <span>截下外文界面，标出位置再发给别人。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<b>分享内容</b> <span>把翻好的一段截图发到聊天里。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<b>做笔记</b> <span>截下要点，标注后存进笔记。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "「翻译」需要能识别图片的平台：点数翻译、ChatGPT 或 DeepSeek；截图、标注和下载不受限制。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "只截当前可见的区域，不截整页长图。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "截图只在本机处理；只有点「翻译」时，才把选区图像发给你选的识图平台。用点数翻译时，服务器不保存图片和译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "截图翻译和图片翻译有什么区别？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "图片翻译针对网页里的一张图片；截图翻译可以框选屏幕上任意区域，包括画布、视频画面和普通文字，还能加标注。两者的识别和排版是同一套。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "不翻译，只截图标注可以吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "可以。不点「翻译」就是普通的截图标注工具，下载和复制都能用，不消耗点数。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "标注画错了能改吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "能。标注是矢量的，选中后可以移动、修改或删除。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "哪些平台能翻译截图？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "需要能识别图片的平台：点数翻译、ChatGPT 或 DeepSeek。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "<a href=\"image-translation.html\"> <b>图片翻译</b> <span>按文字形状识别，译文排在原文的位置。</span> </a> <a href=\"selection-translation.html\"> <b>划词翻译</b> <span>选中文字，右键或按快捷键，译文显示在弹窗里。</span> </a> <a href=\"pdf-translation.html\"> <b>PDF 翻译</b> <span>整份翻译，版面不变，文件不上传。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "screenshot-translation.html"
+    ]
+  },
+  "划词翻译插件：选中网页文字，右键即翻译 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "@meta:description|划词翻译浏览器插件：在网页上选中文字，点翻译按钮、右键或按快捷键，译文立刻出现在页面中间的弹窗里。可展开原文对照、临时换目标语言、点词换说法并记住用词。支持 Chrome、Edge、Firefox 与 24 种语言。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "@meta:og:title|划词翻译插件：选中网页文字，右键即翻译 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "@meta:og:description|划词翻译浏览器插件：在网页上选中文字，点翻译按钮、右键或按快捷键，译文立刻出现在页面中间的弹窗里。可展开原文对照、临时换目标语言、点词换说法并记住用词。支持 Chrome、Edge、Firefox 与 24 种语言。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>划词翻译</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "划词翻译：选中网页上的文字，右键就看到译文": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "读外文网页时遇到看不懂的一句话，选中它，点选区旁的翻译按钮、右键或按快捷键，译文就出现在页面中间的弹窗里。不用复制粘贴，也不用切换标签页，读完关掉弹窗接着往下看。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "@alt|划词翻译演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<b>选中文字</b> <span>在网页上拖选一个词、一句话或一整段文字。内置 PDF 阅读器里的文字也可以。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<b>打开翻译</b> <span>点选区旁边的翻译按钮，或者右键选「翻译成」加上你的目标语言；也可以按快捷键 <span class=\"mono\">Alt+Shift+T</span>（macOS 为 <span class=\"mono\">Command+Shift+Y</span>）。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<b>阅读译文</b> <span>译文在弹窗里逐字出现，长段落不用等全部译完；弹窗可以拖到不挡内容的位置。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<b>调整说法</b> <span>点译文里的词，看几种其他译法，挑一个更顺的。选过的用词记在本机，之后的翻译自动沿用。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "三种入口，用哪个都行": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "选中文字后选区旁会出现一个小小的翻译按钮；不想看到它，可以在设置里关掉，改用右键菜单或快捷键 <span class=\"mono\">Alt+Shift+T</span>（macOS 为 <span class=\"mono\">Command+Shift+Y</span>）。快捷键在设置页「划词翻译」里点「修改」就能换。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "原文就在译文下面": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "弹窗里的原文默认折叠在译文下方，展开就能逐句核对。设置里也可以关掉「弹窗内保留原文」，让弹窗只显示译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "临时换一种目标语言": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "默认翻译成设置里选的目标语言。需要翻成别的语言时，在弹窗里直接换，当场重新翻译，不改动默认设置。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "点词换说法，记住你的用词": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "点译文里的任何一个词，会列出几种其他译法和简短说明。选中的说法存成本机的用词偏好，之后翻译到同样的原文时优先使用，划词弹窗、双语阅读、PDF 和翻译面板都会遵守。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "流式输出，等待更短": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "用大模型翻译时，译文一边生成一边显示，长段落也能很快开始读。也可以在设置里关掉流式输出，等整段译完再显示。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "五种翻译平台随时切换": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "点数翻译不用申请 API Key；浏览器的本机翻译免费，文字不离开电脑；也可以填入自己的 OpenAI（ChatGPT）、DeepSeek 或 DeepL Key。切换平台不影响其他设置。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "同样的内容不重复花钱": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "用自己的 Key 时，译文加密缓存在这个浏览器里，同样的内容再翻译直接显示，不再消耗 API 用量。需要时可以在设置里清除缓存，或在弹窗里重新翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "译文风格更自然": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "翻译提示词按目标语言配了风格指南：中文译文按中文的习惯断句、用词，少用翻译腔；容易译错的词另有义项提示。改动提示词前都会先做翻译质量评测。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<b>读外文资讯</b> <span>新闻、博客、论坛里偶尔看不懂的一句。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<b>查技术文档</b> <span>英文文档、报错说明和 API 参考。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<b>看社交媒体</b> <span>外文帖子、评论和回复。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<b>学外语</b> <span>对照原文，看看一句话还能怎么译。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "浏览器内部页面（如设置页）和扩展商店页面不允许扩展运行，这些页面上无法划词翻译。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "点词换说法需要大模型平台：点数翻译、ChatGPT 或 DeepSeek；DeepL 和本机翻译不支持。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "本机翻译只在提供内置翻译能力的浏览器上出现，需要先在设置里下载语言包。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "只有你选中并要求翻译的文字会被发出：用自己的 Key 时直接发给你选的平台；用点数翻译时经我们的服务器转给模型服务商，服务器不保存原文和译文；用本机翻译时文字不离开电脑。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "划词翻译的快捷键可以改吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "可以。在设置页「划词翻译」里点「修改」，换成你顺手的组合键。默认是 Alt+Shift+T，macOS 上是 Command+Shift+Y。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "选中文字后不想出现翻译按钮怎么办？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "在设置页关掉「划词浮动按钮」，之后只通过右键菜单和快捷键翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "能翻译成哪些语言？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "目标语言支持 24 种。设置好默认目标语言后，右键菜单会显示「翻译成」加上这个语言；弹窗里也能临时换。具体能翻哪些语言，取决于你选的翻译平台。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "不填 API Key 能用吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "能。装好后可以直接用试用点数翻译；支持的浏览器还可以下载语言包，用本机翻译免费翻文字。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "PDF 里的文字能划词翻译吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "能。在 Chrome 或 Edge 自带的 PDF 阅读器里选中文字，同样可以右键翻译；整份文档可以用 PDF 翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
+  "<a href=\"image-translation.html\"> <b>图片翻译</b> <span>按文字形状识别，译文排在原文的位置。</span> </a> <a href=\"bilingual-reading.html\"> <b>双语阅读</b> <span>一段原文、一段译文，没有广告打扰。</span> </a> <a href=\"translation-panel.html\"> <b>翻译面板</b> <span>单独的翻译页面，左边原文、右边译文。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "selection-translation.html"
+    ]
+  },
   "服务条款 · 划词": {
     "kind": "text",
     "tag": "title",
@@ -3276,6 +6215,1197 @@
     "tag": "p",
     "pages": [
       "terms.html"
+    ]
+  },
+  "翻译面板：浏览器里随手可用的 AI 翻译页 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "@meta:description|划词翻译面板：一个单独的翻译页面，左边粘贴原文，右边出译文；原文语言自动识别，可以换目标语言和翻译平台，复制译文，用自己的语音平台朗读。Chrome 和 Edge 还可以放进浏览器侧边栏。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "@meta:og:title|翻译面板：浏览器里随手可用的 AI 翻译页 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "@meta:og:description|划词翻译面板：一个单独的翻译页面，左边粘贴原文，右边出译文；原文语言自动识别，可以换目标语言和翻译平台，复制译文，用自己的语音平台朗读。Chrome 和 Edge 还可以放进浏览器侧边栏。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>翻译面板</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "翻译面板：不在网页上的文字，粘贴进来就翻译": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "邮件、聊天记录、文档里的一段外文，或者你要翻成外文的话：打开翻译面板，左边贴原文，右边出译文。Chrome 和 Edge 还可以把它放进浏览器侧边栏，边看网页边翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "@alt|翻译面板演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<b>打开面板</b> <span>从扩展图标弹窗打开翻译面板，或在 Chrome、Edge 的浏览器侧边栏里打开。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<b>粘贴原文</b> <span>把文字贴到左边，原文语言自动识别，也可以手动指定。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<b>选择目标语言</b> <span>在顶部选目标语言和翻译平台，点「翻译」。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<b>复制或朗读</b> <span>译文可以一键复制，也可以用自己的语音平台朗读出来。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "原文语言自动识别": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "贴进去的文字自动识别语言，识别不准时手动指定；原文和目标语言可以一键对调。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "换平台重新翻译": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "在顶部切换翻译平台或目标语言后直接重新翻译，方便比较不同平台的译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "放进浏览器侧边栏": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "Chrome 和 Edge 可以把翻译面板放进浏览器侧边栏，网页和翻译并排，不用来回切标签页。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "朗读译文": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "在设置里打开「语音朗读」并填入自己语音平台的 Key（MiniMax、ElevenLabs、Google Gemini 或 OpenAI），译文右下角会出现喇叭，按译文语言选音色。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "译文里的词同样可以点开换一种译法，用词偏好与其他功能共用。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "字数一目了然": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "原文框显示字符数，超出单次上限时会提示只翻译前面的部分。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<b>翻译聊天记录</b> <span>外文消息、邮件和评论。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<b>写外文</b> <span>把中文翻成要发出去的外文。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<b>比较译文</b> <span>同一段话换几个平台对比。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<b>听发音</b> <span>用语音朗读听一遍译文。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "语音朗读需要你自己的语音平台 Key，不经过我们，也不扣点数。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "浏览器侧边栏只在 Chrome 和 Edge 上可用。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "你粘贴的文字只发给你选的翻译平台；语音朗读直接请求你自己的语音平台，不经过我们的服务器。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "翻译面板在哪里打开？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "点浏览器工具栏上的扩展图标，在弹窗里打开；Chrome 和 Edge 还可以在浏览器侧边栏里打开。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "可以把中文翻译成外文吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "可以。原文语言、目标语言分开设置，24 种语言之间都能互译，具体取决于你选的翻译平台。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "朗读译文需要付费吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "朗读使用你自己的语音平台 Key，由语音平台按用量收费，不经过我们，也不扣点数。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "能同时比较不同平台的译文吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "在顶部切换平台后重新翻译，就能看到另一个平台的译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "<a href=\"selection-translation.html\"> <b>划词翻译</b> <span>选中文字，右键或按快捷键，译文显示在弹窗里。</span> </a> <a href=\"local-translation.html\"> <b>本机翻译</b> <span>浏览器内置翻译，免费，文字不离开电脑。</span> </a> <a href=\"bilingual-reading.html\"> <b>双语阅读</b> <span>一段原文、一段译文，没有广告打扰。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "translation-panel.html"
+    ]
+  },
+  "视频双语字幕插件：YouTube、Bilibili、Netflix 双语字幕 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "@meta:description|在线视频双语字幕浏览器插件：在 YouTube、Bilibili、Netflix、Coursera、Udemy、TED 的播放器上点一下，读取视频自带的字幕翻译后与原文一起显示；只翻播放位置附近，点字幕里的词可查看其他译法。支持 Chrome、Edge、Firefox。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "@meta:og:title|视频双语字幕插件：YouTube、Bilibili、Netflix 双语字幕 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "@meta:og:description|在线视频双语字幕浏览器插件：在 YouTube、Bilibili、Netflix、Coursera、Udemy、TED 的播放器上点一下，读取视频自带的字幕翻译后与原文一起显示；只翻播放位置附近，点字幕里的词可查看其他译法。支持 Chrome、Edge、Firefox。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>在线视频双语字幕</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "在线视频双语字幕：YouTube、Bilibili、Netflix 上原文和译文一起看": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "在支持的视频网站上，点播放器控制条上的双语字幕按钮，扩展直接读取视频自带的字幕（包括自动生成的字幕），翻译后和原文一起显示在视频上。不下载视频，也不识别声音，打开就能看，长视频也不用等。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "@alt|在线视频双语字幕演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<b>打开视频</b> <span>在 YouTube、Bilibili、Netflix、Coursera、Udemy 或 TED 上打开一个有字幕的视频。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<b>开启双语字幕</b> <span>点播放器控制条上的双语字幕按钮；其他网站上带字幕轨的视频，从扩展图标弹窗或右键「翻译这个视频」开启。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<b>边看边翻</b> <span>扩展只翻译播放位置附近的字幕，拖动进度条也跟得上。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<b>点词查说法</b> <span>点字幕里的词，视频自动暂停，可以查看其他译法。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "六个视频网站，开箱即用": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "YouTube（包括自动生成的字幕）、Bilibili、Netflix、Coursera、Udemy 和 TED 的播放器上直接出现双语字幕按钮；第一次看到时会有一次性的引导提示。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "任何带字幕轨的网页": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "其他网站上的视频，只要页面里有原生字幕轨，也能从扩展图标弹窗或右键「翻译这个视频」开启。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "三种显示方式": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "双语、仅译文、仅原文三种显示方式随时切换，字幕字号可以在 0.7 到 1.6 倍之间调整，设置会记住。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "只翻附近，省用量": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "按播放进度分批预翻译：往后 3 分钟、往前 30 秒，不一打开就翻完整部视频；拖动进度条后从新位置继续。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "点词暂停，换说法": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "点字幕里的词，视频自动暂停，弹出这个词的其他译法；选中的说法记在本机，之后的翻译自动沿用。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "不需要额外权限": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "直接读取现成的字幕文字，不录制声音、不下载视频，Chrome、Edge 和 Firefox 都能用。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<b>看外文课程</b> <span>Coursera、Udemy 上的外文课。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<b>看演讲</b> <span>TED 演讲和会议录像。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<b>看剧和纪录片</b> <span>Netflix 上的外语内容。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<b>学外语</b> <span>原文和译文一起看，边看边学。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "只翻译视频自带的字幕；没有字幕的视频，可以试试整份视频翻译。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "播放器控制条上的按钮可以在设置里关掉。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "自动生成的字幕本身可能有识别错误，译文会受影响。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "扩展只读取视频网站公开提供的字幕文字，不下载视频、不录制声音；只有要翻译的字幕文字会发给你选的平台。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "支持哪些视频网站？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "YouTube、Bilibili、Netflix、Coursera、Udemy 和 TED 直接支持；其他网站上带原生字幕轨的视频也能开启。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "YouTube 自动生成的字幕能翻译吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "能。自动生成的字幕和人工字幕都可以翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "会不会很费点数或 API 用量？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "扩展只翻译播放位置附近的字幕，不会一打开就翻完整部视频；用自己的 Key 时还会缓存已翻译的内容。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "可以只显示译文吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "可以。在双语、仅译文、仅原文之间切换即可，字号也能调。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "Firefox 能用吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "video-subtitles.html",
+      "video-translation.html"
+    ]
+  },
+  "能。在线视频双语字幕在 Chrome、Edge 和 Firefox 上都可以用。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "<a href=\"video-translation.html\"> <b>整份视频翻译</b> <span>没有字幕的视频，识别语音后整篇翻译。</span> </a> <a href=\"bilingual-reading.html\"> <b>双语阅读</b> <span>一段原文、一段译文，没有广告打扰。</span> </a> <a href=\"selection-translation.html\"> <b>划词翻译</b> <span>选中文字，右键或按快捷键，译文显示在弹窗里。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-subtitles.html"
+    ]
+  },
+  "视频翻译插件：没有字幕的网页视频生成双语字幕 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "@meta:description|视频翻译浏览器插件：在网页视频上右键「翻译这个视频」，扩展取下视频文件，在本机识别语音，再整篇翻译成双语字幕，跟着播放显示；关掉标签页也会在后台翻完，翻好的视频和字幕留在本机，可重看、可修改。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "@meta:og:title|视频翻译插件：没有字幕的网页视频生成双语字幕 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "@meta:og:description|视频翻译浏览器插件：在网页视频上右键「翻译这个视频」，扩展取下视频文件，在本机识别语音，再整篇翻译成双语字幕，跟着播放显示；关掉标签页也会在后台翻完，翻好的视频和字幕留在本机，可重看、可修改。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>整份视频翻译</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "整份视频翻译：没有字幕的网页视频，也能看双语字幕": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "网页上的短视频没有字幕？在视频上右键「翻译这个视频」，扩展取下整个视频文件，在本机识别语音，再整篇翻译成双语字幕，跟着播放显示在视频上。TikTok 上点视频右上角的按钮就行。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "@alt|整份视频翻译演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<b>右键视频</b> <span>在网页视频上右键，选「翻译这个视频」；TikTok 上点正在播放的视频右上角的「翻译视频」。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<b>识别语音</b> <span>扩展取下视频文件，在本机识别说的是哪种语言和每句话；翻译平台是 ChatGPT 时，声音交给 OpenAI 转写。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<b>整篇翻译</b> <span>整段文字一次翻译，按说话的停顿断句，视频标题也一起翻译。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<b>边看边改</b> <span>双语字幕跟着播放显示；在「视频翻译」页可以重看，译文可以直接修改。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "整篇翻译，语句更连贯": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "不是一句一句孤立地翻：识别完整段语音后一次翻译，每一句都能看到前后文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "按停顿断句": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "字幕跟着说话的停顿切开，过长的句子单独重切，读起来不会一行塞满。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "自动判断语言": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "先用已安装语言包的几种语言同时试听，判断说的是哪种再继续识别；判断不了时会请你选择。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "关掉页面也会翻完": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "任务在后台进行，关掉浮层或标签页照样完成；进度和完成提示显示在你正在看的网页右下角和扩展图标上。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "翻好的视频留在本机": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "视频文件和字幕存在扩展自己的存储里（最多 30 个、500 MB），在「视频翻译」页可以重看、删除（几秒内可撤销）。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "译文可以直接改": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "在「视频翻译」页修改字幕译文，改过的内容存回记录，同时保留机器译文，随时可以对照。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "TikTok 一键翻译": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "TikTok 拦掉了右键菜单，扩展在视频右上角放了一个「翻译视频」按钮，推荐流和详情页都能用；不需要时可以在按钮上关掉。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<b>看短视频</b> <span>没有字幕的外文短视频和片段。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<b>看新闻视频</b> <span>新闻网站上的外文报道。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<b>学外语</b> <span>对照原文字幕和译文反复看。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<b>整理资料</b> <span>把视频内容存成可修改的双语字幕。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "适合 10 分钟、100 MB 以内能直接下载的视频文件。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "YouTube 这类分段串流的视频取不到整个文件，请用在线视频双语字幕。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "需要浏览器的设备端语音识别和对应的语言包；Firefox 暂不支持整份视频翻译。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "默认在本机识别语音，声音不离开电脑；翻译平台选 ChatGPT 时，声音交给 OpenAI 转写。只有识别出的文字会发给翻译平台。视频文件和字幕只存在这个浏览器里，无痕窗口不记录。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "哪些视频能用整份视频翻译？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "能直接下载的视频文件，10 分钟、100 MB 以内。YouTube 这类分段串流的视频请用在线视频双语字幕。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "翻译时必须一直开着页面吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "不用。任务在后台进行，关掉浮层或标签页也会翻完，完成后在网页右下角和扩展图标上提示。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "识别的语言不对怎么办？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "扩展先试听几种语言再判断；判断不了时会请你选择。也可以在「视频翻译」页修改译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "翻好的视频在哪里看？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "打开扩展的「视频翻译」页，左侧列表里是翻过的视频，可以重看、修改字幕或删除。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "整份视频翻译暂不支持 Firefox；在线视频双语字幕在 Firefox 上可以用。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "<a href=\"video-subtitles.html\"> <b>在线视频双语字幕</b> <span>YouTube 等视频直接显示双语字幕。</span> </a> <a href=\"image-translation.html\"> <b>图片翻译</b> <span>按文字形状识别，译文排在原文的位置。</span> </a> <a href=\"bilingual-reading.html\"> <b>双语阅读</b> <span>一段原文、一段译文，没有广告打扰。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "video-translation.html"
+    ]
+  },
+  "整站翻译插件：网页自动翻译成你的语言 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "@meta:description|整站翻译浏览器插件：在网页上右键勾选「翻译这个网站」，这个网站及其子域名的页面都会自动翻译成目标语言，直到取消勾选。只翻滚动到的内容，相同文字只翻一次，已是目标语言的页面不翻。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "@meta:og:title|整站翻译插件：网页自动翻译成你的语言 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "@meta:og:description|整站翻译浏览器插件：在网页上右键勾选「翻译这个网站」，这个网站及其子域名的页面都会自动翻译成目标语言，直到取消勾选。只翻滚动到的内容，相同文字只翻一次，已是目标语言的页面不翻。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>整站翻译</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "整站翻译：勾选一次，这个网站的页面都自动翻译": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "经常逛的外文网站，不想每页都手动翻译？在网页空白处右键，勾选「翻译这个网站」。之后这个网站及其子域名的页面打开就自动翻译成你的语言，直到再次点它取消勾选。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "右键勾选一次，持续生效": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "只翻滚动到的内容": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "相同文字只请求一次": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "可单独选择翻译平台": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<b>右键勾选</b> <span>在网页空白处右键，勾选「翻译这个网站」。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<b>确认平台</b> <span>第一次用会花钱的平台时，页面上会先提示用量，可以改用免费的本机翻译。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<b>自动翻译</b> <span>这个网站的页面打开就翻译，滚动到哪里翻译到哪里，新加载的内容也会翻。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<b>随时取消</b> <span>再点一次「翻译这个网站」取消勾选，页面恢复原文。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "名单按域名记住，包括子域名；只存在这个浏览器里，在设置页可以查看、单独移除或全部移除。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "只翻看得到的内容": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "只翻译滚动到视口附近的内容，长页面不会一打开就把整页送去翻译，省时间也省用量。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "相同文字只翻一次": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "同一个页面里重复出现的文字只请求一次，菜单、按钮这类重复文字不会反复消耗用量。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "已是目标语言就不翻": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "页面本来就是目标语言时不翻译，不花用量；同一网站上其他语言的页面照常自动翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "单独选翻译平台": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "整站翻译可以在设置里单独选平台，比如日常划词用大模型，整站翻译用免费的本机翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "关掉就恢复原文": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "取消勾选后，页面上被翻译的文字换回原文；页面后来自己改过的文字保持原样。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "同站框架也会翻": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "老式分框架的网站和同站嵌入的内容会一起翻译；别的网站嵌进来的广告、播放器不翻。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<b>常逛的外文论坛</b> <span>帖子、回复和用户界面。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<b>外文资讯网站</b> <span>新闻、评测和专栏。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<b>海外购物网站</b> <span>商品列表和详情页。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<b>外文文档站</b> <span>从目录到正文都自动翻译。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "整站翻译直接替换网页上的文字；想对照原文读一篇文章，可以用双语阅读。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "网页文字多，用点数或自己的 Key 会消耗较多用量；本机翻译免费。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "名单只存在这个浏览器里。开启整站翻译后，这个网站上视口附近的文字会按所选平台自动翻译；用本机翻译时，文字不离开电脑。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "整站翻译会一直翻译吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "会。勾选后这个网站及其子域名的页面都会自动翻译，直到你再次点「翻译这个网站」取消勾选。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "会不会很费用量？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "扩展只翻译滚动到的内容，相同文字只请求一次，已经是目标语言的页面不翻。也可以给整站翻译单独选择免费的本机翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "怎么看哪些网站开了整站翻译？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "在设置页「整站翻译」里可以看到名单，可以单独移除或全部移除。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "整站翻译和双语阅读有什么区别？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "整站翻译在原网页上把文字换成译文，适合浏览整个网站；双语阅读把一篇文章排成原文译文对照的阅读页。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"bilingual-reading.html\"> <b>双语阅读</b> <span>一段原文、一段译文，没有广告打扰。</span> </a> <a href=\"element-translation.html\"> <b>元素翻译</b> <span>给网页上的某一块加翻译按钮，按网站记住。</span> </a> <a href=\"local-translation.html\"> <b>本机翻译</b> <span>浏览器内置翻译，免费，文字不离开电脑。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "website-translation.html"
     ]
   }
 }

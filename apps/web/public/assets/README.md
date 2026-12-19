@@ -27,6 +27,8 @@
 
 全部 1280×800（16:10）、30fps、H.264 + faststart、**无音轨**，单文件 0.38–1.26 MB。首尾都淡入淡出，循环播放不会跳。
 
+每段视频有一张同名封面 `poster-*.jpg`（ffmpeg 从视频里截的一帧，1280×800）：功能介绍页先显示它，视频就绪后替换；它也是该页的 og:image 和 VideoObject 缩略图。重录视频后重新截一帧，例如 `ffmpeg -ss 9 -i demo-image.mp4 -frames:v 1 -q:v 4 poster-image.jpg`。
+
 - 全部九段均为当前扩展的真实界面与交互链路录制（`tools/capture/`，不进 git），模型返回使用本地可复现的预设译文。
 - `demo-image.mp4` 使用 Pepper&Carrot 第 1 话日文版第 2 页（David Revoy，日文翻译 guruguru，CC BY 4.0），署名标在画面右下角和片尾，换素材时署名要跟着换。
 - `demo-video.mp4` 与 `demo-stream.mp4` 使用本地脚本自绘的无版权示例短片（`make-demo-videos.mjs`）。

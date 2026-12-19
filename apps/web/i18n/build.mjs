@@ -249,27 +249,73 @@ function withAlternates(html, block) {
 }
 
 /**
- * 结构化数据（JSON-LD）：只写进带 i18n:jsonld 占位的页面（首页）。
+ * 结构化数据（JSON-LD）：只写进带 i18n:jsonld 占位的页面（首页与功能介绍页）。
  * 名称、简介、图片都取自这一页已经译好的 meta，各语言各自一份，不另外维护文案。
+ * 功能介绍页：WebPage + BreadcrumbList（划词 › 功能 › 这一页，末项取 data-crumb 的文字）；
+ * 有演示视频（.frame[data-video]）时加 VideoObject，封面是同名的 assets/poster-*.jpg，日期与时长取 data-video-date / data-video-duration；
+ * 页面里有常见问题（details.faq-item）时加 FAQPage，问答取自页面上已经译好的文字。
  * 它是不执行的数据块，CSP 的 script-src 不管它（test/csp.mjs 也跳过它）。
  */
 function withJsonLd(html, loc, page) {
   if (!html.includes(LD_START)) return html;
+  const decode = (text) => text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const plain = (fragment) => decode(String(fragment || '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
   const meta = (attr, name) => {
     const m = new RegExp('<meta ' + attr + '="' + name + '" content="([^"]*)"').exec(html);
-    return m ? m[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') : undefined;
+    return m ? decode(m[1]) : undefined;
   };
   const name = meta('property', 'og:site_name');
   const home = urlFor(loc, 'index.html');
+  const url = urlFor(loc, page);
+  const faqs = [...html.matchAll(/<details class="faq-item">\s*<summary>([\s\S]*?)<\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*<\/details>/g)]
+    .map((m) => ({ '@type': 'Question', name: plain(m[1]), acceptedAnswer: { '@type': 'Answer', text: plain(m[2]) } }));
+  const faqPage = faqs.length ? [{ '@type': 'FAQPage', '@id': url + '#faq', inLanguage: loc.htmlLang, mainEntity: faqs }] : [];
+  // 防止 JSON 里出现 </script>：把 < 写成转义
+  const block = (data) => LD_START + '\n<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>\n' + LD_END;
+  const website = { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name, inLanguage: enabled().map((l) => l.htmlLang) };
+  if (page !== 'index.html') {
+    const title = plain((/<title>([\s\S]*?)<\/title>/.exec(html) || [])[1]);
+    const h1 = plain((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html) || [])[1]) || title;
+    const crumb = plain((/<span data-crumb>([\s\S]*?)<\/span>/.exec(html) || [])[1]) || title;
+    const featuresName = plain((/<a href="[^"]*#features">([\s\S]*?)<\/a>\s*<span aria-hidden="true">\/<\/span>\s*<span data-crumb>/.exec(html) || [])[1]);
+    const description = meta('name', 'description');
+    const graph = [
+      website,
+      {
+        '@type': 'WebPage', '@id': url + '#webpage', url, name: title, headline: h1, description,
+        inLanguage: loc.htmlLang, isPartOf: { '@id': SITE + '/#website' }, about: { '@id': home + '#app' },
+        breadcrumb: { '@id': url + '#breadcrumb' }, primaryImageOfPage: meta('property', 'og:image'),
+      },
+      {
+        '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name, item: home },
+          ...(featuresName ? [{ '@type': 'ListItem', position: 2, name: featuresName, item: home + '#features' }] : []),
+          { '@type': 'ListItem', position: featuresName ? 3 : 2, name: crumb, item: url },
+        ],
+      },
+    ];
+    const video = /<div class="frame" data-video="([^"]+)" data-video-date="([^"]+)" data-video-duration="([^"]+)"/.exec(html);
+    if (video) {
+      const file = video[1].replace(/^\/+/, '');
+      graph[1].video = { '@id': url + '#video' };
+      graph.push({
+        '@type': 'VideoObject', '@id': url + '#video', name: h1, description,
+        thumbnailUrl: SITE + '/' + file.replace(/demo-([\w-]+)\.mp4$/, 'poster-$1.jpg'),
+        contentUrl: SITE + '/' + file, uploadDate: video[2], duration: video[3], inLanguage: loc.htmlLang,
+      });
+    }
+    return html.replace(new RegExp(LD_START + '[\\s\\S]*?' + LD_END), block({ '@context': 'https://schema.org', '@graph': [...graph, ...faqPage] }));
+  }
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name, inLanguage: enabled().map((l) => l.htmlLang) },
+      website,
       {
         '@type': 'SoftwareApplication',
         '@id': home + '#app',
         name,
-        url: urlFor(loc, page),
+        url,
         description: meta('name', 'description'),
         image: meta('property', 'og:image'),
         inLanguage: loc.htmlLang,
@@ -290,12 +336,10 @@ function withJsonLd(html, loc, page) {
           'https://github.com/csswork/AiTranslation',
         ],
       },
+      ...faqPage,
     ],
   };
-  // 防止 JSON 里出现 </script>：把 < 写成转义
-  const json = JSON.stringify(data).replace(/</g, '\\u003c');
-  const block = LD_START + '\n<script type="application/ld+json">' + json + '</script>\n' + LD_END;
-  return html.replace(new RegExp(LD_START + '[\\s\\S]*?' + LD_END), block);
+  return html.replace(new RegExp(LD_START + '[\\s\\S]*?' + LD_END), block(data));
 }
 
 function htmlTag(loc) {
@@ -519,6 +563,7 @@ async function translate(code) {
     '1. HTML 标签与属性原样保留（如 <span class="mono">chrome.storage.local</span>、<a class="link" href="...">）；标签不能增删，href/src 一个字符都不要改。kind 只表示上下文，不要按 kind 在译文外添加标签；',
     '2. 不翻译 OpenAI、ChatGPT、DeepSeek、DeepL、GitHub、Chrome、GPL-3.0、API Key、chrome.storage.local、URL 与代码；',
     '3. 产品名「划词」统一写作 Huaci，不要意译；完整名称「划词 – AI 翻译与双语阅读」写作「Huaci – 」加后半句的译文（英文为 Huaci – AI Translator & Bilingual Reader）；',
+    '   「划词翻译」是功能名（在网页上选中文字后翻译），按意思译（英文为 Selection translation），不要写成 Huaci 翻译；只有单独的「划词」指产品时才写作 Huaci。',
     '4. 技术说明文语气，克制准确，不用感叹号；表格单元格保持简短；',
     '5. 只输出译文，不要解释。',
     '6. 严格保留版本号、金额、点数及数值；“即将上线”“计划”“尚未开放”必须保留其未发布含义，不能译成已经可用。',

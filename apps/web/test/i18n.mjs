@@ -15,7 +15,8 @@ import { execFileSync } from 'node:child_process';
 const ROOT = new URL('..', import.meta.url).pathname;
 const CONFIG = JSON.parse(fs.readFileSync(ROOT + 'i18n/locales.json', 'utf8'));
 const enabled = CONFIG.locales.filter((l) => l.enabled);
-const PAGES = ['index.html', 'privacy.html', 'terms.html', 'changelog.html'];
+const FEATURE_PAGES = JSON.parse(fs.readFileSync(new URL('./feature-pages.json', import.meta.url), 'utf8'));
+const PAGES = ['index.html', 'privacy.html', 'terms.html', 'changelog.html', ...FEATURE_PAGES];
 const VERSION = JSON.parse(fs.readFileSync(ROOT + '../extension/manifest.json', 'utf8')).version;
 
 // 包括中文在内，每种语言都必须有当前版本与遗漏的历史版本记录。

@@ -1,0 +1,83 @@
+/**
+ * 搜索引擎相关：功能介绍页的标题、描述、h1、canonical、结构化数据、演示视频与封面，
+ * 页头「功能」子菜单（每一页都要能通往全部功能页），以及站点地图。每种语言都查。
+ * 功能页清单在 test/feature-pages.json，顺序就是子菜单的顺序（用户端页头按同样顺序，后端测试对照）。
+ */
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const CONFIG = JSON.parse(fs.readFileSync(ROOT + 'i18n/locales.json', 'utf8'));
+const enabled = CONFIG.locales.filter((l) => l.enabled);
+const FEATURES = JSON.parse(fs.readFileSync(new URL('./feature-pages.json', import.meta.url), 'utf8'));
+const sitemap = fs.readFileSync(ROOT + 'public/sitemap.xml', 'utf8');
+const OTHER = ['index.html', 'changelog.html', 'privacy.html', 'terms.html', '404.html'];
+
+function graph(html, file) {
+  const m = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
+  assert.ok(m, file + ' 缺结构化数据');
+  const data = JSON.parse(m[1]);
+  return (type) => data['@graph'].filter((node) => node['@type'] === type);
+}
+const count = (html, re) => (html.match(re) || []).length;
+/** 中文源页写相对地址，生成的各语言页写成带语言前缀的绝对地址；404 一律写根路径 */
+const linksTo = (html, prefix, page) => html.includes('href="' + prefix + page + '"') || (prefix === '/' && html.includes('href="' + page + '"'));
+
+for (const loc of enabled) {
+  const prefix = loc.path ? '/' + loc.path + '/' : '/';
+  const dir = ROOT + 'public' + prefix;
+
+  // 每一页的页头都有功能子菜单，按清单顺序列出全部功能页
+  for (const page of [...OTHER, ...FEATURES]) {
+    const html = fs.readFileSync(dir + page, 'utf8');
+    const menu = /<details class="nav-menu"[\s\S]*?<\/details>/.exec(html)?.[0] || '';
+    assert.ok(menu, loc.code + '/' + page + ' 页头缺功能子菜单');
+    const hrefs = [...menu.matchAll(/<li><a href="([^"]+)"/g)].map((m) => m[1].split('/').pop());
+    assert.deepEqual(hrefs, FEATURES, loc.code + '/' + page + ' 子菜单的功能页不全或顺序不对');
+  }
+
+  for (const page of FEATURES) {
+    const file = loc.code + '/' + page;
+    const url = CONFIG.site + prefix + page;
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'), 'sitemap 缺 ' + url);
+    const html = fs.readFileSync(dir + page, 'utf8');
+    const title = /<title>([^<]+)<\/title>/.exec(html)?.[1] || '';
+    const description = /<meta name="description" content="([^"]+)"/.exec(html)?.[1] || '';
+    assert.ok(title.length >= 10, file + ' 标题太短');
+    assert.ok(description.length >= 50, file + ' 描述太短');
+    assert.equal(count(html, /<h1[\s>]/g), 1, file + ' 应当只有一个 h1');
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '"'), file + ' canonical 不对');
+    assert.ok(html.includes('<meta property="og:url" content="' + url + '"'), file + ' og:url 不对');
+    for (const other of enabled) assert.ok(html.includes('hreflang="' + other.htmlLang + '"'), file + ' 缺 ' + other.htmlLang + ' 的 hreflang');
+
+    const ld = graph(html, file);
+    assert.equal(ld('WebPage')[0]?.url, url, file + ' WebPage 地址不对');
+    const crumbs = ld('BreadcrumbList')[0]?.itemListElement || [];
+    assert.equal(crumbs.at(-1)?.item, url, file + ' 面包屑末项不对');
+    assert.ok(crumbs.length === 3 && crumbs.every((item) => item.name && !/[<>]/.test(item.name)), file + ' 面包屑应有三级且名称是纯文字');
+    const faqs = count(html, /<details class="faq-item">/g);
+    assert.ok(faqs >= 4, file + ' 常见问题太少');
+    assert.equal(ld('FAQPage')[0]?.mainEntity.length, faqs, file + ' 常见问题与结构化数据条数不一致');
+
+    // 有演示视频的页：VideoObject 的视频和封面文件都存在
+    const video = /data-video="([^"]+)"/.exec(html)?.[1];
+    if (video) {
+      const node = ld('VideoObject')[0];
+      assert.ok(node, file + ' 缺 VideoObject');
+      for (const asset of [node.contentUrl, node.thumbnailUrl]) {
+        assert.ok(fs.existsSync(ROOT + 'public/' + asset.replace(CONFIG.site + '/', '')), file + ' 视频素材不存在：' + asset);
+      }
+      assert.match(node.uploadDate, /^\d{4}-\d{2}-\d{2}$/, file + ' uploadDate 格式不对');
+      assert.match(node.duration, /^PT\d+S$/, file + ' duration 格式不对');
+    }
+    // 每个功能页都链到其他全部功能页，不留孤页
+    for (const other of FEATURES) if (other !== page) assert.ok(linksTo(html, prefix, other), file + ' 没有链接到 ' + other);
+  }
+}
+
+// 首页的功能区块链接到对应的功能介绍页
+const home = fs.readFileSync(ROOT + 'public/index.html', 'utf8');
+const more = [...home.matchAll(/<p class="feature-more"><a class="link" href="([^"]+)"/g)].map((m) => m[1]);
+assert.ok(more.length >= 9, '首页功能区块缺少通往功能介绍页的链接');
+
+console.log(FEATURES.length + ' 个功能介绍页 × ' + enabled.length + ' 种语言：子菜单、标题、结构化数据、视频与站点地图通过');
