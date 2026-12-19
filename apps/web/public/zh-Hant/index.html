@@ -85,20 +85,18 @@
       <div class="hero-copy">
         <a class="release-pill" href="/zh-Hant/changelog.html#v2-6-0" data-latest-release><span class="mono release-ver" data-extension-version>v2.6.0</span> <span>新版：線上影片雙語字幕，截圖翻譯。</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
         <h1>選取，按右鍵，<br /><span class="dim">然後繼續閱讀。</span></h1>
-        <p class="hero-sub">網頁上的一句話、一張圖片、一份 PDF、一段影片，或者一整篇文章，按右鍵就能翻譯成你的語言。裝好就能用，不用先填 API Key；支援的瀏覽器還可下載語言包，免費在本機翻譯文字。也可以使用自己的 OpenAI、DeepSeek 或 DeepL Key。</p>
+        <p class="hero-sub">一句話、一張圖片、一份 PDF 或一整篇文章，按右鍵就能翻譯成你的語言。安裝後即可使用，不必先填寫 API Key。</p>
         <!-- 安装按钮默认直达 Chrome 应用商店详情页（网页无法替用户安装扩展，只能送到商店由用户点「添加至 Chrome」）；
              main.js 认出是 Edge 时改为 Edge 加载项商店（data-edge-href）并换上「安装到 Edge」，
              认出是桌面 Firefox 时改为 Firefox 附加组件商店（data-firefox-href）并换上「安装到 Firefox」。
              main.js 发现是 Safari 等其他浏览器或手机浏览器时，改为跳到下面的安装说明并显示提示 -->
         <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">安裝到 Chrome</span> <span data-for-browser="edge" hidden>安裝到 Edge</span> <span data-for-browser="firefox" hidden>安裝到 Firefox</span> </a> <a class="btn btn-ghost btn-lg" href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">檢視原始碼</a></div>
-        <p class="install-note">現已上架 Chrome 線上應用程式商店、Edge 擴充功能商店和 Firefox 附加元件商店。</p>
         <p class="install-note" data-install-note hidden>這個瀏覽器無法安裝擴充功能：請在電腦上用 Chrome、Edge、Firefox 或其他 Chromium 核心瀏覽器開啟本頁。</p>
         <button class="copy-link" type="button" data-copy-link hidden><span data-copy-state="idle">複製本頁連結</span> <span data-copy-state="done" hidden>已複製</span></button>
         <ul class="hero-meta">
-          <li><b>開源</b> GPL-3.0 · 24 種語言</li>
-          <li>Chrome / Edge 116+ · Firefox 142+</li>
-          <li>不儲存譯文 · 無第三方統計</li>
-          <li>不填 Key 也能試用</li>
+          <li>開源免費</li>
+          <li>24 種語言</li>
+          <li>Chrome · Edge · Firefox</li>
         </ul>
       </div>
 
@@ -114,7 +112,7 @@
             <!-- 示意图拆成两层独立的 <svg>，载入时演示一遍：鼠标拖选两行 → 右键弹出菜单、点「翻译」 → 弹窗淡入 → 译文逐段流出 → 光标闪烁
                  （styles.css「首屏示意图」、main.js「译文逐段流出」）。静止时就是完成后的样子。
                  颜色属性是深色原稿，给不认 light-dark() 的老浏览器兜底；新浏览器由 CSS token 接管、随配色切换。 -->
-            <div class="pv" role="img" aria-label="擴充功能效果示意：選取的外文段落上方浮現一個置中的彈出視窗，譯文正在逐字出現。">
+            <div class="pv pv-scene" id="pv-s1" role="img" aria-label="擴充功能效果示意：選取的外文段落上方浮現一個置中的彈出視窗，譯文正在逐字出現。" data-duration="8200">
               <!-- 底层：背后的网页 -->
               <svg class="pv-layer pv-page" viewBox="0 0 800 500" aria-hidden="true" focusable="false">
                 <defs>
@@ -197,8 +195,319 @@
                 <rect class="pv-accent pv-caret" x="248" y="259" width="2" height="17" fill="#6d70f5"/>
               </svg>
             </div>
+            <div class="pv pvx pvi pv-scene" id="pv-s2" role="img" aria-label="擴充功能效果示意：右鍵一張漫畫圖片，對白的日文被識別出來，換成按原位置直排的中文譯文。" data-duration="7600" hidden>
+              <svg class="pv-layer" viewBox="0 0 800 500" aria-hidden="true" focusable="false">
+<rect class="pv-bg" width="800" height="500" fill="#0d1016"/>
+<rect class="pv-t1" x="64" y="40" width="250" height="14" rx="7" fill="rgba(255,255,255,.2)"/>
+<rect class="pv-t2" x="64" y="64" width="140" height="9" rx="4.5" fill="rgba(255,255,255,.09)"/>
+<rect class="pvi-paper" x="64" y="94" width="420" height="376" rx="4" fill="#22211e" stroke="#3a3834"/>
+<rect class="pvi-panel" x="76" y="106" width="254" height="352" fill="none" stroke="#c9c5bb" stroke-width="2.4"/>
+<rect class="pvi-panel" x="342" y="106" width="130" height="170" fill="none" stroke="#c9c5bb" stroke-width="2.4"/>
+<rect class="pvi-panel" x="342" y="288" width="130" height="170" fill="none" stroke="#c9c5bb" stroke-width="2.4"/>
+<defs><pattern id="pvi-tone" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle class="pvi-tone-dot" cx="3" cy="3" r="1.15" fill="rgba(255,255,255,.22)"/></pattern></defs>
+<rect x="78" y="330" width="250" height="126" fill="url(#pvi-tone)"/>
+<rect x="344" y="290" width="126" height="166" fill="url(#pvi-tone)" opacity=".6"/>
+<path class="pvi-speed" d="M344 118 L470 128 M344 140 L470 146 M344 162 L470 164 M344 184 L470 182 M344 206 L470 200 M344 228 L470 218 M344 250 L470 236 M344 268 L470 252" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+<path class="pvi-art" d="M90 404 H316 M110 404 V300 M104 300 h12 M90 352 C150 340 230 344 316 330 M356 420 H460 M380 420 v-40 h26 v40 M430 420 v-62 h18 v62" fill="none" stroke="#8d897f" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse class="pvi-bubble" cx="236" cy="196" rx="40" ry="70" fill="#fdfcf9" stroke="#16171f" stroke-width="2"/>
+<text class="pvi-ink pvi-jp pvi-d1" font-size="19" text-anchor="middle" fill="#16171f" translate="no"><tspan x="236" y="167.5">等</tspan><tspan x="236" y="189.9">等</tspan><tspan x="236" y="212.3">我</tspan><tspan x="236" y="234.8">！</tspan></text>
+<text class="pvi-ink pvi-zh pvi-d1" font-size="19" text-anchor="middle" fill="#16171f" translate="no"><tspan x="236" y="167.5">等</tspan><tspan x="236" y="189.9">等</tspan><tspan x="236" y="212.3">我</tspan><tspan x="236" y="234.8">！</tspan></text>
+<rect class="pvi-box pvi-d1" x="220.8" y="144.2" width="30.4" height="103.7" rx="5" fill="none" stroke="#6d70f5" stroke-width="1.6" stroke-dasharray="4 3"/>
+<ellipse class="pvi-bubble" cx="407" cy="172" rx="34" ry="50" fill="#fdfcf9" stroke="#16171f" stroke-width="2"/>
+<text class="pvi-ink pvi-jp pvi-d2" font-size="17" text-anchor="middle" fill="#16171f" translate="no"><tspan x="407" y="156.5">末</tspan><tspan x="407" y="176.6">班</tspan><tspan x="407" y="196.7">車</tspan></text>
+<text class="pvi-ink pvi-zh pvi-d2" font-size="17" text-anchor="middle" fill="#16171f" translate="no"><tspan x="407" y="156.5">末</tspan><tspan x="407" y="176.6">班</tspan><tspan x="407" y="196.7">車</tspan></text>
+<rect class="pvi-box pvi-d2" x="393.4" y="134.9" width="27.2" height="74.2" rx="5" fill="none" stroke="#6d70f5" stroke-width="1.6" stroke-dasharray="4 3"/>
+<ellipse class="pvi-bubble" cx="407" cy="362" rx="34" ry="58" fill="#fdfcf9" stroke="#16171f" stroke-width="2"/>
+<text class="pvi-ink pvi-jp pvi-d3" font-size="17" text-anchor="middle" fill="#16171f" translate="no"><tspan x="407" y="336.5">ま</tspan><tspan x="407" y="356.6">た</tspan><tspan x="407" y="376.6">明</tspan><tspan x="407" y="396.7">日</tspan></text>
+<text class="pvi-ink pvi-zh pvi-d3" font-size="17" text-anchor="middle" fill="#16171f" translate="no"><tspan x="407" y="346.5">明</tspan><tspan x="407" y="366.6">天</tspan><tspan x="407" y="386.7">見</tspan></text>
+<rect class="pvi-box pvi-d3" x="393.4" y="314.9" width="27.2" height="94.2" rx="5" fill="none" stroke="#6d70f5" stroke-width="1.6" stroke-dasharray="4 3"/>
+<g class="pvi-scan"><rect x="64" y="94" width="420" height="2" fill="#6d70f5" class="pv-accent"/><rect x="64" y="70" width="420" height="24" fill="rgba(109,112,245,.12)" class="pvi-scan-glow"/></g>
+<rect class="pv-ln" x="512" y="104" width="220" height="10" rx="5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="512" y="128" width="236" height="10" rx="5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="512" y="152" width="190" height="10" rx="5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="512" y="192" width="230" height="10" rx="5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="512" y="216" width="236" height="10" rx="5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="512" y="240" width="150" height="10" rx="5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln2" x="512" y="280" width="210" height="10" rx="5" fill="rgba(255,255,255,.08)"/>
+<rect class="pv-ln2" x="512" y="304" width="236" height="10" rx="5" fill="rgba(255,255,255,.08)"/>
+<rect class="pv-ln2" x="512" y="328" width="120" height="10" rx="5" fill="rgba(255,255,255,.08)"/>
+<g class="pvi-tools">
+  <rect class="pv-card" x="140" y="420" width="268" height="34" rx="17" fill="#151924" stroke="#2a3142"/>
+  <rect class="pvi-seg" x="146" y="425" width="76" height="24" rx="12" fill="rgba(109,112,245,.3)"/>
+  <text class="pv-text" x="184" y="441.5" font-size="12" text-anchor="middle" fill="#e8eaf0" data-fit="66">譯文</text>
+  <text class="pv-muted" x="260" y="441.5" font-size="12" text-anchor="middle" fill="#9aa3b5" data-fit="66">原圖</text>
+  <line class="pv-foot-line" x1="304" y1="428" x2="304" y2="446" stroke="#242a37"/>
+  <path class="pv-chev" d="M326 430v10m-4-4 4 4 4-4M320 446h12" fill="none" stroke="#626c80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="pv-chev-box" x="350" y="430" width="11" height="13" rx="2" fill="none" stroke="#626c80" stroke-width="1.6"/>
+  <rect class="pv-chev-box" x="354" y="426" width="11" height="13" rx="2" fill="none" stroke="#626c80" stroke-width="1.6"/>
+  <circle class="pv-close" cx="386" cy="437" r="4" fill="rgba(255,255,255,.28)"/>
+</g>
+<g class="pv-menu pvx-menu">
+  <rect class="pv-menu-shadow" x="309" y="258" width="240" height="136" rx="9" fill="rgba(0,0,0,.35)"/>
+  <rect class="pv-menu-bg" x="306" y="250" width="240" height="136" rx="9" fill="#1b202b" stroke="#2e3547"/>
+  <rect class="pv-menu-item" x="324" y="266" width="96" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
+  <rect class="pv-menu-item" x="324" y="290" width="128" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
+  <line class="pv-menu-sep" x1="314" y1="312" x2="538" y2="312" stroke="#2e3547"/>
+  <rect class="pv-menu-hover pvx-menu-hover" x="312" y="320" width="228" height="26" rx="5" fill="rgba(109,112,245,.3)"/>
+  <circle class="pv-accent" cx="326" cy="333" r="4" fill="#6d70f5"/>
+  <text class="pv-text" x="338" y="337.5" font-size="12" fill="#e8eaf0" data-fit="196">翻譯圖片裡的文字</text>
+  <rect class="pv-menu-item" x="324" y="361" width="80" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
+</g>
+<g class="pvx-pointer" transform="translate(300 244)">
+  <g class="pvx-ptr-in"><g class="pvx-ptr-aim">
+    <path d="M0 0v20.5l4.9-4.6 3.4 7.7 3.3-1.4-3.3-7.6h6.6z" transform="scale(1.25)" fill="#16171f" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+  </g></g>
+</g>
+              </svg>
+            </div>
+            <div class="pv pvx pvp pv-scene" id="pv-s3" role="img" aria-label="擴充功能效果示意：右鍵瀏覽器中開啟的 PDF，擴充功能把整份文件翻譯成中文，原文和譯文並排，版面、圖表與表格不變。" data-duration="7800" hidden>
+              <svg class="pv-layer" viewBox="0 0 800 500" aria-hidden="true" focusable="false">
+<g class="pvp-viewer">
+<rect width="800" height="500" fill="#525659"/>
+<rect width="800" height="38" fill="#323639"/>
+<text x="22" y="24" font-size="12" fill="#f1f3f4" class="pvp-fixed">transit-report.pdf</text>
+<text x="400" y="24" font-size="12" fill="#f1f3f4" text-anchor="middle" class="pvp-fixed">1 / 12</text>
+<circle cx="740" cy="19" r="3" fill="#bdc1c6"/><circle cx="756" cy="19" r="3" fill="#bdc1c6"/><circle cx="772" cy="19" r="3" fill="#bdc1c6"/>
+<rect class="pvp-sheet" x="250" y="52" width="300" height="424.1" rx="2" fill="#fbfaf7"/>
+<text class="pvp-ot" x="274.8" y="89.2" font-size="14.48" font-weight="600" fill="#1d1c19" lang="it">Trasporto urbano: i primi dati</text>
+<text class="pvp-ot" x="274.8" y="105.8" font-size="8.28" fill="#6f6b62" lang="it">Rapporto annuale 2026</text>
+<line x1="274.8" y1="116.1" x2="525.2" y2="116.1" stroke="rgba(22,23,31,.14)"/>
+<text class="pvp-ot" x="274.8" y="134.8" font-size="9.83" font-weight="600" fill="#1d1c19" lang="it">1. Sintesi</text>
+<text class="pvp-ot" x="274.8" y="151.3" font-size="8.48" fill="#1d1c19" lang="it">Il nuovo sistema regola la frequenza degli</text>
+<text class="pvp-ot" x="274.8" y="164.2" font-size="8.48" fill="#1d1c19" lang="it">autobus in base ai passeggeri presenti in</text>
+<text class="pvp-ot" x="274.8" y="177.2" font-size="8.48" fill="#1d1c19" lang="it">tempo reale. Nei primi sei mesi l'attesa</text>
+<text class="pvp-ot" x="274.8" y="190.1" font-size="8.48" fill="#1d1c19" lang="it">media alle fermate è scesa di circa un quinto.</text>
+<rect class="pvp-fig" x="274.8" y="213.4" width="250.34" height="80.69" fill="none" stroke="rgba(22,23,31,.16)"/>
+<rect x="299.7" y="238.2" width="18.62" height="45.52" fill="#b9bbe8"/>
+<rect x="336.9" y="229.9" width="18.62" height="53.79" fill="#b9bbe8"/>
+<rect x="374.1" y="242.3" width="18.62" height="41.38" fill="#b9bbe8"/>
+<rect x="411.4" y="252.7" width="18.62" height="31.03" fill="#6d70d8"/>
+<rect x="448.6" y="256.8" width="18.62" height="26.90" fill="#6d70d8"/>
+<rect x="485.9" y="261.0" width="18.62" height="22.76" fill="#6d70d8"/>
+<line x1="287.2" y1="283.7" x2="512.8" y2="283.7" stroke="rgba(22,23,31,.3)"/>
+<text class="pvp-ot" x="274.8" y="308.6" font-size="7.66" fill="#6f6b62" lang="it">Fig. 1 — Attesa media alle fermate (minuti)</text>
+<text class="pvp-ot" x="274.8" y="335.4" font-size="9.83" font-weight="600" fill="#1d1c19" lang="it">2. Risultati per linea</text>
+<rect x="274.8" y="343.7" width="250.34" height="66.21" fill="none" stroke="rgba(22,23,31,.22)"/>
+<rect x="274.8" y="343.7" width="250.34" height="16.55" fill="rgba(22,23,31,.05)"/>
+<line x1="274.8" y1="360.3" x2="525.2" y2="360.3" stroke="rgba(22,23,31,.14)"/>
+<line x1="274.8" y1="376.8" x2="525.2" y2="376.8" stroke="rgba(22,23,31,.14)"/>
+<line x1="274.8" y1="393.4" x2="525.2" y2="393.4" stroke="rgba(22,23,31,.14)"/>
+<text class="pvp-ot" x="285.2" y="355.6" font-size="7.86" font-weight="600" fill="#1d1c19" lang="it">Linea</text>
+<text class="pvp-ot" x="378.3" y="355.6" font-size="7.86" font-weight="600" fill="#1d1c19" lang="it">Prima</text>
+<text class="pvp-ot" x="461.0" y="355.6" font-size="7.86" font-weight="600" fill="#1d1c19" lang="it">Dopo</text>
+<text x="285.2" y="372.2" font-size="7.86" fill="#1d1c19">4</text>
+<text x="378.3" y="372.2" font-size="7.86" fill="#1d1c19">9,2</text>
+<text x="461.0" y="372.2" font-size="7.86" fill="#1d1c19">7,1</text>
+<text x="285.2" y="388.7" font-size="7.86" fill="#1d1c19">15</text>
+<text x="378.3" y="388.7" font-size="7.86" fill="#1d1c19">11,5</text>
+<text x="461.0" y="388.7" font-size="7.86" fill="#1d1c19">8,9</text>
+<text x="285.2" y="405.3" font-size="7.86" fill="#1d1c19">68</text>
+<text x="378.3" y="405.3" font-size="7.86" fill="#1d1c19">8,0</text>
+<text x="461.0" y="405.3" font-size="7.86" fill="#1d1c19">6,6</text>
+<text class="pvp-ot" x="274.8" y="430.6" font-size="8.48" fill="#1d1c19" lang="it">I dati saranno condivisi con i passeggeri</text>
+<text class="pvp-ot" x="274.8" y="443.6" font-size="8.48" fill="#1d1c19" lang="it">tramite l'app ufficiale entro l'estate.</text>
+<text x="400.0" y="465.8" font-size="7.24" text-anchor="middle" fill="rgba(22,23,31,.4)">1</text>
+<g class="pv-menu pvx-menu">
+  <rect class="pv-menu-shadow" x="439" y="270" width="240" height="136" rx="9" fill="rgba(0,0,0,.35)"/>
+  <rect class="pv-menu-bg" x="436" y="262" width="240" height="136" rx="9" fill="#1b202b" stroke="#2e3547"/>
+  <rect class="pv-menu-item" x="454" y="278" width="96" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
+  <rect class="pv-menu-item" x="454" y="302" width="128" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
+  <line class="pv-menu-sep" x1="444" y1="324" x2="668" y2="324" stroke="#2e3547"/>
+  <rect class="pv-menu-hover pvx-menu-hover" x="442" y="332" width="228" height="26" rx="5" fill="rgba(109,112,245,.3)"/>
+  <circle class="pv-accent" cx="456" cy="345" r="4" fill="#6d70f5"/>
+  <text class="pv-text" x="468" y="349.5" font-size="12" fill="#e8eaf0" data-fit="196">翻譯整個 PDF</text>
+  <rect class="pv-menu-item" x="454" y="373" width="80" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
+</g>
+<g class="pvx-pointer" transform="translate(430 256)">
+  <g class="pvx-ptr-in"><g class="pvx-ptr-aim">
+    <path d="M0 0v20.5l4.9-4.6 3.4 7.7 3.3-1.4-3.3-7.6h6.6z" transform="scale(1.25)" fill="#16171f" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+  </g></g>
+</g>
+</g>
+<g class="pvp-app">
+<rect class="pv-bg" width="800" height="500" fill="#0d1016"/>
+<rect class="pv-head" width="800" height="40" fill="#1b202b"/>
+<line class="pv-head-line" x1="0" y1="40" x2="800" y2="40" stroke="#2a3142"/>
+<circle class="pv-accent" cx="24" cy="20" r="4.5" fill="#6d70f5"/>
+<text class="pv-text" x="38" y="24.5" font-size="12.5" font-weight="600" fill="#e8eaf0">transit-report.pdf</text>
+<rect class="pv-chip" x="620" y="10" width="108" height="20" rx="10" fill="rgba(255,255,255,.1)"/>
+<rect class="pvi-seg" x="622" y="12" width="34" height="16" rx="8" fill="rgba(109,112,245,.3)"/>
+<rect class="pvx-icon" x="631" y="15" width="7" height="10" rx="1.5" fill="none" stroke="#e8eaf0" stroke-width="1.3"/>
+<rect class="pvx-icon" x="640" y="15" width="7" height="10" rx="1.5" fill="none" stroke="#e8eaf0" stroke-width="1.3"/>
+<rect class="pvx-icon-muted" x="669" y="15" width="10" height="10" rx="1.5" fill="none" stroke="#9aa3b5" stroke-width="1.3"/>
+<path class="pvx-icon-muted" d="M671.5 18.5h5M671.5 21.5h3.5" stroke="#9aa3b5" stroke-width="1.2" stroke-linecap="round"/>
+<rect class="pvx-icon-muted" x="704" y="15" width="10" height="10" rx="1.5" fill="none" stroke="#9aa3b5" stroke-width="1.3"/>
+<rect class="pv-btn" x="240" y="18" width="200" height="4" rx="2" fill="rgba(255,255,255,.07)"/>
+<rect class="pv-accent pvp-progress" x="240" y="18" width="200" height="4" rx="2" fill="#6d70f5"/>
+<rect class="pvp-sheet" x="84" y="58" width="296" height="418.5" rx="2" fill="#fbfaf7"/>
+<text class="pvp-ot" x="108.5" y="94.7" font-size="14.29" font-weight="600" fill="#1d1c19" lang="it">Trasporto urbano: i primi dati</text>
+<text class="pvp-ot" x="108.5" y="111.1" font-size="8.17" fill="#6f6b62" lang="it">Rapporto annuale 2026</text>
+<line x1="108.5" y1="121.3" x2="355.5" y2="121.3" stroke="rgba(22,23,31,.14)"/>
+<text class="pvp-ot" x="108.5" y="139.7" font-size="9.70" font-weight="600" fill="#1d1c19" lang="it">1. Sintesi</text>
+<text class="pvp-ot" x="108.5" y="156.0" font-size="8.37" fill="#1d1c19" lang="it">Il nuovo sistema regola la frequenza degli</text>
+<text class="pvp-ot" x="108.5" y="168.7" font-size="8.37" fill="#1d1c19" lang="it">autobus in base ai passeggeri presenti in</text>
+<text class="pvp-ot" x="108.5" y="181.5" font-size="8.37" fill="#1d1c19" lang="it">tempo reale. Nei primi sei mesi l'attesa</text>
+<text class="pvp-ot" x="108.5" y="194.3" font-size="8.37" fill="#1d1c19" lang="it">media alle fermate è scesa di circa un quinto.</text>
+<rect class="pvp-fig" x="108.5" y="217.2" width="247.01" height="79.61" fill="none" stroke="rgba(22,23,31,.16)"/>
+<rect x="133.0" y="241.7" width="18.37" height="44.91" fill="#b9bbe8"/>
+<rect x="169.7" y="233.6" width="18.37" height="53.08" fill="#b9bbe8"/>
+<rect x="206.5" y="245.8" width="18.37" height="40.83" fill="#b9bbe8"/>
+<rect x="243.2" y="256.0" width="18.37" height="30.62" fill="#6d70d8"/>
+<rect x="280.0" y="260.1" width="18.37" height="26.54" fill="#6d70d8"/>
+<rect x="316.7" y="264.2" width="18.37" height="22.46" fill="#6d70d8"/>
+<line x1="120.7" y1="286.6" x2="343.3" y2="286.6" stroke="rgba(22,23,31,.3)"/>
+<text class="pvp-ot" x="108.5" y="311.1" font-size="7.55" fill="#6f6b62" lang="it">Fig. 1 — Attesa media alle fermate (minuti)</text>
+<text class="pvp-ot" x="108.5" y="337.7" font-size="9.70" font-weight="600" fill="#1d1c19" lang="it">2. Risultati per linea</text>
+<rect x="108.5" y="345.8" width="247.01" height="65.32" fill="none" stroke="rgba(22,23,31,.22)"/>
+<rect x="108.5" y="345.8" width="247.01" height="16.33" fill="rgba(22,23,31,.05)"/>
+<line x1="108.5" y1="362.2" x2="355.5" y2="362.2" stroke="rgba(22,23,31,.14)"/>
+<line x1="108.5" y1="378.5" x2="355.5" y2="378.5" stroke="rgba(22,23,31,.14)"/>
+<line x1="108.5" y1="394.8" x2="355.5" y2="394.8" stroke="rgba(22,23,31,.14)"/>
+<text class="pvp-ot" x="118.7" y="357.6" font-size="7.76" font-weight="600" fill="#1d1c19" lang="it">Linea</text>
+<text class="pvp-ot" x="210.6" y="357.6" font-size="7.76" font-weight="600" fill="#1d1c19" lang="it">Prima</text>
+<text class="pvp-ot" x="292.2" y="357.6" font-size="7.76" font-weight="600" fill="#1d1c19" lang="it">Dopo</text>
+<text x="118.7" y="373.9" font-size="7.76" fill="#1d1c19">4</text>
+<text x="210.6" y="373.9" font-size="7.76" fill="#1d1c19">9,2</text>
+<text x="292.2" y="373.9" font-size="7.76" fill="#1d1c19">7,1</text>
+<text x="118.7" y="390.2" font-size="7.76" fill="#1d1c19">15</text>
+<text x="210.6" y="390.2" font-size="7.76" fill="#1d1c19">11,5</text>
+<text x="292.2" y="390.2" font-size="7.76" fill="#1d1c19">8,9</text>
+<text x="118.7" y="406.6" font-size="7.76" fill="#1d1c19">68</text>
+<text x="210.6" y="406.6" font-size="7.76" fill="#1d1c19">8,0</text>
+<text x="292.2" y="406.6" font-size="7.76" fill="#1d1c19">6,6</text>
+<text class="pvp-ot" x="108.5" y="431.6" font-size="8.37" fill="#1d1c19" lang="it">I dati saranno condivisi con i passeggeri</text>
+<text class="pvp-ot" x="108.5" y="444.3" font-size="8.37" fill="#1d1c19" lang="it">tramite l'app ufficiale entro l'estate.</text>
+<text x="232.0" y="466.3" font-size="7.14" text-anchor="middle" fill="rgba(22,23,31,.4)">1</text>
+<rect class="pvp-sheet" x="420" y="58" width="296" height="418.5" rx="2" fill="#fbfaf7"/>
+<text class="pvp-tl pvp-d0" x="444.5" y="94.7" font-size="14.29" font-weight="600" fill="#1d1c19" data-fit="247">城市交通：首批資料</text>
+<text class="pvp-tl pvp-d1" x="444.5" y="111.1" font-size="8.17" fill="#6f6b62" data-fit="247">2026 年度報告</text>
+<line x1="444.5" y1="121.3" x2="691.5" y2="121.3" stroke="rgba(22,23,31,.14)"/>
+<text class="pvp-tl pvp-d2" x="444.5" y="139.7" font-size="9.70" font-weight="600" fill="#1d1c19" data-fit="247">1. 摘要</text>
+<text class="pvp-tl pvp-d3" x="444.5" y="156.0" font-size="8.37" fill="#1d1c19" data-fit="247">新系統根據即時乘客人數調整公車發車頻率。</text>
+<text class="pvp-tl pvp-d4" x="444.5" y="168.7" font-size="8.37" fill="#1d1c19" data-fit="247">試營運的前六個月裡，月台的平均候車時間</text>
+<text class="pvp-tl pvp-d5" x="444.5" y="181.5" font-size="8.37" fill="#1d1c19" data-fit="247">縮短了約五分之一。</text>
+<rect class="pvp-fig" x="444.5" y="217.2" width="247.01" height="79.61" fill="none" stroke="rgba(22,23,31,.16)"/>
+<rect x="469.0" y="241.7" width="18.37" height="44.91" fill="#b9bbe8"/>
+<rect x="505.7" y="233.6" width="18.37" height="53.08" fill="#b9bbe8"/>
+<rect x="542.5" y="245.8" width="18.37" height="40.83" fill="#b9bbe8"/>
+<rect x="579.2" y="256.0" width="18.37" height="30.62" fill="#6d70d8"/>
+<rect x="616.0" y="260.1" width="18.37" height="26.54" fill="#6d70d8"/>
+<rect x="652.7" y="264.2" width="18.37" height="22.46" fill="#6d70d8"/>
+<line x1="456.7" y1="286.6" x2="679.3" y2="286.6" stroke="rgba(22,23,31,.3)"/>
+<text class="pvp-tl pvp-d6" x="444.5" y="311.1" font-size="7.55" fill="#6f6b62" data-fit="247">圖 1 — 月台平均候車時間（分鐘）</text>
+<text class="pvp-tl pvp-d7" x="444.5" y="337.7" font-size="9.70" font-weight="600" fill="#1d1c19" data-fit="247">2. 各路線結果</text>
+<rect x="444.5" y="345.8" width="247.01" height="65.32" fill="none" stroke="rgba(22,23,31,.22)"/>
+<rect x="444.5" y="345.8" width="247.01" height="16.33" fill="rgba(22,23,31,.05)"/>
+<line x1="444.5" y1="362.2" x2="691.5" y2="362.2" stroke="rgba(22,23,31,.14)"/>
+<line x1="444.5" y1="378.5" x2="691.5" y2="378.5" stroke="rgba(22,23,31,.14)"/>
+<line x1="444.5" y1="394.8" x2="691.5" y2="394.8" stroke="rgba(22,23,31,.14)"/>
+<text class="pvp-tl pvp-d8" x="454.7" y="357.6" font-size="7.76" font-weight="600" fill="#1d1c19" data-fit="71">路線</text>
+<text class="pvp-tl pvp-d9" x="546.6" y="357.6" font-size="7.76" font-weight="600" fill="#1d1c19" data-fit="71">之前</text>
+<text class="pvp-tl pvp-d10" x="628.2" y="357.6" font-size="7.76" font-weight="600" fill="#1d1c19" data-fit="71">之後</text>
+<text x="454.7" y="373.9" font-size="7.76" fill="#1d1c19">4</text>
+<text x="546.6" y="373.9" font-size="7.76" fill="#1d1c19">9,2</text>
+<text x="628.2" y="373.9" font-size="7.76" fill="#1d1c19">7,1</text>
+<text x="454.7" y="390.2" font-size="7.76" fill="#1d1c19">15</text>
+<text x="546.6" y="390.2" font-size="7.76" fill="#1d1c19">11,5</text>
+<text x="628.2" y="390.2" font-size="7.76" fill="#1d1c19">8,9</text>
+<text x="454.7" y="406.6" font-size="7.76" fill="#1d1c19">68</text>
+<text x="546.6" y="406.6" font-size="7.76" fill="#1d1c19">8,0</text>
+<text x="628.2" y="406.6" font-size="7.76" fill="#1d1c19">6,6</text>
+<text class="pvp-tl pvp-d11" x="444.5" y="431.6" font-size="8.37" fill="#1d1c19" data-fit="247">這些資料將在夏季前透過官方應用程式</text>
+<text class="pvp-tl pvp-d12" x="444.5" y="444.3" font-size="8.37" fill="#1d1c19" data-fit="247">分享給乘客。</text>
+<text x="568.0" y="466.3" font-size="7.14" text-anchor="middle" fill="rgba(22,23,31,.4)">1</text>
+</g>
+              </svg>
+            </div>
+            <div class="pv pvx pvr pv-scene" id="pv-s4" role="img" aria-label="擴充功能效果示意：右鍵一篇滿是廣告的義大利語新聞，開啟只有正文的雙語閱讀頁，原文和譯文一段對一段。" data-duration="8400" hidden>
+              <svg class="pv-layer" viewBox="0 0 800 500" aria-hidden="true" focusable="false">
+<g class="pvr-site">
+<rect class="pv-bg" width="800" height="500" fill="#0d1016"/>
+<rect class="pv-head" width="800" height="40" fill="#1b202b"/>
+<rect class="pv-t1" x="24" y="15" width="70" height="10" rx="5" fill="rgba(255,255,255,.2)"/>
+<rect class="pv-ln" x="130" y="16" width="46" height="8" rx="4" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="196" y="16" width="52" height="8" rx="4" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="262" y="16" width="40" height="8" rx="4" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="328" y="16" width="58" height="8" rx="4" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="394" y="16" width="44" height="8" rx="4" fill="rgba(255,255,255,.12)"/>
+<rect class="pvr-ad" x="64" y="54" width="672" height="56" rx="6" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.14)" stroke-dasharray="5 4"/>
+<text class="pv-muted" x="400" y="87" font-size="11" text-anchor="middle" fill="#9aa3b5">AD</text>
+<rect class="pv-t1" x="64" y="132" width="330" height="16" rx="8" fill="rgba(255,255,255,.2)"/>
+<rect class="pv-t2" x="64" y="158" width="160" height="9" rx="4.5" fill="rgba(255,255,255,.09)"/>
+<rect class="pv-ln" x="64" y="186" width="420" height="9" rx="4.5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="64" y="208" width="440" height="9" rx="4.5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="64" y="230" width="380" height="9" rx="4.5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="64" y="262" width="430" height="9" rx="4.5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="64" y="284" width="440" height="9" rx="4.5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="64" y="306" width="300" height="9" rx="4.5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="64" y="338" width="420" height="9" rx="4.5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="64" y="360" width="440" height="9" rx="4.5" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln" x="64" y="382" width="260" height="9" rx="4.5" fill="rgba(255,255,255,.12)"/>
+<rect class="pvr-ad" x="548" y="132" width="188" height="150" rx="6" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.14)" stroke-dasharray="5 4"/>
+<text class="pv-muted" x="642" y="212" font-size="11" text-anchor="middle" fill="#9aa3b5">AD</text>
+<rect class="pv-ln2" x="548" y="304" width="188" height="9" rx="4.5" fill="rgba(255,255,255,.08)"/>
+<rect class="pv-ln2" x="548" y="326" width="164" height="9" rx="4.5" fill="rgba(255,255,255,.08)"/>
+<rect class="pv-ln2" x="548" y="348" width="140" height="9" rx="4.5" fill="rgba(255,255,255,.08)"/>
+<rect class="pv-ln2" x="548" y="370" width="116" height="9" rx="4.5" fill="rgba(255,255,255,.08)"/>
+<rect class="pv-card" x="560" y="420" width="200" height="58" rx="8" fill="#151924" stroke="#2a3142"/>
+<rect class="pv-ln" x="576" y="436" width="120" height="8" rx="4" fill="rgba(255,255,255,.12)"/>
+<rect class="pv-ln2" x="576" y="456" width="80" height="8" rx="4" fill="rgba(255,255,255,.08)"/>
+<g class="pv-menu pvx-menu">
+  <rect class="pv-menu-shadow" x="303" y="270" width="240" height="136" rx="9" fill="rgba(0,0,0,.35)"/>
+  <rect class="pv-menu-bg" x="300" y="262" width="240" height="136" rx="9" fill="#1b202b" stroke="#2e3547"/>
+  <rect class="pv-menu-item" x="318" y="278" width="96" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
+  <rect class="pv-menu-item" x="318" y="302" width="128" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
+  <line class="pv-menu-sep" x1="308" y1="324" x2="532" y2="324" stroke="#2e3547"/>
+  <rect class="pv-menu-hover pvx-menu-hover" x="306" y="332" width="228" height="26" rx="5" fill="rgba(109,112,245,.3)"/>
+  <circle class="pv-accent" cx="320" cy="345" r="4" fill="#6d70f5"/>
+  <text class="pv-text" x="332" y="349.5" font-size="12" fill="#e8eaf0" data-fit="196">雙語閱讀這篇文章</text>
+  <rect class="pv-menu-item" x="318" y="373" width="80" height="8" rx="4" fill="rgba(255,255,255,.2)"/>
+</g>
+<g class="pvx-pointer" transform="translate(294 256)">
+  <g class="pvx-ptr-in"><g class="pvx-ptr-aim">
+    <path d="M0 0v20.5l4.9-4.6 3.4 7.7 3.3-1.4-3.3-7.6h6.6z" transform="scale(1.25)" fill="#16171f" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+  </g></g>
+</g>
+</g>
+<g class="pvr-reader">
+<rect class="pv-bg" width="800" height="500" fill="#0d1016"/>
+<rect class="pv-head" width="800" height="40" fill="#1b202b"/>
+<line class="pv-head-line" x1="0" y1="40" x2="800" y2="40" stroke="#2a3142"/>
+<circle class="pv-accent" cx="24" cy="20" r="4.5" fill="#6d70f5"/>
+<text class="pv-text" x="38" y="24.5" font-size="12.5" font-weight="600" fill="#e8eaf0" data-fit="220">雙語閱讀</text>
+<rect class="pv-chip" x="620" y="10" width="108" height="20" rx="10" fill="rgba(255,255,255,.1)"/>
+<rect class="pvi-seg" x="622" y="12" width="34" height="16" rx="8" fill="rgba(109,112,245,.3)"/>
+<rect class="pvx-icon" x="631" y="15" width="7" height="10" rx="1.5" fill="none" stroke="#e8eaf0" stroke-width="1.3"/>
+<rect class="pvx-icon" x="640" y="15" width="7" height="10" rx="1.5" fill="none" stroke="#e8eaf0" stroke-width="1.3"/>
+<rect class="pvx-icon-muted" x="669" y="15" width="10" height="10" rx="1.5" fill="none" stroke="#9aa3b5" stroke-width="1.3"/>
+<path class="pvx-icon-muted" d="M671.5 18.5h5M671.5 21.5h3.5" stroke="#9aa3b5" stroke-width="1.2" stroke-linecap="round"/>
+<rect class="pvx-icon-muted" x="704" y="15" width="10" height="10" rx="1.5" fill="none" stroke="#9aa3b5" stroke-width="1.3"/>
+<line class="pv-foot-line" x1="400" y1="76" x2="400" y2="472" stroke="#242a37"/>
+<text class="pv-text pvr-en" x="96" y="96" font-size="19" font-weight="600" fill="#e8eaf0" lang="it">La rivoluzione silenziosa</text>
+<text class="pv-text pvr-en" x="96" y="120" font-size="19" font-weight="600" fill="#e8eaf0" lang="it">del trasporto urbano</text>
+<text class="pv-text pvr-zh pvr-d0" x="424" y="102" font-size="19" font-weight="600" fill="#e8eaf0" data-fit="340">城市交通的靜默變革</text>
+<text class="pv-muted pvr-en" x="96" y="166" font-size="13" fill="#9aa3b5" lang="it">Diverse città stanno provando un sistema</text>
+<text class="pv-muted pvr-en" x="96" y="188" font-size="13" fill="#9aa3b5" lang="it">che regola la frequenza degli autobus</text>
+<text class="pv-muted pvr-en" x="96" y="210" font-size="13" fill="#9aa3b5" lang="it">in base ai passeggeri in tempo reale.</text>
+<text class="pv-text pvr-zh pvr-d1" x="424" y="166" font-size="13.5" fill="#e8eaf0" data-fit="340">多個城市正在試驗一套系統，</text>
+<text class="pv-text pvr-zh pvr-d1" x="424" y="188" font-size="13.5" fill="#e8eaf0" data-fit="340">根據即時客流調整公車發車頻率。</text>
+<text class="pv-muted pvr-en" x="96" y="262" font-size="13" fill="#9aa3b5" lang="it">I primi risultati mostrano un'attesa</text>
+<text class="pv-muted pvr-en" x="96" y="284" font-size="13" fill="#9aa3b5" lang="it">media ridotta di circa un quinto.</text>
+<text class="pv-text pvr-zh pvr-d2" x="424" y="262" font-size="13.5" fill="#e8eaf0" data-fit="340">早期結果顯示，試運行期間的</text>
+<text class="pv-text pvr-zh pvr-d2" x="424" y="284" font-size="13.5" fill="#e8eaf0" data-fit="340">平均候車時間縮短了約五分之一。</text>
+<text class="pv-muted pvr-en" x="96" y="340" font-size="13" fill="#9aa3b5" lang="it">Ora i pianificatori vogliono condividere</text>
+<text class="pv-muted pvr-en" x="96" y="362" font-size="13" fill="#9aa3b5" lang="it">i dati con i passeggeri, così sapranno</text>
+<text class="pv-muted pvr-en" x="96" y="384" font-size="13" fill="#9aa3b5" lang="it">quando passerà davvero il prossimo bus.</text>
+<text class="pv-text pvr-zh pvr-d3" x="424" y="340" font-size="13.5" fill="#e8eaf0" data-fit="340">規劃者接下來想把這些資料直接</text>
+<text class="pv-text pvr-zh pvr-d3" x="424" y="362" font-size="13.5" fill="#e8eaf0" data-fit="340">分享給乘客，讓他們知道下一班車</text>
+<text class="pv-text pvr-zh pvr-d3" x="424" y="384" font-size="13.5" fill="#e8eaf0" data-fit="340">真正什麼時候到。</text>
+</g>
+              </svg>
+            </div>
           </div>
         </div>
+        <!-- 场景切换：没有脚本时整条隐藏，只显示第一幕；main.js 轮播并处理点击 -->
+        <div class="pv-tabs" role="tablist" aria-label="效果演示" hidden><button type="button" role="tab" id="pv-tab-1" aria-controls="pv-s1" aria-selected="true"><span>劃詞翻譯</span><i aria-hidden="true"></i></button> <button type="button" role="tab" id="pv-tab-2" aria-controls="pv-s2" aria-selected="false" tabindex="-1"><span>圖片翻譯</span><i aria-hidden="true"></i></button> <button type="button" role="tab" id="pv-tab-3" aria-controls="pv-s3" aria-selected="false" tabindex="-1"><span>PDF 翻譯</span><i aria-hidden="true"></i></button> <button type="button" role="tab" id="pv-tab-4" aria-controls="pv-s4" aria-selected="false" tabindex="-1"><span>雙語閱讀</span><i aria-hidden="true"></i></button></div>
       </div>
     </div>
     <a class="scroll-cue" href="#features" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>

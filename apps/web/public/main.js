@@ -393,20 +393,26 @@
    * 等弹窗淡入播完，把译文像接口流式返回那样一小段一小段放出来，光标跟在最后一个字后面。
    * 光标位置按浏览器实际排出的字宽算（getComputedTextLength），换了字体也不会错位。
    * 拿不到弹窗的淡入动画（减少动效、浏览器太老、脚本来得太晚）就什么都不做，译文保持整段。
+   * 第一幕每次重新显示（场景轮播回来）都会再跑一遍；上一遍没跑完的由 run 编号作废。
    */
-  const preview = document.querySelector('.pv');
-  const previewPopup = preview && preview.querySelector('.pv-popup');
-  const popIn =
-    previewPopup && typeof previewPopup.getAnimations === 'function'
-      ? previewPopup.getAnimations().find((a) => a.animationName === 'pv-pop-in')
-      : null;
+  const preview = document.querySelector('#pv-s1') || document.querySelector('.pv');
+  const streamLines = preview ? [...preview.querySelectorAll('.pv-stream')] : [];
+  const streamTexts = streamLines.map((line) => line.textContent);
+  let streamRun = 0;
 
-  if (popIn && popIn.playState !== 'finished') {
-    const lines = [...preview.querySelectorAll('.pv-stream')];
+  const streamPopup = () => {
+    const popup = preview && preview.querySelector('.pv-popup');
+    const popIn =
+      popup && typeof popup.getAnimations === 'function'
+        ? popup.getAnimations().find((a) => a.animationName === 'pv-pop-in')
+        : null;
+    if (!popIn || popIn.playState === 'finished') return;
+
+    const run = ++streamRun;
     const caret = preview.querySelector('.pv-caret');
-    const texts = lines.map((line) => line.textContent);
     const CARET_GAP = 7.5; // 光标离最后一个字的距离，与原稿一致
     const CARET_RISE = 13; // 光标顶端在基线之上多少
+    const live = () => run === streamRun;
 
     const placeCaret = (line) => {
       if (!caret || !line) return;
@@ -417,38 +423,138 @@
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     // 弹窗这时还是透明的，清空这一步看不见
-    lines.forEach((line) => {
+    streamLines.forEach((line) => {
       line.textContent = '';
     });
-    placeCaret(lines[0]);
+    placeCaret(streamLines[0]);
 
     popIn.finished
       .then(async () => {
         await sleep(280); // 弹窗出现后停一拍，像在等接口的第一个字
+        if (!live()) return;
         preview.classList.add('is-typing');
-        for (let i = 0; i < lines.length; i++) {
-          const text = texts[i];
+        for (let i = 0; i < streamLines.length; i++) {
+          const text = streamTexts[i];
           let shown = 0;
           while (shown < text.length) {
             // 流式接口一次吐 1～3 个字、间隔也不均匀，比匀速的打字机更像真的
             shown = Math.min(text.length, shown + 1 + Math.floor(Math.random() * 3));
-            lines[i].textContent = text.slice(0, shown);
-            placeCaret(lines[i]);
+            streamLines[i].textContent = text.slice(0, shown);
+            placeCaret(streamLines[i]);
             await sleep(45 + Math.random() * 55);
+            if (!live()) return;
           }
         }
       })
       .catch(() => {
-        /* 动画被取消（元素被隐藏等）：交给 finally 补全 */
+        /* 动画被取消（场景被切走等）：交给 finally 补全 */
       })
       .finally(() => {
+        if (!live()) return;
         // 无论怎样结束，都把译文补全、光标放回末尾，绝不停在半截
-        lines.forEach((line, i) => {
-          line.textContent = texts[i];
+        streamLines.forEach((line, i) => {
+          line.textContent = streamTexts[i];
         });
-        placeCaret(lines[lines.length - 1]);
+        placeCaret(streamLines[streamLines.length - 1]);
         preview.classList.remove('is-typing');
       });
+  };
+  streamPopup();
+
+  /* ------------------------------------------------ 首屏示意图：场景轮播 */
+
+  /*
+   * 四幕：划词、图片、PDF、双语阅读。没有脚本时只显示第一幕，切换条保持隐藏。
+   * 轮播：每一幕按自己的 data-duration 停留，切换条上的细线跟着走满；
+   * 点了某一幕就停在那里（尊重访客的选择）；页面不可见或首屏滚出视口时暂停，回来后从当前这一幕重播。
+   * 减少动效时不轮播，只能手动切换，每一幕直接是完成后的样子。
+   */
+  const scenes = [...document.querySelectorAll('.pv-scene')];
+  const sceneTabs = document.querySelector('.pv-tabs');
+  if (scenes.length > 1 && sceneTabs) {
+    const tabs = [...sceneTabs.querySelectorAll('[role="tab"]')];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let autoplay = !reduceMotion;
+    let timer = 0;
+    let inView = true;
+
+    const stopTimer = () => {
+      clearTimeout(timer);
+      timer = 0;
+      tabs.forEach((tab) => tab.classList.remove('is-timing'));
+    };
+    const startTimer = () => {
+      stopTimer();
+      if (!autoplay || !inView || document.hidden) return;
+      const duration = Number(scenes[current].dataset.duration) || 8000;
+      const tab = tabs[current];
+      tab.style.setProperty('--pv-dur', duration + 'ms');
+      void tab.offsetWidth; // 重新开始细线的动画
+      tab.classList.add('is-timing');
+      timer = setTimeout(() => show((current + 1) % scenes.length), duration);
+    };
+    /*
+     * 示意图里的字会随网站语言翻译，德语、俄语这些长语言可能放不下：
+     * 标了 data-fit 的字超出宽度时按比例缩小字号（最多缩到 60%）。场景显示出来才量得到宽度。
+     */
+    const fitTexts = (root) => {
+      root.querySelectorAll('text[data-fit]').forEach((text) => {
+        const max = Number(text.dataset.fit);
+        const base = Number(text.dataset.size || text.getAttribute('font-size'));
+        text.dataset.size = String(base);
+        text.setAttribute('font-size', String(base));
+        const width = text.getComputedTextLength();
+        if (width > max) text.setAttribute('font-size', (base * Math.max(0.6, max / width)).toFixed(2));
+      });
+    };
+    const show = (index, focus = false) => {
+      current = index;
+      scenes.forEach((scene, i) => {
+        scene.hidden = i !== index;
+      });
+      fitTexts(scenes[index]);
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      if (focus) tabs[index].focus();
+      if (index === 0) streamPopup();
+      startTimer();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        autoplay = false;
+        show(i);
+      });
+      tab.addEventListener('keydown', (event) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const rtl = document.documentElement.dir === 'rtl';
+        autoplay = false;
+        show((i + (rtl ? -step : step) + tabs.length) % tabs.length, true);
+      });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopTimer();
+      else if (autoplay) show(current);
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        if (visible === inView) return;
+        inView = visible;
+        if (!inView) stopTimer();
+        else if (autoplay) show(current);
+      }, { threshold: 0.35 }).observe(scenes[0].parentElement);
+    }
+
+    sceneTabs.hidden = false;
+    startTimer();
   }
 
   /* -------------------------------------------------------------- 演示视频 */

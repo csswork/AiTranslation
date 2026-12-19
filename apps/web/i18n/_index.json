@@ -824,7 +824,7 @@
       "index.html"
     ]
   },
-  "网页上的一句话、一张图片、一份 PDF、一段视频，或者一整篇文章，右键就能翻译成你的语言。装好就能用，不用先填 API Key；支持的浏览器还可下载语言包，免费在本机翻译文字。也可以使用自己的 OpenAI、DeepSeek 或 DeepL Key。": {
+  "一句话、一张图片、一份 PDF 或一整篇文章，右键就能翻译成你的语言。装好就能用，不用先填 API Key。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -834,13 +834,6 @@
   "<a class=\"btn btn-primary btn-lg\" href=\"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj\" target=\"_blank\" rel=\"noopener\" data-install data-edge-href=\"https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe\" data-firefox-href=\"https://addons.mozilla.org/firefox/addon/huaci-ai-translator/\"> <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 10.5l5 5 5-5M5 20h14\"/></svg> <span data-for-browser=\"chrome\">安装到 Chrome</span> <span data-for-browser=\"edge\" hidden>安装到 Edge</span> <span data-for-browser=\"firefox\" hidden>安装到 Firefox</span> </a> <a class=\"btn btn-ghost btn-lg\" href=\"https://github.com/csswork/AiTranslation\" target=\"_blank\" rel=\"noopener\">查看源码</a>": {
     "kind": "text",
     "tag": "div",
-    "pages": [
-      "index.html"
-    ]
-  },
-  "现已上架 Chrome 应用商店、Edge 加载项商店和 Firefox 附加组件商店。": {
-    "kind": "text",
-    "tag": "p",
     "pages": [
       "index.html"
     ]
@@ -859,21 +852,14 @@
       "index.html"
     ]
   },
-  "<b>开源</b> GPL-3.0 · 24 种语言": {
+  "开源免费": {
     "kind": "text",
     "tag": "li",
     "pages": [
       "index.html"
     ]
   },
-  "不存译文 · 无第三方统计": {
-    "kind": "text",
-    "tag": "li",
-    "pages": [
-      "index.html"
-    ]
-  },
-  "不填 Key 也能试用": {
+  "24 种语言": {
     "kind": "text",
     "tag": "li",
     "pages": [
@@ -922,6 +908,273 @@
       "index.html"
     ]
   },
+  "@aria-label|扩展效果示意：右键一张漫画图片，对白的日文被识别出来，换成按原位置竖排的中文译文。": {
+    "kind": "attr",
+    "tag": "div",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<tspan x=\"236\" y=\"167.5\">待</tspan><tspan x=\"236\" y=\"189.9\">っ</tspan><tspan x=\"236\" y=\"212.3\">て</tspan><tspan x=\"236\" y=\"234.8\">！</tspan>": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<tspan x=\"236\" y=\"167.5\">等</tspan><tspan x=\"236\" y=\"189.9\">等</tspan><tspan x=\"236\" y=\"212.3\">我</tspan><tspan x=\"236\" y=\"234.8\">！</tspan>": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<tspan x=\"407\" y=\"156.5\">終</tspan><tspan x=\"407\" y=\"176.6\">電</tspan><tspan x=\"407\" y=\"196.7\">だ</tspan>": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<tspan x=\"407\" y=\"156.5\">末</tspan><tspan x=\"407\" y=\"176.6\">班</tspan><tspan x=\"407\" y=\"196.7\">车</tspan>": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<tspan x=\"407\" y=\"336.5\">ま</tspan><tspan x=\"407\" y=\"356.6\">た</tspan><tspan x=\"407\" y=\"376.6\">明</tspan><tspan x=\"407\" y=\"396.7\">日</tspan>": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<tspan x=\"407\" y=\"346.5\">明</tspan><tspan x=\"407\" y=\"366.6\">天</tspan><tspan x=\"407\" y=\"386.7\">见</tspan>": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "译文": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "原图": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "翻译图片里的文字": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "@aria-label|扩展效果示意：右键浏览器里打开的 PDF，扩展把整份文档翻译成中文，原文和译文并排，版面、图表和表格不变。": {
+    "kind": "attr",
+    "tag": "div",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "翻译整个 PDF": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "城市交通：首批数据": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "2026 年度报告": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "1. 摘要": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "新系统根据实时乘客数量调整公交发车频率。": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "试运行的前六个月里，站台的平均候车时间": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "缩短了约五分之一。": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "图 1 — 站台平均候车时间（分钟）": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "2. 各线路结果": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "线路": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "之前": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "之后": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "这些数据将在夏季前通过官方应用": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "分享给乘客。": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "@aria-label|扩展效果示意：右键一篇满是广告的意大利语新闻，打开只有正文的双语阅读页，原文和译文一段对一段。": {
+    "kind": "attr",
+    "tag": "div",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "双语阅读这篇文章": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "双语阅读": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html",
+      "privacy.html"
+    ]
+  },
+  "城市交通的静默变革": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "多个城市正在试验一套系统，": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "根据实时客流调整公交发车频率。": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "早期结果显示，试运行期间的": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "平均候车时间缩短了约五分之一。": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "规划者接下来想把这些数据直接": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "分享给乘客，让他们知道下一班车": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "真正什么时候到。": {
+    "kind": "text",
+    "tag": "text",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "@aria-label|效果演示": {
+    "kind": "attr",
+    "tag": "div",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "<button type=\"button\" role=\"tab\" id=\"pv-tab-1\" aria-controls=\"pv-s1\" aria-selected=\"true\"><span>划词翻译</span><i aria-hidden=\"true\"></i></button> <button type=\"button\" role=\"tab\" id=\"pv-tab-2\" aria-controls=\"pv-s2\" aria-selected=\"false\" tabindex=\"-1\"><span>图片翻译</span><i aria-hidden=\"true\"></i></button> <button type=\"button\" role=\"tab\" id=\"pv-tab-3\" aria-controls=\"pv-s3\" aria-selected=\"false\" tabindex=\"-1\"><span>PDF 翻译</span><i aria-hidden=\"true\"></i></button> <button type=\"button\" role=\"tab\" id=\"pv-tab-4\" aria-controls=\"pv-s4\" aria-selected=\"false\" tabindex=\"-1\"><span>双语阅读</span><i aria-hidden=\"true\"></i></button>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "index.html"
+    ]
+  },
   "从一句话到整个网站，右键就能翻译": {
     "kind": "text",
     "tag": "h2",
@@ -934,14 +1187,6 @@
     "tag": "p",
     "pages": [
       "index.html"
-    ]
-  },
-  "双语阅读": {
-    "kind": "text",
-    "tag": "h3",
-    "pages": [
-      "index.html",
-      "privacy.html"
     ]
   },
   "在文章页面的空白处右键，选「双语阅读这篇文章」，会打开一个只有正文的阅读页。原文和译文一段对一段，没有导航和广告。": {
