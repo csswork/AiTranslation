@@ -250,6 +250,38 @@ console.log('✓ 字不到图片短边 1.5% 的小字丢掉');
   console.log('✓ 白字黑边压在照片上、框边压在字上时，几种颜色轮流当作字的颜色，找全整段');
 }
 
+/* ---- 模糊的白字黑边：框里有没描边的白色反光、行尾的字一侧贴着画面 ---- */
+{
+  const data = new Uint8ClampedArray(W * H * 4);
+  const fill = (x, y, w, h, rgb) => {
+    for (let yy = y; yy < y + h; yy += 1) for (let xx = x; xx < x + w; xx += 1) data.set([...rgb, 255], (yy * W + xx) * 4);
+  };
+  fill(0, 0, W, H, [180, 228, 228]); // 浅蓝的板子
+  fill(392, 140, 90, 90, [205, 170, 150]); // 右边伸进来的手（肤色），压住第一行最后一个字的右侧
+  const chars = [];
+  [[200, 150, 7], [200, 186, 6]].forEach(([x0, y, n]) => {
+    for (let i = 0; i < n; i += 1) chars.push([x0 + i * 28, y]);
+  });
+  // 每个字：黑描边、一圈灰色过渡（模糊）、里面白字
+  for (const [x, y] of chars) fill(x, y, 26, 26, [10, 10, 10]);
+  for (const [x, y] of chars) fill(x + 3, y + 3, 20, 20, [130, 130, 130]);
+  for (const [x, y] of chars) fill(x + 4, y + 4, 18, 18, [250, 250, 250]);
+  fill(382, 195, 12, 8, [250, 248, 245]); // 板子上的反光：和字一样白、离第二行行尾不到一个字，但没有描边
+  const ctx = { getImageData(x, y, w, h) {
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let row = 0; row < h; row += 1) out.set(data.subarray(((y + row) * W + x) * 4, ((y + row) * W + x + w) * 4), row * w * 4);
+    return { data: out };
+  } };
+  // 模型的框把反光也框了进去
+  const [shape] = S.findShapes(ctx, W, H, [{ text: 'AAAAAAA\nBBBBBB', box: rel(196, 146, 240, 70) }]).shapes;
+  for (const [x, y] of chars) {
+    for (const [dx, dy] of [[1, 1], [25, 1], [1, 25], [25, 25]]) assert.ok(inShape(shape, (x + dx) / W, (y + dy) / H), `(${x + dx},${y + dy}) 没盖住`);
+  }
+  assert.ok(!inShape(shape, 388 / W, 199 / H), '没描边的反光不算字');
+  assert.ok(!inShape(shape, 450 / W, 210 / H), '手不盖');
+  console.log('✓ 模糊的白字黑边：每个字都盖住，框里没描边的反光、旁边的手不盖');
+}
+
 /* ---- 聊天截图里消息后面的时间：是另一段更小的字，不并进这一块、不把字号量大 ---- */
 {
   // 一行 8 个字（高 20，基线 y=220），第 3 个字带下伸笔画（像 g），把这一行拉长到 y=228

@@ -184,6 +184,8 @@
 
   /** 与底色差多少算笔画（各通道最大差值）。JPEG 噪点一般在 20 以内，灰色网点约 40。 */
   const INK_DIFF = 64;
+  /** 字和它四周（描边、衬底）的颜色至少差这么多，才算「每个字都被同一种衬底围住」。 */
+  const CONTRAST = 128;
 
   /**
    * 提示框里最常见的几种颜色（量化后取众数，彼此至少差 INK_DIFF），按出现次数排。
@@ -280,10 +282,19 @@
     const ink = new Uint8Array(cw * ch);
     // 每格笔画像素的颜色总和：文字通常一个颜色，旁边的插画颜色不同
     const color = new Float32Array(cw * ch * 4);
+    // 按字的颜色找时，另记每格所有像素的颜色：看每个字四周是什么颜色
+    const whole = fill ? new Float32Array(cw * ch * 4) : null;
     for (let y = 0; y < height; y += 1) {
       for (let x = 0; x < width; x += 1) {
         const p = (y * width + x) << 2;
         if (data[p + 3] < 16) continue;
+        if (whole) {
+          const c = (((y / cell) | 0) * cw + ((x / cell) | 0)) * 4;
+          whole[c] += data[p];
+          whole[c + 1] += data[p + 1];
+          whole[c + 2] += data[p + 2];
+          whole[c + 3] += 1;
+        }
         const diff = Math.max(Math.abs(data[p] - bg.r), Math.abs(data[p + 1] - bg.g), Math.abs(data[p + 2] - bg.b));
         if (fill) {
           // 按字的颜色认笔画：离字的颜色近、又比底色更近
@@ -347,6 +358,88 @@
       return Math.max(pw, ph) > 6 && p.cells / (pw * ph) < 0.12;
     };
     const expect = prior?.em > 0 ? prior.em / cell : 0;
+    // 按字的颜色找时，字和旁边同色的大片画面（浅色的墙、下一格的白边）常只隔着一两像素的模糊过渡，
+    // 连成一块后整块被当成画面丢掉。对这种伸到窗口边上的大块，剥掉一层再连块：过渡断开，
+    // 剥完还在、又不碰窗口边的小块（字）留下，剥掉的那层格子归还给挨着的小块
+    if (fill) {
+      const touches = (x, y) => (x === 0 && !border.left) || (y === 0 && !border.top) || (x === cw - 1 && !border.right) || (y === ch - 1 && !border.bottom);
+      for (const big of parts.filter((p) => p.edge && p.cells > 4)) {
+        const core = new Uint8Array(cw * ch);
+        for (let y = big.y0; y <= big.y1; y += 1) {
+          for (let x = big.x0; x <= big.x1; x += 1) {
+            const i = y * cw + x;
+            if (label[i] !== big.id) continue;
+            if (x > 0 && x < cw - 1 && y > 0 && y < ch - 1 &&
+              label[i - 1] === big.id && label[i + 1] === big.id && label[i - cw] === big.id && label[i + cw] === big.id) core[i] = 1;
+          }
+        }
+        // 剥完后重新连块；碰到窗口边的仍是画面
+        const sub = new Int32Array(cw * ch).fill(-1);
+        const pieces = [];
+        for (let y = big.y0; y <= big.y1; y += 1) {
+          for (let x = big.x0; x <= big.x1; x += 1) {
+            const start = y * cw + x;
+            if (!core[start] || sub[start] >= 0) continue;
+            const cells = [];
+            let edge = false;
+            sub[start] = pieces.length;
+            stack.push(start);
+            while (stack.length) {
+              const i = stack.pop();
+              cells.push(i);
+              const cx = i % cw;
+              const cy = (i / cw) | 0;
+              if (touches(cx, cy)) edge = true;
+              for (let dy = -1; dy <= 1; dy += 1) {
+                for (let dx = -1; dx <= 1; dx += 1) {
+                  const nx = cx + dx;
+                  const ny = cy + dy;
+                  if (nx < 0 || ny < 0 || nx >= cw || ny >= ch) continue;
+                  const j = ny * cw + nx;
+                  if (core[j] && sub[j] < 0) { sub[j] = pieces.length; stack.push(j); }
+                }
+              }
+            }
+            pieces.push({ cells, edge });
+          }
+        }
+        const free = pieces.filter((piece) => !piece.edge);
+        if (!free.length || free.length === pieces.length) continue;
+        // 小块各自成为新的块；剥掉的那层格子（原来属于大块、挨着小块）归还给小块
+        for (const piece of free) {
+          const part = { id: parts.length, x0: cw, y0: ch, x1: -1, y1: -1, cells: 0, edge: false, r: 0, g: 0, b: 0, n: 0 };
+          const add = (i) => {
+            label[i] = part.id;
+            const x = i % cw;
+            const y = (i / cw) | 0;
+            part.cells += 1;
+            part.r += color[i * 4];
+            part.g += color[i * 4 + 1];
+            part.b += color[i * 4 + 2];
+            part.n += color[i * 4 + 3];
+            if (x < part.x0) part.x0 = x;
+            if (x > part.x1) part.x1 = x;
+            if (y < part.y0) part.y0 = y;
+            if (y > part.y1) part.y1 = y;
+          };
+          for (const i of piece.cells) add(i);
+          for (const i of piece.cells) {
+            const x = i % cw;
+            const y = (i / cw) | 0;
+            for (let dy = -1; dy <= 1; dy += 1) {
+              for (let dx = -1; dx <= 1; dx += 1) {
+                const nx = x + dx;
+                const ny = y + dy;
+                if (nx < 0 || ny < 0 || nx >= cw || ny >= ch) continue;
+                const j = ny * cw + nx;
+                if (label[j] === big.id && !core[j]) add(j);
+              }
+            }
+          }
+          if (part.n) parts.push(part);
+        }
+      }
+    }
     let keep = parts.filter((p) => {
       const [pw, ph] = dims(p);
       if ((pw > cw * 0.4 || ph > ch * 0.4) && p.edge) return false; // 从窗口外伸进来的画面
@@ -446,6 +539,76 @@
     });
     if (!keep.length) return null;
 
+    // 按字的颜色找时，同一段里每个字四周是同一种颜色（白字的黑描边、黑字的白气泡）。取框里各块四周最常见的颜色，
+    // 它和字的颜色反差很大（确实是字和它的衬底）时，四周大半不是这个颜色的块（手上的高光、浅色的墙、衣服的褶皱）不算字。
+    // 反差小的（衣服上深浅不同的褶皱）不算
+    let outline = null;
+    if (whole) {
+      const tone = (j) => ({ r: whole[j * 4] / whole[j * 4 + 3], g: whole[j * 4 + 1] / whole[j * 4 + 3], b: whole[j * 4 + 2] / whole[j * 4 + 3] });
+      const gap = (a, b) => Math.max(Math.abs(a.r - b.r), Math.abs(a.g - b.g), Math.abs(a.b - b.b));
+      // 每个块四周：从紧挨着的格子往外看三格，取和字的颜色反差最大的那格。
+      // 模糊的图里紧挨着字的一圈是字和描边之间的灰色过渡，再往外才是描边
+      const ring = new Map(); // 块 id -> 四周各个方向看到的颜色
+      const owner = new Set(keep.map((p) => p.id));
+      for (let i = 0; i < label.length; i += 1) {
+        if (label[i] < 0 || !owner.has(label[i])) continue;
+        const x = i % cw;
+        const y = (i / cw) | 0;
+        for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+          let best = null;
+          let most = -1;
+          for (let k = 1; k <= 3; k += 1) {
+            const nx = x + dx * k;
+            const ny = y + dy * k;
+            if (nx < 0 || ny < 0 || nx >= cw || ny >= ch) break;
+            const j = ny * cw + nx;
+            if (label[j] === label[i]) break;
+            if (!whole[j * 4 + 3]) continue;
+            const c = tone(j);
+            const d = gap(c, fill);
+            if (d > most) { most = d; best = c; }
+          }
+          if (best) {
+            let list = ring.get(label[i]);
+            if (!list) ring.set(label[i], (list = []));
+            list.push(best);
+          }
+        }
+      }
+      const hintCx = (p) => ((p.x0 + p.x1 + 1) / 2) * cell;
+      const hintCy = (p) => ((p.y0 + p.y1 + 1) / 2) * cell;
+      const inside = keep.filter((p) => hintCx(p) >= hint.x && hintCx(p) <= hint.x + hint.w && hintCy(p) >= hint.y && hintCy(p) <= hint.y + hint.h);
+      const sample = [];
+      for (const p of inside) for (const c of ring.get(p.id) || []) sample.push(c.r, c.g, c.b, 255);
+      const edge = sample.length ? dominantColor([{ data: sample }]) : null;
+      if (edge && gap(edge, fill) >= CONTRAST) {
+        const enclosed = (p) => {
+          const list = ring.get(p.id) || [];
+          return list.length ? list.filter((c) => gap(c, edge) <= INK_DIFF).length / list.length : 0;
+        };
+        const scores = new Map(keep.map((p) => [p.id, enclosed(p)]));
+        const kept = keep.filter((p) => scores.get(p.id) >= 0.5);
+        // 一侧挨着画面的字（行尾贴着手、贴着画面的那个字）围得没那么全：和已认定的字在同一行、
+        // 相距不到半个字的，四成围住也算。孤零零的高光、褶皱离字远，照样不算
+        const glyphCells = expect || 0;
+        for (let grew = true; grew && glyphCells;) {
+          grew = false;
+          for (const p of keep) {
+            if (kept.includes(p) || scores.get(p.id) < 0.25) continue;
+            const beside = kept.some((t) =>
+              Math.min(t.y1, p.y1) - Math.max(t.y0, p.y0) + 1 >= Math.min(t.y1 - t.y0 + 1, p.y1 - p.y0 + 1) * 0.5 &&
+              p.x0 - t.x1 <= glyphCells * 0.5 && t.x0 - p.x1 <= glyphCells * 0.5);
+            if (beside) { kept.push(p); grew = true; }
+          }
+        }
+        if (kept.filter((p) => inside.includes(p)).length >= 3) {
+          const inner = inside.filter((p) => scores.get(p.id) >= 0.5).map((p) => scores.get(p.id)).sort((a, b) => a - b);
+          outline = { color: edge, enclosed: inner.length ? inner[inner.length >> 1] : 0 };
+          keep = kept;
+        }
+      }
+    }
+
     // 从提示框里的块出发，逐个并进离得不远的块
     const hx0 = hint.x / cell;
     const hy0 = hint.y / cell;
@@ -480,10 +643,16 @@
     const tall = heights[Math.floor(heights.length * 0.75)] * 0.8;
     const belongs = (p) => !horizontal || p.y1 - p.y0 + 1 >= tall ||
       chosen.some((c) => Math.min(c.y1, p.y1) - Math.max(c.y0, p.y0) + 1 >= (p.y1 - p.y0 + 1) * 0.5);
+    // 带描边的字（每个字都被描边围着，旁边的画面已经筛掉）：同一行上一个挨一个的字可以一直往外接，
+    // 不受「最多超出框一个半字」的限制——模型的框偏了半行、短了一截时，行首行尾的字照样接得上
+    const joined = parts.filter((p) => taken.has(p.id));
+    const alongLine = (p) => Boolean(outline) && horizontal && joined.some((t) =>
+      Math.min(t.y1, p.y1) - Math.max(t.y0, p.y0) + 1 >= Math.min(t.y1 - t.y0 + 1, p.y1 - p.y0 + 1) * 0.5 &&
+      p.x0 - t.x1 <= gap && t.x0 - p.x1 <= gap);
     for (let grew = true; grew;) {
       grew = false;
       rest = rest.filter((p) => {
-        if (!within(p) || !belongs(p)) return true;
+        if (!(within(p) || alongLine(p)) || !belongs(p)) return true;
         const near = p.x0 <= box.x1 + gap && p.x1 >= box.x0 - gap && p.y0 <= box.y1 + gap && p.y1 >= box.y0 - gap;
         if (!near) return true;
         box.x0 = Math.min(box.x0, p.x0);
@@ -491,6 +660,7 @@
         box.x1 = Math.max(box.x1, p.x1);
         box.y1 = Math.max(box.y1, p.y1);
         taken.add(p.id);
+        joined.push(p);
         grew = true;
         return false;
       });
@@ -547,7 +717,8 @@
         for (let i = 0; i < raw.length; i += 1) if (raw[i] && dropped.has(label[i])) raw[i] = 0;
       }
       // ink 是文字本身的颜色：译文沿用它
-      Object.assign(found, { cell, cw, ch, mask, raw, textSize, bg, ink: main });
+      // outline：带描边的字的描边色和字被描边围住的程度（中位数），挑选结果时当作「确实是字」的证据
+      Object.assign(found, { cell, cw, ch, mask, raw, textSize, bg, ink: main, outline });
     }
     return found;
   }

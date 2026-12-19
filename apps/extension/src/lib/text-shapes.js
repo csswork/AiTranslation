@@ -43,15 +43,20 @@
   const GAP = 1;
   /** 轮廓简化的容差（格）。 */
   const SIMPLIFY = 0.8;
+  /** 按字的颜色找到的块，被同一种衬底（描边、气泡）围住的程度（中位数）至少这么多，才当作确实是字。 */
+  const SOLID = 0.6;
   /** 按笔画勾的形状，简化容差还不小于这么多个字（与倒圆合起来往里收不到 PAD）。 */
   const SIMPLIFY_EM = 0.1;
-  /** 收边：先向外扩这么多个字再收回来（闭运算），填平字与字、行尾之间的凹口，边缘不再跟着每个字起伏。只会变大。 */
-  const SMOOTH = 0.5;
   /**
-   * 拐角倒圆的半径（字号的倍数）。倒圆最多往里收约 0.35 倍半径（约 0.1 个字），
+   * 收边：先向外扩这么多个字再收回来（闭运算），只填平字与字之间的细缝，边缘不再跟着每个字起伏。
+   * 只会变大；取得小，行尾长短不一的台阶照样留着，形状贴着原文。
+   */
+  const SMOOTH = 0.25;
+  /**
+   * 拐角倒圆的半径（字号的倍数）：只磨掉尖角，不做成大圆角。倒圆最多往里收约 0.35 倍半径，
    * 形状在笔画外留了 PAD（0.3 个字）的边，倒圆后旧字照样盖住。
    */
-  const ROUND = 0.3;
+  const ROUND = 0.12;
 
   const DIAG = Math.SQRT2;
 
@@ -687,7 +692,17 @@
                 { ...prior, bgFrom: 'edge', inkColor, border, vertical: block.vertical === true }))
               .filter(Boolean);
             const judge = (f) => judgeFound(f, block, hint, prior);
-            const best = fills.reduce((a, f) => (!a || judge(f) < judge(a) ? f : a), null);
+            // 每个字都被同一种衬底围住的结果优先；都是的话笔画面积大的优先：白字黑边时白字和黑描边都「被围住」
+            // （白字被描边围着，描边被白字和底色夹着），但字的笔画粗、描边只是细细一圈，抗锯齿的灰边更少；
+            // 实测几张图上字的面积都是描边、灰边的 2–30 倍。其次按分数
+            const solid = (f) => f.outline?.enclosed >= SOLID;
+            const area = (f) => f.mask.reduce((sum, v) => sum + v, 0);
+            const best = fills.reduce((a, f) => {
+              if (!a) return f;
+              if (solid(f) !== solid(a)) return solid(f) ? f : a;
+              if (solid(f)) return area(f) > area(a) ? f : a;
+              return judge(f) < judge(a) ? f : a;
+            }, null);
             if (best && (!found || (best.cw === found.cw && best.ch === found.ch))) {
               const r = Math.max(1, Math.round((prior.em || 0) * PAD / best.cell));
               const covers = found && near(best, found, r);
@@ -697,7 +712,10 @@
               // 字边缘的抗锯齿灰色、消息后面的时间、框外的画面也会「多找到一截」，但不在框的行里
               // 原来找到的框里空着三成以上，按字的颜色找到的又好得多（不到三成的分），也换
               const was = found ? judge(found) : Infinity;
-              if (was >= 1 ? judge(best) < 0.5
+              // 按字的颜色找到的是带描边的字、每个字都被描边围住：这是很强的证据，只要像这段文字（分数 < 1）就用它。
+              // 模型的框偏了时，原来的结果可能是框里的画面（衣服褶皱），按框打分反而很好看
+              if (solid(best) && judge(best) < 1) found = best;
+              else if (was >= 1 ? judge(best) < 0.5
                 : (was >= 0.3 && judge(best) < was * 0.3) ||
                   (covers >= 0.9 && covers - near(found, best, r) > 0.03 && extraInBand(best, found, r, hint, block.vertical === true) >= 0.7)) found = best;
             }
