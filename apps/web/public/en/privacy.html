@@ -31,6 +31,9 @@
 <meta property="og:description" content="Content is sent only when you actively trigger a translation; credit-based translation does not store original or translated text; only necessary data is retained for accounts and billing." />
 <meta property="og:image" content="https://huaci.app/assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/en/privacy.html#webpage","url":"https://huaci.app/en/privacy.html","name":"Privacy Policy · Huaci","headline":"Privacy: what leaves your browser","description":"Huaci privacy policy: with your own key, content is sent directly to the platform you choose; credit-based translation passes through our servers to the model provider, and source and translated text are not stored; only necessary data is retained for accounts and billing. Available in Chinese and English.","inLanguage":"en","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/en/#app"},"breadcrumb":{"@id":"https://huaci.app/en/privacy.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/en/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/en/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://huaci.app/en/privacy.html"}]}]}</script>
+<!-- /i18n:jsonld -->
 <link rel="icon" href="/assets/icon128.png" />
 <link rel="apple-touch-icon" href="/assets/icon128.png" />
 <link rel="stylesheet" href="/styles.css" />
@@ -69,9 +72,9 @@
           <a class="nav-sub-all" href="/en/#features">All features</a>
         </div>
       </details>
-      <a href="/en/#privacy">Privacy</a>
-      <a href="/en/#pricing">Pricing</a>
-      <a href="/en/#install" class="hide-sm">Install</a>
+      <a href="/en/privacy.html">Privacy</a>
+      <a href="/en/pricing.html">Pricing</a>
+      <a href="/en/install.html" class="hide-sm">Install</a>
       <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
       <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
       <label class="lang notranslate" translate="no">
@@ -89,6 +92,72 @@
 </header>
 
 <main>
+  <!-- 隐私页顶部：一屏看懂哪些内容会离开浏览器；完整的隐私政策紧接在下面 -->
+  <section class="fp-hero fp-hero-plain">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Current location"><a href="/en/">Huaci</a> <span aria-hidden="true">/</span> <span data-crumb>Privacy</span></nav>
+      <h1>Privacy: what leaves your browser</h1>
+      <p class="fp-lead">Huaci only sends the content you ask it to translate, and only to the destination you choose. Below, data flows are described by translation method and feature; the full privacy policy is at the bottom of this page.</p>
+      <div class="facts reveal">
+        <div class="fact">
+          <b>Using your own Key: does not go through us</b>
+          <p>Requests are sent directly from your browser to the platform you choose. The API Key is stored only in this browser and is not synced with your Chrome account.</p>
+        </div>
+        <div class="fact">
+          <b>Credit-based translation: translation content is not stored</b>
+          <p>Text and images stay briefly in server memory only while a request is being processed. Accounts store only an email address and username, plus the usage, credit, and subscription records needed to provide the service. No avatars, nicknames, or device fingerprints are collected.</p>
+        </div>
+        <div class="fact">
+          <b>No ads and no third-party analytics</b>
+          <p>No ads, no tracking, no third-party analytics SDKs, and no selling or renting of data. Both the extension and server code are public under GPL-3.0, so you can verify this yourself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="data-flow">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Data flow</p>
+          <h2>By translation method and feature</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>On-device translation</h3>
+          <p>Text is processed only on your computer. It does not pass through our servers or go to any translation platform.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Bring your own Key</h3>
+          <p>The content you translate is sent directly from your browser to the platform you configure (OpenAI, DeepSeek, or DeepL), without passing through us. The API Key is stored only in this browser and is not synced with your browser account.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Credit-based translation</h3>
+          <p>Content is relayed through our servers to the model provider for translation. It stays in memory only briefly while the request is processed; the servers do not store images, source text, or translations.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>PDF files</h3>
+          <p>PDFs are parsed locally in the browser and are not uploaded; only the extracted text is sent.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Images and screenshots</h3>
+          <p>An image or selection is sent to the image recognition platform only after you click translate; selection, annotation, layout, and export all happen locally.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Video</h3>
+          <p>Bilingual subtitles for online videos read only the subtitle text included with the video and do not download the video. Full-video translation recognizes speech locally by default; when ChatGPT is selected as the translation platform, audio is sent to OpenAI for transcription.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Content stored locally</h3>
+          <p>Bilingual reading articles, translated PDFs and videos, terminology preferences, and translation caches are stored in the extension's own storage and are not uploaded; incognito windows are not recorded.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Account</h3>
+          <p>The account stores only your email and username, plus the usage, credits, and subscription records needed to provide the service. Avatars, nicknames, and device fingerprints are not collected, and there are no ads or third-party analytics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="log">
     <div class="wrap">
       <div class="section-head">

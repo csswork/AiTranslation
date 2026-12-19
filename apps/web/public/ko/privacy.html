@@ -31,6 +31,9 @@
 <meta property="og:description" content="콘텐츠는 사용자가 번역을 직접 실행할 때만 전송됩니다. 포인트 번역은 원문과 번역문을 저장하지 않으며, 계정과 결제에 필요한 최소한의 데이터만 보관합니다." />
 <meta property="og:image" content="https://huaci.app/assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/ko/privacy.html#webpage","url":"https://huaci.app/ko/privacy.html","name":"개인정보 처리방침 · Huaci","headline":"개인정보: 어떤 내용이 브라우저를 떠나는가","description":"Huaci의 개인정보 처리방침: 자체 Key 사용 시 콘텐츠는 선택한 플랫폼으로 직접 전송됩니다. 포인트 번역은 당사 서버를 거쳐 모델 제공업체로 전달되며 원문과 번역문은 저장되지 않습니다. 계정과 과금에는 필요한 데이터만 보관합니다. 한국어 및 영어 제공.","inLanguage":"ko","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/ko/#app"},"breadcrumb":{"@id":"https://huaci.app/ko/privacy.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/ko/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/ko/"},{"@type":"ListItem","position":2,"name":"개인정보","item":"https://huaci.app/ko/privacy.html"}]}]}</script>
+<!-- /i18n:jsonld -->
 <link rel="icon" href="/assets/icon128.png" />
 <link rel="apple-touch-icon" href="/assets/icon128.png" />
 <link rel="stylesheet" href="/styles.css" />
@@ -69,9 +72,9 @@
           <a class="nav-sub-all" href="/ko/#features">모든 기능</a>
         </div>
       </details>
-      <a href="/ko/#privacy">개인정보</a>
-      <a href="/ko/#pricing">가격</a>
-      <a href="/ko/#install" class="hide-sm">설치</a>
+      <a href="/ko/privacy.html">개인정보</a>
+      <a href="/ko/pricing.html">가격</a>
+      <a href="/ko/install.html" class="hide-sm">설치</a>
       <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
       <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
       <label class="lang notranslate" translate="no">
@@ -89,6 +92,72 @@
 </header>
 
 <main>
+  <!-- 隐私页顶部：一屏看懂哪些内容会离开浏览器；完整的隐私政策紧接在下面 -->
+  <section class="fp-hero fp-hero-plain">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="현재 위치"><a href="/ko/">Huaci</a> <span aria-hidden="true">/</span> <span data-crumb>개인정보</span></nav>
+      <h1>개인정보: 어떤 내용이 브라우저를 떠나는가</h1>
+      <p class="fp-lead">Huaci는 번역을 요청한 내용만 전송하며, 사용자가 선택한 곳으로만 보냅니다. 아래에서 번역 방식과 기능별로 데이터의 이동 경로를 설명합니다. 전체 개인정보 처리방침은 이 페이지 하단에 있습니다.</p>
+      <div class="facts reveal">
+        <div class="fact">
+          <b>자체 Key 사용: 당사를 거치지 않음</b>
+          <p>요청은 브라우저에서 선택한 플랫폼으로 직접 전송됩니다. API Key는 이 브라우저에만 저장되며 Chrome 계정으로 동기화되지 않습니다.</p>
+        </div>
+        <div class="fact">
+          <b>포인트 번역: 번역 내용을 저장하지 않음</b>
+          <p>텍스트와 이미지는 요청 처리 중에만 서버 메모리에 잠시 남습니다. 계정에는 이메일과 사용자 이름만 저장되며, 서비스 제공에 필요한 사용량, 포인트, 구독 기록이 함께 저장됩니다. 프로필 사진, 닉네임, 기기 지문은 수집하지 않습니다.</p>
+        </div>
+        <div class="fact">
+          <b>광고와 제3자 통계 없음</b>
+          <p>광고를 넣지 않고, 트래킹을 하지 않으며, 제3자 통계 SDK를 연동하지 않고, 데이터를 판매하거나 대여하지 않습니다. 확장 프로그램과 서버 코드는 모두 GPL-3.0으로 공개되어 직접 확인할 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="data-flow">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Data flow</p>
+          <h2>번역 방식과 기능별로 보기</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>기기 내 번역</h3>
+          <p>텍스트는 사용자의 컴퓨터에서만 처리되며, 당사 서버를 거치지 않고 어떤 번역 플랫폼에도 전송되지 않습니다.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>자체 Key</h3>
+          <p>번역할 내용은 브라우저에서 사용자가 설정한 플랫폼(OpenAI, DeepSeek 또는 DeepL)으로 직접 전송되며, 당사를 거치지 않습니다. API Key는 이 브라우저에만 저장되고 브라우저 계정과 동기화되지 않습니다.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>포인트 번역</h3>
+          <p>내용은 당사 서버를 통해 모델 서비스 제공업체로 전달되어 번역되며, 요청 처리 중에만 메모리에 잠시 머무릅니다. 서버는 이미지, 원문, 번역문을 저장하지 않습니다.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>PDF 파일</h3>
+          <p>PDF는 브라우저에서 로컬로 파싱되며 파일은 업로드되지 않습니다. 전송되는 것은 추출된 텍스트뿐입니다.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>이미지와 스크린샷</h3>
+          <p>번역을 클릭한 경우에만 이미지나 선택 영역이 이미지 인식 플랫폼으로 전송됩니다. 영역 선택, 주석, 레이아웃, 내보내기는 모두 로컬에서 처리됩니다.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>동영상</h3>
+          <p>온라인 동영상 이중 자막은 동영상에 포함된 자막 텍스트만 읽으며 동영상을 다운로드하지 않습니다. 전체 동영상 번역은 기본적으로 로컬에서 음성을 인식하며, 번역 플랫폼으로 ChatGPT를 선택하면 음성이 OpenAI로 전달되어 전사됩니다.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>로컬에 저장되는 내용</h3>
+          <p>이중 읽기 문서, 번역된 PDF와 동영상, 용어 선호도, 번역 캐시는 확장 프로그램 자체 저장소에 보관되며 업로드되지 않습니다. 시크릿 창에서는 기록되지 않습니다.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>계정</h3>
+          <p>계정에는 이메일과 사용자 이름만 저장되며, 서비스 제공에 필요한 사용량, 포인트, 구독 기록이 함께 보관됩니다. 프로필 사진, 닉네임, 기기 지문은 수집하지 않으며 광고와 제3자 통계도 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="log">
     <div class="wrap">
       <div class="section-head">

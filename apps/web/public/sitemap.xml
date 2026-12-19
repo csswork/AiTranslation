@@ -771,6 +771,160 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/" />
   </url>
   <url>
+    <loc>https://huaci.app/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+  </url>
+  <url>
     <loc>https://huaci.app/local-translation.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/local-translation.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/local-translation.html" />
@@ -1077,6 +1231,160 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pdf-translation.html" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pdf-translation.html" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pdf-translation.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/en/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/zh-Hant/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ja/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ko/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/es/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/pt/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/fr/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/de/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ru/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
+  </url>
+  <url>
+    <loc>https://huaci.app/ar/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://huaci.app/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://huaci.app/ja/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://huaci.app/ko/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://huaci.app/es/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://huaci.app/pt/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://huaci.app/fr/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://huaci.app/de/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://huaci.app/ru/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://huaci.app/ar/pricing.html" />
   </url>
   <url>
     <loc>https://huaci.app/privacy.html</loc>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-locale="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Install Huaci: Chrome, Edge, and Firefox translation extension · Huaci</title>
+<meta name="description" content="Install the Huaci selection translation extension: install it from the Chrome Web Store, the Microsoft Edge Add-ons store, or the Firefox Add-ons store, pin it to the toolbar, and choose your target language and translation provider to start using it. Covers supported browser versions, post-install setup, and frequently asked questions." />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://huaci.app/en/install.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/install.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/install.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/install.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/install.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/install.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/install.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/install.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/install.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/install.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/install.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/install.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/install.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://huaci.app/en/install.html" />
+<meta property="og:title" content="Install Huaci: Chrome, Edge, and Firefox translation extension · Huaci" />
+<meta property="og:description" content="Install the Huaci selection translation extension: install it from the Chrome Web Store, the Microsoft Edge Add-ons store, or the Firefox Add-ons store, pin it to the toolbar, and choose your target language and translation provider to start using it. Covers supported browser versions, post-install setup, and frequently asked questions." />
+<meta property="og:image" content="https://huaci.app/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/en/install.html#webpage","url":"https://huaci.app/en/install.html","name":"Install Huaci: Chrome, Edge, and Firefox translation extension · Huaci","headline":"Install Huaci: one-click installation from the Chrome, Edge, or Firefox store","description":"Install the Huaci selection translation extension: install it from the Chrome Web Store, the Microsoft Edge Add-ons store, or the Firefox Add-ons store, pin it to the toolbar, and choose your target language and translation provider to start using it. Covers supported browser versions, post-install setup, and frequently asked questions.","inLanguage":"en","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/en/#app"},"breadcrumb":{"@id":"https://huaci.app/en/install.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/en/install.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/en/"},{"@type":"ListItem","position":2,"name":"Install","item":"https://huaci.app/en/install.html"}]},{"@type":"FAQPage","@id":"https://huaci.app/en/install.html#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does installation cost anything?","acceptedAnswer":{"@type":"Answer","text":"No. The extension is free and open source; install it from the official store."}},{"@type":"Question","name":"Do I need to sign up after installing?","acceptedAnswer":{"@type":"Answer","text":"No. You can translate with trial credits right after installing, and you get some more credits after signing up."}},{"@type":"Question","name":"Which browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"Chrome, Edge 116 and later, and Firefox 142 and later on desktop; Chromium-based browsers such as Brave can install from the Chrome Web Store."}},{"@type":"Question","name":"Does the extension update automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Extensions installed from the store are updated automatically by the browser; when new features arrive, the extension icon popup shows a one-time update notice."}},{"@type":"Question","name":"How do I uninstall it?","acceptedAnswer":{"@type":"Answer","text":"Find Huaci on the browser's extensions management page and click \"Remove\"; articles, PDFs, and video records saved locally are deleted as well."}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/en/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Features</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/en/selection-translation.html">Selection translation</a></li>
+          <li><a href="/en/image-translation.html">Image translation</a></li>
+          <li><a href="/en/pdf-translation.html">PDF translation</a></li>
+          <li><a href="/en/bilingual-reading.html">Bilingual reading</a></li>
+          <li><a href="/en/screenshot-translation.html">Screenshot translation</a></li>
+          <li><a href="/en/video-subtitles.html">Bilingual subtitles for online videos</a></li>
+          <li><a href="/en/video-translation.html">Full video translation</a></li>
+          <li><a href="/en/website-translation.html">Full website translation</a></li>
+          <li><a href="/en/element-translation.html">Element translation</a></li>
+          <li><a href="/en/translation-panel.html">Translation panel</a></li>
+          <li><a href="/en/local-translation.html">On-device translation</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/en/#features">All features</a>
+        </div>
+      </details>
+      <a href="/en/privacy.html">Privacy</a>
+      <a href="/en/pricing.html">Pricing</a>
+      <a href="/en/install.html" class="hide-sm">Install</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color scheme" title="Switch color scheme">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="fp-hero fp-hero-plain">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Current location"><a href="/en/">Huaci</a> <span aria-hidden="true">/</span> <span data-crumb>Install</span></nav>
+      <h1>Install Huaci: one-click installation from the Chrome, Edge, or Firefox store</h1>
+      <p class="fp-lead">Huaci is available on the Chrome Web Store, the Microsoft Edge Add-ons store, and the Firefox Add-ons store. It works right after installation, with no sign-up and no API Key required.</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Install for Chrome</span> <span data-for-browser="edge" hidden>Install for Edge</span> <span data-for-browser="firefox" hidden>Install for Firefox</span> </a></div>
+        <p class="install-note" data-install-note hidden>This browser cannot install extensions: open this page on a computer using Chrome, Edge, Firefox, or another Chromium-based browser.</p>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="steps">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Install</p>
+          <h2>Four steps to install</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>Open the store page</b> <span>On a computer, open the <a class="link" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener">Chrome Web Store page</a>; Edge users open the <a class="link" href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" target="_blank" rel="noopener">Edge Add-ons store page</a>; Firefox users open the <a class="link" href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/" target="_blank" rel="noopener">Firefox Add-ons page</a>.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Add the extension</b> <span>Click "Add to Chrome", "Get" in Edge, or "Add to Firefox" in Firefox, and confirm.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Pin to the toolbar</b> <span>Click the extensions (puzzle piece) icon on the toolbar and pin the extension to the toolbar.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Start translating</b> <span>Select some text and translate it from the context menu. You can use trial credits first without entering a key.</span></div>
+        </div>
+      </div>
+
+      <div class="install-cta reveal">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener">Open the Chrome Web Store</a>
+        <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" target="_blank" rel="noopener">Open the Edge Add-ons store</a>
+        <a class="btn btn-ghost" href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/" target="_blank" rel="noopener">Open the Firefox Add-ons store</a>
+        <p>You can also load <span class="mono">apps/extension</span> in developer mode from the <a class="link" href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub source code</a>.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section fp-section" id="browsers">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Browsers</p>
+          <h2>Supported browsers</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Google Chrome</h3>
+          <p>Requires Chrome 116 or later on desktop. Open the <a class="link" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener">Chrome Web Store page</a> and click "Add to Chrome".</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Microsoft Edge</h3>
+          <p>Requires Edge 116 or later. Open the <a class="link" href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" target="_blank" rel="noopener">Edge Add-ons store page</a> and click "Get".</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Mozilla Firefox</h3>
+          <p>Requires Firefox 142 or later on desktop. Open the <a class="link" href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/" target="_blank" rel="noopener">Firefox Add-ons page</a> and click "Add to Firefox". Full-video translation is not yet supported on Firefox.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Chromium browsers such as Brave</h3>
+          <p>Chromium-based browsers such as Brave, Vivaldi, and Opera install from the Chrome Web Store.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Phones and tablets</h3>
+          <p>Mobile browsers cannot install desktop extensions. Open this page on a computer with Chrome, Edge, or Firefox to install.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="setup">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">After install</p>
+          <h2>After installation</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Pin to the toolbar</h3>
+          <p>Click the extensions (puzzle piece) icon in the browser toolbar and pin Huaci to the toolbar. From the icon popup, you can then open settings, the translation panel, bilingual reading, PDF and video translation pages.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Choose the target language</h3>
+          <p>On first use, the target language defaults to your browser language; you can change it in settings to any of 24 languages. The interface language and target language are set separately.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Choose a translation platform</h3>
+          <p>You can use trial credits directly without entering any Key; supported browsers can also download language packs for free on-device translation; you can also enter your own OpenAI, DeepSeek or DeepL Key.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Try your first translation</h3>
+          <p>Select a passage of text on a webpage, right-click and choose "Translate to" plus your target language, or press the shortcut <span class="mono">Alt+Shift+T</span> (on macOS, <span class="mono">Command+Shift+Y</span>).</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Works on already open webpages</h3>
+          <p>After installing or updating the extension, already open webpages automatically gain translation functionality without needing a refresh.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="troubleshooting">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Troubleshooting</p>
+          <h2>Troubleshooting</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Some pages have no Huaci in the right-click menu</h3>
+          <p>Browser internal pages (such as the settings page and new tab page) and extension store pages do not allow any extension to run; try a regular webpage instead.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Local PDFs won't open or can't be translated</h3>
+          <p>The simplest way is to drag the file into the extension's PDF translation page; if you want to open local files directly in the browser for translation, you need to enable "Allow access to file URLs" in the extension details.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>On-device translation is missing from settings</h3>
+          <p>On-device translation relies on the browser's built-in translation capability; if your browser or device does not provide it, this platform will not appear.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>The image translation entry is gone</h3>
+          <p>Image and screenshot translation require a platform that can recognize images (credit translation, ChatGPT or DeepSeek); when DeepL or on-device translation is selected, these entries are hidden.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Install from source</h3>
+          <p>You can also download from <a class="link" href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub source</a>, enable Developer mode on the extensions management page, and load the <span class="mono">apps/extension</span> directory.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>FAQ</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>Does installation cost anything?</summary>
+          <div class="faq-a"><p>No. The extension is free and open source; install it from the official store.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need to sign up after installing?</summary>
+          <div class="faq-a"><p>No. You can translate with trial credits right after installing, and you get some more credits after signing up.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Which browsers are supported?</summary>
+          <div class="faq-a"><p>Chrome, Edge 116 and later, and Firefox 142 and later on desktop; Chromium-based browsers such as Brave can install from the Chrome Web Store.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does the extension update automatically?</summary>
+          <div class="faq-a"><p>Yes. Extensions installed from the store are updated automatically by the browser; when new features arrive, the extension icon popup shows a one-time update notice.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I uninstall it?</summary>
+          <div class="faq-a"><p>Find Huaci on the browser's extensions management page and click "Remove"; articles, PDFs, and video records saved locally are deleted as well.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>Try it now</h2>
+      <p>No sign-up and no API Key required. Translate right after installation.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Add to Chrome</span><span data-for-browser="edge" hidden>Add to Edge</span><span data-for-browser="firefox" hidden>Add to Firefox</span></a> <a class="btn btn-ghost" href="/en/#features">All features</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · Released under GPL-3.0</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/en/privacy.html">Privacy Policy</a> <a href="/en/terms.html">Terms of Service</a> <a href="/en/changelog.html">Changelog</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">Report an issue</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">This project is an independent open-source work, not affiliated with, authorised by, or partnered with OpenAI, DeepSeek, DeepL or their affiliates. ChatGPT, DeepSeek, DeepL and other names are trademarks of their respective owners, named here only to describe the APIs this extension can talk to.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

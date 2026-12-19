@@ -31,6 +31,9 @@
 <meta property="og:description" content="لا يُرسل المحتوى إلا عند تشغيلك الترجمة بنفسك؛ لا نحتفظ بالنص الأصلي أو المترجم في ترجمة النقاط؛ ولا نحتفظ من بيانات الحساب والفوترة إلا بالضروري." />
 <meta property="og:image" content="https://huaci.app/assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/ar/privacy.html#webpage","url":"https://huaci.app/ar/privacy.html","name":"سياسة الخصوصية · Huaci","headline":"الخصوصية: ما الذي يغادر متصفحك","description":"سياسة الخصوصية الخاصة بـ Huaci: عند استخدام مفتاحك الخاص تُرسل المحتويات مباشرة إلى المنصة التي تختارها؛ أما الترجمة بالنقاط فتمر عبر خوادمنا إلى مزوّدي خدمات النماذج، ولا نحتفظ بالنص الأصلي أو الترجمة؛ ولا نحتفظ ببيانات الحساب والفوترة إلا بالقدر الضروري. بالعربية والإنجليزية.","inLanguage":"ar","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/ar/#app"},"breadcrumb":{"@id":"https://huaci.app/ar/privacy.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/ar/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/ar/"},{"@type":"ListItem","position":2,"name":"الخصوصية","item":"https://huaci.app/ar/privacy.html"}]}]}</script>
+<!-- /i18n:jsonld -->
 <link rel="icon" href="/assets/icon128.png" />
 <link rel="apple-touch-icon" href="/assets/icon128.png" />
 <link rel="stylesheet" href="/styles.css" />
@@ -69,9 +72,9 @@
           <a class="nav-sub-all" href="/ar/#features">جميع الميزات</a>
         </div>
       </details>
-      <a href="/ar/#privacy">الخصوصية</a>
-      <a href="/ar/#pricing">الأسعار</a>
-      <a href="/ar/#install" class="hide-sm">التثبيت</a>
+      <a href="/ar/privacy.html">الخصوصية</a>
+      <a href="/ar/pricing.html">الأسعار</a>
+      <a href="/ar/install.html" class="hide-sm">التثبيت</a>
       <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
       <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
       <label class="lang notranslate" translate="no">
@@ -89,6 +92,72 @@
 </header>
 
 <main>
+  <!-- 隐私页顶部：一屏看懂哪些内容会离开浏览器；完整的隐私政策紧接在下面 -->
+  <section class="fp-hero fp-hero-plain">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="الموقع الحالي"><a href="/ar/">Huaci</a> <span aria-hidden="true">/</span> <span data-crumb>الخصوصية</span></nav>
+      <h1>الخصوصية: ما الذي يغادر متصفحك</h1>
+      <p class="fp-lead">لا يرسل Huaci إلا المحتوى الذي تطلب ترجمته، وإلى الجهة التي تختارها فقط. فيما يلي توضيح لوجهة البيانات حسب طريقة الترجمة والميزة؛ أما سياسة الخصوصية الكاملة فهي في أسفل هذه الصفحة.</p>
+      <div class="facts reveal">
+        <div class="fact">
+          <b>باستخدام مفتاحك الخاص: دون المرور عبرنا</b>
+          <p>تُرسل الطلبات من متصفحك مباشرة إلى المنصة التي تختارها. يُخزَّن API Key في هذا المتصفح فقط، ولا تتم مزامنته مع حساب Chrome.</p>
+        </div>
+        <div class="fact">
+          <b>الترجمة بالنقاط: لا يتم حفظ محتوى الترجمة</b>
+          <p>يُحتفظ بالنصوص والصور مؤقتًا في ذاكرة الخادم فقط أثناء معالجة الطلب. ويحفظ الحساب البريد الإلكتروني واسم المستخدم فقط، إضافة إلى سجلات الاستخدام والنقاط والاشتراك اللازمة لتقديم الخدمة. لا تُجمع الصور الرمزية ولا الأسماء المستعارة ولا بصمات الأجهزة.</p>
+        </div>
+        <div class="fact">
+          <b>لا إعلانات ولا إحصاءات من طرف ثالث</b>
+          <p>لا إعلانات، ولا تتبع، ولا حزم SDK لإحصاءات طرف ثالث، ولا بيع أو تأجير للبيانات. كود الإضافة والخادم منشور بموجب GPL-3.0 ويمكنك التحقق منه بنفسك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="data-flow">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Data flow</p>
+          <h2>حسب طريقة الترجمة والميزة</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>الترجمة المحلية</h3>
+          <p>تتم معالجة النص على جهازك فقط، ولا يمر عبر خوادمنا ولا يُرسل إلى أي منصة ترجمة.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Key الخاص بك</h3>
+          <p>يُرسل المحتوى الذي تريد ترجمته من المتصفح مباشرة إلى المنصة التي أعددتها (OpenAI أو DeepSeek أو DeepL) دون أن يمر عبرنا. يُخزَّن API Key في هذا المتصفح فقط، ولا تتم مزامنته مع حساب المتصفح.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>الترجمة بالنقاط</h3>
+          <p>يُمرَّر المحتوى عبر خوادمنا إلى مزوّد خدمة النماذج لإتمام الترجمة، ويبقى في الذاكرة مؤقتًا أثناء معالجة الطلب فقط، ولا تحفظ الخوادم الصور ولا النص الأصلي ولا الترجمة.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>ملفات PDF</h3>
+          <p>تُحلَّل ملفات PDF محليًا في المتصفح ولا تُرفع الملفات؛ ولا يُرسل سوى النص المستخرج.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>الصور ولقطات الشاشة</h3>
+          <p>لا تُرسل الصورة أو المنطقة المحددة إلى منصة التعرّف على الصور إلا بعد الضغط على زر الترجمة؛ أما التحديد والتأشير والتنسيق والتصدير فتتم جميعها محليًا.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>الفيديو</h3>
+          <p>تقرأ الترجمة المزدوجة للفيديو عبر الإنترنت نصوص الترجمة المرفقة بالفيديو فقط ولا تنزّل الفيديو؛ وفي ترجمة الفيديو الكاملة يُتعرَّف على الكلام محليًا افتراضيًا، وعند اختيار ChatGPT كمنصة ترجمة يُسلَّم الصوت إلى OpenAI لتفريغه نصيًا.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>المحتوى المحفوظ محليًا</h3>
+          <p>تُخزَّن مقالات القراءة المزدوجة وملفات PDF والفيديوهات المترجمة وتفضيلات المصطلحات وذاكرة الترجمة المؤقتة في مساحة تخزين الإضافة نفسها، ولا تُرفع، ولا تُسجَّل في نوافذ التصفح المتخفي.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>الحساب</h3>
+          <p>يحفظ الحساب البريد الإلكتروني واسم المستخدم فقط، إضافة إلى سجلات الاستخدام والنقاط والاشتراك اللازمة لتقديم الخدمة. لا تُجمع الصورة الرمزية ولا الاسم المستعار ولا بصمة الجهاز، ولا توجد إعلانات ولا إحصاءات من أطراف ثالثة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="log">
     <div class="wrap">
       <div class="section-head">

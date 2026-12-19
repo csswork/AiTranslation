@@ -31,6 +31,9 @@
 <meta property="og:description" content="Содержимое отправляется только при вашем явном запуске перевода; при переводе за баллы исходный текст и перевод не сохраняются; для аккаунта и биллинга сохраняются только необходимые данные." />
 <meta property="og:image" content="https://huaci.app/assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/ru/privacy.html#webpage","url":"https://huaci.app/ru/privacy.html","name":"Политика конфиденциальности · Huaci","headline":"Конфиденциальность: какие данные покидают ваш браузер","description":"Политика конфиденциальности Huaci: при использовании собственного ключа содержимое отправляется напрямую на выбранную вами платформу; при переводе за баллы содержимое передаётся через наш сервер поставщику модели, оригинал и перевод не сохраняются; для аккаунта и оплаты хранятся только необходимые данные. На китайском и английском языках.","inLanguage":"ru","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/ru/#app"},"breadcrumb":{"@id":"https://huaci.app/ru/privacy.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/ru/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/ru/"},{"@type":"ListItem","position":2,"name":"Конфиденциальность","item":"https://huaci.app/ru/privacy.html"}]}]}</script>
+<!-- /i18n:jsonld -->
 <link rel="icon" href="/assets/icon128.png" />
 <link rel="apple-touch-icon" href="/assets/icon128.png" />
 <link rel="stylesheet" href="/styles.css" />
@@ -69,9 +72,9 @@
           <a class="nav-sub-all" href="/ru/#features">Все функции</a>
         </div>
       </details>
-      <a href="/ru/#privacy">Конфиденциальность</a>
-      <a href="/ru/#pricing">Цены</a>
-      <a href="/ru/#install" class="hide-sm">Установка</a>
+      <a href="/ru/privacy.html">Конфиденциальность</a>
+      <a href="/ru/pricing.html">Цены</a>
+      <a href="/ru/install.html" class="hide-sm">Установка</a>
       <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
       <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
       <label class="lang notranslate" translate="no">
@@ -89,6 +92,72 @@
 </header>
 
 <main>
+  <!-- 隐私页顶部：一屏看懂哪些内容会离开浏览器；完整的隐私政策紧接在下面 -->
+  <section class="fp-hero fp-hero-plain">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Текущее расположение"><a href="/ru/">Huaci</a> <span aria-hidden="true">/</span> <span data-crumb>Конфиденциальность</span></nav>
+      <h1>Конфиденциальность: какие данные покидают ваш браузер</h1>
+      <p class="fp-lead">Huaci отправляет только тот контент, который вы просите перевести, и только туда, куда вы выбрали. Ниже описано, куда уходят данные, по способам перевода и функциям; полная политика конфиденциальности — внизу страницы.</p>
+      <div class="facts reveal">
+        <div class="fact">
+          <b>Собственный ключ: без нашего участия</b>
+          <p>Запросы отправляются из вашего браузера напрямую на выбранную платформу. API Key хранится только в этом браузере и не синхронизируется с аккаунтом Chrome.</p>
+        </div>
+        <div class="fact">
+          <b>Перевод за баллы: содержимое перевода не сохраняется</b>
+          <p>Текст и изображения лишь кратковременно хранятся в памяти сервера во время обработки запроса. В аккаунте сохраняются только адрес электронной почты и имя пользователя, а также записи об использовании, баллах и подписках, необходимые для предоставления сервиса. Аватары, никнеймы и отпечатки устройств не собираются.</p>
+        </div>
+        <div class="fact">
+          <b>Без рекламы и сторонней аналитики</b>
+          <p>Без рекламы, без трекинга, без сторонних SDK аналитики, данные не продаются и не сдаются в аренду. Код расширения и серверной части открыт под GPL-3.0, вы можете проверить его самостоятельно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="data-flow">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Data flow</p>
+          <h2>По способам перевода и функциям</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Локальный перевод</h3>
+          <p>Текст обрабатывается только на вашем компьютере, не проходит через наши серверы и не отправляется ни на одну платформу перевода.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Свой Key</h3>
+          <p>Переводимый контент отправляется из браузера напрямую на настроенную вами платформу (OpenAI, DeepSeek или DeepL), минуя нас. API Key хранится только в этом браузере и не синхронизируется с учётной записью браузера.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Перевод за баллы</h3>
+          <p>Контент передаётся через наш сервер поставщику модели для перевода и лишь кратковременно находится в памяти при обработке запроса; сервер не сохраняет изображения, исходный текст и перевод.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>PDF-файлы</h3>
+          <p>PDF разбирается локально в браузере, файл не загружается; наружу отправляется только извлечённый текст.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Изображения и скриншоты</h3>
+          <p>Изображение или выделенная область отправляются на платформу распознавания только после нажатия кнопки перевода; выделение рамкой, разметка, вёрстка и экспорт выполняются локально.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Видео</h3>
+          <p>Двуязычные субтитры для онлайн-видео читают только встроенный текст субтитров, видео не скачивается; при переводе всего видео распознавание речи по умолчанию выполняется локально, а при выборе ChatGPT в качестве платформы перевода звук передаётся в OpenAI для транскрипции.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Данные, хранящиеся локально</h3>
+          <p>Статьи для двуязычного чтения, переведённые PDF и видео, предпочтения по терминам и кэш переводов хранятся в собственном хранилище расширения, не загружаются и не записываются в окнах инкогнито.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Учётная запись</h3>
+          <p>В учётной записи хранятся только адрес электронной почты и имя пользователя, а также записи об использовании, баллах и подписке, необходимые для предоставления сервиса. Аватары, никнеймы и отпечатки устройств не собираются, рекламы и сторонней аналитики нет.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="log">
     <div class="wrap">
       <div class="section-head">

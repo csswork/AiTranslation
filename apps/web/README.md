@@ -14,6 +14,7 @@
 - **页面结构**：面包屑与 h1、介绍、安装按钮、演示视频（没有视频的功能放要点）→ 怎么用 → 功能细节 → 适合这些时候 → 使用前要知道 / 哪些内容会离开浏览器 → 常见问题 → 搭配使用与其他功能 → 结尾安装。每页只有一个 h1，标题与描述写清功能名和搜索时常用的说法，不写竞品名称，不写还没发布的功能。
 - **演示视频**：`.frame` 上的 `data-video` 指向 `assets/demo-*.mp4`，同名 `assets/poster-*.jpg` 是封面（首屏先显示，视频就绪后替换，也是 og:image 与 VideoObject 的缩略图），`data-video-date`、`data-video-duration` 给结构化数据用。重录视频后用 ffmpeg 重新截一帧封面，时长变化时同步 `data-video-duration`。
 - **结构化数据**由 `i18n/build.mjs` 生成：首页是 SoftwareApplication；功能页是 WebPage、三级 BreadcrumbList（划词 › 功能 › 这一页，末项取 `data-crumb`）、有视频时加 VideoObject；页面里有 `details.faq-item` 时加 FAQPage。全部取自各语言页面上已经译好的文字，不另外维护。
+- 页头的「隐私」「价格」「安装」是单独页：`privacy.html`（顶部是一屏看懂的数据去向，下面是完整隐私政策）、`pricing.html`、`install.html`；首页的同名区块保留，末尾链接到这些页。用户端页头指向同样的地址。
 - 站点地图与 hreflang 由构建按 `public/*.html` 自动生成。`test/seo.mjs` 检查每种语言每个功能页的子菜单、标题、描述、canonical、hreflang、结构化数据、视频素材、互链与站点地图。
 - 改功能页内容：直接改中文源页，跑 `node i18n/build.mjs --translate <语言>` 补译文，再跑 `node i18n/build.mjs`。新增功能页时同时更新 `test/feature-pages.json`、所有页面的页头子菜单、用户端 `FEATURE_PAGES`，以及首页对应功能区块的「详细了解」链接。`i18n/` 是网站专用的语言目录与页面生成工具，独立于扩展的 24 语言目录。当前网站启用 11 种语言。
 

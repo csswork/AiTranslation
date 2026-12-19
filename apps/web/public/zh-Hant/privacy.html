@@ -31,6 +31,9 @@
 <meta property="og:description" content="內容只在你主動觸發翻譯時傳送；點數翻譯不保存原文譯文；帳戶與計費只保留必要資料。" />
 <meta property="og:image" content="https://huaci.app/assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"劃詞","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/zh-Hant/privacy.html#webpage","url":"https://huaci.app/zh-Hant/privacy.html","name":"隱私政策 · 劃詞","headline":"隱私：哪些內容會離開你的瀏覽器","description":"劃詞的隱私政策：自帶 Key 時內容直接發往你選的平台；點數翻譯經我們的伺服器轉給模型服務商，不保存原文譯文；帳戶與計費只保留必要資料。中英雙語。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/zh-Hant/#app"},"breadcrumb":{"@id":"https://huaci.app/zh-Hant/privacy.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/zh-Hant/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"劃詞","item":"https://huaci.app/zh-Hant/"},{"@type":"ListItem","position":2,"name":"隱私","item":"https://huaci.app/zh-Hant/privacy.html"}]}]}</script>
+<!-- /i18n:jsonld -->
 <link rel="icon" href="/assets/icon128.png" />
 <link rel="apple-touch-icon" href="/assets/icon128.png" />
 <link rel="stylesheet" href="/styles.css" />
@@ -69,9 +72,9 @@
           <a class="nav-sub-all" href="/zh-Hant/#features">全部功能</a>
         </div>
       </details>
-      <a href="/zh-Hant/#privacy">隱私權</a>
-      <a href="/zh-Hant/#pricing">價格</a>
-      <a href="/zh-Hant/#install" class="hide-sm">安裝</a>
+      <a href="/zh-Hant/privacy.html">隱私權</a>
+      <a href="/zh-Hant/pricing.html">價格</a>
+      <a href="/zh-Hant/install.html" class="hide-sm">安裝</a>
       <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
       <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
       <label class="lang notranslate" translate="no">
@@ -89,6 +92,72 @@
 </header>
 
 <main>
+  <!-- 隐私页顶部：一屏看懂哪些内容会离开浏览器；完整的隐私政策紧接在下面 -->
+  <section class="fp-hero fp-hero-plain">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="目前位置"><a href="/zh-Hant/">劃詞</a> <span aria-hidden="true">/</span> <span data-crumb>隱私</span></nav>
+      <h1>隱私：哪些內容會離開你的瀏覽器</h1>
+      <p class="fp-lead">劃詞只傳送你要求翻譯的內容，並且只發往你選擇的地方。以下按翻譯方式和功能說明資料去向；完整的隱私政策在本頁下方。</p>
+      <div class="facts reveal">
+        <div class="fact">
+          <b>使用自己的 Key：不經過我們</b>
+          <p>請求從你的瀏覽器直接傳送給你選擇的平台。API Key 只存在於此瀏覽器，不隨 Chrome 帳號同步。</p>
+        </div>
+        <div class="fact">
+          <b>點數翻譯：不保存翻譯內容</b>
+          <p>文字和圖片只在處理請求時短暫留在伺服器記憶體裡。帳戶只保存電子郵件和使用者名稱，另有提供服務所需的用量、點數和訂閱記錄。不蒐集頭像、暱稱和裝置指紋。</p>
+        </div>
+        <div class="fact">
+          <b>沒有廣告和第三方統計</b>
+          <p>不放廣告，不做埋點，不接第三方統計 SDK，不出售或出租資料。擴充功能和伺服器端的程式碼都以 GPL-3.0 公開，可以自行核對。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="data-flow">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Data flow</p>
+          <h2>按翻譯方式和功能看</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>本機翻譯</h3>
+          <p>文字只在你的電腦上處理，不經過我們的伺服器，也不發給任何翻譯平台。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>自帶 Key</h3>
+          <p>你要翻譯的內容從瀏覽器直接發給你設定的平台（OpenAI、DeepSeek 或 DeepL），不經過我們。API Key 只存在這個瀏覽器裡，不隨瀏覽器帳號同步。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>點數翻譯</h3>
+          <p>內容經我們的伺服器轉給模型服務商完成翻譯，只在處理請求時短暫留在記憶體裡，伺服器不保存圖片、原文和譯文。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>PDF 檔案</h3>
+          <p>PDF 在瀏覽器裡本機解析，檔案不上傳；發出去的只有擷取出的文字。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>圖片與截圖</h3>
+          <p>點了翻譯才把圖片或選區發給識圖平台；框選、標註、排版和匯出都在本機完成。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>影片</h3>
+          <p>線上影片雙語字幕只讀取影片自帶的字幕文字，不下載影片；整份影片翻譯預設在本機辨識語音，翻譯平台選 ChatGPT 時聲音交給 OpenAI 轉寫。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>保存在本機的內容</h3>
+          <p>雙語閱讀的文章、翻好的 PDF 和影片、用詞偏好和譯文快取都存在擴充功能自己的儲存空間裡，不上傳，無痕視窗不記錄。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>帳戶</h3>
+          <p>帳戶只保存電子郵件和用戶名，另有提供服務所需的用量、點數和訂閱記錄。不收集頭像、暱稱和裝置指紋，沒有廣告和第三方統計。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="log">
     <div class="wrap">
       <div class="section-head">

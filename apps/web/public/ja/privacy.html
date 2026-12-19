@@ -31,6 +31,9 @@
 <meta property="og:description" content="内容は翻訳を自ら実行したときにのみ送信されます。ポイント翻訳では原文と訳文を保存しません。アカウントと課金に必要なデータのみを保持します。" />
 <meta property="og:image" content="https://huaci.app/assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/ja/privacy.html#webpage","url":"https://huaci.app/ja/privacy.html","name":"プライバシーポリシー · Huaci","headline":"プライバシー：どの情報がブラウザから外に出るか","description":"Huaci のプライバシーポリシー：独自の Key を使用する場合、コンテンツは選択したプラットフォームへ直接送信されます。ポイント翻訳では、コンテンツは当社のサーバーを経由してモデルサービス提供者へ転送され、原文と訳文は保存されません。アカウントと課金では必要最小限のデータのみを保持します。日本語・英語対応。","inLanguage":"ja","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/ja/#app"},"breadcrumb":{"@id":"https://huaci.app/ja/privacy.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/ja/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/ja/"},{"@type":"ListItem","position":2,"name":"プライバシー","item":"https://huaci.app/ja/privacy.html"}]}]}</script>
+<!-- /i18n:jsonld -->
 <link rel="icon" href="/assets/icon128.png" />
 <link rel="apple-touch-icon" href="/assets/icon128.png" />
 <link rel="stylesheet" href="/styles.css" />
@@ -69,9 +72,9 @@
           <a class="nav-sub-all" href="/ja/#features">すべての機能</a>
         </div>
       </details>
-      <a href="/ja/#privacy">プライバシー</a>
-      <a href="/ja/#pricing">料金</a>
-      <a href="/ja/#install" class="hide-sm">インストール</a>
+      <a href="/ja/privacy.html">プライバシー</a>
+      <a href="/ja/pricing.html">料金</a>
+      <a href="/ja/install.html" class="hide-sm">インストール</a>
       <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
       <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
       <label class="lang notranslate" translate="no">
@@ -89,6 +92,72 @@
 </header>
 
 <main>
+  <!-- 隐私页顶部：一屏看懂哪些内容会离开浏览器；完整的隐私政策紧接在下面 -->
+  <section class="fp-hero fp-hero-plain">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="現在の位置"><a href="/ja/">Huaci</a> <span aria-hidden="true">/</span> <span data-crumb>プライバシー</span></nav>
+      <h1>プライバシー：どの情報がブラウザから外に出るか</h1>
+      <p class="fp-lead">Huaci は翻訳を依頼した内容だけを送信し、送信先はあなたが選んだ場所に限られます。以下では翻訳方式と機能ごとにデータの行き先を説明します。完全なプライバシーポリシーはこのページの下部にあります。</p>
+      <div class="facts reveal">
+        <div class="fact">
+          <b>自分の Key を使う場合：当社を経由しません</b>
+          <p>リクエストはあなたのブラウザから選択したプラットフォームに直接送信されます。API Key はこのブラウザにのみ保存され、Chrome アカウントとは同期されません。</p>
+        </div>
+        <div class="fact">
+          <b>ポイント翻訳：翻訳内容を保存しません</b>
+          <p>テキストと画像は処理リクエスト時にのみサーバーメモリに一時的に保持されます。アカウントにはメールアドレスとユーザー名のみを保存し、別途サービス提供に必要な利用量、ポイント、サブスクリプション記録を保存します。アバター、ニックネーム、デバイスフィンガープリントは収集しません。</p>
+        </div>
+        <div class="fact">
+          <b>広告と第三者統計はありません</b>
+          <p>広告は掲載せず、トラッキングも行わず、第三者統計SDKも導入せず、データの販売や貸与も行いません。拡張機能とサーバー側のコードはGPL-3.0で公開されており、ご自身で確認できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="data-flow">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Data flow</p>
+          <h2>翻訳方式と機能ごとの説明</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>ローカル翻訳</h3>
+          <p>テキストはあなたのパソコン上でのみ処理され、当社のサーバーを経由せず、どの翻訳プラットフォームにも送信されません。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Key を持ち込む場合</h3>
+          <p>翻訳する内容はブラウザから、あなたが設定したプラットフォーム（OpenAI、DeepSeek または DeepL）へ直接送信され、当社を経由しません。API Key はこのブラウザにのみ保存され、ブラウザアカウントとは同期されません。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>ポイント翻訳</h3>
+          <p>内容は当社のサーバーを経由してモデルサービス事業者に転送され翻訳されます。リクエスト処理中にメモリへ一時的に保持されるだけで、サーバーは画像、原文、訳文を保存しません。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>PDF ファイル</h3>
+          <p>PDF はブラウザ内でローカルに解析され、ファイルはアップロードされません。送信されるのは抽出されたテキストのみです。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>画像とスクリーンショット</h3>
+          <p>翻訳をクリックしたときだけ、画像または選択範囲が画像認識プラットフォームに送信されます。範囲選択、注釈、レイアウト、エクスポートはすべてローカルで行われます。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>動画</h3>
+          <p>オンライン動画の二言語字幕は動画に付属する字幕テキストのみを読み取り、動画はダウンロードしません。動画全体の翻訳は既定でローカルに音声を認識し、翻訳プラットフォームに ChatGPT を選んだ場合は音声を OpenAI に転写させます。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>ローカルに保存される内容</h3>
+          <p>二言語リーディングの記事、翻訳済みの PDF と動画、用語の好み、訳文キャッシュは拡張機能自身のストレージに保存され、アップロードされません。シークレットウィンドウでは記録されません。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>アカウント</h3>
+          <p>アカウントに保存されるのはメールアドレスとユーザー名のみで、ほかにサービス提供に必要な利用量、ポイント、サブスクリプションの記録があります。アバター、ニックネーム、デバイスフィンガープリントは収集せず、広告や第三者による統計もありません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="log">
     <div class="wrap">
       <div class="section-head">
