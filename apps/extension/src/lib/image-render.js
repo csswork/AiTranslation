@@ -204,6 +204,8 @@
    */
   function inkBox(data, width, height, hint, others = [], withMask = false, prior = null) {
     let bg = null;
+    // 文字本身的颜色（只在 prior.bgFrom === 'fill' 时有）：只认接近它的像素是笔画
+    let fill = null;
     if (prior) {
       // 提示框里的像素单独取众数
       const hx0 = Math.max(0, Math.floor(hint.x));
@@ -212,18 +214,30 @@
       const hy1 = Math.min(height, Math.ceil(hint.y + hint.h));
       if (hx1 - hx0 >= 4 && hy1 - hy0 >= 4) {
         const step = Math.max(1, Math.floor(Math.sqrt(((hx1 - hx0) * (hy1 - hy0)) / 6000)));
-        const sample = [];
-        // prior.bgFrom === 'edge'：只看提示框的一圈边。又粗又大的字（音效、标题）占了框里大半，
-        // 框里最常见的颜色是字本身，框的边上才是底色
-        const band = prior.bgFrom === 'edge' ? Math.max(2, Math.round(Math.min(hx1 - hx0, hy1 - hy0) * 0.05)) : 0;
-        for (let y = hy0; y < hy1; y += step) {
-          for (let x = hx0; x < hx1; x += step) {
-            if (band && x - hx0 >= band && hx1 - 1 - x >= band && y - hy0 >= band && hy1 - 1 - y >= band) continue;
-            const q = (y * width + x) << 2;
-            sample.push(data[q], data[q + 1], data[q + 2], data[q + 3]);
+        // away：只取偏离这个颜色的像素
+        const sample = (band, away = null) => {
+          const out = [];
+          for (let y = hy0; y < hy1; y += step) {
+            for (let x = hx0; x < hx1; x += step) {
+              if (band && x - hx0 >= band && hx1 - 1 - x >= band && y - hy0 >= band && hy1 - 1 - y >= band) continue;
+              const q = (y * width + x) << 2;
+              if (away && Math.max(Math.abs(data[q] - away.r), Math.abs(data[q + 1] - away.g), Math.abs(data[q + 2] - away.b)) <= INK_DIFF) continue;
+              out.push(data[q], data[q + 1], data[q + 2], data[q + 3]);
+            }
           }
+          return dominantColor([{ data: out }]);
+        };
+        // prior.bgFrom === 'edge'：只看提示框的一圈边。又粗又大的字（音效、标题）占了框里大半，
+        // 框里最常见的颜色是字本身，框的边上才是底色。
+        // 'fill'：同样按框边取底色，框里偏离底色的像素中最常见的颜色当作字的颜色，只认接近它的像素是笔画。
+        // 带描边的字（白字黑边的梗图、字幕）压到画面上时，「偏离底色」的像素会把字、描边和画面
+        // 连成一大片；只认字的颜色，描边就把每个字和画面隔开了
+        const band = prior.bgFrom === 'edge' || prior.bgFrom === 'fill' ? Math.max(2, Math.round(Math.min(hx1 - hx0, hy1 - hy0) * 0.05)) : 0;
+        bg = sample(band);
+        if (prior.bgFrom === 'fill') {
+          fill = bg && sample(0, bg);
+          if (!fill) return null;
         }
-        bg = dominantColor([{ data: sample }]);
       }
     }
     bg ||= dominantColor([{ data }]);
@@ -240,7 +254,11 @@
         const p = (y * width + x) << 2;
         if (data[p + 3] < 16) continue;
         const diff = Math.max(Math.abs(data[p] - bg.r), Math.abs(data[p + 1] - bg.g), Math.abs(data[p + 2] - bg.b));
-        if (diff <= INK_DIFF) continue;
+        if (fill) {
+          // 按字的颜色认笔画：离字的颜色近、又比底色更近
+          const near = Math.max(Math.abs(data[p] - fill.r), Math.abs(data[p + 1] - fill.g), Math.abs(data[p + 2] - fill.b));
+          if (near > INK_DIFF || near >= diff) continue;
+        } else if (diff <= INK_DIFF) continue;
         const i = ((y / cell) | 0) * cw + ((x / cell) | 0);
         ink[i] = 1;
         color[i * 4] += data[p];
@@ -304,6 +322,8 @@
       if ((pw > cw * 0.6 || ph > ch * 0.6) && sparse(p)) return false; // 对话框描边
       // 知道字大概多大时：碰到窗口边缘、又比一个半字还大的，是气泡外面的画面
       if (expect && p.edge && Math.max(pw, ph) > expect * 1.5) return false;
+      // 按字的颜色找时，带描边的字一个个被描边围着，伸到窗口边上的同色块是画面（浅色的墙、天空）
+      if (fill && p.edge) return false;
       return true;
     });
     if (expect) {

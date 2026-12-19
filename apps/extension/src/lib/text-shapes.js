@@ -385,6 +385,34 @@
   }
 
   /**
+   * b 的笔画格子里，有多少在 a 的笔画附近（r 格以内）：0-1。a、b 是同一个窗口里找出的两份结果。
+   */
+  function near(a, b, r) {
+    const { cw, ch } = a;
+    const row = cw + 1;
+    const sum = new Int32Array(row * (ch + 1));
+    for (let y = 0; y < ch; y += 1) {
+      for (let x = 0; x < cw; x += 1) {
+        sum[(y + 1) * row + x + 1] = a.mask[y * cw + x] + sum[y * row + x + 1] + sum[(y + 1) * row + x] - sum[y * row + x];
+      }
+    }
+    let hit = 0;
+    let total = 0;
+    for (let k = 0; k < b.mask.length; k += 1) {
+      if (!b.mask[k]) continue;
+      total += 1;
+      const x = k % cw;
+      const y = (k / cw) | 0;
+      const xa = Math.max(0, x - r);
+      const xb = Math.min(cw, x + r + 1);
+      const ya = Math.max(0, y - r);
+      const yb = Math.min(ch, y + r + 1);
+      if (sum[yb * row + xb] - sum[ya * row + xb] - sum[yb * row + xa] + sum[ya * row + xa] > 0) hit += 1;
+    }
+    return total ? hit / total : 1;
+  }
+
+  /**
    * 从笔画格子里量出行（竖排是列）：字号、行数和对齐方式。
    * 沿行的方向投影，有笔画的连续区间就是一行；比别的行细得多的（注音、噪点）不算。
    * 行高比「单个笔画块的大小」稳得多：字的笔画断开、粘连成词都不影响。
@@ -502,6 +530,15 @@
                 return m && prior.em ? Math.abs(Math.log(m.em / prior.em)) : Infinity;
               };
               if (off(edge) < off(found)) found = edge;
+            }
+            // 再按字的颜色找一遍（框里偏离底色的像素中最常见的颜色）：白字黑边的梗图、字幕压到画面上时，
+            // 按「偏离底色」找会把整行字和画面连成一片丢掉；按字的颜色找，描边就把每个字和画面隔开了。
+            // 两种结果互相对照：按字的颜色找到的几乎包住了原来的笔画，又多找到明显一截，才换成它。
+            // 普通的黑字白底两种找法结果差不多，照旧
+            const fill = ink('fill');
+            if (fill && (!found || (fill.cw === found.cw && fill.ch === found.ch))) {
+              const r = Math.max(1, Math.round((prior.em || 0) * PAD / fill.cell));
+              if (!found || (near(fill, found, r) >= 0.9 && near(fill, found, r) - near(found, fill, r) > 0.03)) found = fill;
             }
           } catch {
             found = null;

@@ -193,6 +193,34 @@ console.log('✓ 字不到图片短边 1.5% 的小字丢掉');
   console.log('✓ 照片上的字幕：没找全的字用紧贴的模型框补上；贴着图片底边的字照样按笔画找');
 }
 
+/* ---- 白字黑边的梗图：一行字压到画面上、伸出模型框，也按字的颜色找全 ---- */
+{
+  const data = new Uint8ClampedArray(W * H * 4);
+  const fill = (x, y, w, h, rgb) => {
+    for (let yy = y; yy < y + h; yy += 1) for (let xx = x; xx < x + w; xx += 1) data.set([...rgb, 255], (yy * W + xx) * 4);
+  };
+  fill(0, 0, W, H, [180, 228, 228]); // 浅蓝的板子
+  fill(0, 150, 186, 60, [60, 50, 40]); // 从左边伸进来的深色画面（人物的衣服）
+  const chars = [];
+  [[200, 120, 6], [174, 152, 8], [200, 184, 6]].forEach(([x0, y, n]) => {
+    for (let i = 0; i < n; i += 1) chars.push([x0 + i * 26, y]);
+  });
+  // 每个字：24 见方的黑色描边，里面 18 见方的白字；相邻字的描边连在一起
+  for (const [x, y] of chars) fill(x, y, 26, 24, [10, 10, 10]);
+  for (const [x, y] of chars) fill(x + 3, y + 3, 18, 18, [255, 255, 255]);
+  const ctx = { getImageData(x, y, w, h) {
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let row = 0; row < h; row += 1) out.set(data.subarray(((y + row) * W + x) * 4, ((y + row) * W + x + w) * 4), row * w * 4);
+    return { data: out };
+  } };
+  // 模型的框比第二行窄：第二行第一个字在框外，压在深色画面上
+  const [shape] = S.findShapes(ctx, W, H, [{ text: 'AAAAAA\nBBBBBBBB\nCCCCCC', box: rel(192, 112, 170, 104) }]).shapes;
+  assert.equal(shape.fallback, false);
+  for (const [x, y] of chars) assert.ok(inShape(shape, (x + 12) / W, (y + 12) / H), `(${x},${y}) 的字没盖住`);
+  assert.ok(!inShape(shape, 40 / W, 180 / H), '画面不盖');
+  console.log('✓ 白字黑边的字压到画面上、伸出模型框时，按字的颜色找全');
+}
+
 /* ---- 聊天截图里消息后面的时间：是另一段更小的字，不并进这一块、不把字号量大 ---- */
 {
   // 一行 8 个字（高 20，基线 y=220），第 3 个字带下伸笔画（像 g），把这一行拉长到 y=228
