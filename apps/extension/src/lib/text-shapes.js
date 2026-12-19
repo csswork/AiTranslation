@@ -37,6 +37,10 @@
   const INSIDE = 0.4;
   /** 同一块里比最大一片小这么多的碎片丢掉。 */
   const KEEP_PART = 0.1;
+  /** 模型框紧贴文字时，沿阅读方向笔画（前后放宽 PAD 个字）至少要盖住框的这么多，否则用模型框补上没盖到的部分。 */
+  const COVER = 0.85;
+  /** 模型框里一段比这么多个字还长的空白（词间空格只有半个字左右）：中间的字没找到。 */
+  const GAP = 1;
   /** 轮廓简化的容差（格）。 */
   const SIMPLIFY = 0.8;
 
@@ -338,6 +342,44 @@
   }
 
   /**
+   * 沿阅读方向，模型框有多少落在笔画附近：0-1。横排看框里每一列（竖排看每一行）
+   * 在框的范围内有没有笔画，各向放宽 reach 像素（补上字距、词间的空格）。
+   * 字没找全时（挨着画面的字和画面连成一片被丢掉）框里会空出一截；
+   * 只看框里的笔画，框外的画面挨得再近也不算。
+   * @param hint 窗口内的模型框（像素）
+   * @returns {{share:number, gap:number}} share 是放宽后盖住的比例；gap 是框里最长的一段没有笔画的空白（像素，不放宽）
+   */
+  function coverage(found, hint, reach, vertical = false) {
+    const { mask, cw, ch, cell } = found;
+    const x0 = Math.max(0, Math.floor(hint.x / cell));
+    const y0 = Math.max(0, Math.floor(hint.y / cell));
+    const x1 = Math.min(cw - 1, Math.ceil((hint.x + hint.w) / cell) - 1);
+    const y1 = Math.min(ch - 1, Math.ceil((hint.y + hint.h) / cell) - 1);
+    const [a0, a1] = vertical ? [y0, y1] : [x0, x1];
+    if (a1 < a0 || (vertical ? x1 < x0 : y1 < y0)) return { share: 1, gap: 0 };
+    const inked = new Uint8Array(a1 - a0 + 1);
+    for (let y = y0; y <= y1; y += 1) {
+      for (let x = x0; x <= x1; x += 1) if (mask[y * cw + x]) inked[(vertical ? y : x) - a0] = 1;
+    }
+    const r = Math.max(1, Math.round(reach / cell));
+    let hit = 0;
+    let last = -Infinity; // 最近一个有笔画的位置
+    const next = new Int32Array(inked.length).fill(Infinity);
+    for (let k = inked.length - 1, seen = Infinity; k >= 0; k -= 1) {
+      if (inked[k]) seen = k;
+      next[k] = seen;
+    }
+    let gap = 0;
+    for (let k = 0, run = 0; k < inked.length; k += 1) {
+      if (inked[k]) last = k;
+      if (k - last <= r || next[k] - k <= r) hit += 1;
+      run = inked[k] ? 0 : run + 1;
+      gap = Math.max(gap, run);
+    }
+    return { share: hit / inked.length, gap: gap * cell };
+  }
+
+  /**
    * 从笔画格子里量出行（竖排是列）：字号、行数和对齐方式。
    * 沿行的方向投影，有笔画的连续区间就是一行；比别的行细得多的（注音、噪点）不算。
    * 行高比「单个笔画块的大小」稳得多：字的笔画断开、粘连成词都不影响。
@@ -441,7 +483,9 @@
           try {
             const { data } = ctx.getImageData(wx0, wy0, wx1 - wx0, wy1 - wy0);
             const hint = { x: px.x - wx0, y: px.y - wy0, w: px.w, h: px.h };
-            const ink = (bgFrom) => globalThis.AITrImageRender.inkBox(data, wx1 - wx0, wy1 - wy0, hint, [], true, { ...prior, bgFrom });
+            // 窗口被图片边缘截住的那几边：贴着图片边的字幕碰到它们不算「从窗口外伸进来的画面」
+            const border = { left: wx0 === 0, top: wy0 === 0, right: wx1 === width, bottom: wy1 === height };
+            const ink = (bgFrom) => globalThis.AITrImageRender.inkBox(data, wx1 - wx0, wy1 - wy0, hint, [], true, { ...prior, bgFrom, border });
             // 底色先按框里最常见的颜色找；再按框边上的颜色找一遍，两种底色不一样时
             // 留下量出的字号更接近估计值的那个（又粗又大的字，框里最常见的是字的颜色）
             found = ink('inside');
@@ -473,13 +517,19 @@
       const tight = found ? priorEm(block.text, { w: found.w, h: found.h }).em : 0;
       const guess = (tight > 0 ? Math.min(prior.em || tight, tight) : prior.em) || Math.min(px.w, px.h);
       const glyph = metrics ? Math.min(guess * 1.8, Math.max(guess * 0.5, metrics.em)) : guess;
+      // 模型框紧贴着文字（框的大小和字数、量出的字号对得上），笔画却只盖住框的一部分：
+      // 字压在照片上时，挨着画面的字会和画面连成一片、当成画面丢掉（带描边的字幕）。
+      // 这时把模型框也当种子，补上没盖到的字
+      const cover = found && metrics && consistent(px, metrics.em, block.text, prior.em)
+        ? coverage(found, { x: px.x - wx0, y: px.y - wy0, w: px.w, h: px.h }, glyph * PAD, block.vertical === true) : null;
+      const patch = Boolean(cover && (cover.share < COVER || cover.gap > glyph * GAP));
       // 只丢真正的小字：模型框本身很小（单行小字），而且量出来的字也小。
       // 字号可能量偏（画面纹理、笔画粘连），所以不单凭它判断
       const boxSide = Math.min(px.w, px.h);
       const size = found ? Math.min(glyph, found.w, found.h) : boxSide;
       if (boxSide < floor * SMALL_BOX && size < floor) { small += 1; return; }
       const item = { id: items.length, index, block, px, glyph, fallback: !found,
-        align: metrics?.align || 'center', lines: metrics?.lines || 0, bg: found?.bg || null, ink: found?.ink || null };
+        align: metrics?.align || 'center', lines: metrics?.lines || 0, bg: found?.bg || null, ink: found?.ink || null, patch };
       items.push(item);
       if (!found) { fallbacks.push(item); return; }
       const { cell, cw, mask } = found;
@@ -533,6 +583,17 @@
           if (current >= 0 && (!items[current].fallback ||
             closer(items[current].px, px, (gx + 0.5) * g, (gy + 0.5) * g) !== px)) continue;
           owner[gi] = item.id;
+        }
+      }
+    }
+
+    // 笔画没盖全模型框的块：框里还没归属的格子也归它（不抢别的块的笔画）
+    for (const item of items) {
+      if (!item.patch) continue;
+      const { px } = item;
+      for (let gy = Math.floor(px.y / g); gy < Math.min(gh, Math.ceil((px.y + px.h) / g)); gy += 1) {
+        for (let gx = Math.floor(px.x / g); gx < Math.min(gw, Math.ceil((px.x + px.w) / g)); gx += 1) {
+          if (owner[gy * gw + gx] < 0) owner[gy * gw + gx] = item.id;
         }
       }
     }
@@ -666,5 +727,5 @@
     }
   }
 
-  globalThis.AITrTextShapes = { GRID, findShapes, measureGlyph, outline, simplify, priorEm, lineMetrics, isCjk };
+  globalThis.AITrTextShapes = { GRID, findShapes, measureGlyph, outline, simplify, priorEm, lineMetrics, coverage, isCjk };
 })();

@@ -169,6 +169,24 @@ console.log('✓ 字不到图片短边 1.5% 的小字丢掉');
   console.log('✓ 模型的框太松时仍按笔画勾形状、按字量定字号；只抓到细笔画时退回模型的框');
 }
 
+/* ---- 照片上的字幕：中间几个字和画面连成一片被当成画面丢掉时，用紧贴文字的模型框补上 ---- */
+{
+  const words = line(100, 200, 12);
+  // 从窗口上沿伸下来的一大块画面，压住第 5–8 个字
+  const photo = canvas(W, H, [...words, [204, 0, 98, 205]]);
+  const [shape] = S.findShapes(photo, W, H, [{ text: '字'.repeat(12), box: rel(98, 198, 310, 24) }]).shapes;
+  assert.equal(shape.fallback, false);
+  for (const [x, y, w, h] of words) assert.ok(inShape(shape, (x + w / 2) / W, (y + h / 2) / H), `第 ${(x - 100) / 26 + 1} 个字没盖住`);
+  assert.ok(!inShape(shape, 250 / W, 120 / H), '画面不盖');
+
+  // 字幕贴着图片底边：窗口被图片截短，碰到图片边的字不算「从窗口外伸进来的画面」
+  const bottom = line(100, H - 20, 12);
+  const [low] = S.findShapes(canvas(W, H, bottom), W, H, [{ text: '字'.repeat(12), box: rel(98, H - 22, 310, 22) }]).shapes;
+  assert.equal(low.fallback, false, '按笔画勾形状，不退回模型的框');
+  for (const [x, y, w, h] of bottom) assert.ok(inShape(low, (x + w / 2) / W, (y + h / 2) / H));
+  console.log('✓ 照片上的字幕：没找全的字用紧贴的模型框补上；贴着图片底边的字照样按笔画找');
+}
+
 /* ---- 读不到像素：退回模型的矩形，重叠部分仍然分清归属 ---- */
 const blind = S.findShapes(null, W, H, blocks);
 assert.equal(blind.shapes.length, 2);

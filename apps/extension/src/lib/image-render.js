@@ -199,6 +199,7 @@
    * @param {{em:number, chars:number}} [prior] 按模型给的原文字数和框大小估出的字号（像素）与字数。
    *   给了它：底色只在提示框里取（窗口放宽后常带进气泡外面另一种颜色的画面）；
    *   「比字大得多」这类判断按它算，不受笔画粘连、网点的影响；满地的小点（网点、星空）整批丢掉
+   *   prior.border：窗口哪几边就是图片的边（left / top / right / bottom），碰到这几边不算「从窗口外伸进来」
    * @returns {{x,y,w,h,glyph:number}|null} 窗口内像素坐标；glyph 是单个字的大致尺寸
    */
   function inkBox(data, width, height, hint, others = [], withMask = false, prior = null) {
@@ -249,6 +250,8 @@
       }
     }
 
+    // 窗口贴着图片边缘的那几边：碰到它们的块不是从窗口外伸进来的（字幕常贴着图片底边）
+    const border = prior?.border || {};
     // 八连通找块
     const label = new Int32Array(cw * ch).fill(-1);
     const parts = [];
@@ -271,7 +274,7 @@
         if (x > part.x1) part.x1 = x;
         if (y < part.y0) part.y0 = y;
         if (y > part.y1) part.y1 = y;
-        if (x === 0 || y === 0 || x === cw - 1 || y === ch - 1) part.edge = true;
+        if ((x === 0 && !border.left) || (y === 0 && !border.top) || (x === cw - 1 && !border.right) || (y === ch - 1 && !border.bottom)) part.edge = true;
         for (let dy = -1; dy <= 1; dy += 1) {
           for (let dx = -1; dx <= 1; dx += 1) {
             const nx = x + dx;
