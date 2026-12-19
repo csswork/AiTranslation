@@ -422,10 +422,17 @@
     const gap = glyph * 0.8;
     const taken = new Set(chosen.map((p) => p.id));
     let rest = keep.filter((p) => !chosen.includes(p));
+    // 横排时，框外的块要么和框里的字在同一行（漏框的词、句尾的标点），要么和框里的字差不多高（漏框的一行）。
+    // 下一行那种矮一截的小字（聊天截图里消息下面的时间）不是这一块的
+    const horizontal = prior && !prior.vertical;
+    const heights = chosen.map((p) => p.y1 - p.y0 + 1).sort((a, b) => a - b);
+    const tall = heights[Math.floor(heights.length * 0.75)] * 0.8;
+    const belongs = (p) => !horizontal || p.y1 - p.y0 + 1 >= tall ||
+      chosen.some((c) => Math.min(c.y1, p.y1) - Math.max(c.y0, p.y0) + 1 >= (p.y1 - p.y0 + 1) * 0.5);
     for (let grew = true; grew;) {
       grew = false;
       rest = rest.filter((p) => {
-        if (!within(p)) return true;
+        if (!within(p) || !belongs(p)) return true;
         const near = p.x0 <= box.x1 + gap && p.x1 >= box.x0 - gap && p.y0 <= box.y1 + gap && p.y1 >= box.y0 - gap;
         if (!near) return true;
         box.x0 = Math.min(box.x0, p.x0);
@@ -436,6 +443,18 @@
         grew = true;
         return false;
       });
+    }
+    // 横排时，紧贴着正文、却不在同一行上的一小串字（聊天截图里消息后面的时间）是另一段更小的字，
+    // 不算这一块（模型的框也常把它带进来）：并进来会把字号量大一倍、形状盖到时间上又只盖住一半
+    const notes = prior && !prior.vertical ? sideNotes(parts.filter((p) => taken.has(p.id)), glyph) : [];
+    if (notes.length) {
+      for (const p of notes) taken.delete(p.id);
+      const members = parts.filter((p) => taken.has(p.id));
+      if (!members.length) return null;
+      box.x0 = Math.min(...members.map((p) => p.x0));
+      box.y0 = Math.min(...members.map((p) => p.y0));
+      box.x1 = Math.max(...members.map((p) => p.x1));
+      box.y1 = Math.max(...members.map((p) => p.y1));
     }
     const x = box.x0 * cell;
     const y = box.y0 * cell;
@@ -470,10 +489,63 @@
       const mins = parts.filter((p) => taken.has(p.id) && !sparse(p) && Math.max(...dims(p)) >= glyph * 0.5)
         .map((p) => Math.min(...dims(p))).sort((a, b) => a - b);
       const textSize = mins.length ? mins[Math.floor(mins.length * 0.75)] * cell : glyph * cell;
+      // raw：窗口里所有偏离底色的格子（去掉上面认出的小字），字没找全时调用方按它补
+      const raw = new Uint8Array(ink);
+      if (notes.length) {
+        const dropped = new Set(notes.map((p) => p.id));
+        for (let i = 0; i < raw.length; i += 1) if (raw[i] && dropped.has(label[i])) raw[i] = 0;
+      }
       // ink 是文字本身的颜色：译文沿用它
-      Object.assign(found, { cell, cw, ch, mask, textSize, bg, ink: main });
+      Object.assign(found, { cell, cw, ch, mask, raw, textSize, bg, ink: main });
     }
     return found;
+  }
+
+  /**
+   * 选中的笔画块里，哪些是紧贴正文行的另一段小字（横排）。
+   * 先按竖直方向的重叠把块分成行（与某行重叠不到较矮一方的一半就另起一行），
+   * 再找出这样的行：至少两块、比旁边某一行矮两成以上、位置比它低，而且和它挨着或压着（相距不到四分之一个字）。
+   * 正常的下一行和上一行之间隔着行距；逗号、句点只有一块；横排的注音在正文上方，照常算这一块，不受影响。
+   * 行里有下伸字母（g、p、y）时，紧跟在后面的时间会和这一行重叠过半、被分进同一行：
+   * 所以同一行里整个落在基线下面、又贴着基线的一串（至少两块）也算另一段小字。
+   * @param {number} glyph 字号（格）
+   */
+  function sideNotes(members, glyph) {
+    const lines = [];
+    for (const p of [...members].sort((a, b) => a.y0 + a.y1 - b.y0 - b.y1)) {
+      const h = p.y1 - p.y0 + 1;
+      const line = lines.find((l) => Math.min(l.y1, p.y1) - Math.max(l.y0, p.y0) + 1 >= Math.min(h, l.y1 - l.y0 + 1) * 0.5);
+      if (line) {
+        line.parts.push(p);
+        line.y0 = Math.min(line.y0, p.y0);
+        line.y1 = Math.max(line.y1, p.y1);
+        line.x0 = Math.min(line.x0, p.x0);
+        line.x1 = Math.max(line.x1, p.x1);
+      } else lines.push({ parts: [p], y0: p.y0, y1: p.y1, x0: p.x0, x1: p.x1 });
+    }
+    const out = [];
+    // 同一行里整个落在基线下面、又贴着基线的一串小块：被行里的下伸字母（g、p、y）拉进这一行的时间
+    for (const l of lines) {
+      const bottoms = l.parts.filter((p) => p.y1 - p.y0 + 1 >= glyph * 0.3).map((p) => p.y1).sort((a, b) => a - b);
+      if (!bottoms.length) continue;
+      const baseline = bottoms[bottoms.length >> 1];
+      const under = l.parts.filter((p) => p.y0 >= baseline - glyph * 0.1 && p.y0 - baseline <= glyph * 0.25);
+      const xs = under.map((p) => p.x0);
+      const xe = under.map((p) => p.x1);
+      if (under.length >= 2 && Math.max(...xe) - Math.min(...xs) + 1 >= glyph * 0.3) {
+        out.push(...under);
+        l.parts = l.parts.filter((p) => !under.includes(p));
+      }
+    }
+    if (lines.length < 2) return out;
+    const height = (l) => l.y1 - l.y0 + 1;
+    for (const l of lines) {
+      if (l.parts.length < 2 || l.x1 - l.x0 + 1 < glyph * 0.3) continue;
+      const beside = lines.some((o) => o !== l && height(l) < height(o) * 0.8 && l.y0 + l.y1 > o.y0 + o.y1 &&
+        Math.max(o.y0, l.y0) - Math.min(o.y1, l.y1) <= glyph * 0.25);
+      if (beside) out.push(...l.parts);
+    }
+    return out;
   }
 
   /**

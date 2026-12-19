@@ -1350,10 +1350,12 @@
     }
     const blocks = Tiles.mergeBlocks(perTile, grabbed.plan, grabbed.fullHeight);
     progress(t('正在勾出文字形状…'));
+    // 只有数字和符号的块（聊天截图里的时间、页码、百分比）不用翻译，也不勾形状、不覆盖
+    const words = blocks.filter((b) => Lang.shouldOffer(b.text));
     // 读不到像素（跨域图）时按原图尺寸退回模型的矩形
     const found = grabbed.ctx
-      ? Shapes.findShapes(grabbed.ctx, grabbed.width, grabbed.height, blocks, grabbed.natural)
-      : Shapes.findShapes(null, grabbed.natural.w, grabbed.natural.h, blocks, grabbed.natural);
+      ? Shapes.findShapes(grabbed.ctx, grabbed.width, grabbed.height, words, grabbed.natural)
+      : Shapes.findShapes(null, grabbed.natural.w, grabbed.natural.h, words, grabbed.natural);
     // 识别出的原始文字块留着：读不到像素时，改过的形状要从这里挑文字
     return { ...found, blocks };
   }

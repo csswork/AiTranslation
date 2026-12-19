@@ -179,12 +179,35 @@ console.log('✓ 字不到图片短边 1.5% 的小字丢掉');
   for (const [x, y, w, h] of words) assert.ok(inShape(shape, (x + w / 2) / W, (y + h / 2) / H), `第 ${(x - 100) / 26 + 1} 个字没盖住`);
   assert.ok(!inShape(shape, 250 / W, 120 / H), '画面不盖');
 
+  // 模型的框比文字宽出一大截、中间又空了几个字：只补空出的字，框两头的空白不铺
+  const holed = canvas(W, H, [...words.slice(0, 4), ...words.slice(8)]);
+  const [wide] = S.findShapes(holed, W, H, [{ text: '字'.repeat(8), box: rel(98, 198, 400, 24) }]).shapes;
+  assert.ok(!inShape(wide, 470 / W, 210 / H), '框右边的空白不铺底色');
+  assert.ok(!inShape(wide, 250 / W, 210 / H), '中间没有笔画的空白也不铺');
+
   // 字幕贴着图片底边：窗口被图片截短，碰到图片边的字不算「从窗口外伸进来的画面」
   const bottom = line(100, H - 20, 12);
   const [low] = S.findShapes(canvas(W, H, bottom), W, H, [{ text: '字'.repeat(12), box: rel(98, H - 22, 310, 22) }]).shapes;
   assert.equal(low.fallback, false, '按笔画勾形状，不退回模型的框');
   for (const [x, y, w, h] of bottom) assert.ok(inShape(low, (x + w / 2) / W, (y + h / 2) / H));
   console.log('✓ 照片上的字幕：没找全的字用紧贴的模型框补上；贴着图片底边的字照样按笔画找');
+}
+
+/* ---- 聊天截图里消息后面的时间：是另一段更小的字，不并进这一块、不把字号量大 ---- */
+{
+  // 一行 8 个字（高 20，基线 y=220），第 3 个字带下伸笔画（像 g），把这一行拉长到 y=228
+  const text = [...line(60, 200, 8), [118, 215, 6, 13]];
+  // 紧跟在后面、整个落在基线下面的时间（模型的框也盖住了它的前半截）
+  const after = Array.from({ length: 4 }, (_, i) => [272 + i * 10, 220, 7, 12]);
+  // 下一行右边、矮一截的时间（在模型的框外）
+  const below = Array.from({ length: 4 }, (_, i) => [200 + i * 10, 240, 7, 12]);
+  const chat = canvas(W, H, [...text, ...after, ...below]);
+  const [shape] = S.findShapes(chat, W, H, [{ text: 'Hey gang', box: rel(56, 196, 236, 28) }]).shapes;
+  for (const [x, y, w, h] of line(60, 200, 8)) assert.ok(inShape(shape, (x + w / 2) / W, (y + h / 2) / H));
+  for (const [x, y, w, h] of [...after, ...below]) assert.ok(!inShape(shape, (x + w / 2) / W, (y + h / 2) / H), `时间 (${x},${y}) 被盖进去了`);
+  const em = shape.glyph * H;
+  assert.ok(em < 30, `字号不被时间拉大：${em}`);
+  console.log('✓ 聊天截图里消息后面、下面的时间不并进这一块，字号不被拉大');
 }
 
 /* ---- 读不到像素：退回模型的矩形，重叠部分仍然分清归属 ---- */

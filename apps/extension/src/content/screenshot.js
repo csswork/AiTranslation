@@ -709,7 +709,8 @@
       perTile.push(Tiles.fromSquare(reply.blocks, parts[i].frame));
     }
     const blocks = Tiles.mergeBlocks(perTile, plan, sh);
-    const found = Shapes.findShapes(ctx, sw, sh, blocks, natural);
+    // 只有数字和符号的块（时间、页码、百分比）不用翻译，也不勾形状、不覆盖
+    const found = Shapes.findShapes(ctx, sw, sh, blocks.filter((b) => Lang.shouldOffer(b.text)), natural);
     return { shapes: found.shapes, ctx, width: sw, height: sh, natural };
   }
 
