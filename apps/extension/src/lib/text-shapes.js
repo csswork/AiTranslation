@@ -385,6 +385,55 @@
   }
 
   /**
+   * 一份笔画结果像不像这段文字，越小越像：
+   * 框里沿行、沿列没盖住的比例；量出的字号与原文字数对不上（面积差得远）加 1；
+   * 原文有几行（模型的原文带换行）而量出的行数对不上，按差几行加分。
+   */
+  function judgeFound(found, block, hint, prior) {
+    const vertical = block.vertical === true;
+    const m = found && lineMetrics(found, block.text, vertical);
+    if (!m) return Infinity;
+    const across = coverage(found, hint, m.em * PAD, false)?.share ?? 0;
+    const down = coverage(found, hint, m.em * PAD, true)?.share ?? 0;
+    let score = 1 - Math.min(across, down);
+    if (!consistent(found, m.em, block.text, prior.em)) score += 1;
+    const lines = String(block.text || '').split('\n').filter((line) => line.trim()).length;
+    if (lines > 1) score += (Math.abs(m.lines - lines) / lines) * 0.5;
+    return score;
+  }
+
+  /**
+   * a 比 b 多出来的笔画（离 b 的笔画超过 r 格）里，有多少落在模型框的那几行（竖排是那几列）里：0-1。
+   */
+  function extraInBand(a, b, r, hint, vertical) {
+    const { cw, ch, cell } = a;
+    const row = cw + 1;
+    const sum = new Int32Array(row * (ch + 1));
+    for (let y = 0; y < ch; y += 1) {
+      for (let x = 0; x < cw; x += 1) {
+        sum[(y + 1) * row + x + 1] = b.mask[y * cw + x] + sum[y * row + x + 1] + sum[(y + 1) * row + x] - sum[y * row + x];
+      }
+    }
+    const [lo, hi] = vertical ? [hint.x / cell, (hint.x + hint.w) / cell] : [hint.y / cell, (hint.y + hint.h) / cell];
+    let extra = 0;
+    let inBand = 0;
+    for (let k = 0; k < a.mask.length; k += 1) {
+      if (!a.mask[k]) continue;
+      const x = k % cw;
+      const y = (k / cw) | 0;
+      const xa = Math.max(0, x - r);
+      const xb = Math.min(cw, x + r + 1);
+      const ya = Math.max(0, y - r);
+      const yb = Math.min(ch, y + r + 1);
+      if (sum[yb * row + xb] - sum[ya * row + xb] - sum[yb * row + xa] + sum[ya * row + xa] > 0) continue;
+      extra += 1;
+      const at = (vertical ? x : y) + 0.5;
+      if (at >= lo && at <= hi) inBand += 1;
+    }
+    return extra ? inBand / extra : 1;
+  }
+
+  /**
    * b 的笔画格子里，有多少在 a 的笔画附近（r 格以内）：0-1。a、b 是同一个窗口里找出的两份结果。
    */
   function near(a, b, r) {
@@ -531,14 +580,29 @@
               };
               if (off(edge) < off(found)) found = edge;
             }
-            // 再按字的颜色找一遍（框里偏离底色的像素中最常见的颜色）：白字黑边的梗图、字幕压到画面上时，
-            // 按「偏离底色」找会把整行字和画面连成一片丢掉；按字的颜色找，描边就把每个字和画面隔开了。
-            // 两种结果互相对照：按字的颜色找到的几乎包住了原来的笔画，又多找到明显一截，才换成它。
-            // 普通的黑字白底两种找法结果差不多，照旧
-            const fill = ink('fill');
-            if (fill && (!found || (fill.cw === found.cw && fill.ch === found.ch))) {
-              const r = Math.max(1, Math.round((prior.em || 0) * PAD / fill.cell));
-              if (!found || (near(fill, found, r) >= 0.9 && near(fill, found, r) - near(found, fill, r) > 0.03)) found = fill;
+            // 再按字的颜色各找一遍：框里最常见的几种颜色轮流当作字的颜色，只认接近它的像素是笔画。
+            // 白字黑边的梗图、字幕压到画面上时，按「偏离底色」找会把整行字和画面连成一片丢掉；
+            // 按字的颜色找，描边就把每个字和画面隔开了。框偏了、框边压在字上时底色也会取成字的颜色，
+            // 所以不先定底色，几种颜色都试，留下最像这段文字的那个（judge 越小越像）。
+            // 普通的黑字白底这几次的结果和原来差不多，照旧
+            const fills = globalThis.AITrImageRender.hintColors(data, wx1 - wx0, wy1 - wy0, hint, 3)
+              .map((inkColor) => globalThis.AITrImageRender.inkBox(data, wx1 - wx0, wy1 - wy0, hint, [], true,
+                { ...prior, bgFrom: 'edge', inkColor, border, vertical: block.vertical === true }))
+              .filter(Boolean);
+            const judge = (f) => judgeFound(f, block, hint, prior);
+            const best = fills.reduce((a, f) => (!a || judge(f) < judge(a) ? f : a), null);
+            if (best && (!found || (best.cw === found.cw && best.ch === found.ch))) {
+              const r = Math.max(1, Math.round((prior.em || 0) * PAD / best.cell));
+              const covers = found && near(best, found, r);
+              // 原来什么也没找到，或者找到的明显不是这段字（量出的字号和字数对不上）：按字的颜色找到的像字就用。
+              // 原来找到的像字：只有按字的颜色找到的几乎包住了原来的笔画、又多找到一截，
+              // 而且多出来的大都在模型框的那几行里（漏掉的一行、压在画面上的字），才换。
+              // 字边缘的抗锯齿灰色、消息后面的时间、框外的画面也会「多找到一截」，但不在框的行里
+              // 原来找到的框里空着三成以上，按字的颜色找到的又好得多（不到三成的分），也换
+              const was = found ? judge(found) : Infinity;
+              if (was >= 1 ? judge(best) < 0.5
+                : (was >= 0.3 && judge(best) < was * 0.3) ||
+                  (covers >= 0.9 && covers - near(found, best, r) > 0.03 && extraInBand(best, found, r, hint, block.vertical === true) >= 0.7)) found = best;
             }
           } catch {
             found = null;

@@ -221,6 +221,35 @@ console.log('✓ 字不到图片短边 1.5% 的小字丢掉');
   console.log('✓ 白字黑边的字压到画面上、伸出模型框时，按字的颜色找全');
 }
 
+/* ---- 白字黑边压在照片上、模型的框偏了：框边压在字上，底色会取成字的白色 ---- */
+{
+  const data = new Uint8ClampedArray(W * H * 4);
+  const fill = (x, y, w, h, rgb) => {
+    for (let yy = y; yy < y + h; yy += 1) for (let xx = x; xx < x + w; xx += 1) data.set([...rgb, 255], (yy * W + xx) * 4);
+  };
+  // 照片：深浅相间的竖条（衣服的褶皱），每条都伸到窗口外
+  for (let x = 0; x < W; x += 30) fill(x, 0, 15, H, [70, 55, 40]), fill(x + 15, 0, 15, H, [120, 95, 70]);
+  const chars = [];
+  [[150, 150, 9], [150, 182, 9], [150, 214, 9]].forEach(([x0, y, n]) => {
+    for (let i = 0; i < n; i += 1) chars.push([x0 + i * 26, y]);
+  });
+  for (const [x, y] of chars) fill(x, y, 26, 24, [10, 10, 10]);
+  for (const [x, y] of chars) fill(x + 3, y + 3, 18, 18, [250, 250, 250]);
+  const ctx = { getImageData(x, y, w, h) {
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let row = 0; row < h; row += 1) out.set(data.subarray(((y + row) * W + x) * 4, ((y + row) * W + x + w) * 4), row * w * 4);
+    return { data: out };
+  } };
+  // 模型的框偏了、比字小一圈：四条边都压在字上，框边上最多的是字的白色
+  const [shape] = S.findShapes(ctx, W, H, [{ text: 'AAAAAAAAA\nBBBBBBBBB\nCCCCCCCCC', box: rel(156, 156, 222, 72) }]).shapes;
+  // 每个字连描边的四个角都要盖住（退回模型的框会漏掉框外的那一圈）
+  for (const [x, y] of chars) {
+    for (const [dx, dy] of [[2, 2], [24, 2], [2, 22], [24, 22]]) assert.ok(inShape(shape, (x + dx) / W, (y + dy) / H), `(${x + dx},${y + dy}) 没盖住`);
+  }
+  assert.ok(!inShape(shape, 100 / W, 120 / H) && !inShape(shape, 450 / W, 190 / H), '旁边的照片不盖');
+  console.log('✓ 白字黑边压在照片上、框边压在字上时，几种颜色轮流当作字的颜色，找全整段');
+}
+
 /* ---- 聊天截图里消息后面的时间：是另一段更小的字，不并进这一块、不把字号量大 ---- */
 {
   // 一行 8 个字（高 20，基线 y=220），第 3 个字带下伸笔画（像 g），把这一行拉长到 y=228

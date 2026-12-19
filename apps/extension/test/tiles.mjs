@@ -8,6 +8,10 @@ assert.equal(T.needsTiling(700, 4400), true);
 assert.equal(T.needsTiling(700, 1000), false);
 assert.equal(T.needsTiling(1920, 1080), false);
 assert.equal(T.planTiles(700, 1000).length, 1, '不长的图不该被切');
+// 竖排的多格梗图（约 1.95）、手机截图（约 2.16）整张识别：分块反而会让某些块里的框偏开一行
+assert.equal(T.needsTiling(460, 898), false);
+assert.equal(T.needsTiling(1170, 2532), false);
+assert.equal(T.needsTiling(460, 1258), true);
 console.log('✓ 只有长图才分块');
 
 /* ---- 2. 几何切法：覆盖完整、有重叠、块数可控 ---- */
