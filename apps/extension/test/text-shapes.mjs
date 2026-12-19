@@ -267,6 +267,31 @@ console.log('✓ 字不到图片短边 1.5% 的小字丢掉');
   console.log('✓ 聊天截图里消息后面、下面的时间不并进这一块，字号不被拉大');
 }
 
+/* ---- 边缘平滑：填平凹口、拐角倒圆，但每个字连四个角都盖住 ---- */
+{
+  // 倒圆只往里收一点：正方形倒圆后仍包住离角 1 格以外的地方
+  const round = S.roundCorners([[0, 0], [10, 0], [10, 10], [0, 10]], 2);
+  assert.ok(round.every(([x, y]) => x >= 0 && x <= 10 && y >= 0 && y <= 10), '倒圆不往外跑');
+  const poly = { polygons: [round] };
+  for (const [x, y] of [[1, 1], [9, 1], [9, 9], [1, 9], [5, 0.2]]) assert.ok(inShape(poly, x, y), `(${x},${y}) 被倒圆切掉了`);
+  assert.ok(!inShape(poly, 0.2, 0.2), '角上确实圆了');
+
+  // 长短不一、居中的三行字：形状边缘不再跟着每个字起伏，但所有字（连四个角）都盖住
+  const rows = [...line(200, 120, 5), ...line(150, 150, 9), ...line(226, 180, 3)];
+  const [shape] = S.findShapes(canvas(W, H, rows), W, H, [{ text: '字'.repeat(17), box: rel(145, 115, 240, 90) }]).shapes;
+  for (const [x, y, w, h] of rows) {
+    for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) assert.ok(inShape(shape, px / W, py / H), `(${px},${py}) 没盖住`);
+  }
+  const ring = shape.polygons[0].map(([x, y]) => [x * W, y * H]);
+  const perimeter = ring.reduce((sum, [x, y], i) => { const [nx, ny] = ring[(i + 1) % ring.length]; return sum + Math.hypot(nx - x, ny - y); }, 0);
+  const xs = ring.map((p) => p[0]);
+  const ys = ring.map((p) => p[1]);
+  const box = 2 * (Math.max(...xs) - Math.min(...xs) + Math.max(...ys) - Math.min(...ys));
+  // 行尾的直角台阶倒圆后周长比外接框短（直角台阶的周长正好等于外接框）
+  assert.ok(perimeter < box * 0.97, `拐角没有倒圆：周长 ${perimeter.toFixed(0)}，外接框周长 ${box.toFixed(0)}`);
+  console.log('✓ 形状边缘平滑（填平凹口、拐角倒圆），每个字连四个角都盖住');
+}
+
 /* ---- 读不到像素：退回模型的矩形，重叠部分仍然分清归属 ---- */
 const blind = S.findShapes(null, W, H, blocks);
 assert.equal(blind.shapes.length, 2);

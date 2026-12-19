@@ -43,6 +43,15 @@
   const GAP = 1;
   /** 轮廓简化的容差（格）。 */
   const SIMPLIFY = 0.8;
+  /** 按笔画勾的形状，简化容差还不小于这么多个字（与倒圆合起来往里收不到 PAD）。 */
+  const SIMPLIFY_EM = 0.1;
+  /** 收边：先向外扩这么多个字再收回来（闭运算），填平字与字、行尾之间的凹口，边缘不再跟着每个字起伏。只会变大。 */
+  const SMOOTH = 0.5;
+  /**
+   * 拐角倒圆的半径（字号的倍数）。倒圆最多往里收约 0.35 倍半径（约 0.1 个字），
+   * 形状在笔画外留了 PAD（0.3 个字）的边，倒圆后旧字照样盖住。
+   */
+  const ROUND = 0.3;
 
   const DIAG = Math.SQRT2;
 
@@ -172,6 +181,94 @@
     }
     const largest = Math.max(0, ...parts.map((cells) => cells.length));
     return parts.filter((cells) => cells.length >= largest * KEEP_PART);
+  }
+
+  /**
+   * 闭运算：一块的格子先向外扩 r 格、再收回 r 格，新得到的格子补进这一块。
+   * 只填平凹口（字与字之间、长短不一的行尾），原有的格子一个不少，所以盖住的旧字照样盖住。
+   * 只填没有归属的格子，而且离别的块至少两格。图片外面也当作空地：
+   * 字和图片边缘之间的窄缝不算凹口，不会一直铺到图片边上。
+   * @param bounds 这一块的格子范围，补进来的格子会把它撑大
+   */
+  function closeGaps(final, id, gw, gh, bounds, r) {
+    if (!(r >= 1)) return;
+    const m = Math.ceil(r) + 3;
+    // 局部网格可以伸出图片：图片外的格子不属于任何块
+    const x0 = bounds.x0 - m;
+    const y0 = bounds.y0 - m;
+    const bw = bounds.x1 + m - x0 + 1;
+    const bh = bounds.y1 + m - y0 + 1;
+    const label = new Int32Array(bw * bh);
+    const grow = new Float32Array(bw * bh);
+    for (let ly = 0; ly < bh; ly += 1) {
+      for (let lx = 0; lx < bw; lx += 1) {
+        const gx = x0 + lx;
+        const gy = y0 + ly;
+        const own = gx >= 0 && gy >= 0 && gx < gw && gy < gh && final[gy * gw + gx] === id;
+        grow[ly * bw + lx] = own ? 0 : Infinity;
+      }
+    }
+    propagate(grow, label, bw, bh);
+    // 收回：到「扩出去的范围之外」的距离超过 r 的格子留下
+    const back = new Float32Array(bw * bh);
+    for (let k = 0; k < back.length; k += 1) back[k] = grow[k] <= r ? Infinity : 0;
+    propagate(back, label, bw, bh);
+    const crowded = (gx, gy) => {
+      for (let dy = -2; dy <= 2; dy += 1) {
+        for (let dx = -2; dx <= 2; dx += 1) {
+          const nx = gx + dx;
+          const ny = gy + dy;
+          if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
+          const other = final[ny * gw + nx];
+          if (other >= 0 && other !== id) return true;
+        }
+      }
+      return false;
+    };
+    for (let ly = 0; ly < bh; ly += 1) {
+      for (let lx = 0; lx < bw; lx += 1) {
+        if (!(back[ly * bw + lx] > r)) continue;
+        const gx = x0 + lx;
+        const gy = y0 + ly;
+        if (gx < 0 || gy < 0 || gx >= gw || gy >= gh) continue;
+        const gi = gy * gw + gx;
+        if (final[gi] !== -1 || crowded(gx, gy)) continue;
+        final[gi] = id;
+        if (gx < bounds.x0) bounds.x0 = gx;
+        if (gx > bounds.x1) bounds.x1 = gx;
+        if (gy < bounds.y0) bounds.y0 = gy;
+        if (gy > bounds.y1) bounds.y1 = gy;
+      }
+    }
+  }
+
+  /**
+   * 多边形拐角倒圆：每个顶点换成一段二次贝塞尔曲线（控制点就是顶点，两端各沿边退 radius，
+   * 最多退到边长的一半），取几个点连成折线。凸角往里收最多约 0.35 倍半径，凹角往外鼓。
+   */
+  function roundCorners(points, radius) {
+    if (!(radius > 0) || points.length < 3) return points;
+    const out = [];
+    const n = points.length;
+    for (let i = 0; i < n; i += 1) {
+      const v = points[i];
+      const p = points[(i - 1 + n) % n];
+      const q = points[(i + 1) % n];
+      const lp = Math.hypot(p[0] - v[0], p[1] - v[1]);
+      const lq = Math.hypot(q[0] - v[0], q[1] - v[1]);
+      if (!lp || !lq) { out.push(v); continue; }
+      const dp = Math.min(radius, lp / 2);
+      const dq = Math.min(radius, lq / 2);
+      const a = [v[0] + ((p[0] - v[0]) * dp) / lp, v[1] + ((p[1] - v[1]) * dp) / lp];
+      const b = [v[0] + ((q[0] - v[0]) * dq) / lq, v[1] + ((q[1] - v[1]) * dq) / lq];
+      out.push(a);
+      for (const t of [0.25, 0.5, 0.75]) {
+        const u = 1 - t;
+        out.push([u * u * a[0] + 2 * u * t * v[0] + t * t * b[0], u * u * a[1] + 2 * u * t * v[1] + t * t * b[1]]);
+      }
+      out.push(b);
+    }
+    return out;
   }
 
   /**
@@ -751,6 +848,12 @@
     }
     for (const i of touching) final[i] = -1;
 
+    // 收边：每块填平自己的凹口（只填没人要的格子，和别的块之间仍隔两格）。退回模型矩形的块本来就是方的，不用收
+    for (const item of items) {
+      if (item.fallback || bounds[item.id].x1 < 0) continue;
+      closeGaps(final, item.id, gw, gh, bounds[item.id], (item.glyph * SMOOTH) / g);
+    }
+
     const shapes = [];
     for (const item of items) {
       if (bounds[item.id].x1 < 0) continue;
@@ -770,7 +873,11 @@
       const polygons = all.filter((cells, k) => shares[k] >= INSIDE || shares[k] === best)
         .map(outline)
         .filter(Boolean)
-        .map((loop) => simplify(loop).map(([x, y]) => [Math.min(1, (x * g) / width), Math.min(1, (y * g) / height)]));
+        // 简化的容差跟着字号（约 0.1 个字）：小图一格就是一像素，固定 0.8 格会留下一像素的台阶，放大看是一排小锯齿
+        .map((loop) => simplify(loop, item.fallback ? SIMPLIFY : Math.max(SIMPLIFY, (item.glyph * SIMPLIFY_EM) / g)))
+        // 拐角倒圆；退回模型矩形的块外面没有留边，不倒圆，免得露出框角上的字
+        .map((poly) => (item.fallback ? poly : roundCorners(poly, (item.glyph * ROUND) / g)))
+        .map((poly) => poly.map(([x, y]) => [Math.min(1, Math.max(0, (x * g) / width)), Math.min(1, Math.max(0, (y * g) / height))]));
       if (!polygons.length) continue;
       const xs = polygons.flat().map((p) => p[0]);
       const ys = polygons.flat().map((p) => p[1]);
@@ -832,5 +939,5 @@
     }
   }
 
-  globalThis.AITrTextShapes = { GRID, findShapes, measureGlyph, outline, simplify, priorEm, lineMetrics, coverage, isCjk };
+  globalThis.AITrTextShapes = { GRID, findShapes, measureGlyph, outline, simplify, roundCorners, priorEm, lineMetrics, coverage, isCjk };
 })();
