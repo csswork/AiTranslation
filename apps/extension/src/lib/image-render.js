@@ -949,6 +949,30 @@
     return { size: chosen.size, lines: chosen.lines, vertical, align: side, box: { x, y, w, h } };
   }
 
+  /** 中日韩文字（汉字、假名、谚文）。 */
+  const CJK_CHAR = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7af]/g;
+  /** 一段文字是不是中日韩文：去掉空白、标点、符号和数字后，中日韩字符占三成以上。 */
+  function cjkText(text) {
+    const chars = String(text || '').replace(/[\s\p{P}\p{S}\p{N}]/gu, '');
+    return chars.length > 0 && (chars.match(CJK_CHAR) || []).length / chars.length >= 0.3;
+  }
+  /** 英文等译成中日韩文时，译文字号上限乘这个数；反过来乘 FROM_CJK。 */
+  const TO_CJK = 0.9;
+  const FROM_CJK = 1.1;
+  /**
+   * 译文字号相对原文字号的倍数。同一个字号，中日韩文每个字几乎占满整个字号高（约九成），
+   * 拉丁字母的大写只占七成左右、小写约五成，所以按原文字号排中文会比原文大一圈，
+   * 反过来按中文原文的字号排英文会显得小。同类文字之间不变。
+   * 按原文、译文各自的内容判断，不看目标语言：译文里夹着品牌名、原文是纯数字时不至于判错。
+   */
+  function glyphScale(source, translation) {
+    const from = cjkText(source);
+    const to = cjkText(translation);
+    if (!from && to) return TO_CJK;
+    if (from && !to) return FROM_CJK;
+    return 1;
+  }
+
   /** 按形状排好每段译文（原图像素）。items 里要有 polygons、bounds、translation、glyph、vertical。 */
   function layoutShapes(items, natural, targetId) {
     const canvas = document.createElement('canvas');
@@ -978,7 +1002,8 @@
       }
       const layout = layoutShape(text, toPixels(item.bounds, natural.w, natural.h), natural, measure, {
         vertical: vertical && item.vertical,
-        glyph: (item.glyph || 0) * natural.h * scale,
+        // 原文字号按原文与译文的文字类型换算（英文译成中文时缩小一点），再乘用户调的倍数
+        glyph: (item.glyph || 0) * natural.h * glyphScale(item.source ?? item.text, text) * scale,
         min: Math.max(10, natural.h / 160),
         align: item.align,
         fixed: scale !== 1,
@@ -1150,6 +1175,7 @@
     wrapVertical,
     layoutShape,
     layoutShapes,
+    glyphScale,
     drawShapes,
     renderShapes,
     toBlob,

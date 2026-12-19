@@ -221,6 +221,24 @@ const asRect = R.refineCover(ctxOf(disk, 200), 200, 200, { ...diskRegion, shape:
 assert.ok(asRect.cover.x * 200 < 10, '同样的位置换成矩形选区就会算进来');
 console.log('✓ 圆形选区：只在圆内找字，文字排进内接矩形，预览裁成圆');
 
+/* ---- 译文字号按原文与译文的文字类型换算 ---- */
+{
+  // 英文等译成中日韩文：同字号的中文看起来大一圈，缩小
+  assert.equal(R.glyphScale('Oh', '哦'), 0.9);
+  assert.equal(R.glyphScale("my wife's cancer is back", '我妻子的癌症复发了'), 0.9);
+  assert.equal(R.glyphScale('Tell Beth merry Christmas', '替我们跟贝丝说圣诞快乐'), 0.9);
+  assert.equal(R.glyphScale('I miss you', '보고 싶어'), 0.9, '韩文同样按中日韩文算');
+  // 中日韩文译成英文：放大一点（多半还会缩小去适应形状）
+  assert.equal(R.glyphScale('今天天气真好', 'Nice weather today'), 1.1);
+  // 同类文字之间不变；译文里夹着品牌名、数字不影响判断
+  assert.equal(R.glyphScale('りんごは一個', '一个苹果'), 1);
+  assert.equal(R.glyphScale('Hello', 'Bonjour'), 1);
+  assert.equal(R.glyphScale('Buy the new iPhone 17 now', '现在就买新款 iPhone 17'), 0.9);
+  assert.equal(R.glyphScale('', '你好'), 0.9);
+  assert.equal(R.glyphScale('100%', '100%'), 1);
+  console.log('✓ 英文译成中日韩文时字号缩到 0.9 倍，反过来放大到 1.1 倍，同类文字不变');
+}
+
 /* ---- 按形状排版：原文竖排、译成中日韩文时竖排；放不下时加宽，仍放不下就溢出 ---- */
 {
   const measure = (text, size) => [...text].length * size * 0.55;
