@@ -429,7 +429,9 @@ test('托管功能统计在管理端展示，用户端只保留常规用量页�
   const personal = await customer.text('/usage');
   assert.match(personal, /用量与点数/);
   assert.doesNotMatch(personal, /\/usage\/features|托管功能使用/);
-  assert.doesNotMatch(personal, /data-feature|整份 PDF 翻译|翻译面板|识图|未区分/, '用户端请求明细不显示功能类别');
+  // 页头的「功能」子菜单里有功能页名称（翻译面板等），只检查正文
+  const personalMain = personal.match(/<main[\s\S]*<\/main>/)?.[0] || personal;
+  assert.doesNotMatch(personalMain, /data-feature|整份 PDF 翻译|翻译面板|识图|未区分/, '用户端请求明细不显示功能类别');
   assert.equal((await customer.get('/usage/features')).status, 404);
 
   const adminDetail = await a.text(detail);

@@ -67,9 +67,9 @@ function header(ui, user) {
           <a class="nav-sub-all" href="${site(ui, '#features')}">${t('全部功能')}</a>
         </div>
       </details>
-      <a href="${site(ui, '#privacy')}">${t('隐私')}</a>
-      <a href="${site(ui, '#pricing')}">${t('价格')}</a>
-      <a href="${site(ui, '#install')}" class="hide-sm">${t('安装')}</a>
+      <a href="${site(ui, 'privacy.html')}">${t('隐私')}</a>
+      <a href="${site(ui, 'pricing.html')}">${t('价格')}</a>
+      <a href="${site(ui, 'install.html')}" class="hide-sm">${t('安装')}</a>
       <a href="${site(ui, 'changelog.html')}" class="hide-sm">${t('更新日志')}</a>
       <a href="${GITHUB}" target="_blank" rel="noopener" data-nav-github>GitHub</a>
       <form class="lang notranslate" translate="no" method="post" action="/preferences/lang" data-lang-form>

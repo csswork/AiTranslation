@@ -76,7 +76,8 @@
 
   if (!(isChromium || isFirefox) || isMobile) {
     document.querySelectorAll('[data-install]').forEach((button) => {
-      button.href = '#install';
+      // 首页有安装说明就跳过去，其他页面去单独的安装页（同一语言）
+      button.href = document.getElementById('install') ? '#install' : 'install.html';
       button.removeAttribute('target');
       button.removeAttribute('rel');
     });

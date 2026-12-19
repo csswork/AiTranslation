@@ -1506,7 +1506,7 @@ html:has(body.fullpage) { scroll-padding-top: var(--nav-h); }
 .fp-note p { margin-top: .75rem; color: var(--text-2); line-height: 1.8; }
 
 /* 常见问题：发丝线分隔的折叠条目 */
-.faq { max-width: 880px; border-bottom: 1px solid var(--line); }
+.faq { border-bottom: 1px solid var(--line); }
 .faq-item { border-top: 1px solid var(--line); }
 .faq-item summary {
   display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2);
@@ -1516,7 +1516,7 @@ html:has(body.fullpage) { scroll-padding-top: var(--nav-h); }
 .faq-item summary::after { content: "+"; flex: none; color: var(--text-3); font: 400 1.3rem/1 var(--font-serif); transition: transform .2s ease; }
 .faq-item[open] summary::after { transform: rotate(45deg); }
 .faq-item summary:hover { color: var(--accent); }
-.faq-a { padding: 0 0 var(--s3); color: var(--text-2); max-width: 70ch; line-height: 1.8; }
+.faq-a { padding: 0 0 var(--s3); color: var(--text-2); line-height: 1.8; }
 
 /* 搭配使用：三格文字链接；下面一行列出其他全部功能 */
 .related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1535,3 +1535,8 @@ html:has(body.fullpage) { scroll-padding-top: var(--nav-h); }
 
 /* 首页功能区块里通往功能介绍页的链接 */
 .feature-copy > p.feature-more { margin-top: var(--s3); font-weight: 600; color: var(--text); }
+
+/* 价格、安装这类没有演示媒体的单独页：首屏一栏 */
+.fp-hero-plain h1 { max-width: 22ch; }
+.fp-hero-plain .fp-lead { max-width: 58ch; }
+.fp-section .plans { margin-top: 0; }

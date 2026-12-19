@@ -76,6 +76,24 @@ for (const loc of enabled) {
   }
 }
 
+// 页头的隐私、价格、安装是单独页：每种语言都存在、有 h1、在站点地图里，页头指向它们
+for (const loc of enabled) {
+  const prefix = loc.path ? '/' + loc.path + '/' : '/';
+  const dir = ROOT + 'public' + prefix;
+  const nav = /<nav class="nav-links">[\s\S]*?<\/nav>/.exec(fs.readFileSync(dir + 'index.html', 'utf8'))[0];
+  for (const page of ['privacy.html', 'pricing.html', 'install.html']) {
+    const file = loc.code + '/' + page;
+    assert.ok(linksTo(nav, prefix, page), loc.code + ' 页头没有指向 ' + page);
+    assert.ok(sitemap.includes('<loc>' + CONFIG.site + prefix + page + '</loc>'), 'sitemap 缺 ' + file);
+    const html = fs.readFileSync(dir + page, 'utf8');
+    assert.equal(count(html, /<h1[\s>]/g), 1, file + ' 应当只有一个 h1');
+    const ld = graph(html, file);
+    assert.equal(ld('BreadcrumbList')[0]?.itemListElement.at(-1)?.item, CONFIG.site + prefix + page, file + ' 面包屑不对');
+    const faqs = count(html, /<details class="faq-item">/g);
+    if (faqs) assert.equal(ld('FAQPage')[0]?.mainEntity.length, faqs, file + ' 常见问题与结构化数据条数不一致');
+  }
+}
+
 // 首页的功能区块链接到对应的功能介绍页
 const home = fs.readFileSync(ROOT + 'public/index.html', 'utf8');
 const more = [...home.matchAll(/<p class="feature-more"><a class="link" href="([^"]+)"/g)].map((m) => m[1]);
