@@ -5,9 +5,11 @@
  * - 时间按 REPORT_TIMEZONE（默认 Asia/Shanghai）切分到天和小时；指标与上一个等长周期对比。
  * - 收入是订单税前金额（未扣 Creem 费用、未计折扣），退款按税前折算；趋势与环比只看 USD，其他币种单列。
  * - 模型成本是按管理员设置的单价估算的值，与服务商账单分开标记；MRR 按价格展示估算。
+ * - 有效订阅包括仍在有效期内的一次性月付 / 年付（同时有订阅的只按订阅算一次）；MRR 只算自动续订。
  * - 国家只有两位代码（反向代理地理请求头或账单国家），语言是语言代码；不涉及原文译文。
  */
 
+import { activePassCounts } from '../billing/entitlements.js';
 import { dayLabels, financeReport } from './finance.js';
 
 const ENTITLED = ['active', 'trialing', 'paid', 'scheduled_cancel', 'past_due'];
@@ -190,8 +192,12 @@ export async function overview(db, days, { settings = {}, timeZone = 'Asia/Shang
   );
   const [rejections, prevRejections] = await Promise.all([rejectionQuery(from, now), rejectionQuery(prevFrom, from)]);
 
-  const plans = Object.fromEntries(subsNow.map((r) => [r.plan || 'unknown', r.n]));
-  const activeSubs = subsNow.reduce((n, r) => n + r.n, 0);
+  const passes = await activePassCounts(db);
+  const plans = { ...Object.fromEntries(subsNow.map((r) => [r.plan || 'unknown', r.n])), ...passes };
+  const recurringSubs = subsNow.reduce((n, r) => n + r.n, 0);
+  const oneTimeSubs = Object.values(passes).reduce((n, v) => n + v, 0);
+  // 单个订阅用户成本的分母：用一次性方案的人用量也记为订阅用户，所以一起算。
+  const activeSubs = recurringSubs + oneTimeSubs;
   const monthly = Number(settings.price_monthly || 0);
   const yearly = Number(settings.price_yearly || 0);
   // MRR（月经常性收入）按价格展示估算：月付按月价，年付折成月均。
@@ -209,7 +215,7 @@ export async function overview(db, days, { settings = {}, timeZone = 'Asia/Shang
     timeZone,
     current,
     previous,
-    subs: { active: activeSubs, plans, mrrCents },
+    subs: { active: activeSubs, recurring: recurringSubs, oneTime: oneTimeSubs, plans, mrrCents },
     daily: daily.map((d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, k === 'day' ? v : Number(v)]))),
     funnel: funnel[0],
     audiences,

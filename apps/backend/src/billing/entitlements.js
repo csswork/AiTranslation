@@ -16,18 +16,41 @@ export const PASS_DAYS = { month_pass: 30, year_pass: 365 };
 export const PASS_PLANS = Object.keys(PASS_DAYS);
 const DAY_MS = 86400_000;
 
+/** 计入权益的一次性订单：已付款或部分退款。 */
+const PASS_PAID = `plan = ANY($1) AND status IN ('paid', 'partially_refunded')`;
+
+/** 一位用户的一次性订单（按付款时间排好）接续后的到期时间（毫秒）。 */
+const passEnd = (rows) => rows.reduce((end, row) => Math.max(end, row.created_at.getTime()) + PASS_DAYS[row.plan] * DAY_MS, 0);
+
 /** 一次性方案的到期时间：按付款先后接续计算。没有仍有效的方案则 null。plan 为最近购买的那种。 */
 export async function activePass(db, userId, now = new Date()) {
   const { rows } = await db.query(
-    `SELECT plan, created_at FROM orders
-     WHERE user_id = $1 AND plan = ANY($2) AND status IN ('paid', 'partially_refunded')
-     ORDER BY created_at, id`,
-    [userId, PASS_PLANS],
+    `SELECT plan, created_at FROM orders WHERE ${PASS_PAID} AND user_id = $2 ORDER BY created_at, id`,
+    [PASS_PLANS, userId],
   );
-  let end = 0;
-  for (const row of rows) end = Math.max(end, row.created_at.getTime()) + PASS_DAYS[row.plan] * DAY_MS;
+  const end = passEnd(rows);
   if (end <= now.getTime()) return null;
   return { plan: rows.at(-1).plan, status: 'active', current_period_end: new Date(end), provider_customer_id: null, one_time: true };
+}
+
+/**
+ * 运营报表用：一次性方案仍在有效期内、且没有有效自动续订订阅的用户数，按最近购买的方案分（{ month_pass, year_pass }）。
+ * 有订阅的用户已按订阅计数，这里排除，避免同一人算两次。
+ */
+export async function activePassCounts(db, now = new Date()) {
+  const { rows } = await db.query(
+    `SELECT o.user_id, o.plan, o.created_at FROM orders o
+     WHERE ${PASS_PAID} AND o.user_id IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = o.user_id AND s.status = ANY($2)
+                         AND (s.current_period_end IS NULL OR s.current_period_end > now()))
+     ORDER BY o.user_id, o.created_at, o.id`,
+    [PASS_PLANS, ENTITLED],
+  );
+  const byUser = new Map();
+  for (const row of rows) byUser.set(row.user_id, [...(byUser.get(row.user_id) || []), row]);
+  const counts = Object.fromEntries(PASS_PLANS.map((plan) => [plan, 0]));
+  for (const list of byUser.values()) if (passEnd(list) > now.getTime()) counts[list.at(-1).plan] += 1;
+  return counts;
 }
 
 /** 当前有效的权益：自动续订的订阅优先，其次是一次性方案（都没有则 null）。 */

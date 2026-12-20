@@ -345,7 +345,8 @@ export function overviewPage({ admin, r, geoConfigured, mapMode = 'usage' }) {
     kpiCard({ label: '托管请求', value: num(cur.requests), cur: cur.requests, prev: prev.requests, spark: col('requests'), cls: 'c1',
       sub: cur.failed ? `失败 ${(failRate * 100).toFixed(1)}%` : '' }),
     kpiCard({ label: '翻译字数', value: num(cur.chars), cur: cur.chars, prev: prev.chars, spark: col('chars'), cls: 'c4' }),
-    kpiCard({ label: '有效订阅', value: num(r.subs.active), sub: r.subs.active ? `月付 ${num(r.subs.plans.monthly || 0)} · 年付 ${num(r.subs.plans.yearly || 0)}` : '' }),
+    kpiCard({ label: '有效订阅', value: num(r.subs.active), sub: r.subs.active
+      ? `自动续订 ${num(r.subs.recurring)} · 一次性 ${num(r.subs.oneTime)}` : '' }),
   ];
 
   const growth = ['installs', 'members', 'active_users', 'subs'].some((k) => col(k).some((v) => v > 0))
@@ -418,10 +419,9 @@ export function overviewPage({ admin, r, geoConfigured, mapMode = 'usage' }) {
   ];
 
   const audienceDonut = donut(r.audiences.map((a) => ({ label: AUDIENCE[a.key]?.[0] || a.key, value: a.requests, cls: AUDIENCE[a.key]?.[1] || 'c6' })));
-  const planDonut = r.subs.active ? donut([
-    { label: '月付', value: r.subs.plans.monthly || 0, cls: 'c1' },
-    { label: '年付', value: r.subs.plans.yearly || 0, cls: 'c2' },
-  ]) : '';
+  const planDonut = r.subs.active
+    ? donut(Object.keys(PLAN_NAMES).map((plan) => ({ label: PLAN_NAMES[plan], value: r.subs.plans[plan] || 0, cls: PLAN_TONES[plan] })).filter((p) => p.value))
+    : '';
 
   const langs = [
     { title: '目标语言', rows: r.targetLangs.map((l) => ({ label: language(l.key), value: l.requests, note: `${num(l.users)} 人` })), cls: 'c1' },

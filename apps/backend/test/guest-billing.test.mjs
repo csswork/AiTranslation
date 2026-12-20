@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { after, before, beforeEach, test } from 'node:test';
+import { overview } from '../src/admin/reports.js';
 import { handleCreemEvent } from '../src/billing/creem.js';
 import { networkOf } from '../src/guest/index.js';
 import { creditBalance } from '../src/credits/ledger.js';
@@ -514,12 +515,20 @@ test('一次性月付 / 年付：一次性订单开通，按付款先后接续�
   assert.deepEqual((await pool.query(`SELECT provider_order_id, status FROM orders ORDER BY created_at`)).rows,
     [{ provider_order_id: 'tran_ord_m', status: 'refunded' }, { provider_order_id: 'tran_ord_y', status: 'paid' }], '按交易 ID 记，退款对得上');
 
+  // 管理端看板：一次性方案计入有效订阅，订阅用户成本按全部有效人数平摊
+  let report = await overview(pool, 7);
+  assert.deepEqual(report.subs.plans, { month_pass: 0, year_pass: 1 });
+  assert.deepEqual([report.subs.active, report.subs.recurring, report.subs.oneTime, report.subs.mrrCents], [1, 0, 1, 0], 'MRR 只算自动续订');
+  assert.ok(report.costPerSubscriberMicros > 0);
+
   // 已有自动续订的订阅：不再卖一次性方案
   await webhook(app, creem, { id: 'e_sub', eventType: 'subscription.active', created_at: Date.now(), object: { id: 'sub_p', product: PRODUCTS.monthly, customer: 'cust_p', status: 'active', metadata: { userId } } });
   const calls = creem.calls.length;
   assert.equal((await web.post('/billing/checkout', { plan: 'month_pass' })).headers.get('location'), '/plans');
   assert.equal(creem.calls.length, calls);
   assert.equal((await (await api(app, '/me', { token })).json()).subscription.oneTime, false, '订阅优先');
+  report = await overview(pool, 7);
+  assert.deepEqual([report.subs.active, report.subs.recurring, report.subs.oneTime], [1, 1, 0], '同时有订阅的只按订阅算一次');
 
   // 到期：订阅取消、一次性方案过期后恢复扣点
   await pool.query(`UPDATE subscriptions SET status = 'expired'`);
