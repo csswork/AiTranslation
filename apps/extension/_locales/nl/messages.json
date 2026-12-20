@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "Druk de toets alleen in zonder andere toetsen; de vertaling start bij loslaten. Toetscombinaties (zoals Ctrl + C) activeren dit niet."
   },
+  "m_317c984c99efcf9c": {
+    "message": "Actief"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "Verlengen"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "Eenmalige jaarlijkse betaling"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "Eenmalige maandelijkse betaling"
+  },
   "extensionName": {
     "message": "Huaci – AI-vertaler & tweetalige lezer"
   },

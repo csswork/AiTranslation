@@ -33,13 +33,14 @@ function fakeHosted() {
   });
 }
 
-const PRODUCTS = { monthly: 'prod_month', yearly: 'prod_year' };
+const PRODUCTS = { monthly: 'prod_month', yearly: 'prod_year', month_pass: 'prod_month_pass', year_pass: 'prod_year_pass' };
 function fakeCreem({ secret = 'whsec_test' } = {}) {
   const calls = [];
   return {
     calls,
     secret,
     testMode: true,
+    plans: Object.keys(PRODUCTS),
     planOf: (id) => Object.entries(PRODUCTS).find(([, p]) => p === id)?.[0] || null,
     async createCheckout(args) { calls.push(['checkout', args]); return 'https://checkout.creem.io/ch_test'; },
     async customerPortal(customerId) { calls.push(['portal', customerId]); return 'https://creem.io/my-orders/login/x'; },
@@ -447,6 +448,83 @@ test('付款后回调晚到：账单页显示「确认中」并自动刷新，�
   web.jar.delete('paying');
   res = await web.get('/billing/success');
   assert.match(await web.text('/billing'), /付款完成。订阅确认后会自动生效/);
+});
+
+test('一次性月付 / 年付：一次性订单开通，按付款先后接续；未到期时可续买、不开自动续订；全额退款后不计', async () => {
+  const creem = fakeCreem();
+  const { app, mailbox } = buildApp({ pool, config, hosted: fakeHosted(), creem });
+  const { token, browser: web } = await extensionLogin(app, mailbox, 'pass@example.com');
+  const { rows: [{ id: userId }] } = await pool.query(`SELECT id FROM users WHERE email = 'pass@example.com'`);
+  const DAY = 86400_000;
+
+  let page = await web.text('/plans');
+  assert.match(page, /自动续订[\s\S]*data-plan="monthly"[\s\S]*data-plan="yearly"[\s\S]*一次性购买[\s\S]*支付宝[\s\S]*data-plans="one-time"[\s\S]*data-plan="month_pass"[\s\S]*30 天[\s\S]*立即购买[\s\S]*data-plan="year_pass"[\s\S]*365 天/);
+  assert.equal((await web.post('/billing/checkout', { plan: 'weekly' })).headers.get('location'), '/plans', '未配置的方案不结账');
+  assert.equal(creem.calls.length, 0);
+
+  let res = await web.post('/billing/checkout', { plan: 'month_pass' });
+  assert.equal(res.headers.get('location'), 'https://checkout.creem.io/ch_test');
+  assert.equal(creem.calls[0][1].plan, 'month_pass');
+  await web.get('/billing/success');
+
+  const paidAt = Date.now() - 60_000;
+  const onetime = (id, product, createdAt, amount) => ({
+    id: `e_${id}`, eventType: 'checkout.completed', created_at: createdAt,
+    object: { id: `ch_${id}`, metadata: { userId }, order: { id, transaction: `tran_${id}`, type: 'onetime', product, amount, amount_paid: amount, tax_amount: 0, currency: 'USD', created_at: new Date(createdAt).toISOString() }, customer: { id: 'cust_p', country: 'CN' } },
+  });
+  assert.equal((await webhook(app, creem, onetime('ord_m', PRODUCTS.month_pass, paidAt, 299))).status, 200);
+  page = await web.text('/billing');
+  assert.match(page, /付款已确认，一次性方案已生效/);
+  assert.match(page, /data-pass-active[\s\S]*一次性月付[\s\S]*有效期至/);
+  assert.doesNotMatch(page, /暂无订阅/, '只有一次性方案时不显示空的订阅区块');
+
+  let me = await (await api(app, '/me', { token })).json();
+  assert.equal(me.subscription.unlimited, true);
+  assert.equal(me.subscription.oneTime, true);
+  assert.equal(me.subscription.renews, false);
+  assert.equal(me.subscription.plan, 'month_pass');
+  assert.equal(new Date(me.subscription.periodEnd).getTime(), paidAt + 30 * DAY);
+  res = await api(app, '/translate', { method: 'POST', token, body: { texts: ['x'.repeat(3000)], target: 'de' } });
+  assert.equal((await res.json()).cost, '0.00', '一次性方案期间不扣点');
+  assert.equal((await pool.query('SELECT audience FROM usage_events')).rows[0].audience, 'subscriber');
+
+  // 未到期：不开自动续订，可以续买一次性方案，时间接在后面
+  assert.equal((await web.post('/billing/checkout', { plan: 'monthly' })).headers.get('location'), '/plans');
+  assert.match(await web.text('/plans'), /一次性方案还没到期/);
+  page = await web.text('/plans');
+  assert.match(page, /data-pass-active[\s\S]*一次性月付[\s\S]*data-plan="month_pass"[\s\S]*续买/);
+  assert.doesNotMatch(page, /data-plan="monthly"/);
+  res = await web.post('/billing/checkout', { plan: 'year_pass' });
+  assert.equal(res.headers.get('location'), 'https://checkout.creem.io/ch_test');
+  const secondAt = Date.now();
+  await webhook(app, creem, onetime('ord_y', PRODUCTS.year_pass, secondAt, 2999));
+  me = await (await api(app, '/me', { token })).json();
+  assert.equal(me.subscription.plan, 'year_pass');
+  assert.equal(new Date(me.subscription.periodEnd).getTime(), paidAt + (30 + 365) * DAY, '从前一笔到期时接着算');
+  const { rows: orders } = await pool.query('SELECT plan, amount, country FROM orders ORDER BY created_at');
+  assert.deepEqual(orders, [{ plan: 'month_pass', amount: 299, country: 'CN' }, { plan: 'year_pass', amount: 2999, country: 'CN' }]);
+
+  // 月付那笔全额退款：不再计入，年付从自己的付款时间算
+  await webhook(app, creem, {
+    id: 'e_ref', eventType: 'refund.created', created_at: Date.now(),
+    object: { id: 'ref_m', refund_amount: 299, transaction: { id: 'tran_ord_m', order: 'ord_m', amount: 299, amount_paid: 299, tax_amount: 0, refunded_amount: 299, currency: 'USD' }, order: { id: 'ord_m', transaction: 'tran_ord_m', product: PRODUCTS.month_pass } },
+  });
+  me = await (await api(app, '/me', { token })).json();
+  assert.equal(new Date(me.subscription.periodEnd).getTime(), secondAt + 365 * DAY);
+  assert.deepEqual((await pool.query(`SELECT provider_order_id, status FROM orders ORDER BY created_at`)).rows,
+    [{ provider_order_id: 'tran_ord_m', status: 'refunded' }, { provider_order_id: 'tran_ord_y', status: 'paid' }], '按交易 ID 记，退款对得上');
+
+  // 已有自动续订的订阅：不再卖一次性方案
+  await webhook(app, creem, { id: 'e_sub', eventType: 'subscription.active', created_at: Date.now(), object: { id: 'sub_p', product: PRODUCTS.monthly, customer: 'cust_p', status: 'active', metadata: { userId } } });
+  const calls = creem.calls.length;
+  assert.equal((await web.post('/billing/checkout', { plan: 'month_pass' })).headers.get('location'), '/plans');
+  assert.equal(creem.calls.length, calls);
+  assert.equal((await (await api(app, '/me', { token })).json()).subscription.oneTime, false, '订阅优先');
+
+  // 到期：订阅取消、一次性方案过期后恢复扣点
+  await pool.query(`UPDATE subscriptions SET status = 'expired'`);
+  await pool.query(`UPDATE orders SET created_at = now() - interval '400 days'`);
+  assert.equal((await (await api(app, '/me', { token })).json()).subscription, null);
 });
 
 test('订阅用户的隐藏每月字数上限；冻结托管服务后拒绝请求', async () => {

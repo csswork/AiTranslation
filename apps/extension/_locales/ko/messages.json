@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "다른 키를 누르지 않고 단독으로 누른 뒤 떼면 번역됩니다. Ctrl + C 같은 조합 키는 작동하지 않습니다."
   },
+  "m_317c984c99efcf9c": {
+    "message": "활성"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "갱신"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "연간 일시불"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "월간 일시불"
+  },
   "extensionName": {
     "message": "Huaci – AI 번역 및 이중 언어 읽기"
   },

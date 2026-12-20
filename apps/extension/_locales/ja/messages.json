@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "他のキーを押さずに単独で押し、離すと翻訳されます。Ctrl + Cなどの組み合わせキーでは作動しません。"
   },
+  "m_317c984c99efcf9c": {
+    "message": "有効"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "更新購入"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "年額一括払い"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "月額一括払い"
+  },
   "extensionName": {
     "message": "Huaci – AI翻訳＆バイリンガルリーダー"
   },

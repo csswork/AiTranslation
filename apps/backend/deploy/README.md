@@ -45,6 +45,7 @@
 | `CREEM_API_KEY` | 收款必填 | Creem API Key；设置后以下三项必填 |
 | `CREEM_WEBHOOK_SECRET` | 收款必填 | Creem Webhook 签名密钥；Webhook 地址填 `<APP_ORIGIN>/webhooks/creem` |
 | `CREEM_PRODUCT_MONTHLY` / `CREEM_PRODUCT_YEARLY` | 收款必填 | 月付、年付商品 ID；商品价格需与管理员界面的价格展示一致 |
+| `CREEM_PRODUCT_MONTH_PASS` / `CREEM_PRODUCT_YEAR_PASS` | 可选 | 一次性月付（30 天）、年付（365 天）商品 ID，Creem 里建成一次性付款（Single payment）商品，结账页才可能出现支付宝；配了哪个开放哪个，价格与管理员界面的一次性价格一致 |
 | `CREEM_TEST_MODE` | 生产不设 | `1` 时使用 Creem 测试环境，生产环境禁止 |
 | `WEBSITE_URL` / `EXTENSION_URL` / `FEEDBACK_URL` | 可选 | 官网地址（页头页脚链接）、扩展商店与反馈链接 |
 | `HTTPS_PROXY` | 通常不设 | 出站请求（如 Google 令牌交换）需经代理时使用，支持 `http://` 与 `socks5://` |
@@ -110,6 +111,7 @@ Creem 在审核通过前不会真正收款，所以不需要「假收费」：�
 5. **没有虚假信息**：不放编造的评价、用户数；划线原价默认关闭，只有确实按原价卖过才能在管理员界面打开。
 6. **Creem 后台**：
    - 切到 live 模式，建立月付、年付两个订阅商品，把商品 ID 填入 `CREEM_PRODUCT_MONTHLY`、`CREEM_PRODUCT_YEARLY`。
+   - 可选：再建一次性月付、年付两个一次性付款商品，填入 `CREEM_PRODUCT_MONTH_PASS`、`CREEM_PRODUCT_YEAR_PASS`（支付宝只出现在一次性商品的结账页）。
    - 创建 live API Key 填入 `CREEM_API_KEY`（不设 `CREEM_TEST_MODE`）。
    - 注册 Webhook `https://app.huaci.app/webhooks/creem`，签名密钥填入 `CREEM_WEBHOOK_SECRET`。
    - 设置 → 账单 → 订阅取消选「在周期结束时取消」（live 与测试模式各设一次）。默认的「立即取消」会让用户一取消就失去已付的剩余时长，与用户端「本期结束前仍可使用」的说明不符。

@@ -230,7 +230,8 @@ const money = (ui, amount, currency) => new Intl.NumberFormat(ui.locale.htmlLang
 /** 订单金额是最小货币单位的整数。 */
 const minorMoney = (ui, minor, currency) => money(ui, (minor / 100).toFixed(2), currency || 'USD');
 
-const PLAN_LABELS = { monthly: k('月付'), yearly: k('年付') };
+const PLAN_LABELS = { monthly: k('月付'), yearly: k('年付'), month_pass: k('一次性月付'), year_pass: k('一次性年付') };
+const ONE_TIME = ['month_pass', 'year_pass'];
 const SUB_STATUS_LABELS = {
   active: k('生效中'),
   trialing: k('生效中'),
@@ -334,8 +335,9 @@ export function overviewPage(ui, { user, state, usage, notice }) {
 
 /* ---------- U3 / U4 订阅与账单（Creem） ---------- */
 
-const planCard = (ui, { plan, price, original, currency, period, note, featured, checkoutEnabled }) => {
+const planCard = (ui, { plan, price, original, currency, period, note, featured, checkoutEnabled, renewing = false }) => {
   const { t } = ui;
+  const oneTime = ONE_TIME.includes(plan);
   return html`<section class="card plan${featured ? ' featured' : ''}" data-plan="${plan}">
   ${featured ? html`<span class="plan-flag">${t('更划算')}</span>` : ''}
   <h2>${t(PLAN_LABELS[plan])}</h2>
@@ -347,38 +349,73 @@ const planCard = (ui, { plan, price, original, currency, period, note, featured,
     <li>${t('托管翻译无限使用')}</li>
     <li>${t('无需自己的 API Key')}</li>
     <li>${t('划词、整段、网页区域和字幕翻译')}</li>
-    <li>${t('随时取消，本期结束前仍可使用')}</li>
+    ${oneTime
+      ? html`<li>${t('不自动续费，到期前可续买，时间接着往后算')}</li>
+    <li>${t('可用支付宝等方式付款（以结账页显示为准）')}</li>`
+      : html`<li>${t('随时取消，本期结束前仍可使用')}</li>`}
     <li>${t('首次付款 7 天内可申请全额退款')}</li>
   </ul>
   ${checkoutEnabled
-    ? html`<form method="post" action="/billing/checkout"><input type="hidden" name="plan" value="${plan}"><button class="button primary wide" type="submit">${t('立即订阅')}</button></form>`
+    ? html`<form method="post" action="/billing/checkout"><input type="hidden" name="plan" value="${plan}"><button class="button primary wide" type="submit">${oneTime ? (renewing ? t('续买') : t('立即购买')) : t('立即订阅')}</button></form>`
     : html`<button class="button primary wide" type="button" disabled>${t('即将开放')}</button>`}
 </section>`;
 };
 
-export function plansPage(ui, { user, state, pricing, checkoutEnabled, notice }) {
+/**
+ * 套餐页。plans 是已配置 Creem 商品的方案：自动续订的月付 / 年付，以及可选的一次性月付 / 年付（可用支付宝）。
+ * 已有自动续订的订阅时只显示订阅状态；一次性方案未到期时只显示续买，不卖自动续订（服务端同样拦下）。
+ */
+export function plansPage(ui, { user, state, pricing, checkoutEnabled, plans = [], notice }) {
   const { t } = ui;
   const sub = state.subscription;
-  const save = Math.round((1 - Number(pricing.yearly.price) / (Number(pricing.monthly.price) * 12)) * 100);
+  const save = (yearly, monthly) => Math.round((1 - Number(yearly) / (Number(monthly) * 12)) * 100);
+  const saveNote = (n) => (n > 0 ? t('比月付省 {n}%', { n }) : '');
+  const passPlans = ONE_TIME.filter((plan) => checkoutEnabled && plans.includes(plan));
+  const passCards = passPlans.length
+    ? html`<h2 class="plans-group">${t('一次性购买')}</h2>
+<p class="fine">${t('付一次用一段时间，不自动续费。结账页会按你所在地区显示可用的付款方式，例如支付宝。')}</p>
+<div class="plans" data-plans="one-time">
+  ${passPlans.map((plan) => planCard(ui, {
+    plan, ...pricing[plan], currency: pricing.currency, checkoutEnabled, renewing: Boolean(sub?.oneTime),
+    period: t('{n} 天', { n: plan === 'month_pass' ? 30 : 365 }),
+    note: plan === 'year_pass' ? saveNote(save(pricing.year_pass.price, pricing.month_pass.price)) : '',
+  }))}
+</div>`
+    : '';
+  const legal = html`<p class="fine">${t('付款由 Creem 处理并开具收据，价格可能另加所在地区的税费。本站不接触你的银行卡信息。')}</p>
+<p class="fine">${t('「无限使用」指个人日常使用，按合理使用原则不限次数。订阅自动续订，可随时取消。')} <a href="${site(ui, 'terms.html')}">${t('服务条款')}</a> · <a href="mailto:${ui.links.support}">${ui.links.support}</a></p>`;
+  let body;
+  if (sub && !sub.oneTime) {
+    body = html`<section class="card">
+  <h2>${t('你已订阅')}</h2>
+  <p>${t('当前方案：{plan}，{status}。', { plan: t(PLAN_LABELS[sub.plan] || k('订阅')), status: subStatus(ui, sub.status) })}</p>
+  <a href="/billing">${t('管理订阅与账单')}</a>
+</section>`;
+  } else if (sub) {
+    body = html`<section class="card" data-pass-active>
+  <h2>${t('一次性方案生效中')}</h2>
+  <p>${t('当前方案：{plan}，有效期至 {date}。到期前续买，时间会接着往后算。', { plan: t(PLAN_LABELS[sub.plan]), date: ui.date(sub.periodEnd) })}</p>
+  <a href="/billing">${t('查看付款记录')}</a>
+</section>
+${passCards}
+${legal}`;
+  } else {
+    body = html`<p class="lead">${t('一个方案，托管翻译无限使用。赠送点数用完后订阅即可，扩展里的自带 Key 模式始终免费。')}</p>
+${passCards ? html`<h2 class="plans-group">${t('自动续订')}</h2>` : ''}
+<div class="plans">
+  ${planCard(ui, { plan: 'monthly', ...pricing.monthly, currency: pricing.currency, period: t('每月'), checkoutEnabled })}
+  ${planCard(ui, { plan: 'yearly', ...pricing.yearly, currency: pricing.currency, period: t('每年'), note: saveNote(save(pricing.yearly.price, pricing.monthly.price)), featured: true, checkoutEnabled })}
+</div>
+${passCards}
+${legal}`;
+  }
   return layout(ui, {
     title: t('套餐与订阅'),
     user,
     active: 'plans',
     notice,
     body: html`<h1>${t('套餐与订阅')}</h1>
-${sub
-  ? html`<section class="card">
-  <h2>${t('你已订阅')}</h2>
-  <p>${t('当前方案：{plan}，{status}。', { plan: t(PLAN_LABELS[sub.plan] || k('订阅')), status: subStatus(ui, sub.status) })}</p>
-  <a href="/billing">${t('管理订阅与账单')}</a>
-</section>`
-  : html`<p class="lead">${t('一个方案，托管翻译无限使用。赠送点数用完后订阅即可，扩展里的自带 Key 模式始终免费。')}</p>
-<div class="plans">
-  ${planCard(ui, { plan: 'monthly', ...pricing.monthly, currency: pricing.currency, period: t('每月'), checkoutEnabled })}
-  ${planCard(ui, { plan: 'yearly', ...pricing.yearly, currency: pricing.currency, period: t('每年'), note: save > 0 ? t('比月付省 {n}%', { n: save }) : '', featured: true, checkoutEnabled })}
-</div>
-<p class="fine">${t('付款由 Creem 处理并开具收据，价格可能另加所在地区的税费。本站不接触你的银行卡信息。')}</p>
-<p class="fine">${t('「无限使用」指个人日常使用，按合理使用原则不限次数。订阅自动续订，可随时取消。')} <a href="${site(ui, 'terms.html')}">${t('服务条款')}</a> · <a href="mailto:${ui.links.support}">${ui.links.support}</a></p>`}`,
+${body}`,
   });
 }
 
@@ -396,7 +433,7 @@ function pendingPayment(ui, pending) {
     : html`<p class="notice notice-ok" role="status" data-payment-pending>${t('付款成功，正在确认订阅，通常只需几秒。本页会自动刷新，无需重复付款。')}</p>`;
 }
 
-export function billingPage(ui, { user, subscription, orders, pending = null, portalEnabled, notice }) {
+export function billingPage(ui, { user, subscription, pass = null, orders, pending = null, portalEnabled, notice }) {
   const { t } = ui;
   const pendingRow = pending
     ? html`<tr data-order-pending>
@@ -414,7 +451,7 @@ export function billingPage(ui, { user, subscription, orders, pending = null, po
     head: pending && !pending.late ? html`<meta http-equiv="refresh" content="5">` : '',
     body: html`<h1>${t('订单与账单')}</h1>
 ${pendingPayment(ui, pending)}
-<section class="card">
+${subscription || !(pass || ONE_TIME.includes(pending?.plan)) ? html`<section class="card">
   <h2>${t('订阅')}</h2>
   ${subscription
     ? html`<dl class="facts">
@@ -429,7 +466,15 @@ ${pendingPayment(ui, pending)}
     : pending
       ? html`<p class="muted">${t('订阅确认中，确认后自动生效。')}</p>`
       : html`<p class="muted">${t('暂无订阅。')}</p><a href="/plans">${t('查看订阅方案')}</a>`}
-</section>
+</section>` : ''}
+${pass ? html`<section class="card" data-pass-active>
+  <h2>${t('一次性方案')}</h2>
+  <dl class="facts">
+    <dt>${t('方案')}</dt><dd>${t(PLAN_LABELS[pass.plan])}</dd>
+    <dt>${t('有效期至')}</dt><dd>${ui.date(pass.current_period_end)}</dd>
+  </dl>
+  <p class="fine">${t('不自动续费，到期前可续买，时间接着往后算')} · <a href="/plans">${t('续买')}</a></p>
+</section>` : ''}
 <section class="card">
   <h2>${t('付款记录')}</h2>
   ${orders.length || pending ? html`<div class="table-wrap"><table>

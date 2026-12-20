@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "Press the key alone without pressing other keys; translation triggers on release. Key combinations (such as Ctrl + C) will not trigger it."
   },
+  "m_317c984c99efcf9c": {
+    "message": "Active"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "Renew"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "One-time annual payment"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "One-time monthly payment"
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

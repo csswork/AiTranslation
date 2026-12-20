@@ -27,6 +27,8 @@ export const SETTINGS = [
   { key: 'price_monthly_original', type: 'money', group: 'pricing', label: '月付原价（划线价）', help: '留空不显示。只有过去确实按这个价格卖过才能填，否则可能被认定为虚假信息', def: () => '', optional: true },
   { key: 'price_yearly', type: 'money', group: 'pricing', label: '年付现价', def: () => '29.99' },
   { key: 'price_yearly_original', type: 'money', group: 'pricing', label: '年付原价（划线价）', help: '留空不显示', def: () => '', optional: true },
+  { key: 'price_month_pass', type: 'money', group: 'pricing', label: '一次性月付现价（30 天）', help: '不自动续订；只用于展示，实际扣款以 Creem 一次性商品价格为准。配了 CREEM_PRODUCT_MONTH_PASS 才开放', def: () => '2.99' },
+  { key: 'price_year_pass', type: 'money', group: 'pricing', label: '一次性年付现价（365 天）', help: '不自动续订；配了 CREEM_PRODUCT_YEAR_PASS 才开放', def: () => '29.99' },
 
   { key: 'cost_primary_input', type: 'money', group: 'cost', label: '主力模型输入单价', help: '美元 / 百万 token，用于成本估算', def: () => '0.30' },
   { key: 'cost_primary_cached', type: 'money', group: 'cost', label: '主力模型缓存命中输入单价', def: () => '0.006' },

@@ -49,6 +49,8 @@ const usd = (micros) => {
 };
 const pct = (part, whole) => (whole ? `${((part / whole) * 100).toFixed(1)}%` : '—');
 
+const PLAN_NAMES = { monthly: '月付', yearly: '年付', month_pass: '一次性月付', year_pass: '一次性年付' };
+const PLAN_TONES = { monthly: 'c1', yearly: 'c2', month_pass: 'c3', year_pass: 'c4' };
 const KIND = { guest: '访客', member: '注册', subscriber: '订阅' };
 const ENTRY = { trial_grant: '注册赠送', guest_grant: '访客赠送', transfer: '访客转入', adjust: '管理员补发', usage: '托管扣点', refund: '失败返还', void: '作废' };
 // 扩展来源：Chrome / Edge 按正式扩展 ID 区分；迁移 012 之前的记录没有来源。
@@ -663,7 +665,7 @@ function financeSections(r) {
     ].filter((s) => s.values.some((v) => v > 0)),
     format: (v) => `$${Number(v).toFixed(2)}`,
   }), { wide: true, note: '净额，USD 税前' })}
-  ${panel('收入按方案', f.byPlan.length ? donut(f.byPlan.map((p) => ({ label: p.plan === 'yearly' ? `年付 · ${p.orders} 笔` : `月付 · ${p.orders} 笔`, value: Math.round(p.net), cls: p.plan === 'yearly' ? 'c2' : 'c1' })), { format: money, center: cents(sumBy(f.byPlan, (p) => p.net)).replace('US', '') }) : '')}
+  ${panel('收入按方案', f.byPlan.length ? donut(f.byPlan.map((p) => ({ label: `${PLAN_NAMES[p.plan]} · ${p.orders} 笔`, value: Math.round(p.net), cls: PLAN_TONES[p.plan] })), { format: money, center: cents(sumBy(f.byPlan, (p) => p.net)).replace('US', '') }) : '')}
   ${panel('收入地区', revenueCountries.length ? barList(revenueCountries.map((c) => ({ label: country(c.key), value: Number(c.revenue), note: `${c.orders} 笔` })), { format: (v) => minor(v, 'USD'), cls: 'c2' }) : '', { note: 'Creem 账单国家' })}
   ${panel('其他币种收入', revenueOther.length ? html`<ul class="plain">${revenueOther.map((x) => html`<li dir="ltr">${minor(x.gross - x.refunded, x.currency)} <span class="muted">（${x.orders} 笔，不计入上面的 USD 合计）</span></li>`)}</ul>` : '')}
 </div></div></details>`;
@@ -989,7 +991,7 @@ export function userPage({ admin, u, state, subs, activity, sessions, api, insta
   <section class="card">
     <h2>点数与订阅</h2>
     <p class="big">${state.credits.balance}<span class="unit">点</span></p>
-    <p>${state.subscription ? html`订阅中：${state.subscription.plan === 'yearly' ? '年付' : '月付'}（${state.subscription.status}），至 ${d(state.subscription.periodEnd)}` : '没有有效订阅'}</p>
+    <p>${state.subscription ? html`订阅中：${PLAN_NAMES[state.subscription.plan] || state.subscription.plan}（${state.subscription.status}），至 ${d(state.subscription.periodEnd)}` : '没有有效订阅'}</p>
   </section>
 </div>
 

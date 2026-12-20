@@ -958,5 +958,9 @@
   "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Wijs met de muis een alinea op de webpagina aan en druk op de ingestelde toets. De vertaling verschijnt onder de alinea terwijl de originele tekst ongewijzigd blijft; druk nogmaals op de alinea of de vertaling om deze in te klappen. Alleen deze alinea wordt vertaald, met het vertaalplatform hierboven.",
   "翻译鼠标所在段落的按键": "Toets om de alinea onder de muis te vertalen",
   "Alt（Mac 上是 Option）": "Alt (Option op Mac)",
-  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Druk de toets alleen in zonder andere toetsen; de vertaling start bij loslaten. Toetscombinaties (zoals Ctrl + C) activeren dit niet."
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Druk de toets alleen in zonder andere toetsen; de vertaling start bij loslaten. Toetscombinaties (zoals Ctrl + C) activeren dit niet.",
+  "生效中": "Actief",
+  "续买": "Verlengen",
+  "一次性年付": "Eenmalige jaarlijkse betaling",
+  "一次性月付": "Eenmalige maandelijkse betaling"
 }

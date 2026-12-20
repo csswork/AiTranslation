@@ -82,8 +82,9 @@ export function readConfig(env = process.env) {
   const cacheMb = int(env.HOSTED_CACHE_MB, 64, 'HOSTED_CACHE_MB');
   const cacheHours = Math.max(1, int(env.HOSTED_CACHE_HOURS, 24, 'HOSTED_CACHE_HOURS'));
 
-  // Creem 收款与订阅：API Key、Webhook 密钥和两个商品 ID 都配置后才开放结账。
+  // Creem 收款与订阅：API Key、Webhook 密钥和两个订阅商品 ID 都配置后才开放结账。
   // 生产环境配了一部分视为配置错误；开发环境只提示（warnings），照常启动、暂不开放结账。
+  // 一次性月付 / 年付的商品 ID 可选：配了哪个就开放哪个（Creem 里要建成一次性付款的商品，支付宝只支持这种）。
   const warnings = [];
   const creemKeys = ['CREEM_API_KEY', 'CREEM_WEBHOOK_SECRET', 'CREEM_PRODUCT_MONTHLY', 'CREEM_PRODUCT_YEARLY'];
   const creemMissing = creemKeys.filter((name) => !env[name]);
@@ -93,8 +94,14 @@ export function readConfig(env = process.env) {
       apiKey: env.CREEM_API_KEY,
       webhookSecret: env.CREEM_WEBHOOK_SECRET,
       testMode: env.CREEM_TEST_MODE === '1',
-      products: { monthly: env.CREEM_PRODUCT_MONTHLY, yearly: env.CREEM_PRODUCT_YEARLY },
+      products: {
+        monthly: env.CREEM_PRODUCT_MONTHLY,
+        yearly: env.CREEM_PRODUCT_YEARLY,
+        ...(env.CREEM_PRODUCT_MONTH_PASS ? { month_pass: env.CREEM_PRODUCT_MONTH_PASS } : {}),
+        ...(env.CREEM_PRODUCT_YEAR_PASS ? { year_pass: env.CREEM_PRODUCT_YEAR_PASS } : {}),
+      },
     };
+    if (new Set(Object.values(creem.products)).size !== Object.keys(creem.products).length) problems.push('Creem 各方案的商品 ID 不能相同');
   } else if (creemMissing.length < creemKeys.length) {
     const message = `Creem 配置不完整，缺少 ${creemMissing.join('、')}，订阅结账暂不开放`;
     if (production) problems.push(message);

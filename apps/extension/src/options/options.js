@@ -211,7 +211,7 @@
       el.trialBadge.textContent = t('已注册');
       el.trialBadge.className = 'badge';
       el.planBadge.hidden = false;
-      el.planBadge.textContent = sub ? t('订阅中') : t('未订阅');
+      el.planBadge.textContent = sub?.oneTime ? t('生效中') : sub ? t('订阅中') : t('未订阅');
       el.planBadge.className = `badge ${sub ? 'ok' : ''}`;
     }
     el.accountAvatar.classList.toggle('guest', Boolean(account.guest));
@@ -225,7 +225,7 @@
     el.manageAccount.hidden = Boolean(account.guest);
     el.logout.hidden = Boolean(account.guest);
     el.viewPlans.hidden = Boolean(account.guest);
-    el.viewPlans.textContent = sub ? t('管理订阅') : t('订阅无限使用');
+    el.viewPlans.textContent = sub?.oneTime ? t('续买') : sub ? t('管理订阅') : t('订阅无限使用');
     el.accountUpdated.textContent = account.updatedAt
       ? t('更新于 $1', [new Date(account.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })])
       : '';
@@ -695,7 +695,7 @@
     el.logout.disabled = false;
   });
   el.manageAccount.addEventListener('click', () => openLink('account'));
-  el.viewPlans.addEventListener('click', () => openLink(subscribed() ? 'billing' : 'plans'));
+  el.viewPlans.addEventListener('click', () => openLink(subscribed() && !account.subscription.oneTime ? 'billing' : 'plans'));
   document.querySelectorAll('[data-guest]').forEach((button) => button.addEventListener('click', async () => {
     showAccountError('');
     button.disabled = true;

@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "Naciśnij sam ten klawisz, bez innych klawiszy; tłumaczenie uruchomi się po zwolnieniu. Kombinacje klawiszy (np. Ctrl + C) nie uruchomią go."
   },
+  "m_317c984c99efcf9c": {
+    "message": "Aktywny"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "Odnów"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "Jednorazowa płatność roczna"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "Jednorazowa płatność miesięczna"
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

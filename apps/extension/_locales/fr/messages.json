@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "Appuyez sur la touche seule sans appuyer sur d'autres touches ; la traduction se déclenche au relâchement. Les combinaisons de touches (comme Ctrl + C) ne la déclenchent pas."
   },
+  "m_317c984c99efcf9c": {
+    "message": "Actif"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "Renouveler"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "Paiement annuel unique"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "Paiement mensuel unique"
+  },
   "extensionName": {
     "message": "Huaci – Traducteur IA et lecture bilingue"
   },

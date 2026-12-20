@@ -15,7 +15,7 @@ import {
   findIdentity, findOrCreateUserByEmail, findUserByEmail, isValidEmail, linkIdentity, listIdentities,
   normalizeEmail, unlinkIdentity, updateEmail, updateUsername,
 } from '../../src/auth/users.js';
-import { accountState, latestSubscription } from '../../src/billing/entitlements.js';
+import { PASS_PLANS, accountState, activePass, activeRecurring, latestSubscription } from '../../src/billing/entitlements.js';
 import { creditBalance } from '../../src/credits/ledger.js';
 import { linkBrowser, mergeBrowserGuest } from '../../src/guest/index.js';
 import {
@@ -57,8 +57,10 @@ const FLASH = {
   checkout_failed: fail(k('暂时无法打开结账页面，请稍后再试。')),
   portal_failed: fail(k('暂时无法打开订阅管理页面，请稍后再试。')),
   already_subscribed: ok(k('你已经订阅，可以直接无限使用。')),
+  pass_active: fail(k('你的一次性方案还没到期。可以继续续买一次性方案；想改成自动续订，请在到期后再订阅。')),
   checkout_done: ok(k('付款完成。订阅确认后会自动生效，通常只需几秒；刷新页面即可看到。')),
   payment_confirmed: ok(k('付款已确认，订阅已生效。')),
+  pass_confirmed: ok(k('付款已确认，一次性方案已生效。')),
   shared_usage_deleted: ok(k('已删除你分享的全部功能使用记录。')),
 };
 
@@ -428,11 +430,14 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
       currency: s.price_currency,
       monthly: { price: s.price_monthly, original: s.price_monthly_original },
       yearly: { price: s.price_yearly, original: s.price_yearly_original },
+      month_pass: { price: s.price_month_pass },
+      year_pass: { price: s.price_year_pass },
     };
   };
 
   app.get('/plans', requireUser, async (c) => render(c, views.plansPage, {
-    user: user(c), state: await accountState(pool, user(c)), pricing: await pricing(), checkoutEnabled: Boolean(creem), notice: takeFlash(c),
+    user: user(c), state: await accountState(pool, user(c)), pricing: await pricing(), checkoutEnabled: Boolean(creem),
+    plans: creem?.plans || [], notice: takeFlash(c),
   }));
 
   /*
@@ -441,7 +446,7 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
    * Cookie 只影响本人页面上的提示，不作为开通依据；权益仍只由已验签的回调写入。
    */
   const PAYMENT_WAIT_MS = 10 * 60_000;
-  const CHECKOUT_MARK = /^(\d{13})\.(monthly|yearly)$/;
+  const CHECKOUT_MARK = /^(\d{13})\.(monthly|yearly|month_pass|year_pass)$/;
   const readMark = (c, name) => {
     const m = CHECKOUT_MARK.exec(getTemp(c, name) || '');
     return m ? { startedAt: Number(m[1]), plan: m[2] } : null;
@@ -457,12 +462,18 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
     return rowCount > 0;
   };
 
-  // 结账：在 Creem 的结账页付款，订阅由已验签的回调开通；这里只负责创建结账会话并跳转。
+  /*
+   * 结账：在 Creem 的结账页付款，订阅由已验签的回调开通；这里只负责创建结账会话并跳转。
+   * 一次性方案可以在未到期时续买（按付款先后接上）；已有自动续订的订阅时不再卖任何方案，
+   * 一次性方案未到期时也不开自动续订，避免同一段时间付两次钱。
+   */
   app.post('/billing/checkout', requireUser, async (c) => {
     if (!creem) return c.notFound();
     const body = await c.req.parseBody();
-    const plan = body.plan === 'yearly' ? 'yearly' : 'monthly';
-    if ((await accountState(pool, user(c))).subscription) return back(c, 'already_subscribed', '/plans');
+    const plan = creem.plans.includes(body.plan) ? body.plan : null;
+    if (!plan) return back(c, 'checkout_failed', '/plans');
+    if (await activeRecurring(pool, user(c).id)) return back(c, 'already_subscribed', '/plans');
+    if (!PASS_PLANS.includes(plan) && await activePass(pool, user(c).id)) return back(c, 'pass_active', '/plans');
     try {
       const url = await creem.createCheckout({
         plan, userId: user(c).id, email: user(c).email, requestId: randomUUID(), successUrl: `${config.appOrigin}/billing/success`,
@@ -503,7 +514,7 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
     if (paying) {
       if (await paymentArrived(user(c).id, paying.startedAt)) {
         clearTemp(c, config, 'paying');
-        notice = FLASH.payment_confirmed;
+        notice = PASS_PLANS.includes(paying.plan) ? FLASH.pass_confirmed : FLASH.payment_confirmed;
       } else {
         pending = { plan: paying.plan, startedAt: new Date(paying.startedAt), late: Date.now() - paying.startedAt > PAYMENT_WAIT_MS };
       }
@@ -513,7 +524,8 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
       [user(c).id],
     );
     return render(c, views.billingPage, {
-      user: user(c), subscription: await latestSubscription(pool, user(c).id), orders, pending, portalEnabled: Boolean(creem), notice,
+      user: user(c), subscription: await latestSubscription(pool, user(c).id), pass: await activePass(pool, user(c).id),
+      orders, pending, portalEnabled: Boolean(creem), notice,
     });
   });
   app.get('/usage', requireUser, async (c) => {

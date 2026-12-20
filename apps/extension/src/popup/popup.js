@@ -101,6 +101,15 @@
     }
     const name = a.username || '';
     const sub = a.subscription;
+    if (sub?.oneTime) {
+      // 一次性月付 / 年付：不自动续费，显示到期日，可以续买。
+      return {
+        avatar: (name[0] || '?').toUpperCase(), title: name, subtitle: sub.plan === 'year_pass' ? t('一次性年付') : t('一次性月付'),
+        badge: { label: t('生效中'), tone: 'ok' },
+        balance: { amount: t('无限使用'), unit: '', note: sub.periodEnd ? t('有效期至 $1', [day(sub.periodEnd)]) : '' },
+        links: [{ label: t('续买'), action: 'plans' }, { label: t('用量记录'), action: 'usage' }],
+      };
+    }
     if (sub) {
       const cancelled = sub.status === 'scheduled_cancel' || sub.renews === false;
       const plan = sub.plan === 'yearly' ? t('年付订阅') : sub.plan === 'monthly' ? t('月付订阅') : t('订阅中');

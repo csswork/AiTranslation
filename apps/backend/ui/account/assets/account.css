@@ -525,6 +525,8 @@ td form { margin: 0; }
 
 /* 订阅方案：两张卡片并排，年付卡片带渐变描边与角标。 */
 .lead { font-size: 1.05rem; color: var(--text-2); margin: 0 0 var(--s3); }
+.plans-group { font-size: 1.15rem; margin: var(--s4) 0 var(--s1); }
+.plans-group + .fine { margin: 0 0 var(--s3); }
 .plans { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: var(--s2); }
 .plans .card { margin-bottom: 0; }
 .plan { position: relative; display: flex; flex-direction: column; }

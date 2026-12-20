@@ -168,7 +168,7 @@ export async function financeReport(db, { labels, prevLabels, timeZone, settings
   }
   const curOrders = orders.filter((o) => o.day >= labels[0]);
   const payers = new Set(curOrders.filter((o) => o.user_id).map((o) => o.user_id)).size;
-  const byPlan = ['monthly', 'yearly'].map((plan) => {
+  const byPlan = ['monthly', 'yearly', 'month_pass', 'year_pass'].map((plan) => {
     const rows = curOrders.filter((o) => o.plan === plan);
     return { plan, orders: rows.length, net: rows.reduce((n, o) => n + o.amount - o.refunded_amount, 0) };
   }).filter((p) => p.orders);

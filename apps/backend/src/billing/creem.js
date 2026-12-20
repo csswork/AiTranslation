@@ -1,8 +1,12 @@
 /**
  * Creem（Merchant of Record）收款与订阅。支付服务通过这个适配器接入，其余代码只依赖：
+ *   plans → 已配置商品的方案（monthly、yearly，可选 month_pass、year_pass）
  *   createCheckout({ plan, userId, email, requestId, successUrl }) → 结账页地址
  *   customerPortal(customerId) → 客户门户地址（取消订阅、更换卡、下载发票）
  *   verifyWebhook(rawBody, signature) / handleWebhook(pool, event)
+ *
+ * 一次性月付 / 年付是 Creem 里的一次性付款商品（不自动续订，结账页可出现支付宝等只支持一次性付款的方式），
+ * 付款由 checkout.completed 记成订单，权益按订单计算（见 entitlements.js）。
  *
  * 订阅权益只由已验签的 Webhook 写入。回调里的姓名、邮箱等资料不入库，只保存平台对象 ID、
  * 状态、金额与币种；订单另存账单国家（两位代码）用于按国家统计收入。事件按平台事件 ID 去重；同一订阅只接受不早于已处理事件的状态。
@@ -33,6 +37,7 @@ export function createCreemClient(config, { fetchImpl = (...args) => fetch(...ar
 
   return {
     testMode,
+    plans: Object.keys(products).filter((plan) => products[plan]),
     planOf,
     async createCheckout({ plan, userId, email, requestId, successUrl }) {
       const productId = products[plan];
@@ -162,9 +167,11 @@ export async function handleCreemEvent(pool, creem, event) {
       if (type === 'checkout.completed') {
         const userId = await userFromMetadata(client, obj.metadata);
         // 订阅的首次付款也会收到 subscription.paid，收入只按 subscription.paid 计，避免重复；一次性订单在这里记。
+        // 和订阅付款一样按交易 ID（tran_…）记：refund.created、dispute.created 只带交易 ID，否则退款对不上订单，
+        // 一次性方案也就不会因退款失效。没有交易 ID 时退回订单 ID。
         if (obj.order && obj.order.type !== 'recurring') {
           await recordPayment(client, creem, {
-            orderId: obj.order.id, productId: idOf(obj.order.product), amount: netOf(obj.order),
+            orderId: idOf(obj.order.transaction) || obj.order.id, productId: idOf(obj.order.product), amount: netOf(obj.order),
             currency: obj.order.currency, userId, createdAt: dateOf(obj.order.created_at) || eventAt, country: obj.customer?.country,
           });
         }

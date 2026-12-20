@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。"
   },
+  "m_317c984c99efcf9c": {
+    "message": "生效中"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "续买"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "一次性年付"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "一次性月付"
+  },
   "extensionName": {
     "message": "划词 – AI 翻译与双语阅读"
   },

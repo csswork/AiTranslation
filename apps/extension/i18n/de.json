@@ -958,5 +958,9 @@
   "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Fahren Sie mit der Maus über einen Absatz auf der Webseite und drücken Sie die festgelegte Taste allein. Die Übersetzung erscheint unter dem Absatz, während der Originaltext unverändert bleibt; drücken Sie die Taste erneut auf dem Absatz oder seiner Übersetzung, um sie einzuklappen. Nur dieser Absatz wird übersetzt, und zwar mit der oben genannten Übersetzungsplattform.",
   "翻译鼠标所在段落的按键": "Taste zum Übersetzen des Absatzes unter der Maus",
   "Alt（Mac 上是 Option）": "Alt (Option auf dem Mac)",
-  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Drücken Sie die Taste allein, ohne andere Tasten zu drücken; die Übersetzung wird beim Loslassen ausgelöst. Tastenkombinationen (wie Ctrl + C) lösen sie nicht aus."
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Drücken Sie die Taste allein, ohne andere Tasten zu drücken; die Übersetzung wird beim Loslassen ausgelöst. Tastenkombinationen (wie Ctrl + C) lösen sie nicht aus.",
+  "生效中": "Aktiv",
+  "续买": "Verlängern",
+  "一次性年付": "Einmalige Jahreszahlung",
+  "一次性月付": "Einmalige Monatszahlung"
 }

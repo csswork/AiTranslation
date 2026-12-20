@@ -1,6 +1,10 @@
 /**
- * 订阅权益：以已验签的支付回调写入的订阅状态为准，客户端显示的内容不作为依据。
+ * 订阅权益：以已验签的支付回调写入的订阅状态与订单为准，客户端显示的内容不作为依据。
  * 订阅用户托管翻译不扣点（界面显示「无限使用」），用量照常记录；管理员可设隐藏的每月字数上限。
+ *
+ * 一次性月付 / 年付（month_pass / year_pass）不自动续订，权益与订阅相同。付款记在 orders，不另建表：
+ * 已付款（含部分退款）的这类订单按付款时间先后接续，每笔从「付款时」与「前一笔到期时」较晚的那个起算
+ * 30 / 365 天；全额退款或进入争议的订单不计，后面的自动往前接上。
  */
 import { creditSummary } from '../credits/ledger.js';
 import { creditView } from '../credits/units.js';
@@ -8,8 +12,31 @@ import { creditView } from '../credits/units.js';
 // 可以使用的订阅状态。scheduled_cancel 在本期结束前仍有效；past_due 在扣款重试期间、本期结束前保留权益。
 const ENTITLED = ['active', 'trialing', 'paid', 'scheduled_cancel', 'past_due'];
 
-/** 当前有效的订阅（没有则 null）。 */
+export const PASS_DAYS = { month_pass: 30, year_pass: 365 };
+export const PASS_PLANS = Object.keys(PASS_DAYS);
+const DAY_MS = 86400_000;
+
+/** 一次性方案的到期时间：按付款先后接续计算。没有仍有效的方案则 null。plan 为最近购买的那种。 */
+export async function activePass(db, userId, now = new Date()) {
+  const { rows } = await db.query(
+    `SELECT plan, created_at FROM orders
+     WHERE user_id = $1 AND plan = ANY($2) AND status IN ('paid', 'partially_refunded')
+     ORDER BY created_at, id`,
+    [userId, PASS_PLANS],
+  );
+  let end = 0;
+  for (const row of rows) end = Math.max(end, row.created_at.getTime()) + PASS_DAYS[row.plan] * DAY_MS;
+  if (end <= now.getTime()) return null;
+  return { plan: rows.at(-1).plan, status: 'active', current_period_end: new Date(end), provider_customer_id: null, one_time: true };
+}
+
+/** 当前有效的权益：自动续订的订阅优先，其次是一次性方案（都没有则 null）。 */
 export async function activeSubscription(db, userId) {
+  return (await activeRecurring(db, userId)) || activePass(db, userId);
+}
+
+/** 当前有效的自动续订订阅（没有则 null）。 */
+export async function activeRecurring(db, userId) {
   const { rows: [row] } = await db.query(
     `SELECT plan, status, current_period_end, provider_customer_id
      FROM subscriptions
@@ -37,7 +64,8 @@ export const subscriptionView = (sub) => (sub
     plan: sub.plan,
     status: sub.status,
     unlimited: true,
-    renews: sub.status !== 'scheduled_cancel',
+    renews: !sub.one_time && sub.status !== 'scheduled_cancel',
+    oneTime: Boolean(sub.one_time),
     periodEnd: sub.current_period_end,
   }
   : null);

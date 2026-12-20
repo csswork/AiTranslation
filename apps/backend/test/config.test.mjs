@@ -57,6 +57,9 @@ test('生产环境要求 HTTPS、密钥和正式发信；Creem 需成对配置�
   }), /Creem 配置不完整/);
   const creem = readConfig({ ...base, CREEM_API_KEY: 'k', CREEM_WEBHOOK_SECRET: 'w', CREEM_PRODUCT_MONTHLY: 'pm', CREEM_PRODUCT_YEARLY: 'py', CREEM_TEST_MODE: '1' }).creem;
   assert.deepEqual(creem.products, { monthly: 'pm', yearly: 'py' });
+  const passes = readConfig({ ...base, CREEM_API_KEY: 'k', CREEM_WEBHOOK_SECRET: 'w', CREEM_PRODUCT_MONTHLY: 'pm', CREEM_PRODUCT_YEARLY: 'py', CREEM_PRODUCT_MONTH_PASS: 'pmp' }).creem;
+  assert.deepEqual(passes.products, { monthly: 'pm', yearly: 'py', month_pass: 'pmp' }, '一次性方案可选，配了哪个开放哪个');
+  assert.throws(() => readConfig({ ...base, CREEM_API_KEY: 'k', CREEM_WEBHOOK_SECRET: 'w', CREEM_PRODUCT_MONTHLY: 'pm', CREEM_PRODUCT_YEARLY: 'py', CREEM_PRODUCT_YEAR_PASS: 'py' }), /商品 ID 不能相同/);
   assert.equal(creem.testMode, true);
   assert.equal(readConfig(base).adminOrigin, 'http://admin.localhost:8787', '开发环境默认的管理端地址');
   assert.equal(readConfig({ ...base, HOSTED_FALLBACK_API_KEY: 'f' }).hosted.fallback.model, 'accounts/fireworks/routers/deepseek-v4p1-flash-us');

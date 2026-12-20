@@ -958,5 +958,9 @@
   "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Survolez un paragraphe de la page web avec la souris et appuyez seul sur la touche configurée : la traduction s'affiche sous le paragraphe, le texte original reste inchangé ; appuyez à nouveau sur le paragraphe ou sa traduction pour la replier. Seul ce paragraphe est traduit, avec la plateforme de traduction ci-dessus.",
   "翻译鼠标所在段落的按键": "Touche pour traduire le paragraphe sous la souris",
   "Alt（Mac 上是 Option）": "Alt (Option sur Mac)",
-  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Appuyez sur la touche seule sans appuyer sur d'autres touches ; la traduction se déclenche au relâchement. Les combinaisons de touches (comme Ctrl + C) ne la déclenchent pas."
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Appuyez sur la touche seule sans appuyer sur d'autres touches ; la traduction se déclenche au relâchement. Les combinaisons de touches (comme Ctrl + C) ne la déclenchent pas.",
+  "生效中": "Actif",
+  "续买": "Renouveler",
+  "一次性年付": "Paiement annuel unique",
+  "一次性月付": "Paiement mensuel unique"
 }

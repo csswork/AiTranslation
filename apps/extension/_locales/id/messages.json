@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "Tekan tombol ini tanpa menekan tombol lain; terjemahan dipicu saat tombol dilepas. Kombinasi tombol (seperti Ctrl + C) tidak akan memicunya."
   },
+  "m_317c984c99efcf9c": {
+    "message": "Aktif"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "Perpanjang"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "Pembayaran tahunan sekali bayar"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "Pembayaran bulanan sekali bayar"
+  },
   "extensionName": {
     "message": "Huaci – Penerjemah AI & Pembaca Bilingual"
   },

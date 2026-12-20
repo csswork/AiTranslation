@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "Nhấn phím này mà không nhấn phím khác; bản dịch kích hoạt khi nhả phím. Tổ hợp phím (như Ctrl + C) sẽ không kích hoạt."
   },
+  "m_317c984c99efcf9c": {
+    "message": "Đang hoạt động"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "Gia hạn"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "Thanh toán một lần theo năm"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "Thanh toán một lần theo tháng"
+  },
   "extensionName": {
     "message": "Huaci – Trình dịch AI & Đọc song ngữ"
   },

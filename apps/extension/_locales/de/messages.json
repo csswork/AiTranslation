@@ -3940,6 +3940,18 @@
   "m_089cb046b801742f": {
     "message": "Drücken Sie die Taste allein, ohne andere Tasten zu drücken; die Übersetzung wird beim Loslassen ausgelöst. Tastenkombinationen (wie Ctrl + C) lösen sie nicht aus."
   },
+  "m_317c984c99efcf9c": {
+    "message": "Aktiv"
+  },
+  "m_cd5a320e3c08eb5e": {
+    "message": "Verlängern"
+  },
+  "m_eba92516b5ae87d0": {
+    "message": "Einmalige Jahreszahlung"
+  },
+  "m_bd46b6fa7a35eb7e": {
+    "message": "Einmalige Monatszahlung"
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

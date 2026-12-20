@@ -958,5 +958,9 @@
   "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Najedź myszą na akapit na stronie i naciśnij samodzielnie skonfigurowany klawisz. Tłumaczenie pojawi się pod akapitem, a oryginalny tekst pozostanie bez zmian; naciśnij ponownie na akapicie lub jego tłumaczeniu, aby je zwinąć. Tłumaczony jest tylko ten akapit, przy użyciu platformy tłumaczeniowej powyżej.",
   "翻译鼠标所在段落的按键": "Klawisz do tłumaczenia akapitu pod kursorem myszy",
   "Alt（Mac 上是 Option）": "Alt (Option na Macu)",
-  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Naciśnij sam ten klawisz, bez innych klawiszy; tłumaczenie uruchomi się po zwolnieniu. Kombinacje klawiszy (np. Ctrl + C) nie uruchomią go."
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Naciśnij sam ten klawisz, bez innych klawiszy; tłumaczenie uruchomi się po zwolnieniu. Kombinacje klawiszy (np. Ctrl + C) nie uruchomią go.",
+  "生效中": "Aktywny",
+  "续买": "Odnów",
+  "一次性年付": "Jednorazowa płatność roczna",
+  "一次性月付": "Jednorazowa płatność miesięczna"
 }

@@ -959,7 +959,11 @@ globalThis.AITrMessageIds = {
   "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "m_dfd65ff6149f44e2",
   "翻译鼠标所在段落的按键": "m_16f1df37afe0c456",
   "Alt（Mac 上是 Option）": "m_038b04fb727cbc65",
-  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "m_089cb046b801742f"
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "m_089cb046b801742f",
+  "生效中": "m_317c984c99efcf9c",
+  "续买": "m_cd5a320e3c08eb5e",
+  "一次性年付": "m_eba92516b5ae87d0",
+  "一次性月付": "m_bd46b6fa7a35eb7e"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1921,5 +1925,9 @@ globalThis.AITrEnglish = {
   "鼠标停在网页的某一段上，单独按一下设定的键，译文就显示在这一段下面，原文不动； 在这一段或它的译文上再按一下就收起。只翻译这一段，使用上面的翻译平台。": "Hover the mouse over a paragraph on the webpage and press the configured key by itself. The translation appears below the paragraph while the original text stays unchanged; press it again on the paragraph or its translation to collapse it. Only this paragraph is translated, using the translation platform above.",
   "翻译鼠标所在段落的按键": "Key to translate the paragraph under the mouse",
   "Alt（Mac 上是 Option）": "Alt (Option on Mac)",
-  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Press the key alone without pressing other keys; translation triggers on release. Key combinations (such as Ctrl + C) will not trigger it."
+  "按下后不要按别的键，松开即翻译；按组合键（如 Ctrl + C）不会触发。": "Press the key alone without pressing other keys; translation triggers on release. Key combinations (such as Ctrl + C) will not trigger it.",
+  "生效中": "Active",
+  "续买": "Renew",
+  "一次性年付": "One-time annual payment",
+  "一次性月付": "One-time monthly payment"
 };
