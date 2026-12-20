@@ -18,6 +18,8 @@
   /** 每批送多少块、最多多少字（与区域翻译同一量级，托管接口单次上限 6000 字、100 段）。 */
   const BATCH_ITEMS = 25;
   const BATCH_CHARS = 2200;
+  /** 接不上上一块时，往前再找几块（见 buildBlocks）。 */
+  const RECENT_BLOCKS = 6;
 
   const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u;
   const LETTER = /\p{L}/gu;
@@ -30,22 +32,68 @@
     return ' ';
   }
 
+  /**
+   * 部首字符换成正常汉字。有些 PDF（Chrome、macOS 生成的中文文件常见）的字形对照表把「一」「门」
+   * 记成了康熙部首（U+2F00 起）或部首补充区（U+2E80 起）里长得一样的字符，抽出来的「⼀」「⻔」
+   * 会让用词偏好、义项提示、缓存都对不上。康熙部首按 NFKC 换；部首补充区大多没有 NFKC 对应，
+   * 只换本身就是一个完整汉字的那些（按 Unicode 的 EquivalentUnifiedIdeograph），偏旁形状的不动。
+   * 不对整段做 NFKC：那样会把全角标点也换成半角。
+   */
+  const RADICALS = {
+    '⺟': '母', '⺠': '民', '⻁': '虎', '⻄': '西', '⻅': '见', '⻆': '角', '⻉': '贝', '⻋': '车',
+    '⻑': '長', '⻓': '长', '⻔': '门', '⻘': '青', '⻙': '韦', '⻚': '页', '⻛': '风', '⻜': '飞',
+    '⻝': '食', '⻢': '马', '⻣': '骨', '⻤': '鬼', '⻥': '鱼', '⻦': '鸟', '⻧': '卤', '⻨': '麦',
+    '⻩': '黄', '⻪': '黾', '⻫': '斉', '⻬': '齐', '⻭': '歯', '⻮': '齿', '⻯': '竜', '⻰': '龙',
+    '⻲': '亀', '⻳': '龟',
+  };
+  function fixRadicals(text) {
+    return text.replace(/[\u2E80-\u2EF3\u2F00-\u2FD5]/gu, (ch) => RADICALS[ch] || (ch >= '\u2F00' ? ch.normalize('NFKC') : ch));
+  }
+
+  /**
+   * 两端对齐的正文：一行里各处的空隙（空白片段的宽度）都一样宽，空隙再宽也是词间空格。
+   * 表格同一行的几格之间空隙宽窄不一；表头那种等距的几格、或者只有一处空隙（看不出宽窄）时，
+   * 还要左右两边都和上一行或下一行对齐（正文的整行两边齐平，表头和下面的数据行对不齐）才算正文；
+   * 而且空隙后面那段的起点不能和上下行断开处的起点对齐：那是栏间距或表格的列（双栏按行交错写入时，
+   * 每行都是「左栏一段 + 空隙 + 右栏一段」，两边也齐平）。
+   */
+  const evenGaps = (gaps) => gaps.length > 0 && Math.max(...gaps) <= Math.min(...gaps) * 1.1;
+  /** 一眼就能认出的两端对齐行：两处以上空隙、一样宽、都不超过 2.2 个字宽。 */
+  const plainlyJustified = (row) => row.gaps.length >= 2 && evenGaps(row.gaps) && Math.max(...row.gaps) <= row.size * 2.2;
+
+  function justified(row, neighbors) {
+    if (plainlyJustified(row)) return true;
+    if (!evenGaps(row.gaps)) return false;
+    const near = row.size * 0.3;
+    const around = neighbors.filter((other) => other && Math.abs(other.y - row.y) < row.size * 2.5);
+    const flush = around.some((other) => Math.abs(other.left - row.left) < near && Math.abs(other.right - row.right) < near);
+    // 只和本身不像正文的上下行比（正文行的词间断开处是随机的，碰巧对上不算）
+    const column = around.some((other) => !plainlyJustified(other) &&
+      other.starts.some((x) => row.starts.some((at) => Math.abs(x - at) < near)));
+    return flush && !column;
+  }
+
   /** 片段 → 行。 */
   function buildLines(items) {
-    const lines = [];
+    const raw = [];
     let line = null;
     for (const item of items) {
       if (!item || item.rotated) {
         line = null;
         continue;
       }
-      const str = String(item.str || '');
+      const str = fixRadicals(String(item.str || ''));
       // 纯空白片段：pdf.js 用它标出词间或格间的空隙，宽度可能横跨整整一格。
       // 只记下「这里有空格」，不能算进行宽，否则表格同一行的各格会连成一行。
       if (!str.trim()) {
-        if (line && str) line.space = true;
-        // 超过一个字宽的空隙不是词间空格，是表格分格（正文的词间空格本来就在文字片段里）
-        if (line && (item.w || 0) > Math.max(item.size || 0, line.size)) line.split = true;
+        if (line && str) {
+          line.space = true;
+          const width = item.w || 0;
+          // 超过一个字宽的空隙可能是表格分格，也可能是两端对齐撑开的词间距：
+          // 先在这里断开，整行收齐后再看（见 justified）。正文的普通词间空格本来就在文字片段里
+          if (width > Math.max(item.size || 0, line.size)) line.soft = true;
+          if (width > 0) line.row.gaps.push(width);
+        }
         if (item.hasEOL && line) line.ended = true;
         continue;
       }
@@ -54,13 +102,16 @@
       const fresh =
         !line ||
         line.ended ||
-        line.split ||
         Math.abs(item.y - line.y) > Math.min(size, line.size) * 0.5 ||
         item.x < line.right - Math.max(size, line.size) * 0.6 || // 回到左边：换行了
-        item.x - line.right > Math.max(size, line.size) * 2.2; // 中间空得太远：分栏或表格的另一格
-      if (fresh) {
-        line = { text: str, left: item.x, right, y: item.y, size, ended: false, split: false, space: false, fonts: new Set() };
-        lines.push(line);
+        // 中间空得太远：分栏或表格的另一格（有空白片段标出的空隙已经记在 soft 里，留到后面判断）
+        (!line.soft && item.x - line.right > Math.max(size, line.size) * 2.2);
+      if (fresh || line.soft) {
+        // row：同一条视觉行里被宽空隙隔开的几段共用一个，记下这一行所有空隙的宽度
+        const row = fresh ? { gaps: [], parts: [] } : line.row;
+        line = { text: str, left: item.x, right, y: item.y, size, ended: false, soft: false, space: false, fonts: new Set(), row };
+        row.parts.push(line);
+        raw.push(line);
       } else {
         const gap = item.x - line.right;
         if (line.space || gap > Math.min(size, line.size) * 0.12) line.text += glue(line.text, str);
@@ -72,10 +123,34 @@
       if (item.font) line.fonts.add(item.font);
       if (item.hasEOL) line.ended = true;
     }
+    // 被宽空隙断开的几段：两端对齐的正文接回一行，表格的几格保持分开
+    const rows = [...new Set(raw.map((part) => part.row))];
+    for (const row of rows) {
+      row.y = row.parts[0].y;
+      row.left = Math.min(...row.parts.map((part) => part.left));
+      row.right = Math.max(...row.parts.map((part) => part.right));
+      row.size = Math.max(...row.parts.map((part) => part.size));
+      row.starts = row.parts.slice(1).map((part) => part.left); // 各处宽空隙后面那段从哪里开始
+    }
+    const lines = [];
+    rows.forEach((row, i) => {
+      const [head, ...rest] = row.parts;
+      if (rest.length && justified(row, [rows[i - 1], rows[i + 1]])) {
+        for (const part of rest) {
+          head.text += glue(head.text, part.text) + part.text;
+          head.right = Math.max(head.right, part.right);
+          head.size = Math.max(head.size, part.size);
+          for (const font of part.fonts) head.fonts.add(font);
+        }
+        lines.push(head);
+      } else {
+        lines.push(...row.parts);
+      }
+    });
     return lines
       .map((l) => ({ ...l, text: l.text.replace(/\s+/g, ' ').trim() }))
       .filter((l) => l.text)
-      .map(({ ended, split, space, ...l }) => ({ ...l, top: l.y - l.size * 0.9, bottom: l.y + l.size * 0.28 }));
+      .map(({ ended, soft, space, row, ...l }) => ({ ...l, top: l.y - l.size * 0.9, bottom: l.y + l.size * 0.28 }));
   }
 
   /**
@@ -123,15 +198,19 @@
     let block = null;
     const lines = markCells(buildLines(items));
     const context = lines.map((line) => line.text).join('\n');
-    for (const line of lines) {
-      const last = block?.lines.at(-1);
+    /** 这一行能不能接在这一块下面。 */
+    const fits = (block, line) => {
+      const last = block.lines.at(-1);
       // 上一行比这一段明显短：段落在那里结束了，或者它是小标题
-      const reach = block ? Math.max(block.right, line.right) : 0;
-      const short = block && last.right < reach - Math.max(block.size * 8, (reach - block.left) * 0.3);
-      // 上下两行用的字体完全不同：多半是粗体小标题接正文。行内夹几个粗体词时仍有共用的正文字体
-      const restyled = block && last.fonts.size && line.fonts.size && ![...line.fonts].some((font) => last.fonts.has(font));
-      const join =
-        block &&
+      const reach = Math.max(block.right, line.right);
+      const short = last.right < reach - Math.max(block.size * 8, (reach - block.left) * 0.3);
+      // 上下两行用的字体完全不同：多半是粗体小标题接正文。行内夹几个粗体词时仍有共用的正文字体。
+      // 有的 PDF 把同一款字体拆成很多子集（中日韩文件常见，一行里就有好几个字体），换行后换了子集
+      // 也会「完全不同」：这种情况上一行排满了整行、或者一行里用到两个以上字体，不算换了样式
+      const restyled = last.fonts.size && line.fonts.size && last.fonts.size <= 2 && line.fonts.size <= 2 &&
+        last.right < reach - block.size &&
+        ![...line.fonts].some((font) => last.fonts.has(font));
+      return (
         !short &&
         !restyled &&
         !(line.cell && last.cell) && // 表格的格子各自成块，保持行列不变
@@ -143,8 +222,19 @@
         line.top - last.bottom < block.size * 0.75 && // 行距以内，没有段间空白
         line.left < block.right + block.size && // 水平方向有重叠
         line.right > block.left - block.size &&
-        block.chars + line.text.length <= MAX_BLOCK_CHARS;
-      if (!join) {
+        block.chars + line.text.length <= MAX_BLOCK_CHARS
+      );
+    };
+    for (const line of lines) {
+      // 先接在上一块下面（内容流就是阅读顺序时总是这样）。接不上时，再看前面几块里有没有
+      // 左边对齐、刚好在这一行正上方的：有的 PDF 不按阅读顺序写字（双栏按行交错写、页眉页脚最后写），
+      // 只看上一块的话每行都会自成一块
+      const target = block && fits(block, line) ? block
+        : blocks.slice(-RECENT_BLOCKS).reverse()
+          .find((other) => other !== block && Math.abs(line.left - other.lines.at(-1).left) < other.size && fits(other, line));
+      if (target) {
+        block = target;
+      } else {
         block = { lines: [], left: line.left, right: line.right, top: line.top, bottom: line.bottom, size: line.size, chars: 0, cell: true };
         blocks.push(block);
       }

@@ -446,54 +446,85 @@
       if ((pw > cw * 0.6 || ph > ch * 0.6) && sparse(p)) return false; // 对话框描边
       // 知道字大概多大时：碰到窗口边缘、又比一个半字还大的，是气泡外面的画面
       if (expect && p.edge && Math.max(pw, ph) > expect * 1.5) return false;
+      // 被窗口边截断的对话框描边、气泡尾巴：碰到窗口边、又是细细的一截线（外接框里笔画很少，或者很窄）或不到半个字的碎片，不是字
+      if (expect && p.edge && (Math.max(pw, ph) < expect * 0.5 || p.cells / (pw * ph) < 0.35 || Math.min(pw, ph) < expect * 0.2)) return false;
       // 按字的颜色找时，带描边的字一个个被描边围着，伸到窗口边上的同色块是画面（浅色的墙、天空）
       if (fill && p.edge) return false;
       return true;
     });
     if (expect) {
       // 文字所在的那片底色（气泡、文字框的内部）：没有笔画的格子连成片，取提示框里占得最多的一片。
-      // 只认挨着这片底色的笔画——框线另一侧的网点、画面不挨着它，再近也不算
+      // 只认挨着这片底色的笔画——框线另一侧的网点、画面不挨着它，再近也不算。
+      // 窗口最外一圈格子不算底色：气泡被窗口边截掉一角时，气泡里外会顺着窗口边连成一片
       const region = new Int32Array(cw * ch).fill(-1);
       const inHint = [];
+      const size = [];
       const queue = [];
+      const rim = (i) => i % cw === 0 || i % cw === cw - 1 || i < cw || i >= cw * (ch - 1);
+      // 字大时（一个字至少 16 格）笔画加粗一格再分片：对话框的细描边在格子上常断开一格，气泡里外从缺口连成一片。
+      // 小字行距、字距只有一两格，加粗会把字间的底色隔成碎片，不加粗
+      const thick = expect >= 16;
+      const wall = thick ? new Uint8Array(ink) : ink;
+      if (thick) {
+        for (let i = 0; i < ink.length; i += 1) {
+          if (!ink[i]) continue;
+          const x = i % cw;
+          if (x > 0) wall[i - 1] = 1;
+          if (x < cw - 1) wall[i + 1] = 1;
+          if (i >= cw) wall[i - cw] = 1;
+          if (i < cw * (ch - 1)) wall[i + cw] = 1;
+        }
+      }
       for (let start = 0; start < ink.length; start += 1) {
-        if (ink[start] || region[start] >= 0) continue;
+        if (wall[start] || region[start] >= 0 || rim(start)) continue;
         const id = inHint.length;
         let hits = 0;
+        let count = 0;
         region[start] = id;
         queue.push(start);
         while (queue.length) {
           const i = queue.pop();
+          count += 1;
           const x = i % cw;
           const y = (i / cw) | 0;
           const px = (x + 0.5) * cell;
           const py = (y + 0.5) * cell;
           if (px >= hint.x && px <= hint.x + hint.w && py >= hint.y && py <= hint.y + hint.h) hits += 1;
           for (const j of [x > 0 ? i - 1 : -1, x < cw - 1 ? i + 1 : -1, y > 0 ? i - cw : -1, y < ch - 1 ? i + cw : -1]) {
-            if (j < 0 || ink[j] || region[j] >= 0) continue;
+            if (j < 0 || wall[j] || region[j] >= 0 || rim(j)) continue;
             region[j] = id;
             queue.push(j);
           }
         }
         inHint.push(hits);
+        size.push(count);
       }
       const home = inHint.indexOf(Math.max(0, ...inHint));
       if (home >= 0 && inHint[home] > 0) {
         const touches = new Uint8Array(parts.length);
+        // 气泡里的字四周只有气泡的底色（和字里的小空洞）；一侧是气泡、另一侧是气泡外一大片的，
+        // 是气泡描边、尾巴上断开的一截线。只在按偏离底色找、字又大（加粗分片）时这样判断
+        const straddle = new Uint8Array(parts.length);
+        const judgeSides = thick && !fill;
+        const large = expect * expect;
+        // 加粗过时，字和底色之间隔着加粗的那一格
+        const span = thick ? 2 : 1;
         for (let i = 0; i < ink.length; i += 1) {
-          if (!ink[i] || touches[label[i]]) continue;
+          if (!ink[i] || (touches[label[i]] && (!judgeSides || straddle[label[i]]))) continue;
           const x = i % cw;
           const y = (i / cw) | 0;
-          for (let dy = -1; dy <= 1 && !touches[label[i]]; dy += 1) {
-            for (let dx = -1; dx <= 1; dx += 1) {
+          for (let dy = -span; dy <= span; dy += 1) {
+            for (let dx = -span; dx <= span; dx += 1) {
               const nx = x + dx;
               const ny = y + dy;
               if (nx < 0 || ny < 0 || nx >= cw || ny >= ch) continue;
-              if (region[ny * cw + nx] === home) { touches[label[i]] = 1; break; }
+              const r = region[ny * cw + nx];
+              if (r === home) touches[label[i]] = 1;
+              else if (judgeSides && r >= 0 && size[r] >= large) straddle[label[i]] = 1;
             }
           }
         }
-        keep = keep.filter((p) => touches[p.id]);
+        keep = keep.filter((p) => touches[p.id] && !straddle[p.id]);
       }
       // 网点、星空：比字小得多的点成片出现，数量远超原文的字数（标点最多也就和字数相当）
       const tiny = (p) => Math.max(...dims(p)) < expect * 0.22;
@@ -627,8 +658,25 @@
     const far = (a, b) => gap3(a, b) > 90;
     const weight = (p) => p.n * gap3(tone(p), bg);
     const main = tone(chosen.reduce((m, p) => (weight(p) > weight(m) ? p : m)));
-    chosen = chosen.filter((p) => !far(tone(p), main));
-    keep = keep.filter((p) => !far(tone(p), main));
+    // 同一个气泡里常有几种颜色的字（黑字里夹着红色、蓝色的强调词）。压在提示框上的另一种颜色的块
+    // 也像一个字（不细、不是实心一片、和底色反差大）时，这种颜色也算字的颜色。
+    // 插画里的彩色线条、色块不像字；不知道字号时（没有 prior）照旧只认一种颜色
+    const colors = [main];
+    if (expect && !fill) {
+      const glyphLike = (p) => {
+        const [pw, ph] = dims(p);
+        return Math.max(pw, ph) >= expect * 0.5 && Math.min(pw, ph) >= expect * 0.35 &&
+          p.cells / (pw * ph) < 0.8 && gap3(tone(p), bg) >= CONTRAST;
+      };
+      // 只要压在提示框上就看（框偏窄时，另一列的字常只有一半在框里）
+      for (const p of [...chosen].sort((a, b) => b.n - a.n)) {
+        if (colors.some((c) => !far(tone(p), c)) || !glyphLike(p)) continue;
+        colors.push(tone(p));
+      }
+    }
+    const text = (p) => colors.some((c) => !far(tone(p), c));
+    chosen = chosen.filter(text);
+    keep = keep.filter(text);
     const box = {
       x0: Math.min(...chosen.map((p) => p.x0)), y0: Math.min(...chosen.map((p) => p.y0)),
       x1: Math.max(...chosen.map((p) => p.x1)), y1: Math.max(...chosen.map((p) => p.y1)),
@@ -716,9 +764,17 @@
         const dropped = new Set(notes.map((p) => p.id));
         for (let i = 0; i < raw.length; i += 1) if (raw[i] && dropped.has(label[i])) raw[i] = 0;
       }
-      // ink 是文字本身的颜色：译文沿用它
+      // ink 是文字本身的颜色：译文沿用它。几种颜色的字时取笔画最多的那种（黑字夹着几个红字，译文用黑色）
+      const amount = colors.map(() => 0);
+      for (const p of parts) {
+        if (!taken.has(p.id)) continue;
+        const k = colors.findIndex((c) => !far(tone(p), c));
+        if (k >= 0) amount[k] += p.n;
+      }
+      const inkTone = colors[amount.indexOf(Math.max(...amount))] || main;
       // outline：带描边的字的描边色和字被描边围住的程度（中位数），挑选结果时当作「确实是字」的证据
-      Object.assign(found, { cell, cw, ch, mask, raw, textSize, bg, ink: main, outline });
+      // colors：认作字的颜色有几种（一个气泡里黑字夹着红字、蓝字时大于 1）
+      Object.assign(found, { cell, cw, ch, mask, raw, textSize, bg, ink: inkTone, outline, colors: colors.length });
     }
     return found;
   }

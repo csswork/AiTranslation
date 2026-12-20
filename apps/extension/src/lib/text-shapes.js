@@ -27,6 +27,10 @@
   const PAD = 0.3;
   /** 模型框四周放宽多少再找笔画（与 refineCover 一致）。 */
   const GROW = 0.35;
+  /** 窄框的窗口在框外至少放宽这么多个字（按估计的字号）。 */
+  const WIDEN = 1.2;
+  /** 框的宽（高）不到这么多个字时才按 WIDEN 放宽。 */
+  const NARROW = 2.5;
   /** 笔画相距不到多少个字就算同一行（或同一块）。 */
   const LINK = 0.35;
   /** 一行被几块的框同时盖住时，框住最多的比第二多出这么多才整行归它。 */
@@ -487,6 +491,54 @@
   }
 
   /**
+   * raw（窗口里偏离底色的格子）中不是字的线条：横竖都比两个半字大、格子又很稀的（对话框描边、画格边框连成的一圈），
+   * 比两个字长又细的（画格边线、线条）。补漏的字时跳过它们。
+   * @returns {Uint8Array} 1 = 这一格属于这样的大块
+   */
+  function lineCells(found, glyph) {
+    const { raw, cw, ch, cell } = found;
+    const em = glyph / cell;
+    const out = new Uint8Array(raw.length);
+    const seen = new Uint8Array(raw.length);
+    const stack = [];
+    for (let start = 0; start < raw.length; start += 1) {
+      if (!raw[start] || seen[start]) continue;
+      const cells = [];
+      let x0 = cw;
+      let y0 = ch;
+      let x1 = -1;
+      let y1 = -1;
+      seen[start] = 1;
+      stack.push(start);
+      while (stack.length) {
+        const i = stack.pop();
+        cells.push(i);
+        const x = i % cw;
+        const y = (i / cw) | 0;
+        x0 = Math.min(x0, x);
+        y0 = Math.min(y0, y);
+        x1 = Math.max(x1, x);
+        y1 = Math.max(y1, y);
+        for (let dy = -1; dy <= 1; dy += 1) {
+          for (let dx = -1; dx <= 1; dx += 1) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= cw || ny >= ch) continue;
+            const j = ny * cw + nx;
+            if (raw[j] && !seen[j]) { seen[j] = 1; stack.push(j); }
+          }
+        }
+      }
+      const w = x1 - x0 + 1;
+      const h = y1 - y0 + 1;
+      // 和字连在一起的实心画面不算：字幕压在画面上时，补的正是和画面连成一片的那几个字
+      if ((w > em * 2.5 && h > em * 2.5 && cells.length / (w * h) < 0.12) ||
+        (Math.max(w, h) > em * 2 && Math.min(w, h) < em * 0.35)) for (const i of cells) out[i] = 1;
+    }
+    return out;
+  }
+
+  /**
    * 一份笔画结果像不像这段文字，越小越像：
    * 框里沿行、沿列没盖住的比例；量出的字号与原文字数对不上（面积差得远）加 1；
    * 原文有几行（模型的原文带换行）而量出的行数对不上，按差几行加分。
@@ -659,10 +711,14 @@
       const prior = priorEm(block.text, px);
       // 音效字是画出来的美术字，笔画分析靠不住，也不需要形状（不覆盖）：直接用模型的框
       if (ctx && block.sfx !== true) {
-        wx0 = Math.max(0, Math.floor(px.x - px.w * GROW - 0.01 * width));
-        wy0 = Math.max(0, Math.floor(px.y - px.h * GROW - 0.01 * height));
-        const wx1 = Math.min(width, Math.ceil(px.x + px.w * (1 + GROW) + 0.01 * width));
-        const wy1 = Math.min(height, Math.ceil(px.y + px.h * (1 + GROW) + 0.01 * height));
+        // 窗口在框外放宽 GROW。框只有一两列（行）宽时至少放宽一个多字：框偏了时，旁边那列字不会被窗口边截住、当成伸进来的画面
+        const em = prior.em || 0;
+        const padX = px.w < em * NARROW ? Math.max(px.w * GROW, em * WIDEN) : px.w * GROW;
+        const padY = px.h < em * NARROW ? Math.max(px.h * GROW, em * WIDEN) : px.h * GROW;
+        wx0 = Math.max(0, Math.floor(px.x - padX - 0.01 * width));
+        wy0 = Math.max(0, Math.floor(px.y - padY - 0.01 * height));
+        const wx1 = Math.min(width, Math.ceil(px.x + px.w + padX + 0.01 * width));
+        const wy1 = Math.min(height, Math.ceil(px.y + px.h + padY + 0.01 * height));
         if (wx1 - wx0 >= 6 && wy1 - wy0 >= 6) {
           try {
             const { data } = ctx.getImageData(wx0, wy0, wx1 - wx0, wy1 - wy0);
@@ -712,6 +768,9 @@
               // 字边缘的抗锯齿灰色、消息后面的时间、框外的画面也会「多找到一截」，但不在框的行里
               // 原来找到的框里空着三成以上，按字的颜色找到的又好得多（不到三成的分），也换
               const was = found ? judge(found) : Infinity;
+              // 原来找到的已经像这段文字、又认出了几种颜色的字（气泡里黑字夹着红字、蓝字）：
+              // 按一种字的颜色找只能找到其中一种，不换；也不换成同色的画面线条（手、头发的轮廓）
+              if (found?.colors > 1 && was < 0.5) { /* 保留原来的结果 */ } else
               // 按字的颜色找到的是带描边的字、每个字都被描边围住：这是很强的证据，只要像这段文字（分数 < 1）就用它。
               // 模型的框偏了时，原来的结果可能是框里的画面（衣服褶皱），按框打分反而很好看
               if (solid(best) && judge(best) < 1) found = best;
@@ -746,11 +805,16 @@
         ? coverage(found, { x: px.x - wx0, y: px.y - wy0, w: px.w, h: px.h }, glyph * PAD, vertical) : null;
       if (cover && found.raw && (cover.share < COVER || cover.gap > glyph * GAP)) {
         // 只补框里没盖住的那几列（竖排是行）上确实偏离底色的格子：框两头的空白、气泡外的背景都不补
+        // 只补两头已找到的笔画之间的空缺（框比文字长出的那截不补：那里常是气泡描边、画格边线）
         const { covered, cells } = cover;
+        const lines = lineCells(found, glyph);
+        const first = covered.indexOf(1);
+        const last = covered.lastIndexOf(1);
+        const gapAt = (k) => !covered[k] && (first < 0 || (k > first && k < last));
         for (let y = cells.y0; y <= cells.y1; y += 1) {
           for (let x = cells.x0; x <= cells.x1; x += 1) {
             const k = y * found.cw + x;
-            if (found.raw[k] && !covered[(vertical ? y - cells.y0 : x - cells.x0)]) found.mask[k] = 1;
+            if (found.raw[k] && !lines[k] && gapAt(vertical ? y - cells.y0 : x - cells.x0)) found.mask[k] = 1;
           }
         }
       }

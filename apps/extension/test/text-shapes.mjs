@@ -282,6 +282,79 @@ console.log('✓ 字不到图片短边 1.5% 的小字丢掉');
   console.log('✓ 模糊的白字黑边：每个字都盖住，框里没描边的反光、旁边的手不盖');
 }
 
+/* ---- 竖排气泡里黑字夹着红字、蓝字；气泡外挨着同色的头发线条和红色发饰 ---- */
+{
+  const data = new Uint8ClampedArray(W * H * 4).fill(255);
+  const fill = (x, y, w, h, rgb) => {
+    for (let yy = y; yy < y + h; yy += 1) for (let xx = x; xx < x + w; xx += 1) data.set([...rgb, 255], (yy * W + xx) * 4);
+  };
+  // 气泡：深棕色的细椭圆描边
+  for (let a = 0; a < Math.PI * 2; a += 0.002) fill(Math.round(300 + 80 * Math.cos(a)), Math.round(200 + 160 * Math.sin(a)), 2, 2, [90, 60, 50]);
+  // 一个「字」：24×24 的方框加一横，笔画 4 像素（不是实心一片）
+  const glyph = (x, y, rgb) => {
+    fill(x, y, 24, 4, rgb); fill(x, y + 20, 24, 4, rgb); fill(x, y, 4, 24, rgb); fill(x + 20, y, 4, 24, rgb); fill(x, y + 10, 24, 4, rgb);
+  };
+  const black = [30, 28, 28];
+  const red = [215, 10, 28];
+  const blue = [12, 76, 180];
+  const chars = [];
+  // 右边一列（先读）：黑黑红红黑黑；左边一列：蓝蓝黑黑黑
+  [black, black, red, red, black, black].forEach((rgb, i) => chars.push([310, 90 + i * 32, rgb]));
+  [blue, blue, black, black, black].forEach((rgb, i) => chars.push([270, 90 + i * 32, rgb]));
+  for (const [x, y, rgb] of chars) glyph(x, y, rgb);
+  // 气泡左边外面：黑色的头发线条、红色的发饰
+  for (let y = 60; y < 340; y += 1) fill(Math.round(200 + 6 * Math.sin(y / 10)), y, 3, 1, black);
+  fill(196, 160, 18, 18, red);
+  const ctx = { getImageData(x, y, w, h) {
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let row = 0; row < h; row += 1) out.set(data.subarray(((y + row) * W + x) * 4, ((y + row) * W + x + w) * 4), row * w * 4);
+    return { data: out };
+  } };
+  const [shape] = S.findShapes(ctx, W, H, [{ text: '日本が持つのは侵略用ですっ', vertical: true, box: rel(262, 84, 80, 200) }]).shapes;
+  for (const [x, y] of chars) {
+    for (const [dx, dy] of [[1, 1], [23, 1], [1, 23], [23, 23]]) assert.ok(inShape(shape, (x + dx) / W, (y + dy) / H), `(${x + dx},${y + dy}) 没盖住`);
+  }
+  assert.ok(!inShape(shape, 201 / W, 120 / H) && !inShape(shape, 205 / W, 169 / H), '气泡外的头发、发饰不盖');
+  assert.ok(Math.max(Math.abs(shape.ink.r - 30), Math.abs(shape.ink.g - 28), Math.abs(shape.ink.b - 28)) < 40, `译文用笔画最多的黑色：${JSON.stringify(shape.ink)}`);
+  console.log('✓ 一个气泡里几种颜色的字都盖住，气泡外同色的头发、发饰不盖，译文用笔画最多的颜色');
+}
+
+/* ---- 文字框描边断了一处、框外紧挨着深色的东西；模型的框偏左，右边一列只有一半在框里 ---- */
+{
+  const data = new Uint8ClampedArray(W * H * 4).fill(255);
+  const fill = (x, y, w, h, rgb) => {
+    for (let yy = y; yy < y + h; yy += 1) for (let xx = x; xx < x + w; xx += 1) data.set([...rgb, 255], (yy * W + xx) * 4);
+  };
+  // 方形的文字框：细描边，左边断开三个像素（图片缩小、抗锯齿后常这样）
+  fill(240, 90, 132, 2, [90, 60, 50]);
+  fill(240, 320, 132, 2, [90, 60, 50]);
+  fill(370, 90, 2, 232, [90, 60, 50]);
+  fill(240, 90, 2, 110, [90, 60, 50]);
+  fill(240, 203, 2, 119, [90, 60, 50]);
+  // 一个「字」：34×34 的方框加一横，笔画 5 像素
+  const glyph = (x, y, rgb) => {
+    fill(x, y, 34, 5, rgb); fill(x, y + 29, 34, 5, rgb); fill(x, y, 5, 34, rgb); fill(x + 29, y, 5, 34, rgb); fill(x, y + 15, 34, 5, rgb);
+  };
+  const chars = [];
+  for (let i = 0; i < 5; i += 1) chars.push([312, 110 + i * 40]);
+  for (let i = 0; i < 4; i += 1) chars.push([262, 110 + i * 40]);
+  chars.forEach(([x, y], i) => glyph(x, y, i === 2 || i === 3 ? [215, 10, 28] : [30, 28, 28]));
+  // 文字框下面紧挨着的深色潜艇头（离最后一个字不到一个字）
+  fill(310, 326, 34, 30, [62, 66, 88]);
+  const ctx = { getImageData(x, y, w, h) {
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let row = 0; row < h; row += 1) out.set(data.subarray(((y + row) * W + x) * 4, ((y + row) * W + x + w) * 4), row * w * 4);
+    return { data: out };
+  } };
+  // 框偏左：右边那列只有不到一半在框里
+  const [shape] = S.findShapes(ctx, W, H, [{ text: '日本が持つのは侵略', vertical: true, box: rel(250, 106, 76, 202) }]).shapes;
+  for (const [x, y] of chars) {
+    for (const [dx, dy] of [[1, 1], [33, 1], [1, 33], [33, 33]]) assert.ok(inShape(shape, (x + dx) / W, (y + dy) / H), `(${x + dx},${y + dy}) 没盖住`);
+  }
+  assert.ok(!inShape(shape, 327 / W, 345 / H), '框外的潜艇不盖');
+  console.log('✓ 文字框描边有缺口、框偏了半列时，字都盖住，框外紧挨着的深色东西不盖');
+}
+
 /* ---- 聊天截图里消息后面的时间：是另一段更小的字，不并进这一块、不把字号量大 ---- */
 {
   // 一行 8 个字（高 20，基线 y=220），第 3 个字带下伸笔画（像 g），把这一行拉长到 y=228

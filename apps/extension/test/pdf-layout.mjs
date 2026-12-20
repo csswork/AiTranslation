@@ -119,6 +119,98 @@ function line(text, { x = 72, y, size = 10, eol = true } = {}) {
   console.log('✓ 小标题、段落结尾的短行之后另起一块');
 }
 
+/**
+ * 造一行两端对齐的正文：每个词一个片段，词间是 pdf.js 插入的空白片段（Chrome、Word 打印的 PDF 常见），
+ * 把词间距撑到正好排满 [x, right]。
+ */
+function justifiedLine(text, { x = 50, right = 300, y, size = 10, eol = true } = {}) {
+  const words = text.split(' ');
+  const widths = words.map((word) => word.length * size * 0.5);
+  const gap = (right - x - widths.reduce((a, b) => a + b, 0)) / (words.length - 1);
+  const items = [];
+  let at = x;
+  words.forEach((word, i) => {
+    items.push({ str: word, x: at, y, w: widths[i], size, hasEOL: eol && i === words.length - 1 });
+    at += widths[i];
+    if (i < words.length - 1) items.push({ str: ' ', x: at, y, w: gap, size });
+    at += gap;
+  });
+  return items;
+}
+
+/* --- 5d. 两端对齐撑开的词间距超过一个字宽，也不能当成表格把每个词拆开 --- */
+{
+  const blocks = L.buildBlocks([
+    ...justifiedLine('Retrieval keeps every answer close to the', { y: 100 }), // 词间距不到一个字宽
+    ...justifiedLine('source it came from because the', { y: 112 }), // 撑到一个多字宽
+    ...justifiedLine('model can cite', { y: 124 }), // 撑到三个多字宽，靠左右两边和上下行对齐认出来
+    ...justifiedLine('the passage it relied on and readers can check it.', { y: 136 }),
+  ]);
+  assert.deepEqual(blocks.map((b) => b.text), [
+    'Retrieval keeps every answer close to the source it came from because the model can cite the passage it relied on and readers can check it.',
+  ]);
+  // 只有两个词的松散行：只有一处空隙，同样靠和上下行两边对齐认出来
+  const two = L.buildBlocks([
+    ...justifiedLine('Night trains are back on many routes', { y: 100, right: 200 }),
+    ...justifiedLine('across Europe', { y: 112, right: 200 }),
+    ...justifiedLine('and demand keeps growing every year', { y: 124, right: 200 }),
+  ]);
+  assert.equal(two.length, 1);
+  assert.equal(two[0].text, 'Night trains are back on many routes across Europe and demand keeps growing every year');
+  console.log('✓ 两端对齐的段落不按词拆开');
+}
+
+/* --- 5e. 双栏按行交错写入（左栏一行、右栏一行……），每栏仍合成一段 --- */
+{
+  const left = ['The committee reviewed the proposal and', 'agreed that further consultation is', 'required before a final decision.'];
+  const right = ['Residents will be invited to a series', 'of public meetings in the spring and', 'their views will be published.'];
+  // 每行之间用横跨栏间距的空白片段连着（pdf.js 对同一行的两段会这样）
+  const items = left.flatMap((text, i) => {
+    const y = 100 + i * 12;
+    const l = line(text, { x: 50, y, eol: false });
+    const end = l.at(-1).x + l.at(-1).w;
+    return [...l, { str: ' ', x: end, y, w: 300 - end, size: 10 }, ...line(right[i], { x: 300, y })];
+  });
+  const blocks = L.buildBlocks(items);
+  assert.deepEqual(blocks.map((b) => b.text), [left.join(' '), right.join(' ')]);
+  // 没有空白片段、两栏分开写的也一样
+  const plain = L.buildBlocks(left.flatMap((text, i) => [...line(text, { x: 50, y: 100 + i * 12 }), ...line(right[i], { x: 300, y: 100 + i * 12 })]));
+  assert.deepEqual(plain.map((b) => b.text), [left.join(' '), right.join(' ')]);
+  console.log('✓ 内容流不按阅读顺序时按位置接回各栏');
+}
+
+/* --- 5f. 字体：一份字体拆成多个子集时换行换了子集不算换样式；粗体小标题仍和正文分开 --- */
+{
+  const withFont = (items, font) => items.map((item) => ({ ...item, font }));
+  // 中文段落：上一行排满，最后一行换了一个子集字体
+  const cjk = L.buildBlocks([
+    ...withFont(line('本製品は撥水加工が施されていますが完全防水ではありません来年度以降のモデルでは仕', { x: 50, y: 100 }), 'f6'),
+    ...withFont(line('様が変更される場合があります。', { x: 50, y: 114 }), 'f13'),
+  ]);
+  assert.equal(cjk.length, 1);
+  assert.ok(cjk[0].text.endsWith('仕様が変更される場合があります。'));
+  // 一行里用到好几个子集字体：同样不算换样式
+  const mixed = L.buildBlocks([
+    ...line('各部门 为进一步规范数据处理活动 保障数据安全', { x: 50, y: 100 }).map((item, i) => ({ ...item, font: `s${i}` })),
+    ...withFont(line('通知如下。', { x: 50, y: 114 }), 'z'),
+  ]);
+  assert.equal(mixed.length, 1);
+  // 粗体小标题（比正文短一截，字体不同）接正文：分开
+  const heading = L.buildBlocks([
+    ...withFont(line('Results on the long-tail benchmark suite', { x: 50, y: 100 }), 'bold'),
+    ...withFont(line('We evaluate every system on the same questions and report accuracy', { x: 50, y: 112 }), 'regular'),
+  ]);
+  assert.equal(heading.length, 2);
+  console.log('✓ 子集字体换行不拆段，粗体小标题仍单独成块');
+}
+
+/* --- 5g. 康熙部首等长得像汉字的字符换成正常汉字，全角标点不动 --- */
+{
+  const [b] = L.buildBlocks(line('各部⻔：为进⼀步规范，保护个⼈和⼈⺠的权益（⼆）', { y: 100 }));
+  assert.equal(b.text, '各部门：为进一步规范，保护个人和人民的权益（二）');
+  console.log('✓ 部首字符换成正常汉字');
+}
+
 /* --- 6. 中日韩文字跨行不补空格 --- */
 {
   assert.equal(L.joinLines(['大语言模型的文笔', '非常流畅。']), '大语言模型的文笔非常流畅。');
