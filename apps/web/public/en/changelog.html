@@ -100,6 +100,26 @@
       <!-- 新版本加在这里，复制下面一整个 .log-entry 改掉内容即可 -->
       <!-- 预告条目用 id="next"、不写 data-release-version；发布时补上版本号、日期与该属性，并同步 manifest 和首页版本 -->
 
+      <article class="log-entry reveal" id="v2-6-5" data-release-version="2.6.5">
+        <div class="log-when">
+          <span class="log-ver">v2.6.5</span>
+          <div>2026-12-21</div>
+        </div>
+        <div class="log-body">
+          <h3>More accurate image and screenshot translation, hover to translate a paragraph, read translations aloud</h3>
+          <p>This release focuses on refinements: text recognition and masking in image and screenshot translation are more accurate, and PDF paragraph assembly is more accurate; in addition, you can hover over a paragraph on a web page to translate it, and the translation panel can read translations aloud.</p>
+          <ul>
+            <li><b>Image and screenshot translation</b>: the background covering the original text follows the shape of the characters with smooth edges; subtitles along image edges and text in several colors within one speech bubble are all recognized; flags, icons, and progress bars are no longer erased as text; small blocks containing only times or numbers are left as they are.</li>
+            <li><b>Lists and leaderboards</b>: tables, lists, and leaderboards are recognized cell by cell, with ranks, names, and scores translated separately; translations within the same list use a consistent font size, and smaller secondary text (such as the number of ratings) is also translated.</li>
+            <li><b>Translation font size</b>: when translating into Chinese from English and other languages, font size is converted by text type, so translations are no longer a size larger than the original; when translating from Chinese into English, text is slightly enlarged and then laid out according to the shape of the original.</li>
+            <li><b>PDF translation</b>: Body text with justified spacing, two-column layouts written line by line, and paragraphs that switch to a different font subset after a line break are now correctly reassembled into paragraphs; some Chinese PDFs record common characters as visually identical radical characters, which are now converted back to normal Chinese characters, and terminology preferences and caching still apply.</li>
+            <li><b>Alternative wording</b>: responses are more stable when clicking a word to view other translations, with fewer errors.</li>
+            <li><b>Hover translation</b>: when the mouse rests on a paragraph of a web page, tap Alt alone (Option on Mac) and the translation is inserted below that paragraph while the original stays unchanged; tap again to collapse it. The key can be changed to Ctrl or Shift, or turned off, in settings.</li>
+            <li><b>Read translations aloud</b>: after enabling “Read aloud” on the settings page and entering your own speech platform key (MiniMax, ElevenLabs, Google Gemini, or OpenAI), a small speaker appears at the bottom right of the translation in the translation panel, and you can choose a voice by translation language. Playback requests the speech platform directly, does not pass through our servers, and does not deduct credits.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="log-entry reveal" id="v2-6-0" data-release-version="2.6.0">
         <div class="log-when">
           <span class="log-ver">v2.6.0</span>

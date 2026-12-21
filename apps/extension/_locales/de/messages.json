@@ -3952,6 +3952,9 @@
   "m_bd46b6fa7a35eb7e": {
     "message": "Einmalige Monatszahlung"
   },
+  "m_7f455e2ff0be83d7": {
+    "message": "Genauere Bildübersetzung; neue Funktionen: Absatz per Hover übersetzen, Übersetzungen vorlesen."
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

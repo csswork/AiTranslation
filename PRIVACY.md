@@ -1,7 +1,7 @@
 # Privacy Policy / 隐私政策
 
 **Huaci – AI Translator & Bilingual Reader (划词 – AI 翻译与双语阅读)**
-Last updated / 最后更新：2026-12-06
+Last updated / 最后更新：2026-12-21
 
 [English](#english) · [中文](#中文) · Web: <https://huaci.app/privacy.html> · Terms: <https://huaci.app/terms.html>
 
@@ -24,6 +24,7 @@ When you request a translation or enable automatic translation for a website, on
 | The text you selected | Selection translation | Your chosen provider | Our server, then a model provider |
 | Text near the viewport on a website you enabled | While automatic website translation is enabled, including later visits | Your chosen provider | Our server, then a model provider |
 | Text in a region you marked | Clicking that region's translate button | Same | Same |
+| The paragraph under your mouse pointer | Hover translation: tapping the configured key on its own (Alt / Option by default) | Same | Same |
 | Text typed into the translation panel | Clicking Translate | Same | Same |
 | Recognized video caption text | With experimental live video captions on | Same | Same |
 | Speech text recognized from a video you translate, and the video's title | Choosing “Translate this video” (or the Translate video button on TikTok) | Same | Same |
@@ -35,6 +36,7 @@ When you request a translation or enable automatic translation for a website, on
 | The paragraph, its translation and the part you selected, when asking for other wordings | Clicking a word in a translation to see alternatives | Your chosen provider (DeepL does not offer this) | Our server, then a model provider |
 | The image you choose to translate | Image translation | Your chosen vision provider | Our server, then DeepSeek |
 | The part of a screenshot you selected | Clicking Translate in screenshot translation | Your chosen vision provider | Our server, then DeepSeek |
+| A translation you have read aloud | Clicking the speaker button in the translation panel, with read-aloud turned on | Your chosen speech platform (see Read-aloud below) | Not sent (read-aloud only uses your own speech-platform key) |
 
 With your own key you can use **OpenAI (ChatGPT)**, **DeepSeek**, or **DeepL**; requests go to `https://api.openai.com`, `https://api.deepseek.com`, and `https://api-free.deepl.com` (or `https://api.deepl.com` for a paid DeepL key).
 
@@ -85,6 +87,10 @@ Only when you choose “Read this article bilingually” on a page does the exte
 
 When you click a word in a translation to see other wordings, that paragraph's original text, its translation and the part you selected are sent to your chosen provider, just like translating the paragraph again. Wordings you choose are saved on your device as wording preferences; when text you translate later contains the same source term, the relevant entries (up to 20) are sent along with the translation request so the translation follows your wording. With credit translation, our server uses them only for that request and does not store them. You can view, delete or clear your wording preferences on the options page.
 
+### Read-aloud
+
+Read-aloud is off by default. After you turn on “Read aloud” in the options page and enter your own speech-platform key, a speaker button appears next to the translation in the translation panel. Only when you click it does the extension send that translation (up to 5,000 characters) directly from your browser to the speech platform you chose: MiniMax (`api.minimax.io`, or `api.minimaxi.com` for mainland China), ElevenLabs (`api.elevenlabs.io`), Google Gemini (`generativelanguage.googleapis.com`) or OpenAI (`api.openai.com`, or the API base URL you entered). These requests do not go through our server, use no credits, and are not counted in optional feature usage sharing; the generated audio is only played on that page and is not saved. Your speech-platform key and the voices you choose per language are stored only on your device. How these platforms handle the text they receive is governed by their own privacy policies.
+
 ### Account data
 
 When you sign up or sign in, we keep:
@@ -126,9 +132,9 @@ No advertising or third-party analytics cookies.
 
 The following is stored on **your device** (`chrome.storage.local`; saved articles, translated videos and PDFs, and the translation cache in the extension's own IndexedDB) and is not synced through your Chrome account:
 
-- **API key**: used only to authenticate requests to the provider you chose; never sent to us
+- **API key** (including speech-platform keys): used only to authenticate requests to the provider you chose; never sent to us
 - **Extension sign-in token**: sent only to `app.huaci.app`, for credit translation and account status
-- **Preferences**: target language, model, feature toggles
+- **Preferences**: target language, model, feature toggles, read-aloud voices
 - **Automatic website translation**: enabled website domains and the dedicated provider choice
 - **Region translation rules**: the “domain + CSS selector” entries you added
 - **Wording preferences**: wordings you chose in translations (source terms and renderings); relevant entries are sent with translation requests, see above
@@ -165,8 +171,8 @@ All extension and server source code is public under GPL-3.0, so you can verify 
 | `tabCapture`, `offscreen` | `tabCapture` reads current-tab audio only when experimental live video captions are enabled; recognition is local by default, or sent to the browser speech service (Google in Chrome; Microsoft Azure in Edge) if you explicitly select cloud recognition. `offscreen` also decodes and recognizes video files on your device for whole-video translation |
 | `sidePanel` | Show the extension's own pages (such as the translation panel) in the browser's side panel when you open it there; it does not read page content |
 | Access to `api.openai.com`, `api.deepseek.com`, `api-free.deepl.com`, `api.deepl.com` | Send translation requests to the provider you selected when using your own key |
-| Access to all sites (`<all_urls>`) | After the extension is installed or updated, inject the translation script into pages that are already open, so selection translation works without reloading the page. The script only provides translation controls and never scans, uploads or reports page content on its own. A custom API base URL you enter (a proxy or relay) is covered too, so no separate permission prompt appears |
-| Content script on all sites | Users may select text or mark a translation region on any page. Content scripts provide the controls and only filter selections containing no letters. In the browser's built-in PDF viewer they also detect the PDF so the “Translate entire PDF” entry can be shown, and read the file only after you choose that entry. On TikTok pages a script also shows the Translate video button and downloads the video file only after you click it (see whole-video translation). |
+| Access to all sites (`<all_urls>`) | After the extension is installed or updated, inject the translation script into pages that are already open, so selection translation works without reloading the page. The script only provides translation controls and never scans, uploads or reports page content on its own. A custom API base URL you enter (a proxy or relay) is covered too, so no separate permission prompt appears; so are requests to the speech platform you choose for read-aloud |
+| Content script on all sites | Users may select text or mark a translation region on any page. Content scripts provide the controls and only filter selections containing no letters. Hover translation reads the paragraph under the mouse pointer only when you tap the configured key on its own. In the browser's built-in PDF viewer they also detect the PDF so the “Translate entire PDF” entry can be shown, and read the file only after you choose that entry. On TikTok pages a script also shows the Translate video button and downloads the video file only after you click it (see whole-video translation). |
 
 ### Contact
 
@@ -191,6 +197,7 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 | 你选中的文字 | 使用划词翻译时 | 你选择的平台 | 我们的服务器，再转给模型服务商 |
 | 开着整站翻译的网站上，视口附近的文字 | 开启后及以后访问该网站时自动翻译 | 你选择的平台 | 我们的服务器，再转给模型服务商 |
 | 你指定区域内的文字 | 点击区域上的翻译按钮时 | 同上 | 同上 |
+| 鼠标所在的那一段文字 | 悬停翻译：单独轻点设定的按键（默认 Alt / Option）时 | 同上 | 同上 |
 | 你在翻译面板输入的文字 | 点击翻译时 | 同上 | 同上 |
 | 视频字幕的识别文字 | 开启实验视频实时字幕时 | 同上 | 同上 |
 | 你翻译的视频里识别出的文字，以及视频标题 | 选择「翻译这个视频」（或 TikTok 上的「翻译视频」按钮）时 | 同上 | 同上 |
@@ -202,6 +209,7 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 | 要换说法的那一段原文、译文与选中的部分 | 在译文里点词查看其他译法时 | 你选择的平台（DeepL 不提供此功能） | 我们的服务器，再转给模型服务商 |
 | 你选择翻译的图片 | 使用图片翻译时 | 你选择的视觉平台 | 我们的服务器，再转给 DeepSeek |
 | 截图翻译里你框选的那部分截图 | 在截图翻译里点「翻译」时 | 你选择的视觉平台 | 我们的服务器，再转给 DeepSeek |
+| 要朗读的译文 | 开启语音朗读后，在翻译面板点朗读按钮时 | 你选择的语音平台（见下文「语音朗读」） | 不发送（朗读只用你自己的语音平台 Key） |
 
 自带 Key 可选 **OpenAI（ChatGPT）**、**DeepSeek** 与 **DeepL**，请求分别发往 `https://api.openai.com`、`https://api.deepseek.com`， 以及 DeepL 的 `https://api-free.deepl.com`（付费 Key 为 `https://api.deepl.com`）。
 
@@ -252,6 +260,10 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 
 在译文里点一个词查看其他译法时，会把这一段的原文、译文和你选中的部分发给所选平台，与重新翻译这一段相同。你换过的说法会作为用词偏好保存在本机；之后要翻译的文字里出现相同的原文词语时，相关条目（最多 20 条）会随翻译请求一并发送，让译文沿用你的说法。点数翻译时，我们的服务器只把它们用于这次请求，不保存。你可以在设置页查看、删除或清空用词偏好。
 
+### 语音朗读
+
+语音朗读默认关闭。你在设置页打开「语音朗读」并填入自己的语音平台 Key 后，翻译面板的译文旁会出现朗读按钮；只有你点它时，扩展才把这段译文（最多 5000 字）从浏览器直接发给你选择的语音平台：MiniMax（`api.minimax.io`，中国大陆版为 `api.minimaxi.com`）、ElevenLabs（`api.elevenlabs.io`）、Google Gemini（`generativelanguage.googleapis.com`）或 OpenAI（`api.openai.com`，或你填写的接口地址）。请求不经过我们的服务器，不扣点数，也不计入自愿分享的使用记录；生成的语音只在当前页面里播放，不保存。语音平台的 Key 和你按语言选的音色只存在本机。这些平台如何处理收到的文字，适用它们各自的隐私政策。
+
 ### 账户数据
 
 注册或登录后，我们保存：
@@ -293,9 +305,9 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 
 以下数据保存在**你这台设备上**（`chrome.storage.local`；保存的文章、翻好的视频与 PDF、译文缓存在扩展自己的 IndexedDB 里），不走 Chrome 账号同步：
 
-- **API Key**——仅用于在请求头中向你选择的平台鉴权，不会发给我们
+- **API Key**（含语音平台的 Key）——仅用于在请求头中向你选择的平台鉴权，不会发给我们
 - **扩展的登录令牌**——仅发给 `app.huaci.app`，用于点数翻译与账户状态
-- **偏好设置**——目标语言、使用的模型、各项开关
+- **偏好设置**——目标语言、使用的模型、各项开关、朗读音色
 - **整站翻译**：启用的网站域名与专用平台选择
 - **区域翻译规则**：你手动添加的「域名 + CSS 选择器」
 - **用词偏好**——你在译文里换过的说法（原文词语与译法）；翻译时相关条目随请求发送，见上文
@@ -332,8 +344,8 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 | `tabCapture`、`offscreen` | `tabCapture` 仅在你开启实验视频实时字幕时读取当前标签页的声音；默认本机识别，主动选择云端识别时发给浏览器语音服务（Chrome 为 Google，Edge 为 Microsoft Azure）。`offscreen` 还用于整份视频翻译时在本机解码和识别视频文件 |
 | `sidePanel` | 在你打开浏览器侧边栏时显示扩展自己的页面（如翻译面板），不读取网页内容 |
 | 访问 `api.openai.com`、`api.deepseek.com`、`api-free.deepl.com`、`api.deepl.com` | 自带 Key 时向你选定的平台发送翻译请求 |
-| 访问所有网站（`<all_urls>`） | 安装或更新扩展后，向已经打开的网页补注入翻译脚本，不用刷新页面就能划词翻译。脚本只提供翻译入口，不会自行扫描、上传或上报页面内容。你填写的自定义接口地址（代理或中转）也在此范围内，不再单独弹出授权 |
-| 内容脚本匹配所有网站 | 用户可能在任意网页选中文字或指定翻译区域；内容脚本提供翻译入口，仅过滤不含文字的选区。在浏览器内置 PDF 阅读器里还会识别 PDF，以显示「翻译整个 PDF」入口，只有你选择该入口后才读取文件。在 TikTok 页面上还会显示「翻译视频」按钮，只有你点击后才下载视频文件（见整份视频翻译） |
+| 访问所有网站（`<all_urls>`） | 安装或更新扩展后，向已经打开的网页补注入翻译脚本，不用刷新页面就能划词翻译。脚本只提供翻译入口，不会自行扫描、上传或上报页面内容。你填写的自定义接口地址（代理或中转）也在此范围内，不再单独弹出授权；朗读时请求你选择的语音平台同样如此 |
+| 内容脚本匹配所有网站 | 用户可能在任意网页选中文字或指定翻译区域；内容脚本提供翻译入口，仅过滤不含文字的选区。悬停翻译只在你单独轻点设定的按键时读取鼠标所在的那一段。在浏览器内置 PDF 阅读器里还会识别 PDF，以显示「翻译整个 PDF」入口，只有你选择该入口后才读取文件。在 TikTok 页面上还会显示「翻译视频」按钮，只有你点击后才下载视频文件（见整份视频翻译） |
 
 ### 联系方式
 

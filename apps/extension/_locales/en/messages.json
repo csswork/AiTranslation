@@ -3952,6 +3952,9 @@
   "m_bd46b6fa7a35eb7e": {
     "message": "One-time monthly payment"
   },
+  "m_7f455e2ff0be83d7": {
+    "message": "More accurate image translation; new features: hover to translate a paragraph, read translations aloud."
+  },
   "extensionName": {
     "message": "Huaci – AI Translator & Bilingual Reader"
   },

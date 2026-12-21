@@ -1349,6 +1349,69 @@
       "changelog.html"
     ]
   },
+  "图片与截图翻译更准，悬停翻译一段，朗读译文": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "这一版以优化为主：图片和截图翻译认字、盖字更准，PDF 拼段落更准；另外可以悬停翻译网页上的一段，翻译面板能朗读译文。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>图片与截图翻译</b>：盖住原文的底色贴着文字的形状，边缘平滑；贴着图片边的字幕、一个气泡里几种颜色的字都能认全；国旗、图标、进度条不再被当成文字抹掉；只有时间、数字的小块保持原样。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>列表与排行榜</b>：表格、列表和排行榜按格识别，名次、名字、分数分开翻译；同一列表的译文字号一致，较小的次要文字（如评分人数）也会翻译。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>译文字号</b>：英文等译成中文时按文字类型换算字号，译文不再比原文大一圈；中文译成英文时略放大，再按原文的形状排开。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>PDF 翻译</b>：两端对齐撑开词距的正文、按行交错写入的双栏、换行后换了字体子集的段落都能正确拼成段落；有些中文 PDF 把常用字记成长得一样的部首字符，现在会换回正常汉字，用词偏好和缓存照样生效。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>换说法</b>：点词查看其他译法时回复更稳定，出错的情况更少。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>悬停翻译</b>：鼠标停在网页的某一段上，单独轻点一下 Alt（Mac 上是 Option），译文就插在这一段下面，原文不动；再点一下收起。按键可以在设置里换成 Ctrl、Shift 或关闭。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
+  "<b>朗读译文</b>：在设置页打开「语音朗读」并填入自己的语音平台 Key（MiniMax、ElevenLabs、Google Gemini 或 OpenAI）后，翻译面板的译文右下角出现小喇叭，可以按译文语言选音色。朗读直接请求语音平台，不经过我们的服务器，也不扣点数。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "changelog.html"
+    ]
+  },
   "在线视频双语字幕，截图翻译": {
     "kind": "text",
     "tag": "h3",
@@ -2572,7 +2635,7 @@
       "index.html"
     ]
   },
-  "<span class=\"mono release-ver\" data-extension-version>v2.6.0</span> <span>新版：在线视频双语字幕，截图翻译。</span> <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\"/></svg>": {
+  "<span class=\"mono release-ver\" data-extension-version>v2.6.5</span> <span>新版：图片翻译更准，悬停翻译一段，朗读译文。</span> <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\"/></svg>": {
     "kind": "text",
     "tag": "a",
     "pages": [
@@ -5307,7 +5370,7 @@
       "privacy.html"
     ]
   },
-  "最后更新：2026-12-06 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown 原稿</a>": {
+  "最后更新：2026-12-21 · <a class=\"link\" href=\"#english\">English version below</a> · <a class=\"link\" href=\"https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Markdown 原稿</a>": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -5434,6 +5497,20 @@
     ]
   },
   "同上": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "鼠标所在的那一段文字": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "悬停翻译：单独轻点设定的按键（默认 Alt / Option）时": {
     "kind": "text",
     "tag": "td",
     "pages": [
@@ -5636,6 +5713,34 @@
       "privacy.html"
     ]
   },
+  "要朗读的译文": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "开启语音朗读后，在翻译面板点朗读按钮时": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "你选择的语音平台（见下文「语音朗读」）": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "不发送（朗读只用你自己的语音平台 Key）": {
+    "kind": "text",
+    "tag": "td",
+    "pages": [
+      "privacy.html"
+    ]
+  },
   "自带 Key 可选 <b>OpenAI（ChatGPT）</b>、<b>DeepSeek</b> 与 <b>DeepL</b>，请求分别发往 <code>https://api.openai.com</code>、<code>https://api.deepseek.com</code>， 以及 DeepL 的 <code>https://api-free.deepl.com</code>（付费 Key 为 <code>https://api.deepl.com</code>）。": {
     "kind": "text",
     "tag": "p",
@@ -5756,6 +5861,20 @@
     ]
   },
   "在译文里点一个词查看其他译法时，会把这一段的原文、译文和你选中的部分发给所选平台，与重新翻译这一段相同。你换过的说法会作为用词偏好保存在本机；之后要翻译的文字里出现相同的原文词语时，相关条目（最多 20 条）会随翻译请求一并发送，让译文沿用你的说法。点数翻译时，我们的服务器只把它们用于这次请求，不保存。你可以在设置页查看、删除或清空用词偏好。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "语音朗读": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "privacy.html"
+    ]
+  },
+  "语音朗读默认关闭。你在设置页打开「语音朗读」并填入自己的语音平台 Key 后，翻译面板的译文旁会出现朗读按钮；只有你点它时，扩展才把这段译文（最多 5000 字）从浏览器直接发给你选择的语音平台：MiniMax（<code>api.minimax.io</code>，中国大陆版为 <code>api.minimaxi.com</code>）、ElevenLabs（<code>api.elevenlabs.io</code>）、Google Gemini（<code>generativelanguage.googleapis.com</code>）或 OpenAI（<code>api.openai.com</code>，或你填写的接口地址）。请求不经过我们的服务器，不扣点数，也不计入自愿分享的使用记录；生成的语音只在当前页面里播放，不保存。语音平台的 Key 和你按语言选的音色只存在本机。这些平台如何处理收到的文字，适用它们各自的隐私政策。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -5916,7 +6035,7 @@
       "privacy.html"
     ]
   },
-  "<b>API Key</b>——仅用于在请求头中向你选择的平台鉴权，不会发给我们": {
+  "<b>API Key</b>（含语音平台的 Key）——仅用于在请求头中向你选择的平台鉴权，不会发给我们": {
     "kind": "text",
     "tag": "li",
     "pages": [
@@ -5930,7 +6049,7 @@
       "privacy.html"
     ]
   },
-  "<b>偏好设置</b>——目标语言、使用的模型、各项开关": {
+  "<b>偏好设置</b>——目标语言、使用的模型、各项开关、朗读音色": {
     "kind": "text",
     "tag": "li",
     "pages": [
@@ -6147,7 +6266,7 @@
       "privacy.html"
     ]
   },
-  "安装或更新扩展后，向已经打开的网页补注入翻译脚本，不用刷新页面就能划词翻译。脚本只提供翻译入口，不会自行扫描、上传或上报页面内容。你填写的自定义接口地址（代理或中转）也在此范围内，不再单独弹出授权": {
+  "安装或更新扩展后，向已经打开的网页补注入翻译脚本，不用刷新页面就能划词翻译。脚本只提供翻译入口，不会自行扫描、上传或上报页面内容。你填写的自定义接口地址（代理或中转）也在此范围内，不再单独弹出授权；朗读时请求你选择的语音平台同样如此": {
     "kind": "text",
     "tag": "td",
     "pages": [
@@ -6161,7 +6280,7 @@
       "privacy.html"
     ]
   },
-  "用户可能在任意网页选中文字或指定翻译区域；内容脚本提供翻译入口，仅过滤不含文字的选区。在浏览器内置 PDF 阅读器里还会识别 PDF，以显示「翻译整个 PDF」入口，只有你选择该入口后才读取文件。在 TikTok 页面上还会显示「翻译视频」按钮，只有你点击后才下载视频文件（见整份视频翻译）": {
+  "用户可能在任意网页选中文字或指定翻译区域；内容脚本提供翻译入口，仅过滤不含文字的选区。悬停翻译只在你单独轻点设定的按键时读取鼠标所在的那一段。在浏览器内置 PDF 阅读器里还会识别 PDF，以显示「翻译整个 PDF」入口，只有你选择该入口后才读取文件。在 TikTok 页面上还会显示「翻译视频」按钮，只有你点击后才下载视频文件（见整份视频翻译）": {
     "kind": "text",
     "tag": "td",
     "pages": [

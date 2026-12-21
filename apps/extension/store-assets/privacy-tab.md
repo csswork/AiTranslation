@@ -242,7 +242,8 @@ and can point at any site the user chooses. (4) chrome.scripting.executeScript r
 permission for the tab, so right after an install or update the extension can inject the same
 content script into tabs that are already open; without it those pages show no translate button
 until reloaded. The content script only reads the current selection
-or the text of an element the user explicitly marked — or, only after the user chooses "Read this
+or the text of an element the user explicitly marked — or the paragraph under the mouse pointer
+when the user taps the hover-translation key on its own — or, only after the user chooses "Read this
 article bilingually", the article on that page — sends it to the extension's own service worker,
 and does nothing else; it never scans, uploads or reports page content on its own.
 ```
@@ -254,7 +255,7 @@ and does nothing else; it never scans, uploads or reports page content on its ow
 (2) Chrome 是在右键按下的那一刻决定菜单项显隐的，因此在右键之前过滤纯数字、标点或表情组成的选区，任意语言的文字都保留翻译入口。(3) 元素翻译规则按域名保存，可以指向用户选择的任意站点。(4) chrome.scripting.executeScript
 需要对应站点的主机权限：安装或更新后，扩展靠它给已经打开的标签页补注入同一份内容脚本，否则这些
 页面要刷新后才会出现翻译按钮。内容脚本只读取
-当前选区、或用户明确标记过的元素内的文字——以及用户选择「双语阅读这篇文章」之后该页面的正文——
+当前选区、用户明确标记过的元素内的文字、用户单独轻点悬停翻译按键时鼠标所在的那一段——以及用户选择「双语阅读这篇文章」之后该页面的正文——
 并把它交给扩展自己的 service worker，此外不做任何事；它不会自行扫描、上传或上报页面内容。
 ```
 
@@ -312,8 +313,8 @@ PDF（由随包的 pdf.js 解析）。这些都不会作为代码执行。
 
 | 复选框 | 勾选 | 依据 |
 | --- | --- | --- |
-| **Website content**（网站内容） | ✅ **必勾** | 用户划选的文字、区域内的文字、右键的图片、整份 PDF 提取的文字、双语阅读整理出的正文、在线视频的字幕文字、截图翻译里点「翻译」时框选的那部分截图、换说法时的那一段原文与译文，会通过 HTTPS 发往用户选定的平台，或经我们的服务器转给模型服务商。保存的文章与用词偏好存在本机，同样属于本机处理的网站内容 |
-| **Authentication information**（身份验证信息） | ✅ **必勾** | 用户自带的 API Key（只存本机、只发往所选平台）与扩展登录令牌（只发往 app.huaci.app） |
+| **Website content**（网站内容） | ✅ **必勾** | 用户划选的文字、区域内的文字、右键的图片、整份 PDF 提取的文字、双语阅读整理出的正文、在线视频的字幕文字、截图翻译里点「翻译」时框选的那部分截图、悬停翻译时鼠标所在的那一段、换说法时的那一段原文与译文，会通过 HTTPS 发往用户选定的平台，或经我们的服务器转给模型服务商。用户开启语音朗读并点朗读按钮时，翻译面板里的译文从浏览器直接发往用户自带 Key 的语音平台（MiniMax、ElevenLabs、Google Gemini、OpenAI），不经过我们的服务器。保存的文章与用词偏好存在本机，同样属于本机处理的网站内容 |
+| **Authentication information**（身份验证信息） | ✅ **必勾** | 用户自带的 API Key 与语音平台 Key（只存本机、只发往所选平台）与扩展登录令牌（只发往 app.huaci.app） |
 | **Personally identifiable information** | ✅ **必勾** | 注册与登录需要邮箱；账户保存邮箱和用户名（Google 登录只保存账户标识与已验证邮箱），不采集姓名、头像 |
 | **Financial and payment information** | ✅ **勾** | 订阅付款由 Creem 处理，我们不接触卡号；后台保存订单的支付对象 ID、状态、金额、币种与账单国家（付款记录） |
 | **Location** | ✅ **勾** | 托管请求只记录网络服务商提供的两位国家代码；防止重复领取试用时保存网络地址的带密钥单向哈希，不保存地址本身；不请求定位、不采集精确位置 |

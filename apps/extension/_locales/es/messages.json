@@ -3952,6 +3952,9 @@
   "m_bd46b6fa7a35eb7e": {
     "message": "Pago mensual único"
   },
+  "m_7f455e2ff0be83d7": {
+    "message": "Traducción de imágenes más precisa; nuevas funciones: traducir un párrafo al pasar el cursor y leer las traducciones en voz alta."
+  },
   "extensionName": {
     "message": "Huaci – Traductor de IA y lector bilingüe"
   },

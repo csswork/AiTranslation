@@ -100,6 +100,26 @@
       <!-- 新版本加在这里，复制下面一整个 .log-entry 改掉内容即可 -->
       <!-- 预告条目用 id="next"、不写 data-release-version；发布时补上版本号、日期与该属性，并同步 manifest 和首页版本 -->
 
+      <article class="log-entry reveal" id="v2-6-5" data-release-version="2.6.5">
+        <div class="log-when">
+          <span class="log-ver">v2.6.5</span>
+          <div>2026-12-21</div>
+        </div>
+        <div class="log-body">
+          <h3>Bild- und Screenshot-Übersetzung genauer, Absatz-Übersetzung per Hover, Übersetzung vorlesen</h3>
+          <p>Diese Version konzentriert sich auf Verbesserungen: Texterkennung und Abdeckung bei Bild- und Screenshot-Übersetzung sind genauer, die Absatzbildung bei PDFs ist präziser; außerdem lässt sich ein Absatz auf einer Webseite per Hover übersetzen, und das Übersetzungsfeld kann die Übersetzung vorlesen.</p>
+          <ul>
+            <li><b>Bild- und Screenshot-Übersetzung</b>: Die Hintergrundfarbe, die den Originaltext abdeckt, folgt der Form der Schrift und hat glatte Kanten; Untertitel direkt am Bildrand und Texte in mehreren Farben innerhalb einer Sprechblase werden vollständig erkannt; Flaggen, Symbole und Fortschrittsbalken werden nicht mehr fälschlich als Text entfernt; kleine Blöcke, die nur Zeitangaben oder Zahlen enthalten, bleiben unverändert.</li>
+            <li><b>Listen und Ranglisten</b>: Tabellen, Listen und Ranglisten werden zellenweise erkannt; Platz, Name und Punktzahl werden getrennt übersetzt; die Übersetzungen innerhalb derselben Liste haben eine einheitliche Schriftgröße, und auch kleinere Nebentexte (z. B. die Anzahl der Bewertungen) werden übersetzt.</li>
+            <li><b>Schriftgröße der Übersetzung</b>: Bei der Übersetzung ins Chinesische (z. B. aus dem Englischen) wird die Schriftgröße nach Texttyp umgerechnet, sodass die Übersetzung nicht mehr eine Stufe größer als das Original ist; bei der Übersetzung ins Englische wird sie leicht vergrößert und dann entsprechend der Form des Originals angeordnet.</li>
+            <li><b>PDF-Übersetzung</b>: Fließtext mit durch Blocksatz gedehnten Wortabständen, zweispaltige Layouts mit zeilenweise verschränktem Text und Absätze, die nach einem Zeilenumbruch eine andere Font-Subset verwenden, werden korrekt zu Absätzen zusammengesetzt; manche chinesischen PDFs speichern häufige Zeichen als gleich aussehende Radikalzeichen, die nun wieder in normale chinesische Zeichen umgewandelt werden, wobei Wortwahlpräferenzen und Cache weiterhin greifen.</li>
+            <li><b>Umformulierung</b>: Beim Klick auf ein Wort zur Anzeige anderer Übersetzungen sind die Antworten stabiler und Fehler treten seltener auf.</li>
+            <li><b>Hover-Übersetzung</b>: Wenn der Mauszeiger auf einem Absatz einer Webseite steht, genügt ein kurzes Drücken von Alt (auf dem Mac Option), und die Übersetzung wird unter diesem Absatz eingefügt, ohne das Original zu verändern; ein weiterer Druck blendet sie wieder aus. Die Taste lässt sich in den Einstellungen auf Ctrl oder Shift ändern oder deaktivieren.</li>
+            <li><b>Übersetzung vorlesen</b>: Nachdem in den Einstellungen „Sprachausgabe“ aktiviert und ein eigener Key der Sprachplattform (MiniMax, ElevenLabs, Google Gemini oder OpenAI) eingetragen wurde, erscheint unten rechts an der Übersetzung im Übersetzungsfeld ein kleines Lautsprechersymbol, mit dem sich eine Stimme passend zur Zielsprache wählen lässt. Das Vorlesen fragt die Sprachplattform direkt an, läuft nicht über unsere Server und verbraucht keine Punkte.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="log-entry reveal" id="v2-6-0" data-release-version="2.6.0">
         <div class="log-when">
           <span class="log-ver">v2.6.0</span>

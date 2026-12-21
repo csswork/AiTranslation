@@ -76,7 +76,7 @@ const tiny = canvas(W, H, [...first, ...line(400, 300, 6, 4, 2)]);
 const withTiny = S.findShapes(tiny, W, H, [blocks[0], { text: 'tiny©', box: rel(398, 298, 40, 8) }]);
 assert.equal(withTiny.small, 1);
 assert.deepEqual(withTiny.shapes.map((s) => s.text[0]), ['第']);
-console.log('✓ 字不到图片短边 1.5% 的小字丢掉');
+console.log('✓ 字不到图片短边 1% 的小字丢掉');
 
 /* ---- 周围满是细碎纹理（树林、星空）时，字号不被拉小，正常大小的字不当小字丢掉 ---- */
 {
@@ -353,6 +353,89 @@ console.log('✓ 字不到图片短边 1.5% 的小字丢掉');
   }
   assert.ok(!inShape(shape, 327 / W, 345 / H), '框外的潜艇不盖');
   console.log('✓ 文字框描边有缺口、框偏了半列时，字都盖住，框外紧挨着的深色东西不盖');
+}
+
+/* ---- 排行榜截图（原图大小）：名字左边是实心的国旗、下面是进度条和小一号的「N ratings」；模型给「N ratings」的框压在进度条上 ---- */
+{
+  const RW = 1080;
+  const RH = 1350;
+  const data = new Uint8ClampedArray(RW * RH * 4);
+  const fill = (x, y, w, h, rgb) => {
+    for (let yy = y; yy < y + h; yy += 1) for (let xx = x; xx < x + w; xx += 1) data.set([...rgb, 255], (yy * RW + xx) * 4);
+  };
+  fill(0, 0, RW, RH, [30, 31, 38]); // 深色底
+  // 一个拉丁字母：方框加一横（不是实心一片）；down 是下伸笔画（g、p）
+  const letter = (x, y, w, h, t, rgb, down = 0) => {
+    fill(x, y, w, t, rgb); fill(x, y + h - t, w, t, rgb); fill(x, y, t, h, rgb); fill(x + w - t, y, t, h + down, rgb); fill(x, y + (h >> 1) - (t >> 1), w, t, rgb);
+  };
+  const word = (x, y, n, w, h, t, rgb, downAt = -1) => Array.from({ length: n }, (_, i) => {
+    letter(x + i * (w + 4), y, w, h, t, rgb, i === downAt ? 10 : 0);
+    return [x + i * (w + 4), y, w, h];
+  });
+  // 名字：有的带下伸笔画（Japan、Mongolia），单独量字号时会量大
+  const rows = [[6, -1], [9, 3], [5, 1], [8, 6], [5, -1], [7, 2]].map(([n, down], i) => {
+    const y = 40 + i * 210;
+    fill(116, y, 52, 34, [245, 245, 245]); // 国旗：白底
+    fill(132, y + 8, 20, 18, [200, 20, 40]); // 红色的圆（方块代替）
+    const name = word(178, y + 8, n, 14, 18, 3, [236, 236, 236], down);
+    word(970, y + 8, 3, 14, 18, 3, [225, 100, 80]); // 右边的分数
+    fill(72, y + 46, 100 + i * 10, 9, [225, 100, 80]); // 进度条（短的整条落在窗口里）
+    const count = word(72, y + 70, 9, 7, 11, 2, [150, 150, 155]); // 小一号的「N ratings」，比图片短边的 1.5% 还小
+    return { y, name, count };
+  });
+  const ctx = { getImageData(x, y, w, h) {
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let row = 0; row < h; row += 1) out.set(data.subarray(((y + row) * RW + x) * 4, ((y + row) * RW + x + w) * 4), row * w * 4);
+    return { data: out };
+  } };
+  const box = (x, y, w, h) => ({ x: x / RW, y: y / RH, w: w / RW, h: h / RH });
+  const blocks = rows.flatMap(({ y, name }, i) => [
+    { text: 'ABCDEFGHI'.slice(0, name.length), box: box(176, y + 4, name.length * 18 + 4, 28) },
+    // 模型的框偏上：压在进度条上，一半的行下沿刚好碰不到字，另一半压住字的上沿
+    { text: `${i + 2}0 ratings`, box: box(70, y + 44 + (i % 2) * 10, 110, 22) },
+  ]);
+  const { shapes, small } = S.findShapes(ctx, RW, RH, blocks);
+  assert.equal(small, 0, '「N ratings」不当小字丢掉：同一列表里不能有的翻有的不翻');
+  assert.equal(shapes.length, rows.length * 2);
+  const inAny = (x, y) => shapes.some((shape) => inShape(shape, x / RW, y / RH));
+  rows.forEach(({ y, name, count }, i) => {
+    for (const [x, yy, w, h] of [...name, ...count]) assert.ok(inAny(x + w / 2, yy + h / 2), `第 ${i + 1} 行 (${x},${yy}) 没盖住`);
+    assert.ok(!inAny(124, y + 17), `第 ${i + 1} 行的国旗不盖`);
+    assert.ok(!inAny(150, y + 50), `第 ${i + 1} 行的进度条不盖`);
+  });
+  const names = shapes.filter((shape) => /^A/.test(shape.text)).map((shape) => shape.glyph);
+  assert.ok(names.every((g) => g === names[0]), `同一列表的名字用同一个字号：${names.map((g) => (g * RH).toFixed(1))}`);
+  console.log('✓ 排行榜截图：国旗、进度条不盖，压偏的小一号「N ratings」照样盖住，同一列的名字字号一致');
+}
+
+/* ---- 同一列表里起点对齐、大小相近的几项用同一个字号；没对齐或大得多的（标题）各用各的 ---- */
+{
+  const sizes = [16, 18, 21];
+  const items = sizes.map((size, i) => line(40, 40 + i * 50, 6, size, 5));
+  const title = line(300, 40, 4, 30, 6); // 右边另起一处、大得多的标题
+  const page = canvas(W, H, [...items.flat(), ...title]);
+  const { shapes } = S.findShapes(page, W, H, [
+    ...items.map((row, i) => ({ text: 'Abcdef', box: rel(36, 36 + i * 50, 6 * (sizes[i] + 5) + 4, sizes[i] + 8) })),
+    { text: 'Head', box: rel(296, 36, 150, 38) },
+  ]);
+  const listed = shapes.filter((shape) => shape.text === 'Abcdef').map((shape) => shape.glyph);
+  assert.equal(listed.length, 3);
+  assert.ok(listed.every((g) => g === listed[0]), `列表三项字号一致：${listed.map((g) => (g * H).toFixed(1))}`);
+  const head = shapes.find((shape) => shape.text === 'Head').glyph;
+  assert.ok(head > listed[0] * 1.3, `标题保留自己的字号：${(head * H).toFixed(1)}`);
+  console.log('✓ 同一列表里起点对齐、大小相近的几项用同一个字号，标题各用各的');
+}
+
+/* ---- 模型的框短了一行：最后一行被窗口边截住时，往那一边放宽窗口再找一遍 ---- */
+{
+  const rows = [0, 1, 2, 3].map((i) => line(200, 100 + i * 30, 6, 20, 6));
+  // 字是空心的（方框加一横）：实心方块会被当成色块
+  const hollow = rows.flat().flatMap(([x, y, w, h]) => [[x, y, w, 4], [x, y + h - 4, w, 4], [x, y, 4, h], [x + w - 4, y, 4, h], [x, y + 8, w, 4]]);
+  const page = canvas(W, H, hollow);
+  // 框只框住前三行
+  const [shape] = S.findShapes(page, W, H, [{ text: 'aaaaaa\nbbbbbb\ncccccc\ndddddd', box: rel(196, 96, 160, 78) }]).shapes;
+  for (const [x, y, w, h] of rows.flat()) assert.ok(inShape(shape, (x + w / 2) / W, (y + h / 2) / H), `(${x},${y}) 没盖住`);
+  console.log('✓ 模型的框短了一行时，放宽窗口找回最后一行');
 }
 
 /* ---- 聊天截图里消息后面的时间：是另一段更小的字，不并进这一块、不把字号量大 ---- */

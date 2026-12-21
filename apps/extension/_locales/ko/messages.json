@@ -3952,6 +3952,9 @@
   "m_bd46b6fa7a35eb7e": {
     "message": "월간 일시불"
   },
+  "m_7f455e2ff0be83d7": {
+    "message": "이미지 번역이 더 정확해졌습니다. 새로운 기능: 문단에 마우스를 올려 번역, 번역문 읽어주기."
+  },
   "extensionName": {
     "message": "Huaci – AI 번역 및 이중 언어 읽기"
   },

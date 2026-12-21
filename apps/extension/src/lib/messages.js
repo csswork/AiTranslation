@@ -963,7 +963,8 @@ globalThis.AITrMessageIds = {
   "生效中": "m_317c984c99efcf9c",
   "续买": "m_cd5a320e3c08eb5e",
   "一次性年付": "m_eba92516b5ae87d0",
-  "一次性月付": "m_bd46b6fa7a35eb7e"
+  "一次性月付": "m_bd46b6fa7a35eb7e",
+  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "m_7f455e2ff0be83d7"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1929,5 +1930,6 @@ globalThis.AITrEnglish = {
   "生效中": "Active",
   "续买": "Renew",
   "一次性年付": "One-time annual payment",
-  "一次性月付": "One-time monthly payment"
+  "一次性月付": "One-time monthly payment",
+  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "More accurate image translation; new features: hover to translate a paragraph, read translations aloud."
 };

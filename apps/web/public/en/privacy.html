@@ -163,7 +163,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>Privacy policy</h2>
-        <p class="updated">Last updated: 2026-12-06 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown source</a></p>
+        <p class="updated">Last updated: 2026-12-21 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown source</a></p>
       </div>
 
       <div class="policy">
@@ -185,6 +185,7 @@
                 <tr><td>The text you selected</td><td>Using selection translation</td><td>Your chosen provider</td><td>Our server, then forwarded to the model provider</td></tr>
                 <tr><td>Text near the viewport on websites with full-site translation enabled</td><td>Automatic translation after enabling and on subsequent visits to that website</td><td>Your chosen provider</td><td>Our server, then forwarded to the model provider</td></tr>
                 <tr><td>The text inside a region you marked</td><td>When you click the translate button on the selected area</td><td>Same</td><td>Same</td></tr>
+                <tr><td>The paragraph of text under the mouse</td><td>Hover translation: when the configured key (Alt / Option by default) is tapped alone</td><td>Same</td><td>Same</td></tr>
                 <tr><td>Text you type into the translation panel</td><td>Clicking Translate</td><td>Same</td><td>Same</td></tr>
                 <tr><td>Recognized text from video subtitles</td><td>When experimental live video subtitles are enabled</td><td>Same</td><td>Same</td></tr>
                 <tr><td>Text recognized in videos you translate, and video titles</td><td>When you select "Translate this video" (or the "Translate video" button on TikTok)</td><td>Same</td><td>Same</td></tr>
@@ -196,6 +197,7 @@
                 <tr><td>The source paragraph, translation, and selected portion for the wording you want to change</td><td>When you click a word in the translation to view other wordings</td><td>Your selected platform (not available with DeepL)</td><td>Our server, then forwarded to the model provider</td></tr>
                 <tr><td>The image you choose to translate</td><td>Using image translation</td><td>The vision platform you choose</td><td>Our server, then forwarded to DeepSeek</td></tr>
                 <tr><td>The part of the screenshot you select in Screenshot Translation</td><td>When you click Translate in Screenshot Translation</td><td>The vision platform you choose</td><td>Our server, then forwarded to DeepSeek</td></tr>
+                <tr><td>The translation to be read aloud</td><td>When the read-aloud button in the translation panel is clicked after speech playback is enabled</td><td>The speech platform you selected (see 「Speech playback」 below)</td><td>Not sent (playback uses only your own speech platform key)</td></tr>
               </tbody>
             </table>
           </div>
@@ -236,6 +238,9 @@
           <h3>Alternative Wording and Wording Preferences</h3>
           <p>When you click a word in the translation to view other wordings, the source paragraph, the translation, and your selected portion are sent to the selected platform, equivalent to retranslating that paragraph. Wordings you change are saved locally as wording preferences; when the same source term appears in text to be translated later, the relevant entries (up to 20) are sent along with the translation request so the translation follows your wording. For point-based translation, our servers use them only for that request and do not store them. You can view, delete, or clear wording preferences on the settings page.</p>
 
+          <h3>Speech playback</h3>
+          <p>Speech playback is off by default. After you enable 「Speech playback」 on the settings page and enter your own speech platform key, a read-aloud button appears next to the translation in the translation panel; only when you click it does the extension send that translation (up to 5000 characters) directly from the browser to the speech platform you selected: MiniMax (<code>api.minimax.io</code>, or <code>api.minimaxi.com</code> for mainland China), ElevenLabs (<code>api.elevenlabs.io</code>), Google Gemini (<code>generativelanguage.googleapis.com</code>), or OpenAI (<code>api.openai.com</code>, or the endpoint address you enter). Requests do not pass through our servers, do not deduct credits, and are not counted in voluntarily shared usage records; the generated audio plays only on the current page and is not saved. The speech platform key and the voices you select by language are stored only on this device. How these platforms handle the text they receive is governed by their respective privacy policies.</p>
+
           <h3>Account data</h3>
           <p>After registration or login, we store:</p>
           <ul>
@@ -270,9 +275,9 @@
           <h3>What stays on your machine</h3>
           <p>The following data is stored <b>on your device</b> (<code>chrome.storage.local</code>; saved articles, translated videos and PDFs, and translation caches are stored in the extension's own IndexedDB) and is not synced through your Chrome account:</p>
           <ul>
-            <li><b>API Key</b> — used only to authenticate with your chosen platform in request headers; it is never sent to us</li>
+            <li><b>API Key</b> (including speech platform keys) — used only to authenticate with the platform you selected in request headers, and never sent to us</li>
             <li><b>Extension login token</b> — sent only to <code>app.huaci.app</code>, used for point-based translation and account status</li>
-            <li><b>Preferences</b> — target language, model in use, and individual toggles</li>
+            <li><b>Preferences</b> — target language, model used, individual toggles, read-aloud voice</li>
             <li><b>Full-site translation</b>: enabled website domains and dedicated platform selections</li>
             <li><b>Regional translation rules</b>: "domain + CSS selector" entries you add manually</li>
             <li><b>Terminology preferences</b> — the wording you have changed in translations (source term and your preferred translation); relevant entries are sent with translation requests, as described above</li>
@@ -316,11 +321,11 @@
                 </tr>
                 <tr>
                   <td>Access all websites (<code>&lt;all_urls&gt;</code>)</td>
-                  <td>After the extension is installed or updated, inject the translation script into already-open web pages so you can translate selected text without refreshing the page. The script only provides a translation entry point and does not scan, upload, or report page content on its own. Custom endpoint addresses (proxies or relays) that you enter also fall within this scope and no longer trigger a separate authorization prompt</td>
+                  <td>After installing or updating the extension, the translation script is injected into already-open web pages, so selection translation works without refreshing the page. The script only provides the translation entry point and does not scan, upload, or report page content on its own. This also covers the custom endpoint address (proxy or relay) you enter, with no separate authorization prompt; the same applies to requests to the speech platform you select for read-aloud</td>
                 </tr>
                 <tr>
                   <td>Content script on all sites</td>
-                  <td>Users may select text or designate a translation area on any web page; the content script provides the translation entry point and only filters out selections that contain no text. In the browser's built-in PDF viewer it also detects PDFs to show the "Translate entire PDF" entry, and the file is read only after you choose that entry. On TikTok pages it also shows a "Translate video" button, and the video file is downloaded only after you click it (see full video translation)</td>
+                  <td>Users may select text or specify a translation area on any web page; the content script provides the translation entry point and only filters out selections that contain no text. Hover translation reads only the paragraph under the mouse when you separately tap the configured key. In the browser's built-in PDF viewer, it also detects PDFs to show the "Translate entire PDF" entry, and the file is read only after you choose that entry. On TikTok pages, a "Translate video" button is also shown, and the video file is downloaded only after you click it (see full video translation)</td>
                 </tr>
               </tbody>
             </table>

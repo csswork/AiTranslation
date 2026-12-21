@@ -163,7 +163,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>Datenschutzerklärung</h2>
-        <p class="updated">Zuletzt aktualisiert: 2026-12-06 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown-Original</a></p>
+        <p class="updated">Zuletzt aktualisiert: 2026-12-21 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Markdown-Original</a></p>
       </div>
 
       <div class="policy">
@@ -185,6 +185,7 @@
                 <tr><td>Der von Ihnen markierte Text</td><td>Bei der Auswahlübersetzung</td><td>Der von Ihnen gewählte Anbieter</td><td>unseren Server, der sie an den Modellanbieter weiterleitet</td></tr>
                 <tr><td>Texte im sichtbaren Bereich auf Websites mit aktivierter Ganzseitenübersetzung</td><td>Automatische Übersetzung bei Aktivierung und bei späteren Besuchen dieser Website</td><td>Der von Ihnen gewählte Anbieter</td><td>unseren Server, der sie an den Modellanbieter weiterleitet</td></tr>
                 <tr><td>Der Text innerhalb des von Ihnen festgelegten Bereichs</td><td>beim Klick auf die Übersetzen-Schaltfläche im Bereich</td><td>Wie oben</td><td>Wie oben</td></tr>
+                <tr><td>Der Absatz, auf dem sich der Mauszeiger befindet</td><td>Hover-Übersetzung: bei kurzem Drücken der eingestellten Taste (Standard Alt / Option)</td><td>Wie oben</td><td>Wie oben</td></tr>
                 <tr><td>Der Text, den Sie im Übersetzungsbereich eingeben</td><td>Beim Klick auf Übersetzen</td><td>Wie oben</td><td>Wie oben</td></tr>
                 <tr><td>den erkannten Text von Video-Untertiteln</td><td>Bei Aktivierung der experimentellen Echtzeit-Untertitel für Videos</td><td>Wie oben</td><td>Wie oben</td></tr>
                 <tr><td>Der in deinen übersetzten Videos erkannte Text sowie der Videotitel</td><td>Bei Auswahl von „Dieses Video übersetzen“ (oder der Schaltfläche „Video übersetzen“ auf TikTok)</td><td>Wie oben</td><td>Wie oben</td></tr>
@@ -196,6 +197,7 @@
                 <tr><td>Der Originalabschnitt, die Übersetzung und der ausgewählte Teil für die alternative Formulierung</td><td>Beim Anklicken eines Wortes in der Übersetzung, um andere Übersetzungen anzuzeigen</td><td>Deine gewählte Plattform (bei DeepL nicht verfügbar)</td><td>unseren Server, der sie an den Modellanbieter weiterleitet</td></tr>
                 <tr><td>Das von Ihnen zum Übersetzen ausgewählte Bild</td><td>Bei der Bildübersetzung</td><td>Die von Ihnen gewählte visuelle Plattform</td><td>Unser Server, der es an DeepSeek weiterleitet</td></tr>
                 <tr><td>Der von Ihnen im Screenshot-Übersetzer ausgewählte Bildausschnitt</td><td>Beim Klick auf „Übersetzen“ im Screenshot-Übersetzer</td><td>Die von Ihnen gewählte visuelle Plattform</td><td>Unser Server, der es an DeepSeek weiterleitet</td></tr>
+                <tr><td>Die vorzulesende Übersetzung</td><td>Nach Aktivierung der Sprachausgabe beim Klick auf die Vorlesen-Schaltfläche im Übersetzungsfeld</td><td>Die von dir gewählte Sprachplattform (siehe unten „Sprachausgabe“)</td><td>Wird nicht gesendet (das Vorlesen nutzt nur deinen eigenen Key der Sprachplattform)</td></tr>
               </tbody>
             </table>
           </div>
@@ -236,6 +238,9 @@
           <h3>Alternative Formulierungen und Wortwahlpräferenzen</h3>
           <p>Wenn du in der Übersetzung auf ein Wort klickst, um andere Übersetzungen anzuzeigen, werden der Originalabschnitt, die Übersetzung und der ausgewählte Teil an die gewählte Plattform gesendet, was dem erneuten Übersetzen dieses Abschnitts entspricht. Deine geänderten Formulierungen werden als Wortwahlpräferenzen lokal gespeichert; erscheinen dieselben Originalwörter später in zu übersetzenden Texten, werden die betreffenden Einträge (maximal 20) zusammen mit der Übersetzungsanfrage übermittelt, damit die Übersetzung deine Formulierung übernimmt. Bei der Punkte-Übersetzung verwendet unser Server sie nur für diese Anfrage und speichert sie nicht. In den Einstellungen kannst du Wortwahlpräferenzen anzeigen, löschen oder vollständig entfernen.</p>
 
+          <h3>Sprachausgabe</h3>
+          <p>Die Sprachausgabe ist standardmäßig deaktiviert. Nachdem du in den Einstellungen „Sprachausgabe“ aktiviert und einen eigenen Key der Sprachplattform eingetragen hast, erscheint neben der Übersetzung im Übersetzungsfeld eine Vorlesen-Schaltfläche; erst wenn du sie anklickst, sendet die Erweiterung diese Übersetzung (maximal 5000 Zeichen) direkt aus dem Browser an die von dir gewählte Sprachplattform: MiniMax (<code>api.minimax.io</code>, für Festlandchina <code>api.minimaxi.com</code>), ElevenLabs (<code>api.elevenlabs.io</code>), Google Gemini (<code>generativelanguage.googleapis.com</code>) oder OpenAI (<code>api.openai.com</code> oder die von dir eingetragene Endpunktadresse). Die Anfrage läuft nicht über unsere Server, verbraucht keine Punkte und wird nicht in den freiwillig geteilten Nutzungsdaten erfasst; die erzeugte Sprachausgabe wird nur auf der aktuellen Seite abgespielt und nicht gespeichert. Der Key der Sprachplattform und die von dir pro Sprache gewählte Stimme werden nur lokal gespeichert. Für die Verarbeitung des empfangenen Textes durch diese Plattformen gelten deren jeweilige Datenschutzrichtlinien.</p>
+
           <h3>Kontodaten</h3>
           <p>Nach Registrierung oder Anmeldung speichern wir:</p>
           <ul>
@@ -270,9 +275,9 @@
           <h3>Inhalte, die nur auf Ihrem Gerät gespeichert werden</h3>
           <p>Die folgenden Daten werden <b>auf diesem Gerät</b> gespeichert (<code>chrome.storage.local</code>; gespeicherte Artikel, übersetzte Videos und PDFs sowie Übersetzungscaches liegen in der IndexedDB der Erweiterung) und nicht über das Chrome-Konto synchronisiert:</p>
           <ul>
-            <li><b>API Key</b> – wird ausschließlich zur Authentifizierung gegenüber der von dir gewählten Plattform im Anfrage-Header verwendet und nicht an uns gesendet</li>
+            <li><b>API Key</b> (einschließlich der Keys der Sprachplattformen) – wird nur zur Authentifizierung gegenüber der von dir gewählten Plattform im Anfrage-Header verwendet und nicht an uns gesendet</li>
             <li><b>Anmeldetoken der Erweiterung</b> – wird ausschließlich an <code>app.huaci.app</code> gesendet, für Punktübersetzungen und den Kontostatus</li>
-            <li><b>Einstellungen</b> – Zielsprache, verwendetes Modell, einzelne Schalter</li>
+            <li><b>Einstellungen</b> – Zielsprache, verwendetes Modell, einzelne Schalter, Vorlesestimme</li>
             <li><b>Ganzseitenübersetzung</b>: aktivierte Website-Domains und Auswahl der dedizierten Plattform</li>
             <li><b>Regeln für Bereichsübersetzung</b>: von dir manuell hinzugefügte „Domain + CSS-Selektor“</li>
             <li><b>Wortpräferenzen</b> – von Ihnen in Übersetzungen geänderte Formulierungen (Ausgangswort und Übersetzung); bei der Übersetzung werden relevante Einträge mit der Anfrage gesendet, siehe oben</li>
@@ -316,11 +321,11 @@
                 </tr>
                 <tr>
                   <td>Zugriff auf alle Websites (<code>&lt;all_urls&gt;</code>)</td>
-                  <td>Nach der Installation oder Aktualisierung der Erweiterung wird das Übersetzungsskript nachträglich in bereits geöffnete Webseiten injiziert, sodass die Übersetzung per Textauswahl ohne Neuladen der Seite möglich ist. Das Skript stellt lediglich den Einstiegspunkt für die Übersetzung bereit und scannt, überträgt oder meldet keine Seiteninhalte von sich aus. Die von dir angegebene benutzerdefinierte Schnittstellenadresse (Proxy oder Relay) fällt ebenfalls in diesen Bereich; eine separate Autorisierungsabfrage entfällt</td>
+                  <td>Nach der Installation oder Aktualisierung der Erweiterung wird das Übersetzungsskript in bereits geöffnete Webseiten nachinjiziert, sodass die Auswahlübersetzung ohne Neuladen der Seite funktioniert. Das Skript stellt nur den Einstieg zur Übersetzung bereit und scannt, lädt oder meldet keine Seiteninhalte von sich aus. Dies gilt auch für die von Ihnen eingegebene benutzerdefinierte Schnittstellenadresse (Proxy oder Relay); eine separate Autorisierungsabfrage entfällt. Gleiches gilt für Anfragen an die von Ihnen gewählte Sprachplattform beim Vorlesen</td>
                 </tr>
                 <tr>
                   <td>Content-Skript auf allen Websites</td>
-                  <td>Nutzer können auf beliebigen Webseiten Text markieren oder einen Übersetzungsbereich festlegen; das Content-Skript stellt den Übersetzungseinstieg bereit und filtert nur Auswahlen ohne Text. Im integrierten PDF-Reader des Browsers wird zudem PDF erkannt, um den Einstieg „Ganzes PDF übersetzen“ anzuzeigen; die Datei wird erst gelesen, nachdem du diesen Einstieg auswählst. Auf TikTok-Seiten wird außerdem die Schaltfläche „Video übersetzen“ angezeigt; die Videodatei wird erst heruntergeladen, nachdem du darauf klickst (siehe Übersetzung ganzer Videos)</td>
+                  <td>Nutzer können auf beliebigen Webseiten Text auswählen oder einen Übersetzungsbereich festlegen; das Content-Skript stellt den Einstieg zur Übersetzung bereit und filtert lediglich Auswahlen ohne Text heraus. Die Hover-Übersetzung liest den Absatz unter dem Mauszeiger nur dann, wenn Sie die festgelegte Taste einmal kurz drücken. Im integrierten PDF-Reader des Browsers wird zudem PDF erkannt, um den Einstieg „Gesamtes PDF übersetzen“ anzuzeigen; die Datei wird erst gelesen, nachdem Sie diesen Einstieg gewählt haben. Auf TikTok-Seiten wird außerdem die Schaltfläche „Video übersetzen“ angezeigt; die Videodatei wird erst heruntergeladen, nachdem Sie darauf geklickt haben (siehe Übersetzung ganzer Videos)</td>
                 </tr>
               </tbody>
             </table>

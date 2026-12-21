@@ -100,6 +100,26 @@
       <!-- 新版本加在这里，复制下面一整个 .log-entry 改掉内容即可 -->
       <!-- 预告条目用 id="next"、不写 data-release-version；发布时补上版本号、日期与该属性，并同步 manifest 和首页版本 -->
 
+      <article class="log-entry reveal" id="v2-6-5" data-release-version="2.6.5">
+        <div class="log-when">
+          <span class="log-ver">v2.6.5</span>
+          <div>2026-12-21</div>
+        </div>
+        <div class="log-body">
+          <h3>Tradução de imagens e capturas mais precisa, tradução de um parágrafo ao passar o mouse e leitura em voz alta da tradução</h3>
+          <p>Esta versão é focada em otimizações: o reconhecimento de texto e a cobertura do original na tradução de imagens e capturas ficaram mais precisos, e a montagem de parágrafos em PDF também; além disso, é possível traduzir um parágrafo da página ao passar o mouse, e o painel de tradução pode ler a tradução em voz alta.</p>
+          <ul>
+            <li><b>Tradução de imagens e capturas</b>: o fundo que cobre o texto original acompanha o formato das letras, com bordas suaves; legendas junto à borda da imagem e textos de várias cores dentro de um mesmo balão são reconhecidos por completo; bandeiras, ícones e barras de progresso deixam de ser apagados como se fossem texto; pequenos blocos com apenas horários e números permanecem como estão.</li>
+            <li><b>Listas e rankings</b>: tabelas, listas e rankings são reconhecidos célula a célula, com posição, nome e pontuação traduzidos separadamente; o tamanho da fonte das traduções de uma mesma lista é uniforme, e textos secundários menores (como o número de avaliações) também são traduzidos.</li>
+            <li><b>Tamanho da fonte da tradução</b>: ao traduzir do inglês e de outros idiomas para o chinês, o tamanho é convertido conforme o tipo de texto, e a tradução deixa de ficar visivelmente maior que o original; ao traduzir do chinês para o inglês, o texto é ligeiramente ampliado e distribuído conforme o formato do original.</li>
+            <li><b>Tradução de PDF</b>: textos com espaçamento entre palavras esticado por justificação, colunas duplas intercaladas linha a linha e parágrafos que mudam de subconjunto de fonte após a quebra de linha agora são reunidos corretamente em parágrafos; alguns PDFs em chinês registram caracteres comuns como caracteres radicais de aparência idêntica, e agora eles são convertidos de volta para os caracteres chineses normais, com as preferências de terminologia e o cache continuando a funcionar.</li>
+            <li><b>Reformulação</b>: ao clicar em uma palavra para ver outras traduções, as respostas são mais estáveis e ocorrem menos erros.</li>
+            <li><b>Tradução ao passar o mouse</b>: com o mouse sobre um parágrafo da página, toque uma vez a tecla Alt (Option no Mac) e a tradução é inserida abaixo desse parágrafo, sem alterar o original; toque novamente para recolher. A tecla pode ser alterada nas configurações para Ctrl, Shift ou desativada.</li>
+            <li><b>Leitura em voz alta da tradução</b>: após ativar “Leitura em voz alta” na página de configurações e inserir sua própria chave da plataforma de voz (MiniMax, ElevenLabs, Google Gemini ou OpenAI), aparece um pequeno alto-falante no canto inferior direito da tradução no painel de tradução, permitindo escolher a voz conforme o idioma da tradução. A leitura é solicitada diretamente à plataforma de voz, sem passar pelos nossos servidores e sem consumir pontos.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="log-entry reveal" id="v2-6-0" data-release-version="2.6.0">
         <div class="log-when">
           <span class="log-ver">v2.6.0</span>

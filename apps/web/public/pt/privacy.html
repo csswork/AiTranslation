@@ -163,7 +163,7 @@
       <div class="section-head">
         <p class="kicker">Privacy policy</p>
         <h2>Política de privacidade</h2>
-        <p class="updated">Última atualização: 2026-12-06 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Original em Markdown</a></p>
+        <p class="updated">Última atualização: 2026-12-21 · <a class="link" href="https://github.com/csswork/AiTranslation/blob/main/PRIVACY.md" target="_blank" rel="noopener">Original em Markdown</a></p>
       </div>
 
       <div class="policy">
@@ -185,6 +185,7 @@
                 <tr><td>O texto que você selecionou</td><td>Ao usar a tradução de seleção</td><td>O provedor que você escolheu</td><td>Nosso servidor, que encaminha ao provedor do modelo</td></tr>
                 <tr><td>Texto próximo à área visível em sites com tradução de todo o site ativada</td><td>Tradução automática ao ativar e em acessos posteriores a esse site</td><td>O provedor que você escolheu</td><td>Nosso servidor, que encaminha ao provedor do modelo</td></tr>
                 <tr><td>O texto dentro da área que você marcou</td><td>Ao clicar no botão de tradução sobre a área</td><td>Idem</td><td>Idem</td></tr>
+                <tr><td>O parágrafo de texto sob o cursor do mouse</td><td>Tradução ao passar o mouse: ao tocar uma vez a tecla configurada (padrão Alt / Option)</td><td>Idem</td><td>Idem</td></tr>
                 <tr><td>O texto que você digita no painel de tradução</td><td>Ao clicar em traduzir</td><td>Idem</td><td>Idem</td></tr>
                 <tr><td>Texto reconhecido das legendas de vídeo</td><td>Ao ativar as legendas em tempo real do vídeo experimental</td><td>Idem</td><td>Idem</td></tr>
                 <tr><td>Textos reconhecidos no vídeo que você traduziu, e o título do vídeo</td><td>Ao selecionar «Traduzir este vídeo» (ou o botão «Traduzir vídeo» no TikTok)</td><td>Idem</td><td>Idem</td></tr>
@@ -196,6 +197,7 @@
                 <tr><td>O trecho do original, a tradução e a parte selecionada para a qual se deseja outra formulação</td><td>Ao clicar numa palavra na tradução para ver outras opções</td><td>A plataforma escolhida por você (o DeepL não oferece este recurso)</td><td>Nosso servidor, que encaminha ao provedor do modelo</td></tr>
                 <tr><td>A imagem que você escolheu traduzir</td><td>Ao usar a tradução de imagens</td><td>A plataforma visual que você escolheu</td><td>Nosso servidor, que encaminha para o DeepSeek</td></tr>
                 <tr><td>A parte da captura que você seleciona na tradução de capturas</td><td>Ao clicar em «Traduzir» na tradução de capturas</td><td>A plataforma visual que você escolheu</td><td>Nosso servidor, que encaminha para o DeepSeek</td></tr>
+                <tr><td>A tradução a ser lida em voz alta</td><td>Com a leitura em voz alta ativada, ao clicar no botão de leitura no painel de tradução</td><td>A plataforma de voz que você escolheu (veja 「Leitura em voz alta」 abaixo)</td><td>Não enviado (a leitura usa apenas a sua própria chave da plataforma de voz)</td></tr>
               </tbody>
             </table>
           </div>
@@ -236,6 +238,9 @@
           <h3>Outras formulações e preferências de terminologia</h3>
           <p>Ao clicar numa palavra na tradução para ver outras opções, o original e a tradução desse trecho, bem como a parte selecionada, são enviados à plataforma escolhida, da mesma forma que retraduzir o trecho. As formulações que você altera são salvas localmente como preferências de terminologia; quando o mesmo termo original aparecer em textos a traduzir posteriormente, as entradas correspondentes (no máximo 20) são enviadas junto com a solicitação de tradução, para que a tradução siga a sua formulação. Na tradução por pontos, nossos servidores as utilizam apenas para esta solicitação e não as armazenam. Você pode ver, excluir ou limpar as preferências de terminologia na página de configurações.</p>
 
+          <h3>Leitura em voz alta</h3>
+          <p>A leitura em voz alta vem desativada por padrão. Após ativar 「Leitura em voz alta」 na página de configurações e inserir sua própria chave da plataforma de voz, aparece um botão de leitura ao lado da tradução no painel de tradução; somente quando você o clica a extensão envia essa tradução (até 5000 caracteres) diretamente do navegador para a plataforma de voz que você escolheu: MiniMax (<code>api.minimax.io</code>, versão da China continental: <code>api.minimaxi.com</code>), ElevenLabs (<code>api.elevenlabs.io</code>), Google Gemini (<code>generativelanguage.googleapis.com</code>) ou OpenAI (<code>api.openai.com</code>, ou o endereço de API que você informar). A solicitação não passa pelos nossos servidores, não consome pontos e não entra no registro de uso compartilhado voluntariamente; o áudio gerado é reproduzido apenas na página atual e não é salvo. A chave da plataforma de voz e as vozes escolhidas por idioma ficam armazenadas apenas localmente. O tratamento do texto recebido por essas plataformas está sujeito às políticas de privacidade de cada uma.</p>
+
           <h3>Dados da conta</h3>
           <p>Após registrar-se ou fazer login, armazenamos:</p>
           <ul>
@@ -270,9 +275,9 @@
           <h3>O que fica no seu computador</h3>
           <p>Os dados a seguir são salvos <b>neste seu dispositivo</b> (<code>chrome.storage.local</code>; artigos salvos, vídeos e PDFs traduzidos e o cache de traduções ficam no IndexedDB da própria extensão) e não são sincronizados pela conta do Chrome:</p>
           <ul>
-            <li><b>API Key</b> — usada apenas para autenticar no cabeçalho da requisição junto à plataforma que você escolher; não é enviada para nós</li>
+            <li><b>API Key</b> (incluindo a chave da plataforma de voz) — usada apenas para autenticação no cabeçalho da solicitação junto à plataforma que você escolheu, nunca enviada para nós</li>
             <li><b>Token de login da extensão</b> — enviado apenas para <code>app.huaci.app</code>, usado para traduções pagas e status da conta</li>
-            <li><b>Preferências</b> — idioma de destino, modelo usado, cada opção de ativação</li>
+            <li><b>Preferências</b> — idioma de destino, modelo utilizado, opções individuais, voz de leitura</li>
             <li><b>Tradução de todo o site</b>: domínios dos sites ativados e seleção de plataforma dedicada</li>
             <li><b>Regras de tradução por região</b>: «domínio + seletor CSS» adicionados manualmente</li>
             <li><b>Preferências de terminologia</b> — as expressões que você alterou nas traduções (termo original e tradução); ao traduzir, os itens relevantes são enviados com a solicitação, conforme descrito acima</li>
@@ -316,11 +321,11 @@
                 </tr>
                 <tr>
                   <td>Acessar todos os sites (<code>&lt;all_urls&gt;</code>)</td>
-                  <td>Após instalar ou atualizar a extensão, injeta o script de tradução nas páginas já abertas, permitindo traduzir texto selecionado sem recarregar a página. O script apenas fornece o ponto de entrada da tradução e não varre, envia nem reporta o conteúdo da página por conta própria. O endereço de interface personalizado que você preenche (proxy ou intermediário) também está incluído neste escopo, sem solicitação de autorização separada</td>
+                  <td>Após instalar ou atualizar a extensão, injeta novamente o script de tradução nas páginas já abertas, permitindo a tradução por seleção sem recarregar a página. O script apenas fornece o ponto de entrada de tradução e não verifica, envia nem reporta o conteúdo da página por conta própria. O endereço de interface personalizado que você preenche (proxy ou intermediário) também está nesse escopo, sem solicitação de autorização separada; o mesmo vale para a solicitação à plataforma de voz escolhida durante a leitura em voz alta</td>
                 </tr>
                 <tr>
                   <td>Script de conteúdo em todos os sites</td>
-                  <td>O usuário pode selecionar texto ou indicar uma área de tradução em qualquer página da web; o script de conteúdo fornece a entrada de tradução e filtra apenas seleções sem texto. No leitor de PDF integrado do navegador, o PDF também é reconhecido para exibir a entrada «Traduzir o PDF inteiro», e o arquivo só é lido depois que você escolhe essa entrada. Nas páginas do TikTok, também é exibido o botão «Traduzir vídeo», e o arquivo de vídeo só é baixado depois que você clica nele (consulte Tradução de vídeo inteiro)</td>
+                  <td>O usuário pode selecionar texto ou indicar uma área de tradução em qualquer página; o script de conteúdo fornece o ponto de entrada de tradução e apenas filtra seleções sem texto. A tradução ao passar o mouse lê apenas o parágrafo sob o cursor quando você pressiona individualmente a tecla configurada. No leitor de PDF integrado do navegador, o PDF também é reconhecido para exibir a entrada «Traduzir todo o PDF», e o arquivo só é lido depois que você escolhe essa entrada. Em páginas do TikTok, também é exibido o botão «Traduzir vídeo», e o arquivo de vídeo só é baixado depois que você clica (consulte a tradução de vídeo completo)</td>
                 </tr>
               </tbody>
             </table>

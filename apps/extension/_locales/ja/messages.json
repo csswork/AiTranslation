@@ -3952,6 +3952,9 @@
   "m_bd46b6fa7a35eb7e": {
     "message": "月額一括払い"
   },
+  "m_7f455e2ff0be83d7": {
+    "message": "画像翻訳の精度が向上。新機能：段落にカーソルを合わせて翻訳、訳文の読み上げ。"
+  },
   "extensionName": {
     "message": "Huaci – AI翻訳＆バイリンガルリーダー"
   },

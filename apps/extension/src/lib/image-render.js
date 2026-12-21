@@ -238,6 +238,7 @@
    *   给了它：底色只在提示框里取（窗口放宽后常带进气泡外面另一种颜色的画面）；
    *   「比字大得多」这类判断按它算，不受笔画粘连、网点的影响；满地的小点（网点、星空）整批丢掉
    *   prior.border：窗口哪几边就是图片的边（left / top / right / bottom），碰到这几边不算「从窗口外伸进来」
+   *   prior.core：模型原来的框（窗口内像素）；hint 被往外延伸过时，「框外的实心块不是字」仍按它判断
    * @returns {{x,y,w,h,glyph:number}|null} 窗口内像素坐标；glyph 是单个字的大致尺寸
    */
   function inkBox(data, width, height, hint, others = [], withMask = false, prior = null) {
@@ -446,8 +447,10 @@
       if ((pw > cw * 0.6 || ph > ch * 0.6) && sparse(p)) return false; // 对话框描边
       // 知道字大概多大时：碰到窗口边缘、又比一个半字还大的，是气泡外面的画面
       if (expect && p.edge && Math.max(pw, ph) > expect * 1.5) return false;
-      // 被窗口边截断的对话框描边、气泡尾巴：碰到窗口边、又是细细的一截线（外接框里笔画很少，或者很窄）或不到半个字的碎片，不是字
-      if (expect && p.edge && (Math.max(pw, ph) < expect * 0.5 || p.cells / (pw * ph) < 0.35 || Math.min(pw, ph) < expect * 0.2)) return false;
+      // 被窗口边截断的对话框描边、气泡尾巴、旗子：碰到窗口边、又是细细的一截线（外接框里笔画很少，或者很窄）、
+      // 实心的一块（几乎填满外接框）或不到半个字的碎片，不是字
+      if (expect && p.edge && (Math.max(pw, ph) < expect * 0.5 || p.cells / (pw * ph) < 0.35 || p.cells / (pw * ph) > 0.75 ||
+        Math.min(pw, ph) < expect * 0.2)) return false;
       // 按字的颜色找时，带描边的字一个个被描边围着，伸到窗口边上的同色块是画面（浅色的墙、天空）
       if (fill && p.edge) return false;
       return true;
@@ -549,9 +552,20 @@
     const glyph = expect || measured;
     // 单个字的块不会太大：横竖都比字大得多的是画面、圆圈或描边；
     // 一边比两个字还长、另一边又细的是线条（心里话两侧的波浪线、速度线）
+    // 字的笔画不会实心一片：几乎填满外接框、又长又扁的是进度条、色条；
+    // 中心在模型框外、几乎填满外接框、又比一个半字大的是旗子、图标、色块（列表里挨着名字的国旗）
+    const core = prior?.core || hint;
+    const overlapsHint = (p) => {
+      const cx = ((p.x0 + p.x1 + 1) / 2) * cell;
+      const cy = ((p.y0 + p.y1 + 1) / 2) * cell;
+      return cx >= core.x && cx <= core.x + core.w && cy >= core.y && cy <= core.y + core.h;
+    };
     keep = keep.filter((p) => {
       const [pw, ph] = dims(p);
       if (pw > glyph * 2.5 && ph > glyph * 2.5) return false;
+      const filled = p.cells / (pw * ph);
+      if (filled > 0.8 && Math.max(pw, ph) >= Math.min(pw, ph) * 8 && Math.max(pw, ph) > glyph * 2) return false;
+      if (filled > 0.75 && Math.max(pw, ph) >= glyph * 1.5 && !overlapsHint(p)) return false;
       return !(Math.max(pw, ph) > glyph * 2 && Math.min(pw, ph) < glyph * 0.35);
     });
     if (!keep.length) return null;
@@ -650,7 +664,16 @@
     const within = (p) => p.x0 >= hx0 - reach && p.x1 <= hx1 + reach && p.y0 >= hy0 - reach && p.y1 <= hy1 + reach;
     const inHint = (p) => p.x1 >= hx0 && p.x0 <= hx1 && p.y1 >= hy0 && p.y0 <= hy1;
     let chosen = keep.filter(inHint);
-    if (!chosen.length) return null;
+    // 框里一笔也没有（模型的框偏了半行，压在旁边的进度条、空白上）：取离框最近、不到大半个字的那一行字。
+    // 只在按偏离底色找时这样做：按某种字色找时，框外同色的东西（上一行的红旗）会被当成字
+    if (!chosen.length && fill) return null;
+    if (!chosen.length) {
+      const away = (p) => Math.max(hx0 - p.x1 - 1, p.x0 - hx1, hy0 - p.y1 - 1, p.y0 - hy1, 0);
+      const close = keep.filter((p) => away(p) <= glyph * 0.8);
+      if (!close.length) return null;
+      const least = Math.min(...close.map(away));
+      chosen = close.filter((p) => away(p) <= least + glyph * 0.3);
+    }
     // 文字的颜色：提示框里「笔画量 × 与底色的反差」最大的那种颜色——文字一般是反差最大的，
     // 旁边的彩色插画（白板上画的河）反差小；颜色差太多的不并进来
     const tone = (p) => ({ r: p.r / p.n, g: p.g / p.n, b: p.b / p.n });
@@ -725,10 +748,23 @@
       box.x1 = Math.max(...members.map((p) => p.x1));
       box.y1 = Math.max(...members.map((p) => p.y1));
     }
+    // 被窗口边截掉、又紧挨着找到的字的块：字很可能延续到窗口外（模型的框短了一行），调用方可以放大窗口再找
+    const cut = {};
+    for (const p of parts) {
+      const [pw, ph] = dims(p);
+      // 实心的一块（旗子、色块、进度条）不是字
+      if (!p.edge || taken.has(p.id) || Math.max(pw, ph) < glyph * 0.3 || p.cells / (pw * ph) > 0.75) continue;
+      const acrossX = Math.min(p.x1, box.x1) >= Math.max(p.x0, box.x0);
+      const acrossY = Math.min(p.y1, box.y1) >= Math.max(p.y0, box.y0);
+      if (acrossX && p.y1 === ch - 1 && !border.bottom && p.y0 - box.y1 <= gap) cut.bottom = true;
+      if (acrossX && p.y0 === 0 && !border.top && box.y0 - p.y1 <= gap) cut.top = true;
+      if (acrossY && p.x1 === cw - 1 && !border.right && p.x0 - box.x1 <= gap) cut.right = true;
+      if (acrossY && p.x0 === 0 && !border.left && box.x0 - p.x1 <= gap) cut.left = true;
+    }
     const x = box.x0 * cell;
     const y = box.y0 * cell;
     const found = {
-      x, y,
+      x, y, cut,
       w: Math.min(width, (box.x1 + 1) * cell) - x,
       h: Math.min(height, (box.y1 + 1) * cell) - y,
       glyph: glyph * cell,

@@ -3952,6 +3952,9 @@
   "m_bd46b6fa7a35eb7e": {
     "message": "一次性月付"
   },
+  "m_7f455e2ff0be83d7": {
+    "message": "圖片翻譯更準確；新功能：懸停翻譯一段、朗讀譯文。"
+  },
   "extensionName": {
     "message": "劃詞 – AI 翻譯與雙語閱讀"
   },

@@ -16,8 +16,9 @@
 (() => {
   /** 网格长边的格数：几百万像素的图也只要几十毫秒。 */
   const GRID = 600;
-  /** 小字门槛：单个字不到图片短边的 1.5%（至少 8 个原图像素）。 */
-  const SMALL_TEXT = 0.015;
+  /** 小字门槛：单个字不到图片短边的 1%（至少 8 个原图像素）。截图里的次要文字（列表的「86 ratings」）
+   *  常在 1%–1.5% 之间，门槛再高时它们被丢不被丢全看模型的框画得大不大，同一列表里有的翻有的不翻。 */
+  const SMALL_TEXT = 0.01;
   const SMALL_TEXT_PX = 8;
   /** 模型框的短边不到门槛的这么多倍才可能是小字：多行的块再小也不丢。 */
   const SMALL_BOX = 1.5;
@@ -713,74 +714,108 @@
       if (ctx && block.sfx !== true) {
         // 窗口在框外放宽 GROW。框只有一两列（行）宽时至少放宽一个多字：框偏了时，旁边那列字不会被窗口边截住、当成伸进来的画面
         const em = prior.em || 0;
-        const padX = px.w < em * NARROW ? Math.max(px.w * GROW, em * WIDEN) : px.w * GROW;
-        const padY = px.h < em * NARROW ? Math.max(px.h * GROW, em * WIDEN) : px.h * GROW;
-        wx0 = Math.max(0, Math.floor(px.x - padX - 0.01 * width));
-        wy0 = Math.max(0, Math.floor(px.y - padY - 0.01 * height));
-        const wx1 = Math.min(width, Math.ceil(px.x + px.w + padX + 0.01 * width));
-        const wy1 = Math.min(height, Math.ceil(px.y + px.h + padY + 0.01 * height));
-        if (wx1 - wx0 >= 6 && wy1 - wy0 >= 6) {
-          try {
-            const { data } = ctx.getImageData(wx0, wy0, wx1 - wx0, wy1 - wy0);
-            const hint = { x: px.x - wx0, y: px.y - wy0, w: px.w, h: px.h };
-            // 窗口被图片边缘截住的那几边：贴着图片边的字幕碰到它们不算「从窗口外伸进来的画面」
-            const border = { left: wx0 === 0, top: wy0 === 0, right: wx1 === width, bottom: wy1 === height };
-            const ink = (bgFrom) => globalThis.AITrImageRender.inkBox(data, wx1 - wx0, wy1 - wy0, hint, [], true, { ...prior, bgFrom, border, vertical: block.vertical === true });
-            // 底色先按框里最常见的颜色找；再按框边上的颜色找一遍，两种底色不一样时
-            // 留下量出的字号更接近估计值的那个（又粗又大的字，框里最常见的是字的颜色）
-            found = ink('inside');
-            const edge = ink('edge');
-            const differs = (a, b) => Math.max(Math.abs(a.r - b.r), Math.abs(a.g - b.g), Math.abs(a.b - b.b)) > 48;
-            if (edge && (!found || differs(edge.bg, found.bg))) {
-              const off = (f) => {
-                const m = f && lineMetrics(f, block.text, block.vertical === true);
-                return m && prior.em ? Math.abs(Math.log(m.em / prior.em)) : Infinity;
-              };
-              if (off(edge) < off(found)) found = edge;
+        // 找到的字紧挨着被窗口边截掉的笔画（模型的框短了一行、偏了半行）：那一边放宽两个字再找一遍
+        const extra = { left: 0, top: 0, right: 0, bottom: 0 };
+        let first = null;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          const padX = px.w < em * NARROW ? Math.max(px.w * GROW, em * WIDEN) : px.w * GROW;
+          const padY = px.h < em * NARROW ? Math.max(px.h * GROW, em * WIDEN) : px.h * GROW;
+          wx0 = Math.max(0, Math.floor(px.x - padX - extra.left - 0.01 * width));
+          wy0 = Math.max(0, Math.floor(px.y - padY - extra.top - 0.01 * height));
+          const wx1 = Math.min(width, Math.ceil(px.x + px.w + padX + extra.right + 0.01 * width));
+          const wy1 = Math.min(height, Math.ceil(px.y + px.h + padY + extra.bottom + 0.01 * height));
+          if (wx1 - wx0 >= 6 && wy1 - wy0 >= 6) {
+            try {
+              const { data } = ctx.getImageData(wx0, wy0, wx1 - wx0, wy1 - wy0);
+              // 第二遍时提示框也往截断的那一边延伸：已经确认字延续到了框外
+              const hint = { x: px.x - extra.left - wx0, y: px.y - extra.top - wy0, w: px.w + extra.left + extra.right, h: px.h + extra.top + extra.bottom };
+              // 模型原来的框：「框外的实心块不是字」按它判断，延伸过的提示框会把旁边的旗子也框进来
+              const core = { x: px.x - wx0, y: px.y - wy0, w: px.w, h: px.h };
+              // 窗口被图片边缘截住的那几边：贴着图片边的字幕碰到它们不算「从窗口外伸进来的画面」
+              const border = { left: wx0 === 0, top: wy0 === 0, right: wx1 === width, bottom: wy1 === height };
+              const ink = (bgFrom) => globalThis.AITrImageRender.inkBox(data, wx1 - wx0, wy1 - wy0, hint, [], true, { ...prior, core, bgFrom, border, vertical: block.vertical === true });
+              // 底色先按框里最常见的颜色找；再按框边上的颜色找一遍，两种底色不一样时
+              // 留下量出的字号更接近估计值的那个（又粗又大的字，框里最常见的是字的颜色）
+              found = ink('inside');
+              const edge = ink('edge');
+              const differs = (a, b) => Math.max(Math.abs(a.r - b.r), Math.abs(a.g - b.g), Math.abs(a.b - b.b)) > 48;
+              if (edge && (!found || differs(edge.bg, found.bg))) {
+                const off = (f) => {
+                  const m = f && lineMetrics(f, block.text, block.vertical === true);
+                  return m && prior.em ? Math.abs(Math.log(m.em / prior.em)) : Infinity;
+                };
+                if (off(edge) < off(found)) found = edge;
+              }
+              // 再按字的颜色各找一遍：框里最常见的几种颜色轮流当作字的颜色，只认接近它的像素是笔画。
+              // 白字黑边的梗图、字幕压到画面上时，按「偏离底色」找会把整行字和画面连成一片丢掉；
+              // 按字的颜色找，描边就把每个字和画面隔开了。框偏了、框边压在字上时底色也会取成字的颜色，
+              // 所以不先定底色，几种颜色都试，留下最像这段文字的那个（judge 越小越像）。
+              // 普通的黑字白底这几次的结果和原来差不多，照旧
+              const fills = globalThis.AITrImageRender.hintColors(data, wx1 - wx0, wy1 - wy0, hint, 3)
+                .map((inkColor) => globalThis.AITrImageRender.inkBox(data, wx1 - wx0, wy1 - wy0, hint, [], true,
+                  { ...prior, core, bgFrom: 'edge', inkColor, border, vertical: block.vertical === true }))
+                .filter(Boolean);
+              const judge = (f) => judgeFound(f, block, hint, prior);
+              // 每个字都被同一种衬底围住的结果优先；都是的话笔画面积大的优先：白字黑边时白字和黑描边都「被围住」
+              // （白字被描边围着，描边被白字和底色夹着），但字的笔画粗、描边只是细细一圈，抗锯齿的灰边更少；
+              // 实测几张图上字的面积都是描边、灰边的 2–30 倍。其次按分数
+              const solid = (f) => f.outline?.enclosed >= SOLID;
+              const area = (f) => f.mask.reduce((sum, v) => sum + v, 0);
+              const best = fills.reduce((a, f) => {
+                if (!a) return f;
+                if (solid(f) !== solid(a)) return solid(f) ? f : a;
+                if (solid(f)) return area(f) > area(a) ? f : a;
+                return judge(f) < judge(a) ? f : a;
+              }, null);
+              if (best && (!found || (best.cw === found.cw && best.ch === found.ch))) {
+                const r = Math.max(1, Math.round((prior.em || 0) * PAD / best.cell));
+                const covers = found && near(best, found, r);
+                // 原来什么也没找到，或者找到的明显不是这段字（量出的字号和字数对不上）：按字的颜色找到的像字就用。
+                // 原来找到的像字：只有按字的颜色找到的几乎包住了原来的笔画、又多找到一截，
+                // 而且多出来的大都在模型框的那几行里（漏掉的一行、压在画面上的字），才换。
+                // 字边缘的抗锯齿灰色、消息后面的时间、框外的画面也会「多找到一截」，但不在框的行里
+                // 原来找到的框里空着三成以上，按字的颜色找到的又好得多（不到三成的分），也换
+                const was = found ? judge(found) : Infinity;
+                // 原来找到的已经像这段文字、又认出了几种颜色的字（气泡里黑字夹着红字、蓝字）：
+                // 按一种字的颜色找只能找到其中一种，不换；也不换成同色的画面线条（手、头发的轮廓）
+                if (found?.colors > 1 && was < 0.5) { /* 保留原来的结果 */ } else
+                // 按字的颜色找到的是带描边的字、每个字都被描边围住：这是很强的证据，只要像这段文字（分数 < 1）就用它。
+                // 模型的框偏了时，原来的结果可能是框里的画面（衣服褶皱），按框打分反而很好看
+                // 原来找到的已经很像（分数 < 0.2）、按字色找到的明显更差时不换：框偏了一点、取到的「字色」是旁边相近的颜色（米色的被子），
+              // 它也每块都被同一种颜色围住，却带进了大片画面
+              if (solid(best) && judge(best) < 1 && !(was < 0.2 && judge(best) > was + 0.2)) found = best;
+                else if (was >= 1 ? judge(best) < 0.5
+                  : (was >= 0.3 && judge(best) < was * 0.3) ||
+                    (covers >= 0.9 && covers - near(found, best, r) > 0.03 && extraInBand(best, found, r, hint, block.vertical === true) >= 0.7)) found = best;
+              }
+            } catch {
+              found = null;
             }
-            // 再按字的颜色各找一遍：框里最常见的几种颜色轮流当作字的颜色，只认接近它的像素是笔画。
-            // 白字黑边的梗图、字幕压到画面上时，按「偏离底色」找会把整行字和画面连成一片丢掉；
-            // 按字的颜色找，描边就把每个字和画面隔开了。框偏了、框边压在字上时底色也会取成字的颜色，
-            // 所以不先定底色，几种颜色都试，留下最像这段文字的那个（judge 越小越像）。
-            // 普通的黑字白底这几次的结果和原来差不多，照旧
-            const fills = globalThis.AITrImageRender.hintColors(data, wx1 - wx0, wy1 - wy0, hint, 3)
-              .map((inkColor) => globalThis.AITrImageRender.inkBox(data, wx1 - wx0, wy1 - wy0, hint, [], true,
-                { ...prior, bgFrom: 'edge', inkColor, border, vertical: block.vertical === true }))
-              .filter(Boolean);
-            const judge = (f) => judgeFound(f, block, hint, prior);
-            // 每个字都被同一种衬底围住的结果优先；都是的话笔画面积大的优先：白字黑边时白字和黑描边都「被围住」
-            // （白字被描边围着，描边被白字和底色夹着），但字的笔画粗、描边只是细细一圈，抗锯齿的灰边更少；
-            // 实测几张图上字的面积都是描边、灰边的 2–30 倍。其次按分数
-            const solid = (f) => f.outline?.enclosed >= SOLID;
-            const area = (f) => f.mask.reduce((sum, v) => sum + v, 0);
-            const best = fills.reduce((a, f) => {
-              if (!a) return f;
-              if (solid(f) !== solid(a)) return solid(f) ? f : a;
-              if (solid(f)) return area(f) > area(a) ? f : a;
-              return judge(f) < judge(a) ? f : a;
-            }, null);
-            if (best && (!found || (best.cw === found.cw && best.ch === found.ch))) {
-              const r = Math.max(1, Math.round((prior.em || 0) * PAD / best.cell));
-              const covers = found && near(best, found, r);
-              // 原来什么也没找到，或者找到的明显不是这段字（量出的字号和字数对不上）：按字的颜色找到的像字就用。
-              // 原来找到的像字：只有按字的颜色找到的几乎包住了原来的笔画、又多找到一截，
-              // 而且多出来的大都在模型框的那几行里（漏掉的一行、压在画面上的字），才换。
-              // 字边缘的抗锯齿灰色、消息后面的时间、框外的画面也会「多找到一截」，但不在框的行里
-              // 原来找到的框里空着三成以上，按字的颜色找到的又好得多（不到三成的分），也换
-              const was = found ? judge(found) : Infinity;
-              // 原来找到的已经像这段文字、又认出了几种颜色的字（气泡里黑字夹着红字、蓝字）：
-              // 按一种字的颜色找只能找到其中一种，不换；也不换成同色的画面线条（手、头发的轮廓）
-              if (found?.colors > 1 && was < 0.5) { /* 保留原来的结果 */ } else
-              // 按字的颜色找到的是带描边的字、每个字都被描边围住：这是很强的证据，只要像这段文字（分数 < 1）就用它。
-              // 模型的框偏了时，原来的结果可能是框里的画面（衣服褶皱），按框打分反而很好看
-              if (solid(best) && judge(best) < 1) found = best;
-              else if (was >= 1 ? judge(best) < 0.5
-                : (was >= 0.3 && judge(best) < was * 0.3) ||
-                  (covers >= 0.9 && covers - near(found, best, r) > 0.03 && extraInBand(best, found, r, hint, block.vertical === true) >= 0.7)) found = best;
-            }
-          } catch {
-            found = null;
           }
+          if (attempt) {
+            // 放大后反而找不到了、或者不如第一遍像这段文字（按模型原来的框打分）：用第一遍的结果
+            // 第二遍只能在截断的那一边往外接：要包住第一遍找到的字，其余几边不动（否则是放大窗口后带进来的画面）
+            const score = (f, x0, y0) => judgeFound(f, block, { x: px.x - x0, y: px.y - y0, w: px.w, h: px.h }, prior);
+            const edges = (f, x0, y0) => ({ left: f.x + x0, top: f.y + y0, right: f.x + x0 + f.w, bottom: f.y + y0 + f.h });
+            const extends_ = (a, b) => {
+              const tol = Math.max(em, b.glyph || 0) * 0.5;
+              const p0 = edges(a, first.wx0, first.wy0);
+              const p1 = edges(b, wx0, wy0);
+              return ['left', 'top', 'right', 'bottom'].every((side) => {
+                const out = side === 'left' || side === 'top' ? p0[side] - p1[side] : p1[side] - p0[side];
+                return out >= -tol && (extra[side] > 0 || out <= tol);
+              });
+            };
+            if (!found || !extends_(first.found, found) || score(found, wx0, wy0) > score(first.found, first.wx0, first.wy0)) ({ found, wx0, wy0 } = first);
+            break;
+          }
+          // 只看一行行（竖排一列列）排下去的方向：漏掉的是整行（列）字
+          const along = block.vertical === true ? ['left', 'right'] : ['top', 'bottom'];
+          const sides = found?.cut ? Object.keys(found.cut).filter((side) => along.includes(side)) : [];
+          if (!sides.length) break;
+          first = { found, wx0, wy0 };
+          const more = Math.max(em, found.glyph || 0) * 2;
+          for (const side of sides) extra[side] = more;
         }
       }
       let metrics = found ? lineMetrics(found, block.text, block.vertical === true) : null;
@@ -997,6 +1032,39 @@
         if (other.align === 'left' && Math.abs(other.bounds.x * width - x0) <= tol) { shape.align = 'left'; break; }
         if (other.align === 'right' && Math.abs((other.bounds.x + other.bounds.w) * width - x1) <= tol) { shape.align = 'right'; break; }
       }
+    }
+    // 同一列表里同一种样式的几项（起点对齐、量出的字号或单行形状的高矮相差不到四成）用同一个字号：每项单独量时，
+    // 带下伸笔画的词（Japan、Mongolia）、框画得松紧不同的项量出来有大有小，译文跟着忽大忽小
+    const listed = shapes.filter((shape) => !shape.fallback && !shape.sfx);
+    const root = listed.map((_, i) => i);
+    const find = (i) => (root[i] === i ? i : (root[i] = find(root[i])));
+    for (let i = 0; i < listed.length; i += 1) {
+      for (let j = i + 1; j < listed.length; j += 1) {
+        const a = listed[i];
+        const b = listed[j];
+        if (a.vertical !== b.vertical) continue;
+        const least = Math.min(a.glyph, b.glyph) * height;
+        // 字号量偏了的单行项（量成了 x 高度），形状的高矮仍和同列的其他项差不多
+        const across = (shape) => (shape.vertical ? shape.bounds.w * width : shape.bounds.h * height);
+        const single = a.lines <= 1 && b.lines <= 1;
+        if (Math.max(a.glyph, b.glyph) / Math.min(a.glyph, b.glyph) > 1.4 &&
+          !(single && Math.max(across(a), across(b)) / Math.min(across(a), across(b)) <= 1.4)) continue;
+        // 横排看左边，竖排看上边
+        const offset = a.vertical ? Math.abs(a.bounds.y - b.bounds.y) * height : Math.abs(a.bounds.x - b.bounds.x) * width;
+        if (offset <= least * 0.6) root[find(i)] = find(j);
+      }
+    }
+    const styles = new Map();
+    listed.forEach((shape, i) => {
+      const key = find(i);
+      if (!styles.has(key)) styles.set(key, []);
+      styles.get(key).push(shape);
+    });
+    for (const group of styles.values()) {
+      if (group.length < 3) continue;
+      const sizes = group.map((shape) => shape.glyph).sort((a, b) => a - b);
+      const median = sizes[sizes.length >> 1];
+      for (const shape of group) shape.glyph = median;
     }
     return { shapes, small };
   }

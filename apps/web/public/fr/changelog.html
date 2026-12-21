@@ -100,6 +100,26 @@
       <!-- 新版本加在这里，复制下面一整个 .log-entry 改掉内容即可 -->
       <!-- 预告条目用 id="next"、不写 data-release-version；发布时补上版本号、日期与该属性，并同步 manifest 和首页版本 -->
 
+      <article class="log-entry reveal" id="v2-6-5" data-release-version="2.6.5">
+        <div class="log-when">
+          <span class="log-ver">v2.6.5</span>
+          <div>2026-12-21</div>
+        </div>
+        <div class="log-body">
+          <h3>Traduction d'images et de captures d'écran plus précise, traduction au survol d'un paragraphe, lecture audio de la traduction</h3>
+          <p>Cette version est principalement axée sur les optimisations : reconnaissance et masquage plus précis du texte dans les images et captures d'écran, reconstitution plus précise des paragraphes dans les PDF ; en outre, il est possible de traduire au survol un paragraphe d'une page web, et le panneau de traduction peut lire la traduction à voix haute.</p>
+          <ul>
+            <li><b>Traduction d'images et de captures d'écran</b> : le fond qui masque le texte original épouse la forme des caractères, avec des bords lisses ; les sous-titres collés au bord de l'image et les textes de plusieurs couleurs dans une même bulle sont tous reconnus ; les drapeaux, icônes et barres de progression ne sont plus effacés comme du texte ; les petits blocs ne contenant que des heures ou des chiffres restent inchangés.</li>
+            <li><b>Listes et classements</b> : les tableaux, listes et classements sont reconnus cellule par cellule, le rang, le nom et le score sont traduits séparément ; la taille de police des traductions d'une même liste est uniforme, et les textes secondaires plus petits (comme le nombre d'avis) sont également traduits.</li>
+            <li><b>Taille de police de la traduction</b> : lors de la traduction de l'anglais et d'autres langues vers le chinois, la taille est convertie selon le type de texte, la traduction n'est plus nettement plus grande que l'original ; lors de la traduction du chinois vers l'anglais, elle est légèrement agrandie, puis disposée selon la forme du texte original.</li>
+            <li><b>Traduction PDF</b> : les corps de texte justifiés dont l'interlettrage est étiré, les colonnes disposées en alternance ligne par ligne et les paragraphes dont le sous-ensemble de police change après un saut de ligne sont désormais correctement reconstitués en paragraphes ; certains PDF chinois enregistrent des caractères courants sous forme de caractères radicaux visuellement identiques, qui sont maintenant remplacés par les caractères chinois normaux, et les préférences de terminologie ainsi que le cache continuent de s'appliquer.</li>
+            <li><b>Reformulation</b> : lors d'un clic sur un mot pour voir d'autres traductions, les réponses sont plus stables et les erreurs moins fréquentes.</li>
+            <li><b>Traduction au survol</b> : lorsque le curseur s'arrête sur un paragraphe d'une page web, un appui bref sur Alt seul (Option sur Mac) insère la traduction sous ce paragraphe sans modifier l'original ; un nouvel appui la replie. La touche peut être remplacée par Ctrl ou Shift, ou désactivée, dans les paramètres.</li>
+            <li><b>Lecture audio de la traduction</b> : après avoir activé « Lecture vocale » dans la page des paramètres et saisi votre propre clé de plateforme vocale (MiniMax, ElevenLabs, Google Gemini ou OpenAI), un petit haut-parleur apparaît en bas à droite de la traduction dans le panneau de traduction, permettant de choisir une voix selon la langue de la traduction. La lecture interroge directement la plateforme vocale, sans passer par nos serveurs et sans décompter de points.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="log-entry reveal" id="v2-6-0" data-release-version="2.6.0">
         <div class="log-when">
           <span class="log-ver">v2.6.0</span>

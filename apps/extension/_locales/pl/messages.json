@@ -3952,6 +3952,9 @@
   "m_bd46b6fa7a35eb7e": {
     "message": "Jednorazowa płatność miesięczna"
   },
+  "m_7f455e2ff0be83d7": {
+    "message": "Dokładniejsze tłumaczenie obrazów; nowe funkcje: tłumaczenie akapitu po najechaniu kursorem, odczytywanie tłumaczeń na głos."
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },
