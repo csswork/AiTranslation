@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr" data-locale="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Extension de traduction au survol : survolez un paragraphe, appuyez sur Alt pour traduire · Huaci</title>
+<meta name="description" content="Extension de navigateur de traduction au survol : placez le curseur sur un paragraphe d'une page web, appuyez une fois sur Alt (Option sur Mac), la traduction s'insère sous ce paragraphe sans modifier l'original ; appuyez à nouveau pour la replier. Aucune sélection nécessaire, seul ce paragraphe est traduit ; la touche peut être remplacée par Ctrl, Shift ou désactivée." />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/fr/hover-translation.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/hover-translation.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/hover-translation.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/hover-translation.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/hover-translation.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/hover-translation.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/hover-translation.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/hover-translation.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/hover-translation.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/hover-translation.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/hover-translation.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/hover-translation.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/hover-translation.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Huaci" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:url" content="https://huaci.app/fr/hover-translation.html" />
+<meta property="og:title" content="Extension de traduction au survol : survolez un paragraphe, appuyez sur Alt pour traduire · Huaci" />
+<meta property="og:description" content="Extension de navigateur de traduction au survol : placez le curseur sur un paragraphe d'une page web, appuyez une fois sur Alt (Option sur Mac), la traduction s'insère sous ce paragraphe sans modifier l'original ; appuyez à nouveau pour la replier. Aucune sélection nécessaire, seul ce paragraphe est traduit ; la touche peut être remplacée par Ctrl, Shift ou désactivée." />
+<meta property="og:image" content="https://huaci.app/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/fr/hover-translation.html#webpage","url":"https://huaci.app/fr/hover-translation.html","name":"Extension de traduction au survol : survolez un paragraphe, appuyez sur Alt pour traduire · Huaci","headline":"Traduction au survol : survolez un paragraphe, appuyez sur une touche pour traduire","description":"Extension de navigateur de traduction au survol : placez le curseur sur un paragraphe d'une page web, appuyez une fois sur Alt (Option sur Mac), la traduction s'insère sous ce paragraphe sans modifier l'original ; appuyez à nouveau pour la replier. Aucune sélection nécessaire, seul ce paragraphe est traduit ; la touche peut être remplacée par Ctrl, Shift ou désactivée.","inLanguage":"fr","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/fr/#app"},"breadcrumb":{"@id":"https://huaci.app/fr/hover-translation.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/fr/hover-translation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Huaci","item":"https://huaci.app/fr/"},{"@type":"ListItem","position":2,"name":"Fonctionnalités","item":"https://huaci.app/fr/#features"},{"@type":"ListItem","position":3,"name":"Traduction au survol","item":"https://huaci.app/fr/hover-translation.html"}]},{"@type":"FAQPage","@id":"https://huaci.app/fr/hover-translation.html#faq","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Quelle est la différence entre la traduction au survol et la traduction par sélection ?","acceptedAnswer":{"@type":"Answer","text":"La traduction par sélection demande de sélectionner le texte puis de faire un clic droit, la traduction s'affichant dans une fenêtre contextuelle ; la traduction au survol ne demande aucune sélection : un appui sur la touche insère la traduction sous le paragraphe, ce qui convient à la lecture au fil de l'eau."}},{"@type":"Question","name":"Que faire si rien ne se passe après avoir appuyé sur Alt ?","acceptedAnswer":{"@type":"Answer","text":"Le curseur doit être placé sur le texte ; après l'appui, n'appuyez sur aucune autre touche, la traduction se déclenche au relâchement. Vérifiez aussi dans la page des paramètres si « Traduction au survol » est désactivée ou associée à une autre touche ; les pages internes du navigateur et les pages de la boutique d'extensions ne sont pas prises en charge."}},{"@type":"Question","name":"Cela gênera-t-il mon usage habituel des raccourcis ?","acceptedAnswer":{"@type":"Answer","text":"Non. Seul un appui bref et isolé est pris en compte ; les combinaisons de touches et les clics de souris pendant l'appui ne déclenchent rien. Si cela vous gêne encore, vous pouvez changer de touche ou désactiver la fonction."}},{"@type":"Question","name":"Comment la traduction au survol est-elle facturée ?","acceptedAnswer":{"@type":"Answer","text":"Comme les autres traductions, selon la plateforme choisie : la traduction par points déduit des points selon le nombre de caractères de ce paragraphe, votre propre API Key est facturée par la plateforme, et la traduction locale est gratuite. Seul ce paragraphe est traduit, la page entière n'est pas envoyée."}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="/assets/icon128.png" />
+<link rel="apple-touch-icon" href="/assets/icon128.png" />
+<link rel="stylesheet" href="/styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/fr/"><img src="/assets/icon128.png" alt="" width="26" height="26" /> <span>Huaci</span></a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>Fonctionnalités</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="/fr/selection-translation.html">Traduction par sélection</a></li>
+          <li><a href="/fr/hover-translation.html">Traduction au survol</a></li>
+          <li><a href="/fr/image-translation.html">Traduction d'images</a></li>
+          <li><a href="/fr/pdf-translation.html">Traduction de PDF</a></li>
+          <li><a href="/fr/bilingual-reading.html">Lecture bilingue</a></li>
+          <li><a href="/fr/screenshot-translation.html">Traduction de captures d'écran</a></li>
+          <li><a href="/fr/video-subtitles.html">Sous-titres bilingues pour vidéos en ligne</a></li>
+          <li><a href="/fr/video-translation.html">Traduction de vidéos complètes</a></li>
+          <li><a href="/fr/website-translation.html">Traduction de sites entiers</a></li>
+          <li><a href="/fr/element-translation.html">Traduction d'éléments</a></li>
+          <li><a href="/fr/translation-panel.html">Panneau de traduction</a></li>
+          <li><a href="/fr/local-translation.html">Traduction locale</a></li>
+          </ul>
+          <a class="nav-sub-all" href="/fr/#features">Toutes les fonctionnalités</a>
+        </div>
+      </details>
+      <a href="/fr/privacy.html">Confidentialité</a>
+      <a href="/fr/pricing.html">Tarifs</a>
+      <a href="/fr/install.html" class="hide-sm">Installation</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Changer de thème" title="Changer de thème">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>Connexion</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="Emplacement actuel"><a href="/fr/">Huaci</a> <span aria-hidden="true">/</span> <a href="/fr/#features">Fonctionnalités</a> <span aria-hidden="true">/</span> <span data-crumb>Traduction au survol</span></nav>
+        <h1>Traduction au survol : survolez un paragraphe, appuyez sur une touche pour traduire</h1>
+        <p class="fp-lead">Vous lisez une page en langue étrangère et un seul paragraphe vous échappe, sans vouloir le sélectionner puis faire un clic droit ? Placez le curseur sur ce paragraphe et appuyez une fois sur Alt (Option sur Mac) : la traduction s'insère sous le paragraphe, l'original reste intact. Appuyez à nouveau pour la replier.</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> <span data-for-browser="chrome">Installer sur Chrome</span> <span data-for-browser="edge" hidden>Installer sur Edge</span> <span data-for-browser="firefox" hidden>Installer sur Firefox</span> </a> <a class="btn btn-ghost btn-lg" href="/fr/#features">Toutes les fonctionnalités</a></div>
+        <p class="install-note" data-install-note hidden>Ce navigateur ne permet pas d'installer des extensions : ouvrez cette page sur un ordinateur avec Chrome, Edge, Firefox ou un autre navigateur basé sur Chromium.</p>
+      </div>
+      <div class="fp-media">
+        <ul class="fp-keyfacts reveal">
+          <li>Aucune sélection nécessaire, une pression sur une touche suffit pour traduire</li>
+          <li>La traduction s'insère sous le paragraphe, l'original reste intact</li>
+          <li>Seul le paragraphe sous le curseur est traduit</li>
+          <li>La touche est modifiable et peut être désactivée</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>Comment l'utiliser</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div><b>Survolez le paragraphe</b> <span>Placez le curseur sur le paragraphe que vous voulez comprendre.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Appuyez une fois sur Alt</b> <span>Appuyez seul sur Alt (Option sur Mac) puis relâchez, sans appuyer simultanément sur une autre touche.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Lisez la traduction</b> <span>La traduction apparaît sous le paragraphe, signalée par un fin trait à gauche ; l'original reste inchangé.</span></div>
+        </div>
+        <div class="step">
+          <div><b>Appuyez à nouveau pour replier</b> <span>Le curseur sur le paragraphe ou sa traduction, appuyez une nouvelle fois pour replier la traduction.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>Détails des fonctionnalités</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>Seul ce paragraphe est traduit</h3>
+          <p>Seul le paragraphe sous le curseur est traduit, sans parcourir toute la page. Dans une liste contenant des sous-listes ou un message mêlant texte et citations, seule la partie désignée par le curseur est traduite.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>S'adapte à la mise en page du site</h3>
+          <p>La traduction utilise la police, la taille et la couleur d'origine de ce paragraphe et s'affiche sous le texte source ; la mise en forme est conservée dans les listes, les tableaux et les titres.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Sans interférer avec les raccourcis clavier</h3>
+          <p>Seul un appui isolé est pris en compte : les combinaisons comme Ctrl + C ou Alt + Tab, ou un clic de souris pendant l'appui, ne déclenchent pas la traduction.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>La touche est modifiable</h3>
+          <p>Dans la page de paramètres « Traduction au survol », vous pouvez remplacer la touche par Ctrl ou Shift, ou désactiver cette fonction. Avec Shift, la saisie dans un champ de texte ne déclenche rien.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Avec la plateforme de traduction de votre choix</h3>
+          <p>La traduction par points, votre propre API Key et la traduction locale gratuite sont disponibles. Un même texte n'est demandé qu'une seule fois par page.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Pas de traduction si la page est déjà dans la langue cible</h3>
+          <p>Si ce paragraphe est déjà dans la langue cible, aucune requête n'est envoyée : seul un message s'affiche, sans consommer de quota.</p>
+        </div>
+        <div class="fp-detail">
+          <h3>Le code et les champs de saisie ne sont pas traduits</h3>
+          <p>Les blocs de code, les champs de saisie, les zones modifiables et les contenus marqués comme non traduisibles par la page ne sont pas traduits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>Idéal dans ces situations</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use"><b>Une réponse sur un forum</b> <span>L'essentiel est compréhensible, mais un passage bloque.</span></div>
+        <div class="fp-use"><b>Une explication dans une documentation technique</b> <span>Comparer avec l'original pour voir comment les termes sont traduits.</span></div>
+        <div class="fp-use"><b>Un fil de réseau social</b> <span>Lire publication par publication et traduire celle qui vous intéresse.</span></div>
+        <div class="fp-use"><b>Lire l'original en apprenant une langue</b> <span>Lire d'abord l'original, puis consulter la traduction en cas de difficulté.</span></div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>À savoir avant utilisation</h3>
+          <ul>
+          <li>Activée par défaut après l'installation, avec la touche Alt (Option sur Mac) ; vous pouvez la désactiver dans la page de paramètres.</li>
+          <li>Un seul paragraphe à la fois ; pour traduire un article entier, utilisez la lecture bilingue, et pour traduire automatiquement tout un site, la traduction de site complet.</li>
+          <li>Dans la traduction au survol, il n'est pas encore possible de cliquer sur un mot pour changer de formulation.</li>
+          <li>Les pages internes du navigateur et les pages de la boutique d'extensions ne permettent pas l'exécution de l'extension.</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>Quelles données quittent le navigateur</h3>
+          <p>Seul le paragraphe sous le curseur au moment où vous appuyez sur la touche est envoyé à la plateforme de traduction choisie ; sans appui, l'extension ne lit pas le contenu de la page. Avec la traduction locale, le texte ne quitte pas l'ordinateur.</p>
+          <p><a class="link" href="/fr/privacy.html">Lire la politique de confidentialité complète</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>Questions fréquentes</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>Quelle est la différence entre la traduction au survol et la traduction par sélection ?</summary>
+          <div class="faq-a"><p>La traduction par sélection demande de sélectionner le texte puis de faire un clic droit, la traduction s'affichant dans une fenêtre contextuelle ; la traduction au survol ne demande aucune sélection : un appui sur la touche insère la traduction sous le paragraphe, ce qui convient à la lecture au fil de l'eau.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Que faire si rien ne se passe après avoir appuyé sur Alt ?</summary>
+          <div class="faq-a"><p>Le curseur doit être placé sur le texte ; après l'appui, n'appuyez sur aucune autre touche, la traduction se déclenche au relâchement. Vérifiez aussi dans la page des paramètres si « Traduction au survol » est désactivée ou associée à une autre touche ; les pages internes du navigateur et les pages de la boutique d'extensions ne sont pas prises en charge.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Cela gênera-t-il mon usage habituel des raccourcis ?</summary>
+          <div class="faq-a"><p>Non. Seul un appui bref et isolé est pris en compte ; les combinaisons de touches et les clics de souris pendant l'appui ne déclenchent rien. Si cela vous gêne encore, vous pouvez changer de touche ou désactiver la fonction.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Comment la traduction au survol est-elle facturée ?</summary>
+          <div class="faq-a"><p>Comme les autres traductions, selon la plateforme choisie : la traduction par points déduit des points selon le nombre de caractères de ce paragraphe, votre propre API Key est facturée par la plateforme, et la traduction locale est gratuite. Seul ce paragraphe est traduit, la page entière n'est pas envoyée.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>Utilisation combinée</h2>
+        </div>
+      <div class="related reveal"><a href="/fr/selection-translation.html"> <b>Traduction par sélection</b> <span>Sélectionnez une phrase, cliquez droit pour traduire, consultez la traduction dans la fenêtre contextuelle.</span> </a> <a href="/fr/bilingual-reading.html"> <b>Lecture bilingue</b> <span>Un paragraphe original, un paragraphe traduit, sans publicité.</span> </a> <a href="/fr/website-translation.html"> <b>Traduction de site entier</b> <span>Cochez une fois, toutes les pages de ce site sont traduites automatiquement.</span> </a></div>
+      <nav class="fp-all reveal" aria-label="Toutes les fonctionnalités">
+        <p>Autres fonctionnalités</p>
+        <ul>
+          <li><a href="/fr/selection-translation.html">Traduction par sélection</a></li>
+          <li><a href="/fr/image-translation.html">Traduction d'images</a></li>
+          <li><a href="/fr/pdf-translation.html">Traduction de PDF</a></li>
+          <li><a href="/fr/bilingual-reading.html">Lecture bilingue</a></li>
+          <li><a href="/fr/screenshot-translation.html">Traduction de captures d'écran</a></li>
+          <li><a href="/fr/video-subtitles.html">Sous-titres bilingues pour vidéos en ligne</a></li>
+          <li><a href="/fr/video-translation.html">Traduction de vidéos complètes</a></li>
+          <li><a href="/fr/website-translation.html">Traduction de sites entiers</a></li>
+          <li><a href="/fr/element-translation.html">Traduction d'éléments</a></li>
+          <li><a href="/fr/translation-panel.html">Panneau de traduction</a></li>
+          <li><a href="/fr/local-translation.html">Traduction locale</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>Installez-le et essayez dès maintenant</h2>
+      <p>Aucune inscription ni saisie de clé n'est nécessaire : la traduction fonctionne dès l'installation.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">Ajouter à Chrome</span><span data-for-browser="edge" hidden>Ajouter à Edge</span><span data-for-browser="firefox" hidden>Ajouter à Firefox</span></a> <a class="btn btn-ghost" href="/fr/install.html">Instructions d'installation</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · Publié sous GPL-3.0</p>
+      <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/fr/privacy.html">Politique de confidentialité</a> <a href="/fr/terms.html">Conditions de service</a> <a href="/fr/changelog.html">Journal des modifications</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">Signaler un problème</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
+    </div>
+    <p class="foot-note">Ce projet est une œuvre open source indépendante, sans aucune affiliation, autorisation ni partenariat avec OpenAI, DeepSeek, DeepL ou leurs sociétés affiliées. ChatGPT, DeepSeek, DeepL et les autres noms cités sont des marques de leurs propriétaires respectifs, mentionnées ici uniquement pour désigner les API auxquelles cette extension peut se connecter.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

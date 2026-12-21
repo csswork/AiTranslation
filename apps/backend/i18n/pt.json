@@ -109,6 +109,7 @@
   "当前方案：{plan}，有效期至 {date}。到期前续买，时间会接着往后算。": "Plano atual: {plan}, válido até {date}. Se renovar antes do vencimento, o tempo será somado ao período atual.",
   "当前账户已绑定 Google 账号。": "A conta atual já está vinculada a uma conta do Google.",
   "当前邮箱：{email}（已验证）": "E-mail atual: {email} (verificado)",
+  "悬停翻译": "Tradução ao passar o mouse",
   "成功": "Sucesso",
   "或": "ou",
   "截图翻译": "Tradução de capturas",

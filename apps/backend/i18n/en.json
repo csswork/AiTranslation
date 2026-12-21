@@ -109,6 +109,7 @@
   "当前方案：{plan}，有效期至 {date}。到期前续买，时间会接着往后算。": "Current plan: {plan}, valid until {date}. Renew before expiry and the time will be added on.",
   "当前账户已绑定 Google 账号。": "The current account is linked to a Google account.",
   "当前邮箱：{email}（已验证）": "Current email: {email} (verified)",
+  "悬停翻译": "Hover translation",
   "成功": "Success",
   "或": "or",
   "截图翻译": "Screenshot Translation",

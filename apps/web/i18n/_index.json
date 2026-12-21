@@ -21,6 +21,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -38,6 +39,13 @@
     ]
   },
   "<a href=\"/selection-translation.html\">划词翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "404.html"
+    ]
+  },
+  "<a href=\"/hover-translation.html\">悬停翻译</a>": {
     "kind": "text",
     "tag": "li",
     "pages": [
@@ -122,6 +130,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -146,6 +155,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -170,6 +180,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -194,6 +205,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -218,6 +230,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -242,6 +255,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -266,6 +280,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -311,6 +326,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -355,6 +371,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -391,6 +408,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -412,6 +430,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -435,6 +454,31 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
+      "image-translation.html",
+      "index.html",
+      "install.html",
+      "local-translation.html",
+      "pdf-translation.html",
+      "pricing.html",
+      "privacy.html",
+      "screenshot-translation.html",
+      "selection-translation.html",
+      "terms.html",
+      "translation-panel.html",
+      "video-subtitles.html",
+      "video-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "<a href=\"hover-translation.html\">悬停翻译</a>": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "changelog.html",
+      "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -458,6 +502,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -481,6 +526,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -504,6 +550,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -527,6 +574,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -550,6 +598,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -573,6 +622,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -596,6 +646,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -619,6 +670,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -642,6 +694,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -665,6 +718,7 @@
       "bilingual-reading.html",
       "changelog.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -687,6 +741,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "install.html",
       "local-translation.html",
@@ -728,6 +783,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -745,6 +801,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -780,6 +837,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -825,6 +883,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -942,6 +1001,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -987,6 +1047,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -1010,6 +1071,7 @@
     "tag": "li",
     "pages": [
       "bilingual-reading.html",
+      "hover-translation.html",
       "screenshot-translation.html",
       "website-translation.html"
     ]
@@ -1027,6 +1089,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -1051,6 +1114,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -1068,6 +1132,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "install.html",
       "local-translation.html",
@@ -1157,6 +1222,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -1181,6 +1247,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -1198,6 +1265,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -1215,6 +1283,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -1235,6 +1304,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -1255,6 +1325,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "local-translation.html",
       "pdf-translation.html",
@@ -1272,6 +1343,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -1292,6 +1364,7 @@
     "pages": [
       "bilingual-reading.html",
       "element-translation.html",
+      "hover-translation.html",
       "image-translation.html",
       "index.html",
       "install.html",
@@ -2263,6 +2336,329 @@
       "element-translation.html"
     ]
   },
+  "悬停翻译插件：鼠标停在一段上，按一下 Alt 就翻译 · 划词": {
+    "kind": "text",
+    "tag": "title",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "@meta:description|悬停翻译浏览器插件：鼠标停在网页的某一段上，单独轻点一下 Alt（Mac 上是 Option），译文就插在这一段下面，原文不动；再按一下收起。不用划选，只翻这一段，按键可以换成 Ctrl、Shift 或关闭。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "@meta:og:title|悬停翻译插件：鼠标停在一段上，按一下 Alt 就翻译 · 划词": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "@meta:og:description|悬停翻译浏览器插件：鼠标停在网页的某一段上，单独轻点一下 Alt（Mac 上是 Option），译文就插在这一段下面，原文不动；再按一下收起。不用划选，只翻这一段，按键可以换成 Ctrl、Shift 或关闭。": {
+    "kind": "attr",
+    "tag": "meta",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<a href=\"./\">划词</a> <span aria-hidden=\"true\">/</span> <a href=\"./#features\">功能</a> <span aria-hidden=\"true\">/</span> <span data-crumb>悬停翻译</span>": {
+    "kind": "text",
+    "tag": "nav",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "悬停翻译：鼠标停在一段上，按一下键就翻译": {
+    "kind": "text",
+    "tag": "h1",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "读外文网页时只有一段看不懂，又不想划选再右键？把鼠标停在这一段上，单独轻点一下 Alt（Mac 上是 Option），译文就插在这一段下面，原文不动。再按一下收起。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "不用划选，按一下键就翻译": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "译文插在这一段下面，原文不动": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "只翻鼠标所在的这一段": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "按键可以换，也可以关闭": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<b>停在这一段上</b> <span>把鼠标移到想看懂的那一段文字上。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<b>轻点一下 Alt</b> <span>单独按一下 Alt（Mac 上是 Option）再松开，不要同时按别的键。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<b>读译文</b> <span>译文出现在这一段下面，左边一条细线标出是译文，原文保持原样。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<b>再按一下收起</b> <span>鼠标停在这一段或它的译文上，再按一下就收起译文。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "只翻这一段": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "只翻译鼠标所在的那一段，不扫描整个网页。列表项里套着子列表、帖子里文字和引用混排时，也只翻鼠标指着的那部分。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "跟着网页排版": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "译文用这一段原来的字体、字号和颜色，排在原文下面；在列表、表格和标题里也照样排版。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "不误伤快捷键": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "只认单独轻点：按 Ctrl + C、Alt + Tab 这类组合键，或者按住时点了鼠标，都不会触发翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "按键可以换": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "在设置页「悬停翻译」里可以把按键换成 Ctrl 或 Shift，也可以关掉这个功能。选 Shift 时，在输入框里打字不会触发。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "用你选的翻译平台": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "点数翻译、自己的 API Key 和免费的本机翻译都能用。同一个页面里相同的文字只请求一次。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "已是目标语言就不翻": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "hover-translation.html",
+      "website-translation.html"
+    ]
+  },
+  "这一段本来就是目标语言时不发请求，只显示一句提示，不花用量。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "代码和输入框不翻": {
+    "kind": "text",
+    "tag": "h3",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "代码块、输入框、可编辑区域和网页标明不翻译的内容不会被翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<b>论坛里的一条回复</b> <span>大部分能看懂，卡在某一段。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<b>技术文档里的说明</b> <span>对照原文看术语怎么译。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<b>社交媒体动态</b> <span>一条一条地看，想看哪条翻哪条。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<b>学外语时读原文</b> <span>先读原文，读不懂再看译文。</span>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "装好后默认开启，按键是 Alt（Mac 上是 Option）；不想用可以在设置页关掉。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "一次只翻一段；想翻整篇文章可以用双语阅读，想让整个网站都自动翻译可以用整站翻译。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "悬停翻译的译文里暂时不能点词换说法。": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "只有你按键时鼠标所在的那一段文字，会按所选翻译平台发送；不按键时扩展不读取网页内容。用本机翻译时，文字不离开电脑。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "悬停翻译和划词翻译有什么区别？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "划词翻译要先选中文字再右键，译文显示在弹窗里；悬停翻译不用选中，按一下键就把译文插在这一段下面，适合边读边看。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "按了 Alt 没有反应怎么办？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "鼠标要停在文字上，按下后不要再按别的键，松开时才翻译。也请看看设置页「悬停翻译」是不是关掉了或换成了别的键；浏览器内部页面和扩展商店页面不能使用。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "会影响我平时用快捷键吗？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "不会。只有单独轻点一下才算，按组合键、按住时点鼠标都不会触发。如果还是觉得碍事，可以换一个键或者关掉。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "悬停翻译怎么计费？": {
+    "kind": "text",
+    "tag": "summary",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "和其他翻译一样按所选平台：点数翻译按这一段的字数扣点，自己的 API Key 由平台计费，本机翻译免费。只翻这一段，不会把整页送去翻译。": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "<a href=\"selection-translation.html\"> <b>划词翻译</b> <span>选中一句话，右键翻译，弹窗里看译文。</span> </a> <a href=\"bilingual-reading.html\"> <b>双语阅读</b> <span>一段原文、一段译文，没有广告打扰。</span> </a> <a href=\"website-translation.html\"> <b>整站翻译</b> <span>勾选一次，这个网站的页面都自动翻译。</span> </a>": {
+    "kind": "text",
+    "tag": "div",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
   "图片翻译插件：漫画与网页图片原位翻译 · 划词": {
     "kind": "text",
     "tag": "title",
@@ -3071,6 +3467,13 @@
     ]
   },
   "快捷键：<span class=\"mono\">Alt+Shift+T</span>（macOS 为 <span class=\"mono\">Command+Shift+Y</span>）": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html"
+    ]
+  },
+  "不想划选时，鼠标停在一段上轻点 Alt（Mac 上是 Option），译文就插在这一段下面（<a class=\"link\" href=\"hover-translation.html\">悬停翻译</a>）": {
     "kind": "text",
     "tag": "li",
     "pages": [
@@ -8273,13 +8676,6 @@
   "同一个页面里重复出现的文字只请求一次，菜单、按钮这类重复文字不会反复消耗用量。": {
     "kind": "text",
     "tag": "p",
-    "pages": [
-      "website-translation.html"
-    ]
-  },
-  "已是目标语言就不翻": {
-    "kind": "text",
-    "tag": "h3",
     "pages": [
       "website-translation.html"
     ]

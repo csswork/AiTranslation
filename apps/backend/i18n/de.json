@@ -109,6 +109,7 @@
   "当前方案：{plan}，有效期至 {date}。到期前续买，时间会接着往后算。": "Aktuelles Paket: {plan}, gültig bis {date}. Bei Nachkauf vor Ablauf wird die Laufzeit fortgesetzt.",
   "当前账户已绑定 Google 账号。": "Das aktuelle Konto ist mit einem Google-Konto verknüpft.",
   "当前邮箱：{email}（已验证）": "Aktuelle E-Mail: {email} (verifiziert)",
+  "悬停翻译": "Übersetzung beim Hovern",
   "成功": "Erfolgreich",
   "或": "oder",
   "截图翻译": "Screenshot-Übersetzung",

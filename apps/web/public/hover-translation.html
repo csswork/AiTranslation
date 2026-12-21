@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>悬停翻译插件：鼠标停在一段上，按一下 Alt 就翻译 · 划词</title>
+<meta name="description" content="悬停翻译浏览器插件：鼠标停在网页的某一段上，单独轻点一下 Alt（Mac 上是 Option），译文就插在这一段下面，原文不动；再按一下收起。不用划选，只翻这一段，按键可以换成 Ctrl、Shift 或关闭。" />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://huaci.app/hover-translation.html" />
+<!-- i18n:alternates -->
+<link rel="alternate" hreflang="zh-Hans" href="https://huaci.app/hover-translation.html" />
+<link rel="alternate" hreflang="en" href="https://huaci.app/en/hover-translation.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://huaci.app/zh-Hant/hover-translation.html" />
+<link rel="alternate" hreflang="ja" href="https://huaci.app/ja/hover-translation.html" />
+<link rel="alternate" hreflang="ko" href="https://huaci.app/ko/hover-translation.html" />
+<link rel="alternate" hreflang="es" href="https://huaci.app/es/hover-translation.html" />
+<link rel="alternate" hreflang="pt" href="https://huaci.app/pt/hover-translation.html" />
+<link rel="alternate" hreflang="fr" href="https://huaci.app/fr/hover-translation.html" />
+<link rel="alternate" hreflang="de" href="https://huaci.app/de/hover-translation.html" />
+<link rel="alternate" hreflang="ru" href="https://huaci.app/ru/hover-translation.html" />
+<link rel="alternate" hreflang="ar" href="https://huaci.app/ar/hover-translation.html" />
+<link rel="alternate" hreflang="x-default" href="https://huaci.app/hover-translation.html" />
+<!-- /i18n:alternates -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="划词" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://huaci.app/hover-translation.html" />
+<meta property="og:title" content="悬停翻译插件：鼠标停在一段上，按一下 Alt 就翻译 · 划词" />
+<meta property="og:description" content="悬停翻译浏览器插件：鼠标停在网页的某一段上，单独轻点一下 Alt（Mac 上是 Option），译文就插在这一段下面，原文不动；再按一下收起。不用划选，只翻这一段，按键可以换成 Ctrl、Shift 或关闭。" />
+<meta property="og:image" content="https://huaci.app/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- i18n:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"划词","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"WebPage","@id":"https://huaci.app/hover-translation.html#webpage","url":"https://huaci.app/hover-translation.html","name":"悬停翻译插件：鼠标停在一段上，按一下 Alt 就翻译 · 划词","headline":"悬停翻译：鼠标停在一段上，按一下键就翻译","description":"悬停翻译浏览器插件：鼠标停在网页的某一段上，单独轻点一下 Alt（Mac 上是 Option），译文就插在这一段下面，原文不动；再按一下收起。不用划选，只翻这一段，按键可以换成 Ctrl、Shift 或关闭。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://huaci.app/#website"},"about":{"@id":"https://huaci.app/#app"},"breadcrumb":{"@id":"https://huaci.app/hover-translation.html#breadcrumb"},"primaryImageOfPage":"https://huaci.app/assets/og.png"},{"@type":"BreadcrumbList","@id":"https://huaci.app/hover-translation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"划词","item":"https://huaci.app/"},{"@type":"ListItem","position":2,"name":"功能","item":"https://huaci.app/#features"},{"@type":"ListItem","position":3,"name":"悬停翻译","item":"https://huaci.app/hover-translation.html"}]},{"@type":"FAQPage","@id":"https://huaci.app/hover-translation.html#faq","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"悬停翻译和划词翻译有什么区别？","acceptedAnswer":{"@type":"Answer","text":"划词翻译要先选中文字再右键，译文显示在弹窗里；悬停翻译不用选中，按一下键就把译文插在这一段下面，适合边读边看。"}},{"@type":"Question","name":"按了 Alt 没有反应怎么办？","acceptedAnswer":{"@type":"Answer","text":"鼠标要停在文字上，按下后不要再按别的键，松开时才翻译。也请看看设置页「悬停翻译」是不是关掉了或换成了别的键；浏览器内部页面和扩展商店页面不能使用。"}},{"@type":"Question","name":"会影响我平时用快捷键吗？","acceptedAnswer":{"@type":"Answer","text":"不会。只有单独轻点一下才算，按组合键、按住时点鼠标都不会触发。如果还是觉得碍事，可以换一个键或者关掉。"}},{"@type":"Question","name":"悬停翻译怎么计费？","acceptedAnswer":{"@type":"Answer","text":"和其他翻译一样按所选平台：点数翻译按这一段的字数扣点，自己的 API Key 由平台计费，本机翻译免费。只翻这一段，不会把整页送去翻译。"}}]}]}</script>
+<!-- /i18n:jsonld -->
+<link rel="icon" href="assets/icon128.png" />
+<link rel="apple-touch-icon" href="assets/icon128.png" />
+<link rel="stylesheet" href="styles.css" />
+<!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
+<script src="/lang.js"></script>
+<!-- 首次绘制前读回手动选的配色，避免先闪一下另一套。
+     改这段脚本（哪怕一个空格）都要同步 vercel.json 里 CSP 的 sha256，test/csp.mjs 会检查 -->
+<script>(function(d){d.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
+</head>
+<body class="feature-page">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<span class="nav-sentinel" data-nav-sentinel aria-hidden="true"></span>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="./">
+      <img src="assets/icon128.png" alt="" width="26" height="26" />
+      <span>划词</span>
+    </a>
+    <nav class="nav-links">
+      <!-- 功能子菜单：没有脚本时点「功能」展开（<details>）；main.js 在有鼠标的设备上改成悬停展开 -->
+      <details class="nav-menu" data-nav-menu>
+        <summary>功能</summary>
+        <div class="nav-sub">
+          <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="hover-translation.html">悬停翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="pdf-translation.html">PDF 翻译</a></li>
+          <li><a href="bilingual-reading.html">双语阅读</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-subtitles.html">在线视频双语字幕</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+          </ul>
+          <a class="nav-sub-all" href="./#features">全部功能</a>
+        </div>
+      </details>
+      <a href="privacy.html">隐私</a>
+      <a href="pricing.html">价格</a>
+      <a href="install.html" class="hide-sm">安装</a>
+      <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener" data-nav-github>GitHub</a>
+      <!-- 语言切换：选项由 /lang.js 按 i18n/locales.json 里的启用语言填进来 -->
+      <label class="lang notranslate" translate="no">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span data-lang-switcher></span>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换配色" title="切换配色">
+        <svg class="i-sun only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-moon only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <!-- 账户入口：main.js 读取用户端登录状态后显示「登录」或用户名；读不到状态时保持隐藏 -->
+      <a class="account-link is-login" href="https://app.huaci.app/login" data-account hidden>登录</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 功能介绍页：首屏讲清这项功能是什么、怎么开始，右边放演示视频（没有视频的功能放要点） -->
+  <section class="fp-hero">
+    <div class="wrap fp-hero-grid">
+      <div class="fp-hero-copy">
+        <nav class="crumbs" aria-label="当前位置">
+          <a href="./">划词</a>
+          <span aria-hidden="true">/</span>
+          <a href="./#features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span data-crumb>悬停翻译</span>
+        </nav>
+        <h1>悬停翻译：鼠标停在一段上，按一下键就翻译</h1>
+        <p class="fp-lead">读外文网页时只有一段看不懂，又不想划选再右键？把鼠标停在这一段上，单独轻点一下 Alt（Mac 上是 Option），译文就插在这一段下面，原文不动。再按一下收起。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+            <span data-for-browser="chrome">安装到 Chrome</span>
+            <span data-for-browser="edge" hidden>安装到 Edge</span>
+            <span data-for-browser="firefox" hidden>安装到 Firefox</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="./#features">全部功能</a>
+        </div>
+        <p class="install-note" data-install-note hidden>这个浏览器装不了扩展：请在电脑上用 Chrome、Edge、Firefox 或其他 Chromium 内核浏览器打开本页。</p>
+      </div>
+      <div class="fp-media">
+        <ul class="fp-keyfacts reveal">
+          <li>不用划选，按一下键就翻译</li>
+          <li>译文插在这一段下面，原文不动</li>
+          <li>只翻鼠标所在的这一段</li>
+          <li>按键可以换，也可以关闭</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="how">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">How it works</p>
+          <h2>怎么用</h2>
+        </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div>
+            <b>停在这一段上</b>
+            <span>把鼠标移到想看懂的那一段文字上。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>轻点一下 Alt</b>
+            <span>单独按一下 Alt（Mac 上是 Option）再松开，不要同时按别的键。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>读译文</b>
+            <span>译文出现在这一段下面，左边一条细线标出是译文，原文保持原样。</span>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <b>再按一下收起</b>
+            <span>鼠标停在这一段或它的译文上，再按一下就收起译文。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="details">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Details</p>
+          <h2>功能细节</h2>
+        </div>
+      <div class="fp-details reveal">
+        <div class="fp-detail">
+          <h3>只翻这一段</h3>
+          <p>只翻译鼠标所在的那一段，不扫描整个网页。列表项里套着子列表、帖子里文字和引用混排时，也只翻鼠标指着的那部分。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>跟着网页排版</h3>
+          <p>译文用这一段原来的字体、字号和颜色，排在原文下面；在列表、表格和标题里也照样排版。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>不误伤快捷键</h3>
+          <p>只认单独轻点：按 Ctrl + C、Alt + Tab 这类组合键，或者按住时点了鼠标，都不会触发翻译。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>按键可以换</h3>
+          <p>在设置页「悬停翻译」里可以把按键换成 Ctrl 或 Shift，也可以关掉这个功能。选 Shift 时，在输入框里打字不会触发。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>用你选的翻译平台</h3>
+          <p>点数翻译、自己的 API Key 和免费的本机翻译都能用。同一个页面里相同的文字只请求一次。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>已是目标语言就不翻</h3>
+          <p>这一段本来就是目标语言时不发请求，只显示一句提示，不花用量。</p>
+        </div>
+        <div class="fp-detail">
+          <h3>代码和输入框不翻</h3>
+          <p>代码块、输入框、可编辑区域和网页标明不翻译的内容不会被翻译。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="uses">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">Use cases</p>
+          <h2>适合这些时候</h2>
+        </div>
+      <div class="fp-uses reveal">
+        <div class="fp-use">
+          <b>论坛里的一条回复</b>
+          <span>大部分能看懂，卡在某一段。</span>
+        </div>
+        <div class="fp-use">
+          <b>技术文档里的说明</b>
+          <span>对照原文看术语怎么译。</span>
+        </div>
+        <div class="fp-use">
+          <b>社交媒体动态</b>
+          <span>一条一条地看，想看哪条翻哪条。</span>
+        </div>
+        <div class="fp-use">
+          <b>学外语时读原文</b>
+          <span>先读原文，读不懂再看译文。</span>
+        </div>
+      </div>
+      <div class="fp-notes reveal">
+        <div class="fp-note">
+          <h3>使用前要知道</h3>
+          <ul>
+          <li>装好后默认开启，按键是 Alt（Mac 上是 Option）；不想用可以在设置页关掉。</li>
+          <li>一次只翻一段；想翻整篇文章可以用双语阅读，想让整个网站都自动翻译可以用整站翻译。</li>
+          <li>悬停翻译的译文里暂时不能点词换说法。</li>
+          <li>浏览器内部页面和扩展商店页面不允许扩展运行。</li>
+          </ul>
+        </div>
+        <div class="fp-note">
+          <h3>哪些内容会离开浏览器</h3>
+          <p>只有你按键时鼠标所在的那一段文字，会按所选翻译平台发送；不按键时扩展不读取网页内容。用本机翻译时，文字不离开电脑。</p>
+          <p><a class="link" href="privacy.html">阅读完整的隐私政策</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题：构建时同时生成 FAQPage 结构化数据 -->
+  <section class="section fp-section" id="faq">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">FAQ</p>
+          <h2>常见问题</h2>
+        </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>悬停翻译和划词翻译有什么区别？</summary>
+          <div class="faq-a"><p>划词翻译要先选中文字再右键，译文显示在弹窗里；悬停翻译不用选中，按一下键就把译文插在这一段下面，适合边读边看。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>按了 Alt 没有反应怎么办？</summary>
+          <div class="faq-a"><p>鼠标要停在文字上，按下后不要再按别的键，松开时才翻译。也请看看设置页「悬停翻译」是不是关掉了或换成了别的键；浏览器内部页面和扩展商店页面不能使用。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>会影响我平时用快捷键吗？</summary>
+          <div class="faq-a"><p>不会。只有单独轻点一下才算，按组合键、按住时点鼠标都不会触发。如果还是觉得碍事，可以换一个键或者关掉。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>悬停翻译怎么计费？</summary>
+          <div class="faq-a"><p>和其他翻译一样按所选平台：点数翻译按这一段的字数扣点，自己的 API Key 由平台计费，本机翻译免费。只翻这一段，不会把整页送去翻译。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fp-section" id="more">
+    <div class="wrap">
+        <div class="section-head wide reveal">
+          <p class="kicker">More</p>
+          <h2>搭配使用</h2>
+        </div>
+      <div class="related reveal">
+        <a href="selection-translation.html">
+          <b>划词翻译</b>
+          <span>选中一句话，右键翻译，弹窗里看译文。</span>
+        </a>
+        <a href="bilingual-reading.html">
+          <b>双语阅读</b>
+          <span>一段原文、一段译文，没有广告打扰。</span>
+        </a>
+        <a href="website-translation.html">
+          <b>整站翻译</b>
+          <span>勾选一次，这个网站的页面都自动翻译。</span>
+        </a>
+      </div>
+      <nav class="fp-all reveal" aria-label="全部功能">
+        <p>其他功能</p>
+        <ul>
+          <li><a href="selection-translation.html">划词翻译</a></li>
+          <li><a href="image-translation.html">图片翻译</a></li>
+          <li><a href="pdf-translation.html">PDF 翻译</a></li>
+          <li><a href="bilingual-reading.html">双语阅读</a></li>
+          <li><a href="screenshot-translation.html">截图翻译</a></li>
+          <li><a href="video-subtitles.html">在线视频双语字幕</a></li>
+          <li><a href="video-translation.html">整份视频翻译</a></li>
+          <li><a href="website-translation.html">整站翻译</a></li>
+          <li><a href="element-translation.html">元素翻译</a></li>
+          <li><a href="translation-panel.html">翻译面板</a></li>
+          <li><a href="local-translation.html">本机翻译</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta reveal">
+      <h2>现在装上试试</h2>
+      <p>不用注册，也不用填 Key，装好就能翻译。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj" target="_blank" rel="noopener" data-install data-edge-href="https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe" data-firefox-href="https://addons.mozilla.org/firefox/addon/huaci-ai-translator/"><span data-for-browser="chrome">添加到 Chrome</span><span data-for-browser="edge" hidden>添加到 Edge</span><span data-for-browser="firefox" hidden>添加到 Firefox</span></a>
+        <a class="btn btn-ghost" href="install.html">安装说明</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p>© 2026 Haibo · 以 GPL-3.0 发布</p>
+      <nav class="foot-links">
+        <a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">反馈问题</a>
+        <a href="mailto:support@huaci.app">support@huaci.app</a>
+      </nav>
+    </div>
+    <p class="foot-note">
+      本项目为独立的开源作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。
+      ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。
+    </p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

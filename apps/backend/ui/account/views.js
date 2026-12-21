@@ -27,6 +27,7 @@ const NAV = [
 /** 页头「功能」子菜单：官网的功能介绍页，顺序与官网页头一致（test/web.test.mjs 对照）。 */
 const FEATURE_PAGES = [
   { page: 'selection-translation.html', label: k('划词翻译') },
+  { page: 'hover-translation.html', label: k('悬停翻译') },
   { page: 'image-translation.html', label: k('图片翻译') },
   { page: 'pdf-translation.html', label: k('PDF 翻译') },
   { page: 'bilingual-reading.html', label: k('双语阅读') },
