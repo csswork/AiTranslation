@@ -42,8 +42,8 @@ const latest = W.NOTES[0].version;
   assert.equal(W.noteFor('2.6.0', '2.5.0'), null, '降级不提醒');
   assert.equal(W.noteFor(undefined, '2.6.0'), null, '新安装没有旧版本，不提醒');
   assert.equal(W.noteFor('2.4.0', '2.5.0'), null, '没有说明的版本不提醒');
-  assert.equal(W.noteFor('2.6.0', '2.6.5')?.version, '2.6.5', '修复号版本有说明时照样提醒');
-  assert.equal(W.noteFor('2.5.0', '2.6.5')?.version, '2.6.5', '跨过几个有说明的版本时只提醒最新的');
+  assert.equal(W.noteFor('2.6.0', '2.7.0')?.version, '2.7.0', '从上一个有说明的版本升上来，提醒新的');
+  assert.equal(W.noteFor('2.5.0', '2.7.0')?.version, '2.7.0', '跨过几个有说明的版本时只提醒最新的');
   assert.equal(W.compare('2.10.0', '2.9.0'), 1, '按数字比较版本');
   console.log('✓ 跨过有说明的版本才提醒；修复版、降级、新安装、无说明的版本不提醒');
 }
