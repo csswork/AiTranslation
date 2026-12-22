@@ -121,7 +121,7 @@ for (const loc of enabled) {
       const caps = [.../<ol class="demo-caps">([\s\S]*?)<\/ol>/.exec(frame)[1].matchAll(/<li>([^\n]+)<\/li>/g)];
       assert.ok(caps.length >= 3 && caps.length === cues.length, where + ' 说明与时间点条数不一致');
       assert.ok(cues[0] === 0 && cues.every((at, i) => i === 0 || at > cues[i - 1]), where + ' 时间点应从 0 开始递增');
-      assert.match(frame, /<div class="demo-title" aria-hidden="true"><span>[^<]+<\/span><\/div>/, where + ' 缺片头标题');
+      assert.match(frame, /<div class="demo-title" aria-hidden="true"><p>[^<]+<\/p><\/div>/, where + ' 缺片头标题');
     }
   }
 }

@@ -823,6 +823,47 @@
       "bilingual-reading.html"
     ]
   },
+  "双语阅读": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "bilingual-reading.html",
+      "index.html",
+      "privacy.html"
+    ]
+  },
+  "右键打开双语阅读": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "index.html"
+    ]
+  },
+  "没有广告，一段原文一段译文": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "index.html"
+    ]
+  },
+  "选中一个词，换个说法": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "index.html"
+    ]
+  },
+  "保存下来，以后接着看": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "bilingual-reading.html",
+      "index.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-reader-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
@@ -2117,6 +2158,38 @@
       "element-translation.html"
     ]
   },
+  "元素翻译": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "element-translation.html",
+      "index.html"
+    ]
+  },
+  "右键，记住想翻的区域": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "element-translation.html",
+      "index.html"
+    ]
+  },
+  "以后停上去，就有翻译按钮": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "element-translation.html",
+      "index.html"
+    ]
+  },
+  "点一下，这一块原位翻好": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "element-translation.html",
+      "index.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-element-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
@@ -2388,6 +2461,41 @@
   "@alt|悬停翻译演示视频的画面": {
     "kind": "attr",
     "tag": "img",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "悬停翻译": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "停在看不懂的那一段": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "轻点 <kbd>Alt</kbd> 译文就在原文下面": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "哪段不懂，点哪段": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "hover-translation.html"
+    ]
+  },
+  "再点一下，收起译文": {
+    "kind": "text",
+    "tag": "li",
     "pages": [
       "hover-translation.html"
     ]
@@ -2699,6 +2807,46 @@
     "tag": "img",
     "pages": [
       "image-translation.html"
+    ]
+  },
+  "图片翻译": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "image-translation.html",
+      "index.html"
+    ]
+  },
+  "右键图片，直接翻译": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "image-translation.html",
+      "index.html"
+    ]
+  },
+  "译文写回图里原来的位置": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "image-translation.html",
+      "index.html"
+    ]
+  },
+  "原图、译文，一键切换": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "image-translation.html",
+      "index.html"
+    ]
+  },
+  "翻好的图可以下载": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "image-translation.html",
+      "index.html"
     ]
   },
   "<a class=\"link\" href=\"assets/demo-image-zh.mp4\">观看演示视频</a>": {
@@ -3297,14 +3445,6 @@
       "index.html"
     ]
   },
-  "双语阅读": {
-    "kind": "text",
-    "tag": "text",
-    "pages": [
-      "index.html",
-      "privacy.html"
-    ]
-  },
   "城市交通的静默变革": {
     "kind": "text",
     "tag": "text",
@@ -3428,7 +3568,8 @@
     "kind": "text",
     "tag": "h3",
     "pages": [
-      "index.html"
+      "index.html",
+      "selection-translation.html"
     ]
   },
   "选中一段文字，右键翻译，译文显示在页面中间的弹窗里。": {
@@ -3473,19 +3614,36 @@
       "index.html"
     ]
   },
+  "选中看不懂的一句话": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "selection-translation.html"
+    ]
+  },
+  "点一下，译文就在旁边": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "selection-translation.html"
+    ]
+  },
+  "点译文里的词，换个说法": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "selection-translation.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-selection-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
       "index.html",
       "selection-translation.html"
-    ]
-  },
-  "图片翻译": {
-    "kind": "text",
-    "tag": "h3",
-    "pages": [
-      "index.html"
     ]
   },
   "右键一张图片，按文字形状自动识别并排版，改进字号、对齐与背景色。译文可逐段拖动、改字、调字号或重翻，下载和复制会保留修改；音效字也可选择翻译。": {
@@ -3528,6 +3686,7 @@
     "tag": "h3",
     "pages": [
       "index.html",
+      "pdf-translation.html",
       "privacy.html"
     ]
   },
@@ -3573,6 +3732,38 @@
       "index.html"
     ]
   },
+  "右键 PDF，翻译整份": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "pdf-translation.html"
+    ]
+  },
+  "左边原文，右边译文": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "pdf-translation.html"
+    ]
+  },
+  "排版和表格都保留": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "pdf-translation.html"
+    ]
+  },
+  "也可以只看译文": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "pdf-translation.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-pdf-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
@@ -3586,7 +3777,8 @@
     "tag": "h3",
     "pages": [
       "index.html",
-      "privacy.html"
+      "privacy.html",
+      "video-translation.html"
     ]
   },
   "在网页视频上右键「翻译这个视频」，扩展取下整个视频文件，在本机识别语音，再整篇翻译成双语字幕，跟着播放显示在视频上。": {
@@ -3629,6 +3821,30 @@
     "tag": "p",
     "pages": [
       "index.html"
+    ]
+  },
+  "没有字幕？右键翻译这个视频": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "video-translation.html"
+    ]
+  },
+  "听出原话，配上双语字幕": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "video-translation.html"
+    ]
+  },
+  "整份字幕，随时翻看、修改": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "video-translation.html"
     ]
   },
   "<a class=\"link\" href=\"assets/demo-video-zh.mp4\">观看演示视频</a>": {
@@ -3688,6 +3904,39 @@
       "index.html"
     ]
   },
+  "在线视频双语字幕": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html",
+      "privacy.html",
+      "video-subtitles.html"
+    ]
+  },
+  "右键正在看的视频": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "video-subtitles.html"
+    ]
+  },
+  "译文和原文字幕一起显示": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "video-subtitles.html"
+    ]
+  },
+  "点字幕里的词，换个说法": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "video-subtitles.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-stream-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
@@ -3745,19 +3994,61 @@
       "index.html"
     ]
   },
+  "截图翻译": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "index.html",
+      "privacy.html",
+      "screenshot-translation.html"
+    ]
+  },
+  "右键开始截图": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "screenshot-translation.html"
+    ]
+  },
+  "框选页面上任意区域": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "screenshot-translation.html"
+    ]
+  },
+  "点一下，原位变成译文": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "screenshot-translation.html"
+    ]
+  },
+  "还能圈画标注": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "screenshot-translation.html"
+    ]
+  },
+  "一键下载": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "screenshot-translation.html"
+    ]
+  },
   "<a class=\"link\" href=\"assets/demo-screenshot-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
       "index.html",
       "screenshot-translation.html"
-    ]
-  },
-  "元素翻译": {
-    "kind": "text",
-    "tag": "h3",
-    "pages": [
-      "index.html"
     ]
   },
   "右键网页上的某一块区域，给它加一个翻译按钮。点一下，这块文字换成译文；再点一下，换回原文。": {
@@ -3799,7 +4090,8 @@
     "kind": "text",
     "tag": "h3",
     "pages": [
-      "index.html"
+      "index.html",
+      "translation-panel.html"
     ]
   },
   "一个单独的翻译页面：左边贴原文，右边出译文。适合翻译不在网页上的文字。": {
@@ -3828,6 +4120,30 @@
     "tag": "p",
     "pages": [
       "index.html"
+    ]
+  },
+  "粘贴一大段文字": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "translation-panel.html"
+    ]
+  },
+  "自动开始翻译，左右对照": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "translation-panel.html"
+    ]
+  },
+  "点小喇叭，听译文": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "index.html",
+      "translation-panel.html"
     ]
   },
   "<a class=\"link\" href=\"assets/demo-panel-zh.mp4\">观看演示视频</a>": {
@@ -4705,6 +5021,42 @@
   "@alt|本机翻译演示视频的画面": {
     "kind": "attr",
     "tag": "img",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "本机翻译": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "local-translation.html",
+      "privacy.html"
+    ]
+  },
+  "平台换成本机翻译": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "下载一次语言包": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "免费，不需要 API Key": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "文字不离开你的电脑": {
+    "kind": "text",
+    "tag": "li",
     "pages": [
       "local-translation.html"
     ]
@@ -5640,13 +5992,6 @@
       "privacy.html"
     ]
   },
-  "本机翻译": {
-    "kind": "text",
-    "tag": "h3",
-    "pages": [
-      "privacy.html"
-    ]
-  },
   "文字只在你的电脑上处理，不经过我们的服务器，也不发给任何翻译平台。": {
     "kind": "text",
     "tag": "p",
@@ -6193,23 +6538,9 @@
       "privacy.html"
     ]
   },
-  "在线视频双语字幕": {
-    "kind": "text",
-    "tag": "h3",
-    "pages": [
-      "privacy.html"
-    ]
-  },
   "你在 YouTube、Bilibili、Netflix、Coursera、Udemy 或 TED 的播放器上点双语字幕按钮、在扩展图标弹窗里开启，或在带字幕轨的视频上选择「翻译这个视频」时，扩展读取视频页面已经提供的字幕轨（含平台自动生成的字幕），不下载视频文件，也不识别声音。在这 6 个网站上，字幕由运行在该页面里的脚本用页面自己的身份读取，只请求该平台的字幕地址；在其他网站上，只读取浏览器已经为页面加载好的字幕轨。字幕文字随播放进度分批（当前位置往后约 3 分钟）按所选翻译模式发给翻译平台或我们的服务器，见上表；不保存到「视频翻译」页，我们不接收视频或音频。": {
     "kind": "text",
     "tag": "p",
-    "pages": [
-      "privacy.html"
-    ]
-  },
-  "截图翻译": {
-    "kind": "text",
-    "tag": "h3",
     "pages": [
       "privacy.html"
     ]
@@ -8571,6 +8902,41 @@
   "@alt|整站翻译演示视频的画面": {
     "kind": "attr",
     "tag": "img",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "整站翻译": {
+    "kind": "text",
+    "tag": "p",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "右键勾选一次": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "整页自动翻译": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "往下滚，接着翻": {
+    "kind": "text",
+    "tag": "li",
+    "pages": [
+      "website-translation.html"
+    ]
+  },
+  "点开别的页面，也自动翻": {
+    "kind": "text",
+    "tag": "li",
     "pages": [
       "website-translation.html"
     ]

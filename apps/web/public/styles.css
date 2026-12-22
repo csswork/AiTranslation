@@ -324,14 +324,14 @@ main, .nav, .foot { position: relative; z-index: 1; }
   position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 6%;
   background: var(--bg); text-align: center; transition: opacity .25s ease;
 }
-.demo-title span {
-  padding: .06em .2em; font: 700 clamp(1.5rem, 8.5cqi, 5.5rem)/1.3 var(--font-serif); text-wrap: balance;
+.demo-title p {
+  margin: 0; padding: .06em .2em; font: 700 clamp(1.5rem, 8.5cqi, 5.5rem)/1.3 var(--font-serif); text-wrap: balance;
   background: linear-gradient(light-dark(#cfd1f6, #3b3e86), light-dark(#cfd1f6, #3b3e86)) no-repeat 0 0 / 0 100%;
 }
-:root:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .demo-title span { font-size: clamp(1.3rem, 6.4cqi, 4.2rem); }
-[dir="rtl"] .demo-title span { background-position: 100% 0; }
+:root:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .demo-title p { font-size: clamp(1.3rem, 6.4cqi, 4.2rem); }
+[dir="rtl"] .demo-title p { background-position: 100% 0; }
 /* 「划词」的选区扫过标题 */
-.is-titling .demo-title span { animation: demo-select .55s .15s cubic-bezier(.2, .7, .2, 1) both; }
+.is-titling .demo-title p { animation: demo-select .55s .15s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes demo-select { to { background-size: 100% 100%; } }
 .is-playing .demo-title { opacity: 0; }
 
