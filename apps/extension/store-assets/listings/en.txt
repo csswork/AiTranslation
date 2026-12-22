@@ -1,78 +1,69 @@
-Select, right-click, and keep reading. Read whole articles side by side with their translation, and translate selected text, images and PDFs right where they are—without switching tabs or copying and pasting.
+Read the web in your own language without leaving the page. Translate selected text, whole articles, images, PDFs, screenshots and online video subtitles right where you see them.
 
-Huaci – AI Translator & Bilingual Reader is an open-source browser extension built on Manifest V3. Use free local text translation where supported, key-free hosted credits, or your own OpenAI, DeepSeek or DeepL API key.
+Huaci – AI Translator & Bilingual Reader is an open-source browser extension built on Manifest V3. Use hosted translation without an API key, connect your own OpenAI, DeepSeek or DeepL account, or translate text on your device for free where the browser supports it.
 
-LOCAL AND AUTOMATIC WEBSITE TRANSLATION (NEW IN 2.3.0)
+▍Translate as you read
 
-• Local text translation: on supported browsers and devices, download language pairs in Settings and translate offline for free, without an API key or credits. Text stays on your device. Use it for selections, page regions, websites, the text panel, PDFs, bilingual reading and recognized captions. Availability and languages depend on the browser and downloaded packs. Local mode does not provide image recognition or alternative wordings; unsupported controls are hidden.
-• Automatic website translation: right-click and enable “Translate this website”. Text near the viewport is translated as you scroll, including on later visits, until you disable it. Repeated text on a page reuses translations. Choose a separate provider in Settings; the first use of a paid provider asks for confirmation.
-• More natural wording: revised style guides improve phrasing, terminology and tone for Chinese and other target languages.
-• Better automatic image translation: improved text shapes, font sizing, alignment, vertical text and background colors. Move a passage, edit its translation or size, or retranslate just that passage. Exported images keep your edits. Optionally translate sound effects; recognized images are cached on the current page, with navigation between images.
+• Selected text: select text, right-click and choose “Translate to…”, or use the floating button. The translation appears in a movable popup; expand the original, copy the result or switch the target language.
+• Hover translation: rest the pointer on a paragraph and tap Alt (Option on Mac) on its own. The translation appears below the paragraph; tap again to collapse it. Change the key or turn it off in Settings.
+• Whole websites: right-click and enable “Translate this website”. Text near the viewport is translated as you scroll, including on later visits, until you turn it off. The first use of a paid provider asks for confirmation.
+• Webpage regions: add a translation button to the part of a website you use often. Rules are saved by domain, and the original text can be restored.
+• Translation panel: paste longer text and compare the source and translation side by side.
 
 ▍Bilingual reading
 
-Right-click anywhere on a page without selecting text and choose “Read this article bilingually”. A light sweeps across the page as the title and body are detected, then a clean reading page opens next to it with each original paragraph aligned beside its translation. Navigation, sidebars, ad slots and recommendation widgets are left out and never sent for translation.
+Right-click an ordinary webpage without selecting text and choose “Read this article bilingually”. The title and body are detected on your device, navigation and ad slots are left out, and a clean reading page opens with each paragraph beside its translation. Adjust the layout, light or dark appearance, font and width. Save an article with its translation on your device and reopen it later without translating it again.
 
-• Side by side, every paragraph pair starts at the same height; you can also stack them, or show only the translation or only the original
-• Light, dark or follow-system appearance, plus adjustable color palette, font, size, line height and page width—all remembered
-• “Save” keeps the article and its translation on your device; open it again from the list on the right without translating it again, or delete it when you no longer need it
+▍Video subtitles
 
-▍Click a word for another wording—and keep your preferred terms
+• Bilingual subtitles for online video: when the subtitles button is available in the player, click it. The extension reads the subtitles the video already has, including automatic ones, and shows the original and translation together. Only subtitles near the playback position are translated. Other videos with a subtitle track can be started from the toolbar popup.
+• Whole videos: right-click a directly hosted video (up to 100 MB and 10 minutes) and choose “Translate this video”, or use the button on TikTok. Speech is recognized on your device where supported. If you select ChatGPT with your own key, the audio is sent to OpenAI for transcription instead. Translated videos and subtitles are kept on your device.
+• Live captions are experimental and off by default. Tab audio is sent to your browser's speech recognition service only if you explicitly choose cloud recognition.
 
-On the reading page, in the selection popup, in the translation panel and on the PDF page, click a word in the translation—or drag over a few words—to see several alternative renderings with short notes, or type your own. Replace the same word elsewhere in one go.
+Speech recognition depends on the browser, device and language, and not every video can be translated.
 
-Wordings you choose are remembered on your device as wording preferences: later translations of text that contains the same source term follow your choice. Review and delete them in Settings.
+▍Images, screenshots and PDFs
 
-▍Translation tools
+• Images: recognize the text and place the translation back over the original, following the shape of the letters. Tables and lists are translated cell by cell, and vertical Japanese text can stay vertical. Adjust any passage and export the translated image.
+• Screenshot translation: capture an area or the whole window, annotate it with boxes, arrows and a pen, translate the text in place, then download or copy it. The selected area is sent only when you click Translate.
+• Whole PDFs: right-click in the browser's PDF viewer to translate the document with its layout, figures and tables kept in place. Compare both versions and print or save as PDF. The file is parsed locally; only extracted text is translated. Scanned pages without extractable text are not supported.
 
-• Selected text
-Select text and choose “Translate to…” from the right-click menu. The translation appears in a centered popup, word by word where the provider supports streaming. You can also use the floating button next to a selection, or the shortcut ⌘⇧Y on macOS / Alt+Shift+T elsewhere. The popup can be dragged, shows the original on demand, and translates the original again when you switch the target language.
+Image recognition needs a vision-capable model. Hosted mode includes it; DeepL and local translation do not.
 
-• Images
-Right-click an image to recognize its text. Each passage is outlined along its strokes, and the translation is placed back over the original without the passages covering each other. Vertical Japanese text, as in manga, stays vertical when translated into Chinese, Japanese or Korean. Review the detected shapes first—move, edit, delete or draw new ones—before translating, or select just the areas you need (rectangles or circles). Download or copy the result as a new image.
+▍Your words, your voice
 
-• Whole PDFs
-In the browser's built-in PDF viewer, right-click without selecting text to translate the entire document in a page next to it. Translations are laid over the original positions, so layout, figures and table lines stay in place. Compare side by side, show only the translation or only the original, and save the result as a PDF through the print dialog. You can also drop a local PDF onto the translation page.
+• Click a word in a translation to see alternative wordings with short notes, or type your own. Your choices are saved on your device and applied to later translations. DeepL and local translation do not provide alternatives.
+• Read aloud: turn it on in Settings and add your own MiniMax, ElevenLabs, Google Gemini or OpenAI key to play translations in the translation panel. Choose a voice for each language.
+• Translation cache: with your own API key, repeated text is reused from an encrypted cache on your device instead of being requested again.
 
-• Page regions
-Right-click an area of a page to add a translation button to it. Click once to replace the text in that area with its translation, and again to restore the original. Rules are remembered per website.
+▍24 languages
 
-• Translation panel
-A dedicated page with the original on the left and the translation on the right, for longer passages or text from outside the browser. Detect the source language automatically or choose it yourself.
+Simplified Chinese, Traditional Chinese, English, Spanish, Portuguese, French, German, Italian, Dutch, Russian, Ukrainian, Polish, Turkish, Arabic, Hebrew, Persian, Hindi, Bengali, Urdu, Indonesian, Vietnamese, Thai, Japanese and Korean. Interface, source and target languages are independent. Support varies by provider and feature.
 
-24 interface and target languages: Simplified Chinese, Traditional Chinese, English, Spanish, Portuguese, French, German, Italian, Dutch, Russian, Ukrainian, Polish, Turkish, Arabic, Hebrew, Persian, Hindi, Bengali, Urdu, Indonesian, Vietnamese, Thai, Japanese and Korean. Interface, source and target languages are independent settings, and Arabic, Hebrew, Persian and Urdu interfaces use a right-to-left layout.
+▍Free trial and optional subscription
 
-▍Translation modes
+Hosted translation needs no API key. A new eligible installation receives a guest trial, and signing in with an email code or Google adds trial credits. Credits do not expire: 1 credit covers 500 characters, and failed translations are not charged.
 
-• Key-free credit translation
-A new eligible installation receives a guest trial (claims are limited per network), and signing up with email or Google adds more credits. Credits never expire and are deducted by the amount of text actually translated (1 credit per 500 characters); failed translations are not charged. Once trial credits run out, credit translation requires a subscription, which gives unlimited use (fair use), renews automatically and can be canceled at any time. See the website and your account center for current trial amounts and prices.
+After trial credits run out, hosted translation requires a subscription. It gives unlimited use under reasonable-use limits, renews automatically and can be cancelled at any time. See the website and your account center for current trial amounts and prices.
 
-• Your own API key
-Enter your own OpenAI, DeepSeek or DeepL key. Requests go directly from your browser to that provider, which bills you for usage. Image recognition requires a vision-capable model; DeepL does not offer image recognition or alternative wordings.
+The extension is free to install and use with your own API key; your provider may charge separately. Local text translation is free and needs no key or credits. Its availability and languages depend on the browser and the language packs you download.
 
 ▍Privacy
 
-• Local translation keeps text on your device. Online modes send requested content to the chosen service. Automatic website translation processes text only on websites you explicitly enable, including later visits.
-• With your own key, content goes directly to the provider you chose, never through us.
-• With credit translation, content passes through our server to a model provider; the server does not store your text, translations or images.
-• API keys, wording preferences and saved articles stay on your device and are not synced through your browser account.
-• No ads, tracking or third-party analytics. The complete source code is available under GPL-3.0.
+• Content is processed only when you ask for a translation or on websites you explicitly enable. Local text translation stays on your device.
+• With your own key, requests go directly to your selected provider. Read aloud sends the translation directly to your speech provider.
+• Hosted mode sends the requested text or images through our server to a model provider. Our server does not retain original text, images or translations.
+• PDF files, saved articles, translated videos, wording preferences and API keys stay in local extension storage and are not synced through your browser account.
+• Accounts keep the email address, username and records needed for sign-in, usage, credits and billing. No advertising, tracking SDKs or device fingerprinting.
+• All executable code is included in the package. Source is available under GPL-3.0.
 
-Live video captions are an experimental feature, off by default. Speech is recognized on your device by default; if you explicitly choose cloud recognition, audio is sent to your browser's speech recognition service.
+▍Good to know
 
-▍Known limitations
+Browser-protected pages and extension stores cannot be translated. Single text requests are limited to 6,000 characters; longer content uses batches. Forums, social networks and pages behind a login may not be detected completely as articles. Shortcut: Alt+Shift+T, or Command+Shift+Y on macOS. Requires Chrome or Edge 128 or later.
 
-• Browser-protected pages, such as internal chrome:// pages and the extension stores, cannot be used.
-• A single selection can contain up to 6,000 characters; longer selections are truncated with a notice.
-• Bilingual reading detects articles from the page structure; forums, social networks and pages behind a login may not be detected completely.
-• Scanned and password-protected PDFs are not supported yet.
-• Available languages, image recognition and streaming depend on the provider and model you choose.
+Independent project; not affiliated with OpenAI, DeepSeek, DeepL. Names identify compatible services and remain their owners' trademarks.
 
-Requires Chrome or Edge 128 or later.
-
-An independent open-source project, not affiliated with, endorsed by or sponsored by OpenAI, DeepSeek, DeepL or their affiliates. ChatGPT, DeepSeek, DeepL and other names are trademarks of their respective owners and are used only to identify compatible services.
-
-Support: support@huaci.app
 Website: https://huaci.app/
-Source code and issue reports: https://github.com/csswork/AiTranslation
+Support: support@huaci.app
+Source and issues: https://github.com/csswork/AiTranslation
 Privacy policy: https://huaci.app/privacy.html

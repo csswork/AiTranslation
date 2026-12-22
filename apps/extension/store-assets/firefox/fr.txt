@@ -1,23 +1,36 @@
-Huaci apporte la traduction IA à la page que vous lisez : texte sélectionné, articles bilingues, images, PDF et sites web que vous choisissez de traduire automatiquement.
+Huaci – Traducteur IA et lecture bilingue apporte la traduction IA à la page que vous lisez : texte sélectionné, articles bilingues, sous-titres de vidéos en ligne, images, PDF et sites web que vous choisissez de traduire automatiquement.
 
 LIRE ET TRADUIRE
+
 - Sélectionnez du texte et faites un clic droit pour traduire, ou utilisez le bouton flottant de sélection ou un raccourci clavier.
-- Lisez un article dans un lecteur bilingue épuré avec paragraphes originaux et traduits alignés. Ajustez la mise en page, l'apparence et la typographie, puis enregistrez l'article et sa traduction dans ce navigateur.
-- Ajoutez des boutons de traduction aux zones de la page que vous utilisez régulièrement.
-- Traduisez le texte des images. Vérifiez et ajustez les zones de texte localement, corrigez la mise en page et exportez une image traduite.
-- Ouvrez la fenêtre contextuelle de la barre d'outils > Traduire tout le PDF, puis sélectionnez un PDF local basé sur du texte. Le fichier est analysé sur votre appareil ; seul le texte extrait est envoyé pour traduction. Comparez les pages originales et traduites et imprimez le résultat au format PDF.
-- Activez Traduire ce site web depuis le menu contextuel de la page. Huaci mémorise ce domaine localement et traduit le texte proche de la zone visible pendant votre navigation, jusqu'à ce que vous désactiviez la fonction.
-- Cliquez sur un mot dans une traduction pour obtenir d'autres formulations sur les fournisseurs IA compatibles, et enregistrez vos termes préférés localement.
+- Traduction au survol : placez le pointeur sur un paragraphe et appuyez seul sur Alt (Option sur Mac). La traduction s'affiche sous le paragraphe ; appuyez à nouveau pour la replier. Modifiez la touche ou désactivez l'option dans les Paramètres.
+- Sous-titres bilingues pour les vidéos en ligne : sur YouTube, Bilibili, Netflix, Coursera, Udemy et TED, cliquez sur le bouton des sous-titres dans le lecteur. Huaci lit les sous-titres déjà présents dans la vidéo, y compris les sous-titres automatiques, et affiche l'original et la traduction ensemble. Il ne télécharge pas la vidéo et n'écoute pas son audio.
+- Lisez un article dans un lecteur bilingue épuré, avec les paragraphes originaux et traduits alignés. Ajustez la mise en page, l'apparence et la typographie, puis enregistrez l'article et sa traduction dans ce navigateur.
+- Activez « Traduire ce site web » depuis le menu contextuel de la page. Huaci mémorise ce domaine localement et traduit le texte proche de la zone visible pendant votre navigation, jusqu'à ce que vous désactiviez la fonction.
+- Ajoutez des boutons de traduction aux zones de la page web que vous utilisez régulièrement.
+
+IMAGES ET PDF
+
+- Traduisez le texte des images. La traduction suit la forme du texte original, et les tableaux et listes sont traduits cellule par cellule. Corrigez la mise en page et exportez une image traduite.
+- Ouvrez la fenêtre contextuelle de la barre d'outils > « Traduire tout le PDF », puis sélectionnez un PDF local basé sur du texte. Le fichier est analysé sur votre appareil ; seul le texte extrait est envoyé pour traduction. Comparez les pages originales et traduites et imprimez le résultat au format PDF.
+
+VOS MOTS, VOTRE VOIX
+
+- Cliquez sur un mot dans une traduction pour obtenir d'autres formulations auprès des fournisseurs IA compatibles, et enregistrez localement vos termes préférés.
+- Lecture à voix haute : activez-la dans les Paramètres et ajoutez votre propre clé MiniMax, ElevenLabs, Google Gemini ou OpenAI pour lire les traductions dans le panneau de traduction.
+- Avec votre propre clé API, les textes répétés sont réutilisés depuis un cache chiffré sur votre appareil au lieu d'être redemandés.
 
 CHOISIR VOTRE SERVICE DE TRADUCTION
-Utilisez la traduction hébergée avec un essai gratuit et des crédits de compte, ou connectez votre propre API HTTPS OpenAI, DeepSeek, DeepL ou compatible. Les fonctionnalités varient selon le fournisseur ; DeepL ne prend pas en charge la reconnaissance d'images ni les formulations alternatives.
 
-La traduction hébergée est un service payant une fois les crédits gratuits épuisés. Le texte est facturé à 1 crédit par 500 caractères Unicode, sans minimum par requête. Les abonnements optionnels et les tarifs actuels sont indiqués sur https://app.huaci.app/plans . Avec votre propre clé API, votre fournisseur peut facturer l'usage. L'installation de l'extension ne démarre aucun abonnement payant.
+Utilisez la traduction hébergée avec un essai gratuit et des crédits de compte, ou connectez votre propre API OpenAI, DeepSeek, DeepL ou une API HTTPS compatible. Les fonctionnalités varient selon le fournisseur ; DeepL ne prend pas en charge la reconnaissance d'images ni les formulations alternatives.
+
+La traduction hébergée est un service payant une fois les crédits gratuits épuisés. Le texte est facturé à 1 crédit pour 500 caractères Unicode, sans minimum par requête. Les abonnements facultatifs et les tarifs actuels sont indiqués sur https://app.huaci.app/plans . Avec votre propre clé API, votre fournisseur peut facturer l'utilisation. L'installation de l'extension ne démarre aucun abonnement payant.
 
 CONFIDENTIALITÉ
-Les clés des fournisseurs, les paramètres, les règles de sites web, les préférences de formulation et les articles enregistrés restent dans le stockage local de l'extension et ne sont pas synchronisés via votre compte de navigateur. La traduction hébergée envoie le contenu demandé au service de compte Huaci et à ses fournisseurs de modèles configurés ; les requêtes avec votre propre clé vont au fournisseur choisi. Les fichiers PDF entiers ne sont pas téléversés. Huaci ne collecte pas votre historique de navigation.
 
-Firefox pour ordinateur 142 ou version ultérieure est requis. Firefox ne fournit pas le Traducteur intégré du navigateur ni les API d'audio d'onglet de Chrome utilisées par les sous-titres vidéo expérimentaux ; ces fonctionnalités sont donc indisponibles dans cette édition. Les pages protégées du navigateur et la visionneuse PDF intégrée ne peuvent pas être modifiées ; utilisez le sélecteur de fichier PDF local à la place.
+Les clés des fournisseurs, les paramètres, les règles de sites web, les préférences de formulation et les articles enregistrés restent dans le stockage local de l'extension et ne sont pas synchronisés via votre compte de navigateur. La traduction hébergée envoie le contenu que vous demandez au service de compte Huaci et à ses fournisseurs de modèles configurés ; les requêtes avec votre propre clé vont au fournisseur que vous avez choisi. La lecture à voix haute envoie directement la traduction à votre fournisseur de synthèse vocale. Les fichiers PDF complets ne sont pas téléversés. Huaci ne collecte pas votre historique de navigation.
+
+Firefox pour ordinateur 142 ou version ultérieure est requis. Firefox ne fournit pas le Traducteur intégré du navigateur ni les fonctionnalités audio de Chrome utilisées pour les vidéos sans sous-titres ; la traduction locale, la traduction de vidéos entières et les sous-titres en direct ne sont donc pas disponibles dans cette édition. Les pages protégées du navigateur et la visionneuse PDF intégrée ne peuvent pas être modifiées ; utilisez le sélecteur de fichier PDF local à la place.
 
 Site web et politique de confidentialité : https://huaci.app/ et https://huaci.app/privacy.html
 Assistance : support@huaci.app

@@ -1,78 +1,69 @@
-Selecione, clique com o botão direito e continue lendo. Leia artigos completos lado a lado com a tradução e traduza o texto selecionado, imagens e PDFs onde eles estão—sem trocar de aba ou copiar e colar.
+Leia a web no seu idioma sem sair da página. Traduza texto selecionado, artigos inteiros, imagens, PDFs, capturas de tela e legendas de vídeos online onde você os vê.
 
-Huaci – Tradutor de IA e leitor bilíngue é uma extensão de navegador de código aberto construída no Manifest V3. Use tradução de texto local gratuita onde suportado, créditos hospedados sem chave ou sua própria chave de API OpenAI, DeepSeek ou DeepL.
+Huaci – Tradutor de IA e leitor bilíngue é uma extensão de navegador de código aberto baseada no Manifest V3. Use tradução hospedada sem chave de API, conecte sua própria conta OpenAI, DeepSeek ou DeepL, ou traduza texto no seu dispositivo gratuitamente onde o navegador oferecer suporte.
 
-TRADUÇÃO LOCAL E AUTOMÁTICA DE SITES (NOVO NA 2.3.0)
+▍Traduza enquanto lê
 
-• Tradução de texto local: em navegadores e dispositivos compatíveis, baixe pares de idiomas nas Configurações e traduza offline gratuitamente, sem chave de API ou créditos. O texto permanece no seu dispositivo. Use para seleções, regiões da página, sites, o painel de texto, PDFs, leitura bilíngue e legendas reconhecidas. A disponibilidade e os idiomas dependem do navegador e dos pacotes baixados. O modo local não oferece reconhecimento de imagem ou formulações alternativas; controles não suportados ficam ocultos.
-• Tradução automática de sites: clique com o botão direito e ative “Traduzir este site”. O texto próximo à viewport é traduzido conforme você rola, incluindo em visitas posteriores, até você desativar. Textos repetidos na página reutilizam traduções. Escolha um provedor separado nas Configurações; o primeiro uso de um provedor pago pede confirmação.
-• Formulação mais natural: guias de estilo revisados melhoram a fraseologia, terminologia e tom para chinês e outros idiomas de destino.
-• Melhor tradução automática de imagens: formas de texto, tamanho de fonte, alinhamento, texto vertical e cores de fundo aprimorados. Mova uma passagem, edite sua tradução ou tamanho, ou retraduza apenas essa passagem. Imagens exportadas mantêm suas edições. Opcionalmente, traduza efeitos sonoros; imagens reconhecidas são armazenadas em cache na página atual, com navegação entre imagens.
+• Texto selecionado: selecione o texto, clique com o botão direito e escolha “Traduzir para…”, ou use o botão flutuante. A tradução aparece em um pop-up móvel; expanda o original, copie o resultado ou troque o idioma de destino.
+• Tradução ao passar o mouse: posicione o ponteiro sobre um parágrafo e pressione Alt (Option no Mac) sozinho. A tradução aparece abaixo do parágrafo; pressione novamente para recolher. Altere a tecla ou desative nas Configurações.
+• Sites inteiros: clique com o botão direito e ative “Traduzir este site”. O texto próximo à área visível é traduzido conforme você rola a página, inclusive em visitas posteriores, até você desativar. O primeiro uso de um provedor pago pede confirmação.
+• Regiões de páginas web: adicione um botão de tradução à parte de um site que você usa com frequência. As regras são salvas por domínio e o texto original pode ser restaurado.
+• Painel de tradução: cole textos mais longos e compare o original e a tradução lado a lado.
 
 ▍Leitura bilíngue
 
-Clique com o botão direito em qualquer lugar da página sem selecionar texto e escolha “Ler este artigo bilíngue”. Uma luz percorre a página enquanto o título e o corpo são detectados, então uma página de leitura limpa abre ao lado com cada parágrafo original alinhado à sua tradução. Navegação, barras laterais, espaços publicitários e widgets de recomendação são deixados de fora e nunca enviados para tradução.
+Clique com o botão direito em uma página comum sem selecionar texto e escolha “Ler este artigo bilíngue”. O título e o corpo são detectados no seu dispositivo, navegação e espaços de anúncios são deixados de fora, e uma página de leitura limpa abre com cada parágrafo ao lado da tradução. Ajuste o layout, o tema claro ou escuro, a fonte e a largura. Salve um artigo com sua tradução no seu dispositivo e reabra depois sem traduzir novamente.
 
-• Lado a lado, cada par de parágrafos começa na mesma altura; você também pode empilhá-los ou mostrar apenas a tradução ou apenas o original
-• Aparência clara, escura ou seguir o sistema, além de paleta de cores, fonte, tamanho, altura da linha e largura da página ajustáveis—tudo lembrado
-• “Salvar” mantém o artigo e sua tradução no seu dispositivo; abra-o novamente na lista à direita sem traduzi-lo de novo, ou exclua-o quando não precisar mais
+▍Legendas de vídeo
 
-▍Clique em uma palavra para outra formulação—e mantenha seus termos preferidos
+• Legendas bilíngues para vídeos online: quando o botão de legendas estiver disponível no player, clique nele. A extensão lê as legendas que o vídeo já possui, incluindo as automáticas, e mostra o original e a tradução juntos. Apenas as legendas próximas à posição de reprodução são traduzidas. Outros vídeos com faixa de legendas podem ser iniciados pelo pop-up da barra de ferramentas.
+• Vídeos inteiros: clique com o botão direito em um vídeo hospedado diretamente (até 100 MB e 10 minutos) e escolha “Traduzir este vídeo”, ou use o botão no TikTok. A fala é reconhecida no seu dispositivo onde houver suporte. Se você selecionar ChatGPT com sua própria chave, o áudio é enviado à OpenAI para transcrição. Vídeos e legendas traduzidos ficam no seu dispositivo.
+• As legendas ao vivo são experimentais e ficam desativadas por padrão. O áudio da aba é enviado ao serviço de reconhecimento de fala do navegador somente se você escolher explicitamente o reconhecimento na nuvem.
 
-Na página de leitura, no popup de seleção, no painel de tradução e na página do PDF, clique em uma palavra na tradução—ou arraste sobre algumas palavras—para ver várias renderizações alternativas com notas curtas, ou digite a sua própria. Substitua a mesma palavra em outros lugares de uma só vez.
+O reconhecimento de fala depende do navegador, do dispositivo e do idioma, e nem todo vídeo pode ser traduzido.
 
-As formulações que você escolhe são lembradas no seu dispositivo como preferências de formulação: traduções posteriores de texto que contenham o mesmo termo de origem seguem sua escolha. Revise e exclua-as nas Configurações.
+▍Imagens, capturas de tela e PDFs
 
-▍Ferramentas de tradução
+• Imagens: reconheça o texto e coloque a tradução sobre o original, acompanhando o formato das letras. Tabelas e listas são traduzidas célula por célula, e texto japonês vertical pode permanecer vertical. Ajuste qualquer trecho e exporte a imagem traduzida.
+• Tradução de captura de tela: capture uma área ou a janela inteira, anote com caixas, setas e caneta, traduza o texto no lugar e depois baixe ou copie. A área selecionada só é enviada quando você clica em Traduzir.
+• PDFs inteiros: clique com o botão direito no visualizador de PDF do navegador para traduzir o documento mantendo layout, figuras e tabelas no lugar. Compare as duas versões e imprima ou salve como PDF. O arquivo é analisado localmente; apenas o texto extraído é traduzido. Páginas digitalizadas sem texto extraível não são suportadas.
 
-• Texto selecionado
-Selecione o texto e escolha “Traduzir para…” no menu de contexto. A tradução aparece em um popup centralizado, palavra por palavra onde o provedor suporta streaming. Você também pode usar o botão flutuante ao lado de uma seleção ou o atalho ⌘⇧Y no macOS / Alt+Shift+T em outros lugares. O popup pode ser arrastado, mostra o original sob demanda e traduz o original novamente quando você muda o idioma de destino.
+O reconhecimento de imagens precisa de um modelo com capacidade de visão. O modo hospedado inclui isso; DeepL e tradução local não.
 
-• Imagens
-Clique com o botão direito em uma imagem para reconhecer seu texto. Cada passagem é contornada ao longo de seus traços, e a tradução é colocada de volta sobre o original sem que as passagens se cubram. Texto vertical japonês, como em mangá, permanece vertical quando traduzido para chinês, japonês ou coreano. Revise as formas detectadas primeiro—mova, edite, exclua ou desenhe novas—antes de traduzir, ou selecione apenas as áreas necessárias (retângulos ou círculos). Baixe ou copie o resultado como uma nova imagem.
+▍Suas palavras, sua voz
 
-• PDFs completos
-No visualizador de PDF integrado do navegador, clique com o botão direito sem selecionar texto para traduzir o documento inteiro em uma página ao lado. As traduções são sobrepostas às posições originais, para que layout, figuras e linhas de tabela permaneçam no lugar. Compare lado a lado, mostre apenas a tradução ou apenas o original, e salve o resultado como PDF pelo diálogo de impressão. Você também pode arrastar um PDF local para a página de tradução.
+• Clique em uma palavra em uma tradução para ver alternativas de redação com notas curtas, ou digite a sua. Suas escolhas são salvas no seu dispositivo e aplicadas a traduções posteriores. DeepL e tradução local não oferecem alternativas.
+• Leitura em voz alta: ative nas Configurações e adicione sua própria chave MiniMax, ElevenLabs, Google Gemini ou OpenAI para reproduzir traduções no painel de tradução. Escolha uma voz para cada idioma.
+• Cache de tradução: com sua própria chave de API, textos repetidos são reutilizados de um cache criptografado no seu dispositivo em vez de serem solicitados novamente.
 
-• Regiões da página
-Clique com o botão direito em uma área da página para adicionar um botão de tradução a ela. Clique uma vez para substituir o texto naquela área pela tradução, e novamente para restaurar o original. As regras são lembradas por site.
+▍24 idiomas
 
-• Painel de tradução
-Uma página dedicada com o original à esquerda e a tradução à direita, para passagens mais longas ou texto de fora do navegador. Detecte o idioma de origem automaticamente ou escolha você mesmo.
+Chinês simplificado, chinês tradicional, inglês, espanhol, português, francês, alemão, italiano, holandês, russo, ucraniano, polonês, turco, árabe, hebraico, persa, hindi, bengali, urdu, indonésio, vietnamita, tailandês, japonês e coreano. Interface, idioma de origem e idioma de destino são independentes. O suporte varia conforme o provedor e o recurso.
 
-24 idiomas da interface e de destino: chinês simplificado, chinês tradicional, inglês, espanhol, português, francês, alemão, italiano, holandês, russo, ucraniano, polonês, turco, árabe, hebraico, persa, hindi, bengali, urdu, indonésio, vietnamita, tailandês, japonês e coreano. Interface, idioma de origem e de destino são configurações independentes, e interfaces em árabe, hebraico, persa e urdu usam layout da direita para a esquerda.
+▍Teste gratuito e assinatura opcional
 
-▍Modos de tradução
+A tradução hospedada não precisa de chave de API. Uma nova instalação elegível recebe um teste de convidado, e entrar com código por e-mail ou Google adiciona créditos de teste. Os créditos não expiram: 1 crédito cobre 500 caracteres, e traduções com falha não são cobradas.
 
-• Tradução por créditos sem chave
-Uma nova instalação elegível recebe um teste de convidado (as reivindicações são limitadas por rede), e cadastrar-se com e-mail ou Google adiciona mais créditos. Os créditos nunca expiram e são deduzidos pela quantidade de texto realmente traduzido (1 crédito por 500 caracteres); traduções com falha não são cobradas. Quando os créditos de teste acabam, a tradução por créditos requer uma assinatura, que oferece uso ilimitado (uso justo), renova automaticamente e pode ser cancelada a qualquer momento. Consulte o site e a central da sua conta para valores atuais de teste e preços.
+Depois que os créditos de teste acabam, a tradução hospedada exige uma assinatura. Ela oferece uso ilimitado dentro de limites de uso razoável, renova automaticamente e pode ser cancelada a qualquer momento. Veja no site e no seu centro de conta os valores atuais de teste e os preços.
 
-• Sua própria chave de API
-Insira sua própria chave OpenAI, DeepSeek ou DeepL. As solicitações vão diretamente do seu navegador para esse provedor, que cobra pelo uso. O reconhecimento de imagem requer um modelo com capacidade de visão; DeepL não oferece reconhecimento de imagem ou formulações alternativas.
+A extensão é gratuita para instalar e usar com sua própria chave de API; seu provedor pode cobrar separadamente. A tradução local de texto é gratuita e não precisa de chave nem créditos. Sua disponibilidade e idiomas dependem do navegador e dos pacotes de idioma que você baixar.
 
 ▍Privacidade
 
-• A tradução local mantém o texto no seu dispositivo. Os modos online enviam o conteúdo solicitado ao serviço escolhido. A tradução automática de sites processa texto apenas em sites que você ativa explicitamente, incluindo visitas posteriores.
-• Com sua própria chave, o conteúdo vai diretamente para o provedor escolhido, nunca através de nós.
-• Com tradução por créditos, o conteúdo passa pelo nosso servidor para um provedor de modelo; o servidor não armazena seu texto, traduções ou imagens.
-• Chaves de API, preferências de formulação e artigos salvos permanecem no seu dispositivo e não são sincronizados pela conta do navegador.
-• Sem anúncios, rastreamento ou análises de terceiros. O código-fonte completo está disponível sob GPL-3.0.
+• O conteúdo é processado somente quando você pede uma tradução ou em sites que você ativa explicitamente. A tradução local de texto permanece no seu dispositivo.
+• Com sua própria chave, as solicitações vão diretamente ao provedor selecionado. A leitura em voz alta envia a tradução diretamente ao seu provedor de fala.
+• O modo hospedado envia o texto ou as imagens solicitados por meio do nosso servidor a um provedor de modelo. Nosso servidor não retém textos originais, imagens nem traduções.
+• Arquivos PDF, artigos salvos, vídeos traduzidos, preferências de redação e chaves de API ficam no armazenamento local da extensão e não são sincronizados pela sua conta do navegador.
+• As contas guardam o endereço de e-mail, o nome de usuário e os registros necessários para login, uso, créditos e cobrança. Sem publicidade, SDKs de rastreamento ou impressão digital de dispositivo.
+• Todo o código executável está incluído no pacote. O código-fonte está disponível sob GPL-3.0.
 
-Legendas de vídeo ao vivo são um recurso experimental, desativado por padrão. A fala é reconhecida no seu dispositivo por padrão; se você escolher explicitamente o reconhecimento na nuvem, o áudio é enviado ao serviço de reconhecimento de fala do seu navegador.
+▍Bom saber
 
-▍Limitações conhecidas
+Páginas protegidas pelo navegador e lojas de extensões não podem ser traduzidas. Solicitações de texto único são limitadas a 6,000 caracteres; conteúdos mais longos usam lotes. Fóruns, redes sociais e páginas atrás de login podem não ser detectados completamente como artigos. Atalho: Alt+Shift+T, ou Command+Shift+Y no macOS. Requer Chrome ou Edge 128 ou posterior.
 
-• Páginas protegidas pelo navegador, como páginas internas chrome:// e as lojas de extensões, não podem ser usadas.
-• Uma única seleção pode conter até 6,000 caracteres; seleções mais longas são truncadas com um aviso.
-• A leitura bilíngue detecta artigos a partir da estrutura da página; fóruns, redes sociais e páginas atrás de login podem não ser detectados completamente.
-• PDFs digitalizados e protegidos por senha ainda não são suportados.
-• Idiomas disponíveis, reconhecimento de imagem e streaming dependem do provedor e modelo escolhidos.
+Projeto independente; sem afiliação com OpenAI, DeepSeek, DeepL. Os nomes identificam serviços compatíveis e continuam sendo marcas registradas de seus proprietários.
 
-Requer Chrome ou Edge 128 ou posterior.
-
-Um projeto independente de código aberto, não afiliado, endossado ou patrocinado pela OpenAI, DeepSeek, DeepL ou suas afiliadas. ChatGPT, DeepSeek, DeepL e outros nomes são marcas registradas de seus respectivos proprietários e são usados apenas para identificar serviços compatíveis.
-
-Suporte: support@huaci.app
 Site: https://huaci.app/
-Código-fonte e relatórios de problemas: https://github.com/csswork/AiTranslation
+Suporte: support@huaci.app
+Código-fonte e problemas: https://github.com/csswork/AiTranslation
 Política de privacidade: https://huaci.app/privacy.html

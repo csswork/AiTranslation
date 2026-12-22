@@ -1,6 +1,6 @@
 # Firefox Add-ons 商店资料
 
-2026-11-17 已补齐 AMO 当前可选的 18 种对应语言的名称、短介绍与完整长介绍。扩展包本身仍提供 24 种界面语言。商店版本 2.3.0.1 已公开（2026-11-23 核实）：<https://addons.mozilla.org/firefox/addon/huaci-ai-translator/>。
+2026-11-17 已补齐 AMO 当前可选的 18 种对应语言的名称、短介绍与完整长介绍。扩展包本身仍提供 24 种界面语言。商店版本 2.3.0.1 已公开（2026-11-23 核实）：<https://addons.mozilla.org/firefox/addon/huaci-ai-translator/>。2026-12-22 按 2.7.0 改写长介绍，18 种商店语言均已更新并公开；截图翻译尚未在 Firefox 上验证，介绍里没有写。
 
 ## 文字资料
 

@@ -99,4 +99,20 @@ const home = fs.readFileSync(ROOT + 'public/index.html', 'utf8');
 const more = [...home.matchAll(/<p class="feature-more"><a class="link" href="([^"]+)"/g)].map((m) => m[1]);
 assert.ok(more.length >= 9, '首页功能区块缺少通往功能介绍页的链接');
 
+// 演示视频分两版：中文页（简体、繁体）用 -zh，其他语言用 -en；引用的文件都存在，不留只给构建看的属性
+for (const loc of enabled) {
+  const edition = loc.code.startsWith('zh') ? 'zh' : 'en';
+  const dir = ROOT + 'public' + (loc.path ? '/' + loc.path + '/' : '/');
+  for (const page of ['index.html', ...FEATURES]) {
+    const html = fs.readFileSync(dir + page, 'utf8');
+    const assets = [...html.matchAll(/assets\/((?:demo|poster)-[\w-]+\.(?:mp4|jpg))/g)].map((m) => m[1]);
+    assert.ok(assets.length, loc.code + '/' + page + ' 没有演示视频');
+    for (const asset of new Set(assets)) {
+      assert.match(asset, new RegExp('-' + edition + '\\.'), loc.code + '/' + page + ' 用错了视频版本：' + asset);
+      assert.ok(fs.existsSync(ROOT + 'public/assets/' + asset), loc.code + '/' + page + ' 素材不存在：' + asset);
+    }
+    if (loc.path) assert.ok(!html.includes('data-video-duration-en'), loc.code + '/' + page + ' 残留 data-video-duration-en');
+  }
+}
+
 console.log(FEATURES.length + ' 个功能介绍页 × ' + enabled.length + ' 种语言：子菜单、标题、结构化数据、视频与站点地图通过');

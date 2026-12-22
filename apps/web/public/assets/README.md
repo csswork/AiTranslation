@@ -7,44 +7,53 @@
 ## 演示视频（已就位）
 
 **首屏刻意不放视频**：那里用静态示意图（直接内联在 `index.html` 里的 SVG），第一眼就完整可读，
-也不和下面「02 划词翻译」那段视频重复。全部九个功能区块各放一段，`main.js` 自动接管，不需要改 HTML。
+也不和下面「02 划词翻译」那段视频重复。每个功能介绍页首屏各放一段，首页九个功能区块用其中九段，`main.js` 自动接管。
 
-**视频里不放任何语言的说明文字**：官网有 11 种语言，没法每种语言各做一版，所以视频只有画面、
-功能序号、数字、图标和 `huaci.app`，说明靠视频旁边已经按语言翻译好的功能文案。每段的结构相同：
-片头（标识 + 与官网区块一致的功能序号 `01`–`09`）→ 正片（圆角画框 + 进度条）→ 片尾。
+**每段两个版本**：`demo-<名字>-zh.mp4`（中文标题、说明与界面，外文译成中文）和 `demo-<名字>-en.mp4`（英文标题、说明与界面，中文或日文译成英文）。
+源页只写 `-zh`；构建时简体、繁体中文页照用，其他语言的页面自动换成 `-en`（`i18n/build.mjs` 的 `localizeVideo`）。
 
-| 文件名 | 出现在哪 | 正片内容 | 时长 |
-| --- | --- | --- | --- |
-| `demo-reader.mp4` | 功能 01 双语阅读 | 新闻页上右键 → 光带扫过、标题与正文点亮 → 纸色阅读页逐段对照译文 → 点词换说法 → 切到深色 → 保存 | 21.1s |
-| `demo-selection.mp4` | 功能 02 划词翻译 | 网页上划词 → 浮动按钮 → 弹窗里译文逐字出现 | 13.2s |
-| `demo-image.mp4` | 功能 03 图片翻译 | 漫画页上右键 → 光带扫描识字与译文（含音效字）→ 推近看结果 → 原图 / 译文对照 → 下载（Pepper&Carrot ep. 1，CC BY 4.0） | 19.7s |
-| `demo-pdf.mp4` | 功能 04 整份 PDF 翻译 | 内置 PDF 阅读器里右键 → 纸色 PDF 翻译页（含左侧历史列表）骨架扫光 → 译文盖回原位、保留表格 → 切到只看译文 | 17.6s |
-| `demo-video.mp4` | 功能 05 整份视频翻译 | 网页视频上右键 → 后台解码转写与整篇翻译 → 视频上同步双语字幕 → 打开纸色「视频翻译」页查看记录与完整字幕 | 20.3s |
-| `demo-stream.mp4` | 功能 06 在线视频双语字幕 | 含字幕轨的在线课程视频 → 切换双语字幕浮层 → 播放同步展示 → 点字幕里的词自动暂停换说法并记住偏好 | 18.5s |
-| `demo-screenshot.mp4` | 功能 07 截图翻译 | 网页空白处右键 → 定格压暗并框选海报 → 点「翻译」原位替换（含竖排）→ 红圈与蓝色箭头原地标注 → 原图 / 译文对照 → 下载 PNG | 25.7s |
-| `demo-element.mp4` | 功能 08 元素翻译 | 悬停区域出现按钮 → 点击就地翻译 | 11.8s |
-| `demo-panel.mp4` | 功能 09 翻译面板 | 纸色翻译面板输入原文 → 右侧逐字出译文 | 14.4s |
+结构：片头约 1 秒，只有功能名（选区扫过标题）→ 正片（推近、淡化周围突出重点，底部一句短说明）→ 片尾 1 秒 `huaci.app`。没有序号和进度条，配色与官网一致。
 
-全部 1280×800（16:10）、30fps、H.264 + faststart、**无音轨**，单文件 0.38–1.26 MB。首尾都淡入淡出，循环播放不会跳。
+| 名字 | 出现在哪 | 正片内容 |
+| --- | --- | --- |
+| `selection` | 划词翻译 | 选中一句 → 点浮动按钮 → 弹窗出译文 → 点译文里的词换说法 |
+| `hover` | 悬停翻译 | 鼠标停在一段上轻点 Alt → 译文插在下面 → 连翻两段 → 再点收起 |
+| `image` | 图片翻译 | 右键漫画 → 译文写回气泡 → 原图 / 译文切换 → 下载（Pepper&Carrot ep. 1，CC BY 4.0） |
+| `pdf` | 整份 PDF 翻译 | 右键 PDF → 左右对照 → 表格与排版保留 → 只看译文 |
+| `reader` | 双语阅读 | 右键文章 → 识别正文 → 逐段对照 → 选词换说法 → 保存 |
+| `screenshot` | 截图翻译 | 右键 → 框选 → 原位译文 → 画圈标注 → 下载 |
+| `stream` | 在线视频双语字幕 | 右键视频 → 双语字幕 → 点字幕里的词换说法 |
+| `video` | 整份视频翻译 | 右键视频 → 识别与翻译 → 双语字幕 → 「视频翻译」页的整份字幕 |
+| `site` | 整站翻译 | 右键勾选 → 整页译文 → 往下滚接着翻 → 点开另一页也自动翻 |
+| `element` | 元素翻译 | 右键记住区域 → 停上去出现按钮 → 点一下原位翻译 |
+| `panel` | 翻译面板 | 粘贴文字自动开始翻译 → 点小喇叭朗读 |
+| `local` | 本机翻译 | 设置页选「本机翻译」→ 下载语言包 → 面板里翻译 |
 
-每段视频有一张同名封面 `poster-*.jpg`（ffmpeg 从视频里截的一帧，1280×800）：功能介绍页先显示它，视频就绪后替换；它也是该页的 og:image 和 VideoObject 缩略图。重录视频后重新截一帧，例如 `ffmpeg -ss 9 -i demo-image.mp4 -frames:v 1 -q:v 4 poster-image.jpg`。
+全部 1280×800（16:10）、30fps、H.264 + faststart、**无音轨**，8–14 秒，单文件 0.35–1.6 MB。
 
-- 全部九段均为当前扩展的真实界面与交互链路录制（`tools/capture/`，不进 git），模型返回使用本地可复现的预设译文。
-- `demo-image.mp4` 使用 Pepper&Carrot 第 1 话日文版第 2 页（David Revoy，日文翻译 guruguru，CC BY 4.0），署名标在画面右下角和片尾，换素材时署名要跟着换。
-- `demo-video.mp4` 与 `demo-stream.mp4` 使用本地脚本自绘的无版权示例短片（`make-demo-videos.mjs`）。
+每段有一张同名封面 `poster-<名字>-<zh|en>.jpg`（从视频里截的一帧，1280×800）：功能介绍页先显示它，视频就绪后替换；它也是该页的 og:image 和 VideoObject 缩略图。
+`/assets/` 有 7 天缓存：重录后若要让老访客立刻看到新版，需要换文件名。
 
-重新生成走仓库外的拍摄工具链（`tools/capture/`，不进 git）：
+- 界面与交互是当前扩展的真实录屏，模型返回换成预先写好的译文（真实调用消耗额度且不可复现）。
+- 右键菜单是系统原生界面，录不到，合成时按扩展真实的菜单文字画出来（`tools/capture/lib/menu.mjs`，菜单文字变了要同步）。
+- 录制用的 Chrome for Testing 没有内置翻译模型：`local` 里语言包的下载和译文由同接口的替身给出。
+- `image` 使用 Pepper&Carrot 第 1 话日文版第 2 页（David Revoy，日文翻译 guruguru，CC BY 4.0），署名在画面右下角，换素材时署名要跟着换。
+- `video` 与 `stream` 使用本地脚本自绘的示例短片（`make-demo-videos.mjs`）。
+
+重新生成走 `tools/capture/`（不进 git）：
 
 ```bash
-node tools/capture/make-demo-videos.mjs
-node tools/capture/record-all-demos.mjs reader selection image pdf element panel
-node tools/capture/record-all-demos.mjs video stream
-node tools/capture/record-screenshot-demo.mjs
-node tools/capture/film/render-all.mjs
-for c in reader selection image pdf video stream screenshot element panel; do
-  cp tools/capture/out/film/demo-$c.mp4 apps/web/public/assets/demo-$c.mp4
-done
+cd tools/capture
+./record-v2.sh zh selection hover image pdf reader screenshot stream video site element panel local
+./record-v2.sh en selection hover image pdf reader screenshot stream video site element panel local
+SHEET=1 CLIP_LANG=zh node film/render-v2.mjs   # 先出总览图检查（out/film-v2/sheets/）
+CLIP_LANG=zh node film/render-v2.mjs
+CLIP_LANG=en node film/render-v2.mjs
+node film/publish-v2.mjs                        # 复制成片、截封面、写回时长
+cd ../.. && npm run build:web
 ```
+
+标题与说明文字在 `film/clip-v2.html` 的 `CLIPS`，每段的操作步骤在 `record-v2.mjs`。
 
 视频是滚到视口附近才开始拉的。**空窗期由 `main.js` 压一层转圈**（`.frame-loading`），
 就绪后视频淡入、转圈淡出再移除；加载失败则摘掉 video，占位层原样留着。切到「减少动态效果」时

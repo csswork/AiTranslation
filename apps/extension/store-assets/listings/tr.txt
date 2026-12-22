@@ -1,78 +1,69 @@
-Seçin, sağ tıklayın ve okumaya devam edin. Tüm makaleleri çevirileriyle yan yana okuyun; seçili metinleri, görselleri ve PDF'leri sekme değiştirmeden veya kopyalayıp yapıştırmadan bulundukları yerde çevirin.
+Sayfadan ayrılmadan web'i kendi dilinizde okuyun. Seçili metni, tüm makaleleri, görselleri, PDF'leri, ekran görüntülerini ve çevrimiçi video altyazılarını gördüğünüz yerde çevirin.
 
-Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu, Manifest V3 üzerine kurulu açık kaynaklı bir tarayıcı uzantısıdır. Desteklenen yerlerde ücretsiz yerel metin çevirisini, anahtar gerektirmeyen barındırılan kredileri veya kendi OpenAI, DeepSeek ya da DeepL API anahtarınızı kullanın.
+Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu, Manifest V3 üzerine kurulu açık kaynaklı bir tarayıcı uzantısıdır. API anahtarı olmadan barındırılan çeviriyi kullanın, kendi OpenAI, DeepSeek veya DeepL hesabınızı bağlayın ya da tarayıcı destekliyorsa metni cihazınızda ücretsiz çevirin.
 
-YEREL VE OTOMATİK WEB SİTESİ ÇEVİRİSİ (2.3.0'DA YENİ)
+▍Okurken çevirin
 
-• Yerel metin çevirisi: desteklenen tarayıcılarda ve cihazlarda, Ayarlar'dan dil çiftlerini indirin ve API anahtarı ya da kredi olmadan ücretsiz olarak çevrimdışı çeviri yapın. Metin cihazınızda kalır. Seçimler, sayfa bölgeleri, web siteleri, metin paneli, PDF'ler, iki dilli okuma ve tanınan altyazılar için kullanın. Kullanılabilirlik ve diller tarayıcıya ve indirilen paketlere bağlıdır. Yerel mod görsel tanıma veya alternatif ifadeler sunmaz; desteklenmeyen kontroller gizlenir.
-• Otomatik web sitesi çevirisi: sağ tıklayın ve “Bu web sitesini çevir”i etkinleştirin. Görüntü alanına yakın metin, siz devre dışı bırakana kadar kaydırdıkça ve sonraki ziyaretlerde de çevrilir. Bir sayfadaki tekrarlanan metin, çevirileri yeniden kullanır. Ayarlar'dan ayrı bir sağlayıcı seçin; ücretli bir sağlayıcının ilk kullanımı onay ister.
-• Daha doğal ifade: gözden geçirilmiş stil kılavuzları, Çince ve diğer hedef diller için ifade, terminoloji ve tonu iyileştirir.
-• Daha iyi otomatik görsel çevirisi: geliştirilmiş metin şekilleri, yazı tipi boyutlandırma, hizalama, dikey metin ve arka plan renkleri. Bir pasajı taşıyın, çevirisini veya boyutunu düzenleyin ya da yalnızca o pasajı yeniden çevirin. Dışa aktarılan görseller düzenlemelerinizi korur. İsteğe bağlı olarak ses efektlerini çevirin; tanınan görseller geçerli sayfada önbelleğe alınır ve görseller arasında gezinme sunulur.
+• Seçili metin: Metni seçin, sağ tıklayıp “Şuna çevir…” seçeneğini kullanın veya yüzen düğmeye basın. Çeviri taşınabilir bir açılır pencerede görünür; orijinali genişletin, sonucu kopyalayın veya hedef dili değiştirin.
+• Üzerine gelince çeviri: İmleci bir paragrafın üzerinde tutup yalnızca Alt (Mac'te Option) tuşuna basın. Çeviri paragrafın altında görünür; kapatmak için tekrar basın. Tuşu Ayarlar'dan değiştirin veya özelliği kapatın.
+• Tüm web siteleri: Sağ tıklayıp “Bu web sitesini çevir” seçeneğini etkinleştirin. Görüntü alanına yakın metin kaydırdıkça çevrilir; sonraki ziyaretlerde de siz kapatana kadar sürer. Ücretli bir sağlayıcının ilk kullanımı onay ister.
+• Web sayfası bölgeleri: Sık kullandığınız bir web sitesi bölümüne çeviri düğmesi ekleyin. Kurallar alan adına göre kaydedilir ve orijinal metin geri yüklenebilir.
+• Çeviri paneli: Daha uzun metin yapıştırın ve kaynak ile çeviriyi yan yana karşılaştırın.
 
 ▍İki dilli okuma
 
-Metin seçmeden bir sayfada herhangi bir yere sağ tıklayın ve “Bu makaleyi iki dilli oku”yu seçin. Başlık ve gövde algılanırken sayfa üzerinde bir ışık süpürme efekti geçer, ardından her özgün paragrafın çevirisiyle yan yana hizalandığı temiz bir okuma sayfası açılır. Gezinme, kenar çubukları, reklam alanları ve öneri widget'ları dışarıda bırakılır ve asla çeviriye gönderilmez.
+Metin seçmeden sıradan bir web sayfasına sağ tıklayıp “Bu makaleyi iki dilli oku” seçeneğini seçin. Başlık ve gövde cihazınızda algılanır, gezinme ve reklam alanları dışarıda bırakılır ve her paragrafın çevirisinin yanında yer aldığı temiz bir okuma sayfası açılır. Düzeni, açık veya koyu görünümü, yazı tipini ve genişliği ayarlayın. Bir makaleyi çevirisiyle birlikte cihazınıza kaydedin ve daha sonra yeniden çevirmeden açın.
 
-• Yan yana, her paragraf çifti aynı yükseklikte başlar; ayrıca üst üste yığabilir ya da yalnızca çeviriyi veya yalnızca özgün metni gösterebilirsiniz
-• Açık, koyu veya sistemi izle görünümü, ayrıca ayarlanabilir renk paleti, yazı tipi, boyut, satır yüksekliği ve sayfa genişliği—hepsi hatırlanır
-• “Kaydet”, makaleyi ve çevirisini cihazınızda tutar; sağdaki listeden yeniden çevirmeden tekrar açın veya artık ihtiyacınız olmadığında silin
+▍Video altyazıları
 
-▍Başka bir ifade için bir sözcüğe tıklayın—ve tercih ettiğiniz terimleri koruyun
+• Çevrimiçi videolar için iki dilli altyazılar: oynatıcıda altyazı düğmesi varsa ona tıklayın. Uzantı, videonun zaten sahip olduğu altyazıları (otomatik olanlar dahil) okur ve orijinal ile çeviriyi birlikte gösterir. Yalnızca oynatma konumuna yakın altyazılar çevrilir. Altyazı parçası olan diğer videolar araç çubuğu açılır penceresinden başlatılabilir.
+• Tüm videolar: Doğrudan barındırılan bir videoya (en fazla 100 MB ve 10 dakika) sağ tıklayıp “Bu videoyu çevir” seçeneğini seçin veya TikTok'taki düğmeyi kullanın. Konuşma, desteklenen yerlerde cihazınızda tanınır. Kendi anahtarınızla ChatGPT'yi seçerseniz ses, döküm için OpenAI'ye gönderilir. Çevrilmiş videolar ve altyazılar cihazınızda tutulur.
+• Canlı altyazılar deneyseldir ve varsayılan olarak kapalıdır. Sekme sesi, yalnızca açıkça bulut tanımayı seçerseniz tarayıcınızın konuşma tanıma hizmetine gönderilir.
 
-Okuma sayfasında, seçim açılır penceresinde, çeviri panelinde ve PDF sayfasında, çevirideki bir sözcüğe tıklayın—veya birkaç sözcüğün üzerinden sürükleyin—kısa notlarla birkaç alternatif karşılık görmek için ya da kendinizinkini yazın. Aynı sözcüğü başka yerlerde tek seferde değiştirin.
+Konuşma tanıma tarayıcıya, cihaza ve dile bağlıdır; her video çevrilemez.
 
-Seçtiğiniz ifadeler, cihazınızda ifade tercihleri olarak hatırlanır: aynı kaynak terimi içeren metinlerin sonraki çevirileri sizin seçiminizi izler. Bunları Ayarlar'dan gözden geçirin ve silin.
+▍Görseller, ekran görüntüleri ve PDF'ler
 
-▍Çeviri araçları
+• Görseller: Metni tanıyın ve çeviriyi harflerin şeklini izleyerek orijinalin üzerine yerleştirin. Tablolar ve listeler hücre hücre çevrilir; dikey Japonca metin dikey kalabilir. Herhangi bir pasajı düzenleyin ve çevrilmiş görseli dışa aktarın.
+• Ekran görüntüsü çevirisi: Bir alanı veya tüm pencereyi yakalayın, kutular, oklar ve kalemle işaretleyin, metni yerinde çevirin, ardından indirin veya kopyalayın. Seçilen alan yalnızca Çevir'e tıkladığınızda gönderilir.
+• Tüm PDF'ler: Belgeyi düzeni, şekilleri ve tabloları korunarak çevirmek için tarayıcının PDF görüntüleyicisinde sağ tıklayın. İki sürümü karşılaştırın, yazdırın veya PDF olarak kaydedin. Dosya yerel olarak ayrıştırılır; yalnızca çıkarılan metin çevrilir. Çıkarılabilir metni olmayan taranmış sayfalar desteklenmez.
 
-• Seçili metin
-Metin seçin ve sağ tıklama menüsünden “Şuna çevir…”i seçin. Çeviri, sağlayıcının akış desteği sunduğu yerlerde sözcük sözcük olarak ortalanmış bir açılır pencerede görünür. Seçimin yanındaki yüzen düğmeyi veya macOS'ta ⌘⇧Y / diğerlerinde Alt+Shift+T kısayolunu da kullanabilirsiniz. Açılır pencere sürüklenebilir, istendiğinde özgün metni gösterir ve hedef dili değiştirdiğinizde özgün metni yeniden çevirir.
+Görsel tanıma, görüntü yetenekli bir model gerektirir. Barındırılan mod bunu içerir; DeepL ve yerel çeviri içermez.
 
-• Görseller
-Metnini tanımak için bir görsele sağ tıklayın. Her pasaj kendi çizgileri boyunca ana hatlandırılır ve çeviri, pasajlar birbirini örtmeden özgün metnin üzerine yerleştirilir. Manga gibi dikey Japonca metin, Çince, Japonca veya Koreceye çevrildiğinde dikey kalır. Çevirmeden önce algılanan şekilleri gözden geçirin—taşıyın, düzenleyin, silin veya yenilerini çizin—ya da yalnızca ihtiyacınız olan alanları seçin (dikdörtgenler veya daireler). Sonucu yeni bir görsel olarak indirin veya kopyalayın.
+▍Sizin sözcükleriniz, sizin sesiniz
 
-• Tüm PDF'ler
-Tarayıcının yerleşik PDF görüntüleyicisinde, metin seçmeden sağ tıklayarak tüm belgeyi yanındaki bir sayfada çevirin. Çeviriler özgün konumların üzerine yerleştirilir, böylece düzen, şekiller ve tablo çizgileri yerinde kalır. Yan yana karşılaştırın, yalnızca çeviriyi veya yalnızca özgün metni gösterin ve sonucu yazdırma iletişim kutusu aracılığıyla PDF olarak kaydedin. Yerel bir PDF'yi çeviri sayfasına da bırakabilirsiniz.
+• Bir çevirideki sözcüğe tıklayarak kısa notlarla alternatif ifadeleri görün veya kendi ifadenizi yazın. Seçimleriniz cihazınızda kaydedilir ve sonraki çevirilere uygulanır. DeepL ve yerel çeviri alternatif sunmaz.
+• Sesli oku: Ayarlar'dan etkinleştirin ve çevirileri çeviri panelinde oynatmak için kendi MiniMax, ElevenLabs, Google Gemini veya OpenAI anahtarınızı ekleyin. Her dil için bir ses seçin.
+• Çeviri önbelleği: Kendi API anahtarınızla tekrarlanan metin yeniden istenmek yerine cihazınızdaki şifreli önbellekten kullanılır.
 
-• Sayfa bölgeleri
-Bir sayfanın bir alanına sağ tıklayarak ona bir çeviri düğmesi ekleyin. O alandaki metni çevirisiyle değiştirmek için bir kez, özgün metni geri yüklemek için tekrar tıklayın. Kurallar web sitesi başına hatırlanır.
+▍24 dil
 
-• Çeviri paneli
-Daha uzun pasajlar veya tarayıcı dışından gelen metinler için solda özgün metnin, sağda çevirinin bulunduğu özel bir sayfa. Kaynak dili otomatik algılayın veya kendiniz seçin.
+Basitleştirilmiş Çince, Geleneksel Çince, İngilizce, İspanyolca, Portekizce, Fransızca, Almanca, İtalyanca, Hollandaca, Rusça, Ukraynaca, Lehçe, Türkçe, Arapça, İbranice, Farsça, Hintçe, Bengalce, Urduca, Endonezce, Vietnamca, Tayca, Japonca ve Korece. Arayüz, kaynak ve hedef diller birbirinden bağımsızdır. Destek sağlayıcıya ve özelliğe göre değişir.
 
-24 arayüz ve hedef diller: Basitleştirilmiş Çince, Geleneksel Çince, İngilizce, İspanyolca, Portekizce, Fransızca, Almanca, İtalyanca, Hollandaca, Rusça, Ukraynaca, Lehçe, Türkçe, Arapça, İbranice, Farsça, Hintçe, Bengalce, Urduca, Endonezce, Vietnamca, Tayca, Japonca ve Korece. Arayüz, kaynak ve hedef diller bağımsız ayarlardır ve Arapça, İbranice, Farsça ve Urduca arayüzler sağdan sola düzen kullanır.
+▍Ücretsiz deneme ve isteğe bağlı abonelik
 
-▍Çeviri modları
+Barındırılan çeviri API anahtarı gerektirmez. Uygun yeni bir kurulum misafir denemesi alır; e-posta kodu veya Google ile oturum açmak deneme kredileri ekler. Kredilerin süresi dolmaz: 1 kredi 500 karakteri kapsar ve başarısız çeviriler ücretlendirilmez.
 
-• Anahtar gerektirmeyen kredi çevirisi
-Uygun yeni bir kurulum, bir konuk deneme alır (talepler ağ başına sınırlıdır) ve e-posta veya Google ile kaydolmak daha fazla kredi ekler. Krediler hiçbir zaman sona ermez ve gerçekte çevrilen metin miktarına göre düşülür (500 karakter başına 1 kredi); başarısız çeviriler ücretlendirilmez. Deneme kredileri tükendiğinde, kredi çevirisi sınırsız kullanım (adil kullanım) sunan, otomatik olarak yenilenen ve istediğiniz zaman iptal edilebilen bir abonelik gerektirir. Güncel deneme miktarları ve fiyatlar için web sitesine ve hesap merkezinize bakın.
+Deneme kredileri tükendikten sonra barındırılan çeviri bir abonelik gerektirir. Makul kullanım sınırları dahilinde sınırsız kullanım sağlar, otomatik yenilenir ve her zaman iptal edilebilir. Güncel deneme tutarları ve fiyatlar için web sitesine ve hesap merkezinize bakın.
 
-• Kendi API anahtarınız
-Kendi OpenAI, DeepSeek veya DeepL anahtarınızı girin. İstekler doğrudan tarayıcınızdan o sağlayıcıya gider ve kullanım için sizi faturalandırır. Görsel tanıma, görsel yetenekli bir model gerektirir; DeepL görsel tanıma veya alternatif ifadeler sunmaz.
+Uzantı, kendi API anahtarınızla kurulum ve kullanım için ücretsizdir; sağlayıcınız ayrıca ücret alabilir. Yerel metin çevirisi ücretsizdir ve anahtar veya kredi gerektirmez. Kullanılabilirliği ve dilleri tarayıcıya ve indirdiğiniz dil paketlerine bağlıdır.
 
 ▍Gizlilik
 
-• Yerel çeviri metni cihazınızda tutar. Çevrimiçi modlar, istenen içeriği seçilen hizmete gönderir. Otomatik web sitesi çevirisi, metni yalnızca açıkça etkinleştirdiğiniz web sitelerinde, sonraki ziyaretler dahil olmak üzere işler.
-• Kendi anahtarınızla, içerik doğrudan seçtiğiniz sağlayıcıya gider, asla bizim üzerimizden geçmez.
-• Kredi çevirisiyle, içerik bir model sağlayıcısına sunucumuz üzerinden geçer; sunucu metninizi, çevirilerinizi veya görsellerinizi saklamaz.
-• API anahtarları, ifade tercihleri ve kaydedilen makaleler cihazınızda kalır ve tarayıcı hesabınız üzerinden senkronize edilmez.
-• Reklam, izleme veya üçüncü taraf analitiği yoktur. Tam kaynak kodu GPL-3.0 altında mevcuttur.
+• İçerik yalnızca bir çeviri istediğinizde veya açıkça etkinleştirdiğiniz web sitelerinde işlenir. Yerel metin çevirisi cihazınızda kalır.
+• Kendi anahtarınızla istekler doğrudan seçtiğiniz sağlayıcıya gider. Sesli oku, çeviriyi doğrudan konuşma sağlayıcınıza gönderir.
+• Barındırılan mod, istenen metin veya görselleri sunucumuz aracılığıyla bir model sağlayıcısına gönderir. Sunucumuz orijinal metni, görselleri veya çevirileri saklamaz.
+• PDF dosyaları, kaydedilen makaleler, çevrilmiş videolar, ifade tercihleri ve API anahtarları yerel uzantı depolamasında kalır ve tarayıcı hesabınız üzerinden eşitlenmez.
+• Hesaplar; oturum açma, kullanım, krediler ve faturalandırma için gereken e-posta adresini, kullanıcı adını ve kayıtları tutar. Reklam, izleme SDK'ları veya cihaz parmak izi yoktur.
+• Tüm çalıştırılabilir kod pakete dahildir. Kaynak kodu GPL-3.0 altında mevcuttur.
 
-Canlı video altyazıları deneysel bir özelliktir ve varsayılan olarak kapalıdır. Konuşma varsayılan olarak cihazınızda tanınır; açıkça bulut tanımayı seçerseniz, ses tarayıcınızın konuşma tanıma hizmetine gönderilir.
+▍Bilmeniz iyi olur
 
-▍Bilinen sınırlamalar
+Tarayıcı tarafından korunan sayfalar ve uzantı mağazaları çevrilemez. Tek metin istekleri 6,000 karakterle sınırlıdır; daha uzun içerik toplu işlem kullanır. Forumlar, sosyal ağlar ve oturum açma gerektiren sayfalar makale olarak tamamen algılanmayabilir. Kısayol: Alt+Shift+T veya macOS'ta Command+Shift+Y. Chrome veya Edge 128 ya da üstü gerekir.
 
-• chrome:// gibi dahili sayfalar ve uzantı mağazaları gibi tarayıcı tarafından korunan sayfalar kullanılamaz.
-• Tek bir seçim en fazla 6,000 karakter içerebilir; daha uzun seçimler bir bildirimle kesilir.
-• İki dilli okuma makaleleri sayfa yapısından algılar; forumlar, sosyal ağlar ve oturum açma gerektiren sayfalar tam olarak algılanmayabilir.
-• Taranmış ve parola korumalı PDF'ler henüz desteklenmemektedir.
-• Kullanılabilir diller, görsel tanıma ve akış, seçtiğiniz sağlayıcıya ve modele bağlıdır.
+Bağımsız bir projedir; OpenAI, DeepSeek veya DeepL ile bağlantılı değildir. Adlar uyumlu hizmetleri belirtir ve sahiplerinin ticari markaları olarak kalır.
 
-Chrome veya Edge 128 ya da üstünü gerektirir.
-
-Bağımsız bir açık kaynak projesi; OpenAI, DeepSeek, DeepL veya bağlı kuruluşlarıyla ilişkili değildir, onlar tarafından onaylanmamış veya desteklenmemiştir. ChatGPT, DeepSeek, DeepL ve diğer adlar ilgili sahiplerinin ticari markalarıdır ve yalnızca uyumlu hizmetleri tanımlamak için kullanılır.
-
-Destek: support@huaci.app
 Web sitesi: https://huaci.app/
-Kaynak kodu ve sorun bildirimleri: https://github.com/csswork/AiTranslation
+Destek: support@huaci.app
+Kaynak ve sorunlar: https://github.com/csswork/AiTranslation
 Gizlilik politikası: https://huaci.app/privacy.html

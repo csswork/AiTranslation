@@ -1,69 +1,70 @@
-Leggi mentre traduci: trasforma un articolo web in una pagina di lettura bilingue affiancata, oppure seleziona il testo, fai clic con il tasto destro e visualizza la traduzione direttamente sulla pagina.
+Leggi il web nella tua lingua senza lasciare la pagina. Traduci testo selezionato, interi articoli, immagini, PDF, screenshot e sottotitoli di video online direttamente dove li vedi.
 
-Huaci – Traduttore AI e lettore bilingue è un'estensione open source per Microsoft Edge per la lettura bilingue e per tradurre testo selezionato, aree di pagine web, immagini e interi documenti PDF. Usa la traduzione ospitata senza chiave API oppure collega il tuo account OpenAI, DeepSeek o DeepL.
+Huaci – Traduttore AI e lettore bilingue è un'estensione open source per Microsoft Edge. Usa la traduzione ospitata senza chiave API, collega il tuo account OpenAI, DeepSeek o DeepL, oppure traduci il testo sul tuo dispositivo gratuitamente dove il browser lo supporta.
 
-TRADUZIONE LOCALE E AUTOMATICA DEI SITI WEB (NOVITÀ NELLA 2.3.0)
+TRADUCI MENTRE LEGGI
 
-• Traduzione locale del testo: sui browser e dispositivi supportati, scarica le coppie linguistiche nelle Impostazioni e traduci offline gratuitamente, senza chiave API né crediti. Il testo resta sul tuo dispositivo. Usala per selezioni, aree di pagina, siti web, pannello di testo, PDF, lettura bilingue e didascalie riconosciute. Disponibilità e lingue dipendono dal browser e dai pacchetti scaricati. La modalità locale non offre riconoscimento immagini né formulazioni alternative; i controlli non supportati sono nascosti.
-• Traduzione automatica dei siti web: fai clic con il tasto destro e attiva “Traduci questo sito web”. Il testo vicino alla finestra viene tradotto mentre scorri, anche nelle visite successive, finché non la disattivi. Il testo ripetuto su una pagina riutilizza le traduzioni. Scegli un provider separato nelle Impostazioni; il primo utilizzo di un provider a pagamento richiede conferma.
-• Formulazioni più naturali: guide di stile riviste migliorano fraseggio, terminologia e tono per il cinese e altre lingue di destinazione.
-• Migliore traduzione automatica delle immagini: forme del testo, dimensioni dei caratteri, allineamento, testo verticale e colori di sfondo migliorati. Sposta un passaggio, modifica la sua traduzione o dimensione, oppure ritraduci solo quel passaggio. Le immagini esportate mantengono le tue modifiche. Traduci facoltativamente gli effetti sonori; le immagini riconosciute vengono memorizzate nella cache della pagina corrente, con navigazione tra le immagini.
+• Testo selezionato: seleziona il testo, fai clic destro e scegli “Traduci in…”, oppure usa il pulsante flottante. La traduzione appare in un popup spostabile; espandi l'originale, copia il risultato o cambia la lingua di destinazione.
+• Traduzione al passaggio del mouse: posiziona il puntatore su un paragrafo e premi Alt (Option su Mac) da solo. La traduzione appare sotto il paragrafo; premi di nuovo per comprimerla. Cambia il tasto o disattivala nelle Impostazioni.
+• Interi siti web: fai clic destro e attiva “Traduci questo sito web”. Il testo vicino alla viewport viene tradotto mentre scorri, anche nelle visite successive, finché non lo disattivi. Il primo utilizzo di un provider a pagamento richiede conferma.
+• Aree della pagina web: aggiungi un pulsante di traduzione alla parte di un sito che usi spesso. Le regole sono salvate per dominio e il testo originale può essere ripristinato.
+• Pannello di traduzione: incolla testi più lunghi e confronta sorgente e traduzione affiancati.
 
 LETTURA BILINGUE
 
-Fai clic con il tasto destro su una normale pagina web senza selezionare testo e scegli “Leggi questo articolo in modalità bilingue”. L'estensione rileva titolo e corpo dell'articolo sul tuo dispositivo, esclude navigazione, barre laterali, spazi pubblicitari e widget di raccomandazione, e apre una pagina di lettura pulita accanto alla scheda con ogni paragrafo originale allineato alla sua traduzione. Solo il testo ripulito dell'articolo viene elaborato dalla modalità di traduzione selezionata.
+Fai clic destro su una normale pagina web senza selezionare testo e scegli “Leggi questo articolo in modalità bilingue”. Titolo e corpo vengono rilevati sul tuo dispositivo, navigazione e spazi pubblicitari sono esclusi, e si apre una pagina di lettura pulita con ogni paragrafo accanto alla sua traduzione. Regola layout, aspetto chiaro o scuro, font e larghezza. Salva un articolo con la sua traduzione sul tuo dispositivo e riaprilo più tardi senza tradurlo di nuovo.
 
-• Affiancato, impilato, solo traduzione o solo originale; aspetto chiaro, scuro o secondo il sistema; palette colori, font, dimensione, interlinea e larghezza pagina regolabili.
-• Salva un articolo con la sua traduzione sul tuo dispositivo e riaprilo in seguito dall'elenco a destra senza ritradurlo; elimina gli articoli salvati in qualsiasi momento.
+SOTTOTITOLI VIDEO
 
-FORMULAZIONI ALTERNATIVE E PREFERENZE DI FORMULAZIONE
+• Sottotitoli bilingui per video online: su YouTube, Bilibili, Netflix, Coursera, Udemy e TED, fai clic sul pulsante dei sottotitoli nel player. L'estensione legge i sottotitoli già presenti nel video, inclusi quelli automatici, e mostra originale e traduzione insieme. Vengono tradotti solo i sottotitoli vicini alla posizione di riproduzione. Altri video con una traccia di sottotitoli possono essere avviati dal popup della barra degli strumenti.
+• Interi video: fai clic destro su un video ospitato direttamente (fino a 100 MB e 10 minuti) e scegli “Traduci questo video”, oppure usa il pulsante su TikTok. Il parlato viene riconosciuto sul tuo dispositivo dove supportato. Se selezioni ChatGPT con la tua chiave, l'audio viene invece inviato a OpenAI per la trascrizione. Video e sottotitoli tradotti sono conservati sul tuo dispositivo.
+• I sottotitoli in tempo reale sono sperimentali e disattivati per impostazione predefinita. L'audio della scheda viene inviato al servizio vocale del browser (Microsoft Azure in Edge) solo se scegli esplicitamente il riconoscimento cloud.
 
-Nella pagina di lettura, nel popup di selezione, nel pannello di traduzione e nella pagina PDF, fai clic su una parola nella traduzione (o seleziona alcune parole) per vedere formulazioni alternative con brevi note, oppure digita la tua. Le tue scelte vengono salvate sul tuo dispositivo come preferenze di formulazione e applicate alle traduzioni successive che contengono lo stesso termine di origine. Gestiscile nelle impostazioni. DeepL e la traduzione locale non forniscono formulazioni alternative.
+Il riconoscimento vocale dipende da browser, dispositivo e lingua, e non tutti i video possono essere tradotti.
 
-STRUMENTI DI TRADUZIONE
+IMMAGINI, SCREENSHOT E PDF
 
-• Lettura bilingue: descritta sopra.
-• Testo selezionato: traduci testo in qualsiasi lingua, incluso il cinese, in un popup spostabile. Trasmetti il risultato in streaming dove supportato, espandi l'originale per il confronto, copia la traduzione o cambia la lingua di destinazione.
-• Aree di pagine web: aggiungi un pulsante di traduzione a una parte scelta di un sito web. Le regole sono salvate per dominio e puoi ripristinare il testo originale.
-• Immagini: riconosci il testo, delinea ogni passaggio lungo i suoi tratti e posiziona la traduzione sopra l'originale senza che i passaggi si sovrappongano. Il testo verticale giapponese resta verticale quando tradotto in cinese, giapponese o coreano. Rivedi e modifica le forme rilevate prima di tradurre, traduci un'area selezionata ed esporta l'immagine tradotta. Il riconoscimento richiede un modello con capacità visive; la modalità ospitata include il riconoscimento immagini.
-• Interi PDF: apri un PDF nel browser e scegli la traduzione dell'intero documento dal menu contestuale. Il PDF viene analizzato localmente; solo il testo estratto viene elaborato dalla modalità di traduzione selezionata. Confronta originale e traduzione, mantieni layout di pagina, figure e tabelle, e stampa o salva come PDF. Le pagine scansionate senza testo estraibile non sono supportate dalla traduzione dell'intero documento.
-• Pannello di traduzione: incolla un passaggio in una vista dedicata origine-e-traduzione, scegli una lingua di origine e di destinazione e traducilo senza selezionare una pagina web.
+• Immagini: riconosci il testo e sovrapponi la traduzione all'originale, seguendo la forma delle lettere. Tabelle ed elenchi vengono tradotti cella per cella, e il testo giapponese verticale può restare verticale. Regola qualsiasi passaggio ed esporta l'immagine tradotta.
+• Traduzione screenshot: cattura un'area o l'intera finestra, annotala con riquadri, frecce e penna, traduci il testo sul posto, poi scarica o copia. L'area selezionata viene inviata solo quando fai clic su Traduci.
+• Interi PDF: fai clic destro nel visualizzatore PDF del browser per tradurre il documento mantenendo layout, figure e tabelle al loro posto. Confronta entrambe le versioni e stampa o salva come PDF. Il file viene analizzato localmente; viene tradotto solo il testo estratto. Le pagine scansionate senza testo estraibile non sono supportate.
+
+Il riconoscimento delle immagini richiede un modello con capacità visive. La modalità ospitata lo include; DeepL e la traduzione locale no.
+
+LE TUE PAROLE, LA TUA VOCE
+
+• Fai clic su una parola in una traduzione per vedere alternative con brevi note, oppure digita la tua. Le tue scelte sono salvate sul tuo dispositivo e applicate alle traduzioni successive. DeepL e la traduzione locale non forniscono alternative.
+• Lettura ad alta voce: attivala nelle Impostazioni e aggiungi la tua chiave MiniMax, ElevenLabs, Google Gemini o OpenAI per riprodurre le traduzioni nel pannello di traduzione. Scegli una voce per ogni lingua.
+• Cache di traduzione: con la tua chiave API, il testo ripetuto viene riutilizzato da una cache crittografata sul tuo dispositivo invece di essere richiesto di nuovo.
 
 24 LINGUE
 
-Scegli cinese semplificato, cinese tradizionale, inglese, spagnolo, portoghese, francese, tedesco, italiano, olandese, russo, ucraino, polacco, turco, arabo, ebraico, persiano, hindi, bengalese, urdu, indonesiano, vietnamita, thai, giapponese o coreano. Lingua dell'interfaccia, lingua di origine e lingua di destinazione sono indipendenti. Il supporto dei provider varia per lingua e funzionalità. Le interfacce da destra a sinistra sono supportate.
+Cinese semplificato, cinese tradizionale, inglese, spagnolo, portoghese, francese, tedesco, italiano, olandese, russo, ucraino, polacco, turco, arabo, ebraico, persiano, hindi, bengalese, urdu, indonesiano, vietnamita, thai, giapponese e coreano. Interfaccia, lingua di origine e di destinazione sono indipendenti. Il supporto varia in base a provider e funzione.
 
-ACCOUNT, PROVA GRATUITA E ABBONAMENTI FACOLTATIVI
+PROVA GRATUITA E ABBONAMENTO OPZIONALE
 
-La traduzione ospitata non richiede chiave API. Una nuova installazione idonea del browser riceve una prova guest; accedendo con un codice di verifica email o Google ottieni un account e crediti di prova aggiuntivi. I crediti di prova non scadono e vengono detratti in base alla quantità di testo tradotto (1 credito ogni 500 caratteri); le traduzioni non riuscite non vengono addebitate. Il tuo saldo, abbonamento e utilizzo sono condivisi con il centro utenti su https://app.huaci.app/ .
+La traduzione ospitata non richiede chiave API. Una nuova installazione idonea riceve una prova guest, e l'accesso con codice email o Google aggiunge crediti di prova. I crediti non scadono: 1 credito copre 500 caratteri e le traduzioni non riuscite non vengono addebitate.
 
-Esauriti i crediti di prova, la traduzione ospitata richiede un abbonamento attivo. I piani attuali sono 2.99 USD al mese o 29.99 USD all'anno, più le imposte applicabili. Gli abbonamenti si rinnovano automaticamente fino alla cancellazione. Annulla il rinnovo futuro nel centro utenti; l'accesso continua fino alla fine del periodo pagato. L'uso ospitato è soggetto a limiti di uso ragionevole e prevenzione degli abusi. Creem gestisce i pagamenti. Conferma il prezzo e i termini attuali nella pagina dei piani prima dell'acquisto: https://app.huaci.app/plans .
+Esauriti i crediti di prova, la traduzione ospitata richiede un abbonamento: US$2.99 al mese o US$29.99 all'anno, più imposte applicabili. Gli abbonamenti si rinnovano automaticamente finché non vengono annullati nel centro utente, e l'accesso continua fino alla fine del periodo pagato. Si applicano limiti di uso ragionevole. Creem gestisce i pagamenti. Controlla prezzo e termini attuali prima dell'acquisto: https://app.huaci.app/plans .
 
-Installare l'estensione e usare la tua chiave API sono gratuiti. Il provider API scelto può addebitare separatamente. Un abbonamento a questa estensione non è richiesto per la modalità con chiave propria. DeepL non fornisce riconoscimento immagini.
-
-DIDASCALIE VIDEO SPERIMENTALI
-
-Le didascalie video facoltative sono disattivate per impostazione predefinita. Il riconoscimento vocale dipende da versione del browser, dispositivo e lingua e potrebbe non essere disponibile. Il riconoscimento locale viene usato quando supportato; non passa mai silenziosamente al riconoscimento cloud. Solo se scegli esplicitamente il riconoscimento cloud, l'audio della scheda viene inviato al servizio vocale del browser (Microsoft Azure in Edge). Il testo riconosciuto segue la modalità di traduzione selezionata. Non forniamo trascrizione audio/video ospitata. Questa funzione sperimentale non garantisce che ogni video possa essere tradotto.
+L'estensione è gratuita da installare e usare con la tua chiave API; il tuo provider potrebbe addebitare separatamente. La traduzione locale del testo è gratuita e non richiede chiave né crediti. Disponibilità e lingue dipendono dal browser e dai pacchetti linguistici scaricati.
 
 PRIVACY
 
-• La traduzione locale del testo resta sul tuo dispositivo. La traduzione automatica funziona solo sui siti web che abiliti esplicitamente, incluse le visite successive.
-• Le richieste con chiave propria vanno direttamente al provider scelto o all'endpoint HTTPS. La tua chiave resta nella memoria locale dell'estensione e non viene sincronizzata tramite il tuo account del browser.
-• La modalità ospitata invia il testo o le immagini richiesti attraverso il nostro server a un provider di modelli. Il nostro server non conserva testo originale, immagini o traduzioni.
-• I file PDF interi vengono elaborati localmente e non vengono caricati. La lettura bilingue rileva gli articoli sul tuo dispositivo; gli articoli salvati e le preferenze di formulazione restano nella memoria locale dell'estensione.
-• Gli account conservano l'indirizzo email, il nome utente e i record necessari per autenticazione, utilizzo, crediti e fatturazione. Nessuna pubblicità, SDK di tracciamento o fingerprinting del dispositivo.
-• Tutto il codice eseguibile dell'estensione è incluso nel pacchetto. Il codice sorgente è disponibile sotto GPL-3.0.
+• Il contenuto viene elaborato solo quando richiedi una traduzione o sui siti che abiliti esplicitamente. La traduzione locale del testo resta sul tuo dispositivo.
+• Con la tua chiave, le richieste vanno direttamente al provider selezionato. La lettura ad alta voce invia la traduzione direttamente al tuo provider vocale.
+• La modalità ospitata invia il testo o le immagini richiesti tramite il nostro server a un provider di modelli. Il nostro server non conserva testo originale, immagini o traduzioni.
+• File PDF, articoli salvati, video tradotti, preferenze di formulazione e chiavi API restano nello storage locale dell'estensione e non vengono sincronizzati tramite il tuo account browser.
+• Gli account conservano indirizzo email, nome utente e registrazioni necessarie per accesso, utilizzo, crediti e fatturazione. Nessuna pubblicità, SDK di tracciamento o fingerprinting del dispositivo.
+• Tutto il codice eseguibile è incluso nel pacchetto. Il sorgente è disponibile sotto GPL-3.0.
 
-PER INIZIARE
+DA SAPERE
 
-Installa, seleziona la lingua di destinazione preferita e usa la prova ospitata o configura la tua chiave API nelle impostazioni. Su una normale pagina web, fai clic con il tasto destro senza selezionare testo e scegli “Leggi questo articolo in modalità bilingue”, oppure seleziona il testo e scegli “Traduci in…”. Scorciatoia da tastiera: Alt+Shift+T, o Command+Shift+Y su macOS.
+Le pagine protette dal browser e gli store di estensioni non possono essere tradotti. Le singole richieste di testo sono limitate a 6,000 caratteri; i contenuti più lunghi usano batch. Forum, social network e pagine dietro login potrebbero non essere rilevati completamente come articoli. Scorciatoia: Alt+Shift+T, o Command+Shift+Y su macOS.
 
-Le pagine protette dal browser e gli store delle estensioni non consentono overlay di traduzione. Le singole richieste di testo sono limitate a 6,000 caratteri; la traduzione di PDF, aree e lettura bilingue usa batch. Il rilevamento degli articoli è euristico, quindi forum, social network e pagine dietro un login potrebbero non essere rilevati completamente. Gli endpoint API personalizzati richiedono HTTPS e autorizzazione per l'host scelto.
-
-Progetto indipendente; non affiliato a Microsoft, OpenAI, DeepSeek o DeepL. I nomi identificano servizi compatibili e restano marchi dei rispettivi proprietari.
+Progetto indipendente; non affiliato a Microsoft, OpenAI, DeepSeek, DeepL o alle piattaforme video sopra nominate. I nomi identificano servizi compatibili e restano marchi dei rispettivi proprietari.
 
 Sito web: https://huaci.app/
 Supporto: support@huaci.app
-Codice sorgente e problemi: https://github.com/csswork/AiTranslation
+Sorgente e problemi: https://github.com/csswork/AiTranslation
 Informativa sulla privacy: https://huaci.app/privacy.html
 Termini e rimborsi: https://huaci.app/terms.html

@@ -172,10 +172,10 @@ sequenceDiagram
 
 ## 十二、首页演示视频
 
-`apps/web/public/assets/demo-image.mp4` 由仓库外的 `tools/capture/` 录制（不进 git）：
+`apps/web/public/assets/demo-image-zh.mp4` 与 `demo-image-en.mp4` 由仓库外的 `tools/capture/` 录制（不进 git）：
 
-- 演示图是用 HTML 生成的拉面店海报（竖排招牌、彩色底、圆形角标、菜单与价格），`node make-ramen.mjs` 生成 `pages/ramen.png` 并量出每块文字的位置写进 `pages/ramen-blocks.json`；
-- 假接口扮演识图模型：整图按补白后的正方形坐标返回，框选时用扩展自己的 `packRegions` 算出拼图布局，只返回拼图里看得到的文字；译文是预先写好的演示文案；
-- 镜头：右键海报 → 整张图翻译 → 下载 → 框选换成圆形、圈住角标并拖动挪正 → 只翻译圈住的角标。
+- 演示图是 Pepper&Carrot 第 1 话日文版第 2 页（CC BY 4.0，署名在画面右下角）；
+- 假接口扮演识图模型，按补白后的正方形坐标返回每块文字；译文是预先写好的演示文案；
+- 镜头：右键漫画 → 译文写回气泡 → 原图 / 译文切换 → 下载。
 
 录制、合成与编码命令见 `apps/web/public/assets/README.md`。

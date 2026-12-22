@@ -1,78 +1,69 @@
-Zaznacz, kliknij prawym przyciskiem myszy i czytaj dalej. Czytaj całe artykuły obok ich tłumaczenia i tłumacz zaznaczony tekst, obrazy oraz pliki PDF w miejscu, w którym się znajdują—bez przełączania kart i kopiowania oraz wklejania.
+Czytaj strony w swoim języku bez opuszczania witryny. Tłumacz zaznaczony tekst, całe artykuły, obrazy, pliki PDF, zrzuty ekranu i napisy do filmów online tam, gdzie je widzisz.
 
-Huaci – tłumacz AI i czytnik dwujęzyczny to rozszerzenie przeglądarki o otwartym kodzie źródłowym zbudowane na Manifest V3. Korzystaj z darmowego lokalnego tłumaczenia tekstu, tam gdzie jest obsługiwane, z bezpłatnych kredytów hostowanych bez klucza lub z własnego klucza API OpenAI, DeepSeek lub DeepL.
+Huaci – tłumacz AI i czytnik dwujęzyczny to rozszerzenie przeglądarki o otwartym kodzie źródłowym oparte na Manifest V3. Korzystaj z tłumaczenia hostowanego bez klucza API, podłącz własne konto OpenAI, DeepSeek lub DeepL albo tłumacz tekst lokalnie na urządzeniu za darmo, jeśli przeglądarka to obsługuje.
 
-LOKALNE I AUTOMATYCZNE TŁUMACZENIE STRON (NOWOŚĆ W 2.3.0)
+▍Tłumacz podczas czytania
 
-• Lokalne tłumaczenie tekstu: w obsługiwanych przeglądarkach i na obsługiwanych urządzeniach pobierz pary językowe w Ustawieniach i tłumacz offline za darmo, bez klucza API i bez kredytów. Tekst pozostaje na Twoim urządzeniu. Używaj go do zaznaczeń, obszarów strony, stron internetowych, panelu tekstowego, plików PDF, czytania dwujęzycznego i rozpoznanych napisów. Dostępność i języki zależą od przeglądarki i pobranych pakietów. Tryb lokalny nie zapewnia rozpoznawania obrazów ani alternatywnych sformułowań; nieobsługiwane elementy sterujące są ukryte.
-• Automatyczne tłumaczenie stron: kliknij prawym przyciskiem myszy i włącz „Przetłumacz tę stronę”. Tekst w pobliżu widoku jest tłumaczony podczas przewijania, także przy późniejszych wizytach, dopóki nie wyłączysz tej funkcji. Powtarzający się tekst na stronie ponownie wykorzystuje tłumaczenia. Wybierz osobnego dostawcę w Ustawieniach; pierwsze użycie płatnego dostawcy wymaga potwierdzenia.
-• Bardziej naturalne sformułowania: zaktualizowane przewodniki stylu poprawiają frazowanie, terminologię i ton dla języka chińskiego i innych języków docelowych.
-• Lepsze automatyczne tłumaczenie obrazów: ulepszone kształty tekstu, rozmiar czcionki, wyrównanie, tekst pionowy i kolory tła. Przenieś fragment, edytuj jego tłumaczenie lub rozmiar albo przetłumacz ponownie tylko ten fragment. Wyeksportowane obrazy zachowują Twoje zmiany. Opcjonalnie tłumacz efekty dźwiękowe; rozpoznane obrazy są buforowane na bieżącej stronie, z nawigacją między obrazami.
+• Zaznaczony tekst: zaznacz tekst, kliknij prawym przyciskiem i wybierz „Przetłumacz na…”, albo użyj pływającego przycisku. Tłumaczenie pojawia się w ruchomym okienku; rozwiń oryginał, skopiuj wynik lub zmień język docelowy.
+• Tłumaczenie po najechaniu: zatrzymaj wskaźnik na akapicie i naciśnij sam Alt (Option na Macu). Tłumaczenie pojawia się pod akapitem; naciśnij ponownie, aby je zwinąć. Zmień klawisz lub wyłącz funkcję w Ustawieniach.
+• Całe witryny: kliknij prawym przyciskiem i włącz „Przetłumacz tę witrynę”. Tekst w pobliżu widoku jest tłumaczony podczas przewijania, także przy kolejnych wizytach, dopóki nie wyłączysz funkcji. Pierwsze użycie płatnego dostawcy wymaga potwierdzenia.
+• Obszary strony: dodaj przycisk tłumaczenia do często używanej części witryny. Reguły są zapisywane według domeny, a oryginalny tekst można przywrócić.
+• Panel tłumaczenia: wklej dłuższy tekst i porównaj źródło z tłumaczeniem obok siebie.
 
 ▍Czytanie dwujęzyczne
 
-Kliknij prawym przyciskiem myszy w dowolnym miejscu strony bez zaznaczania tekstu i wybierz „Czytaj ten artykuł dwujęzycznie”. Po stronie przebiega jasny pas, gdy wykrywany jest tytuł i treść, a następnie obok otwiera się czysta strona do czytania, na której każdy oryginalny akapit jest wyrównany obok swojego tłumaczenia. Nawigacja, paski boczne, miejsca reklamowe i widżety rekomendacji są pomijane i nigdy nie są wysyłane do tłumaczenia.
+Kliknij prawym przyciskiem na zwykłej stronie bez zaznaczania tekstu i wybierz „Czytaj ten artykuł dwujęzycznie”. Tytuł i treść są wykrywane na urządzeniu, nawigacja i miejsca reklam są pomijane, a otwiera się czysta strona do czytania z każdym akapitem obok tłumaczenia. Dostosuj układ, jasny lub ciemny wygląd, czcionkę i szerokość. Zapisz artykuł wraz z tłumaczeniem na urządzeniu i otwórz go później bez ponownego tłumaczenia.
 
-• Obok siebie, każda para akapitów zaczyna się na tej samej wysokości; możesz też ułożyć je jedno pod drugim albo pokazać tylko tłumaczenie lub tylko oryginał
-• Jasny, ciemny lub zgodny z systemem wygląd, a także regulowana paleta kolorów, czcionka, rozmiar, wysokość wiersza i szerokość strony—wszystko zapamiętywane
-• „Zapisz” zachowuje artykuł i jego tłumaczenie na Twoim urządzeniu; otwórz go ponownie z listy po prawej bez ponownego tłumaczenia albo usuń, gdy nie jest już potrzebny
+▍Napisy do filmów
 
-▍Kliknij słowo, aby zobaczyć inne sformułowanie—i zachowaj preferowane terminy
+• Dwujęzyczne napisy do filmów online: gdy w odtwarzaczu dostępny jest przycisk napisów, kliknij go. Rozszerzenie odczytuje napisy, które film już ma, w tym automatyczne, i pokazuje oryginał razem z tłumaczeniem. Tłumaczone są tylko napisy w pobliżu pozycji odtwarzania. Inne filmy ze ścieżką napisów można uruchomić z okna rozszerzenia na pasku narzędzi.
+• Całe filmy: kliknij prawym przyciskiem bezpośrednio hostowane wideo (do 100 MB i 10 minut) i wybierz „Przetłumacz ten film”, albo użyj przycisku na TikToku. Mowa jest rozpoznawana na urządzeniu, jeśli jest to obsługiwane. Jeśli wybierzesz ChatGPT z własnym kluczem, dźwięk zostanie wysłany do OpenAI w celu transkrypcji. Przetłumaczone filmy i napisy są przechowywane na urządzeniu.
+• Napisy na żywo są eksperymentalne i domyślnie wyłączone. Dźwięk karty jest wysyłany do usługi rozpoznawania mowy przeglądarki tylko wtedy, gdy wyraźnie wybierzesz rozpoznawanie w chmurze.
 
-Na stronie do czytania, w okienku zaznaczenia, w panelu tłumaczenia i na stronie PDF kliknij słowo w tłumaczeniu—lub przeciągnij po kilku słowach—aby zobaczyć kilka alternatywnych wariantów z krótkimi uwagami, albo wpisz własny. Zastąp to samo słowo w innych miejscach za jednym razem.
+Rozpoznawanie mowy zależy od przeglądarki, urządzenia i języka; nie każdy film można przetłumaczyć.
 
-Wybrane przez Ciebie sformułowania są zapamiętywane na Twoim urządzeniu jako preferencje sformułowań: późniejsze tłumaczenia tekstu zawierającego ten sam termin źródłowy będą zgodne z Twoim wyborem. Przeglądaj je i usuwaj w Ustawieniach.
+▍Obrazy, zrzuty ekranu i pliki PDF
 
-▍Narzędzia tłumaczenia
+• Obrazy: rozpoznaj tekst i umieść tłumaczenie nad oryginałem, dopasowując kształt liter. Tabele i listy są tłumaczone komórka po komórce, a pionowy tekst japoński może pozostać pionowy. Dostosuj dowolny fragment i wyeksportuj przetłumaczony obraz.
+• Tłumaczenie zrzutu ekranu: przechwyć obszar lub całe okno, dodaj adnotacje w postaci ramek, strzałek i pióra, przetłumacz tekst w miejscu, a następnie pobierz lub skopiuj. Zaznaczony obszar jest wysyłany dopiero po kliknięciu Tłumacz.
+• Całe pliki PDF: kliknij prawym przyciskiem w przeglądarce PDF, aby przetłumaczyć dokument z zachowaniem układu, rysunków i tabel. Porównaj obie wersje i wydrukuj lub zapisz jako PDF. Plik jest przetwarzany lokalnie; tłumaczony jest tylko wyodrębniony tekst. Zeskanowane strony bez tekstu do wyodrębnienia nie są obsługiwane.
 
-• Zaznaczony tekst
-Zaznacz tekst i wybierz „Przetłumacz na…” z menu po kliknięciu prawym przyciskiem myszy. Tłumaczenie pojawia się w wyśrodkowanym okienku, słowo po słowie, jeśli dostawca obsługuje strumieniowanie. Możesz też użyć pływającego przycisku obok zaznaczenia lub skrótu ⌘⇧Y w systemie macOS / Alt+Shift+T w innych systemach. Okienko można przeciągać, pokazuje oryginał na żądanie i ponownie tłumaczy oryginał po zmianie języka docelowego.
+Rozpoznawanie obrazów wymaga modelu obsługującego wizję. Tryb hostowany go zawiera; DeepL i tłumaczenie lokalne nie.
 
-• Obrazy
-Kliknij obraz prawym przyciskiem myszy, aby rozpoznać jego tekst. Każdy fragment jest obrysowany wzdłuż konturów, a tłumaczenie jest umieszczane z powrotem nad oryginałem, bez nakładania się fragmentów na siebie. Pionowy tekst japoński, jak w mandze, pozostaje pionowy po przetłumaczeniu na chiński, japoński lub koreański. Najpierw przejrzyj wykryte kształty—przenieś, edytuj, usuń lub narysuj nowe—przed tłumaczeniem albo zaznacz tylko potrzebne obszary (prostokąty lub okręgi). Pobierz lub skopiuj wynik jako nowy obraz.
+▍Twoje słowa, twój głos
 
-• Całe pliki PDF
-W wbudowanej przeglądarce PDF przeglądarki kliknij prawym przyciskiem myszy bez zaznaczania tekstu, aby przetłumaczyć cały dokument na stronie obok. Tłumaczenia są nakładane na oryginalne pozycje, więc układ, ryciny i linie tabel pozostają na miejscu. Porównuj obok siebie, pokazuj tylko tłumaczenie lub tylko oryginał i zapisz wynik jako PDF przez okno drukowania. Możesz też przeciągnąć lokalny plik PDF na stronę tłumaczenia.
+• Kliknij słowo w tłumaczeniu, aby zobaczyć alternatywne sformułowania z krótkimi uwagami, lub wpisz własne. Twoje wybory są zapisywane na urządzeniu i stosowane w późniejszych tłumaczeniach. DeepL i tłumaczenie lokalne nie oferują alternatyw.
+• Czytaj na głos: włącz w Ustawieniach i dodaj własny klucz MiniMax, ElevenLabs, Google Gemini lub OpenAI, aby odtwarzać tłumaczenia w panelu tłumaczenia. Wybierz głos dla każdego języka.
+• Pamięć podręczna tłumaczeń: z własnym kluczem API powtarzający się tekst jest pobierany z zaszyfrowanej pamięci podręcznej na urządzeniu zamiast być ponownie wysyłany.
 
-• Obszary strony
-Kliknij prawym przyciskiem myszy obszar strony, aby dodać do niego przycisk tłumaczenia. Kliknij raz, aby zastąpić tekst w tym obszarze jego tłumaczeniem, i ponownie, aby przywrócić oryginał. Reguły są zapamiętywane dla każdej witryny.
+▍24 języków
 
-• Panel tłumaczenia
-Dedykowana strona z oryginałem po lewej i tłumaczeniem po prawej, dla dłuższych fragmentów lub tekstu spoza przeglądarki. Wykryj język źródłowy automatycznie lub wybierz go samodzielnie.
+Chiński uproszczony, chiński tradycyjny, angielski, hiszpański, portugalski, francuski, niemiecki, włoski, niderlandzki, rosyjski, ukraiński, polski, turecki, arabski, hebrajski, perski, hindi, bengalski, urdu, indonezyjski, wietnamski, tajski, japoński i koreański. Język interfejsu, źródłowy i docelowy są niezależne. Obsługa zależy od dostawcy i funkcji.
 
-24 języki interfejsu i docelowe: chiński uproszczony, chiński tradycyjny, angielski, hiszpański, portugalski, francuski, niemiecki, włoski, niderlandzki, rosyjski, ukraiński, polski, turecki, arabski, hebrajski, perski, hindi, bengalski, urdu, indonezyjski, wietnamski, tajski, japoński i koreański. Języki interfejsu, źródłowy i docelowe są niezależnymi ustawieniami, a interfejsy w języku arabskim, hebrajskim, perskim i urdu używają układu od prawej do lewej.
+▍Darmowy okres próbny i opcjonalna subskrypcja
 
-▍Tryby tłumaczenia
+Tłumaczenie hostowane nie wymaga klucza API. Nowa kwalifikująca się instalacja otrzymuje próbę gościa, a zalogowanie się kodem e-mail lub przez Google dodaje kredyty próbne. Kredyty nie wygasają: 1 kredyt obejmuje 500 znaków, a nieudane tłumaczenia nie są obciążane.
 
-• Tłumaczenie na kredyty bez klucza
-Nowa kwalifikująca się instalacja otrzymuje próbę gościa (roszczenia są ograniczone na sieć), a rejestracja przez e-mail lub Google dodaje więcej kredytów. Kredyty nigdy nie wygasają i są odejmowane za ilość faktycznie przetłumaczonego tekstu (1 kredyt na 500 znaków); nieudane tłumaczenia nie są obciążane. Gdy kredyty próbne się wyczerpią, tłumaczenie na kredyty wymaga subskrypcji, która zapewnia nieograniczone użycie (uczciwe użycie), odnawia się automatycznie i można ją anulować w dowolnym momencie. Aktualne kwoty próbne i ceny znajdziesz na stronie internetowej i w centrum konta.
+Po wyczerpaniu kredytów próbnych tłumaczenie hostowane wymaga subskrypcji. Zapewnia ona nieograniczone użycie w granicach rozsądnego wykorzystania, odnawia się automatycznie i można ją anulować w dowolnym momencie. Aktualne kwoty próbne i ceny znajdziesz na stronie internetowej i w centrum konta.
 
-• Własny klucz API
-Wprowadź własny klucz OpenAI, DeepSeek lub DeepL. Żądania trafiają bezpośrednio z Twojej przeglądarki do tego dostawcy, który rozlicza Cię za użycie. Rozpoznawanie obrazów wymaga modelu obsługującego wizję; DeepL nie oferuje rozpoznawania obrazów ani alternatywnych sformułowań.
+Rozszerzenie można zainstalować i używać bezpłatnie z własnym kluczem API; dostawca może naliczać osobne opłaty. Lokalne tłumaczenie tekstu jest darmowe i nie wymaga klucza ani kredytów. Jego dostępność i języki zależą od przeglądarki i pobranych pakietów językowych.
 
 ▍Prywatność
 
-• Lokalne tłumaczenie pozostawia tekst na Twoim urządzeniu. Tryby online wysyłają żądaną treść do wybranej usługi. Automatyczne tłumaczenie stron przetwarza tekst tylko w witrynach, które wyraźnie włączysz, także przy późniejszych wizytach.
-• Z własnym kluczem treść trafia bezpośrednio do wybranego przez Ciebie dostawcy, nigdy przez nas.
-• W przypadku tłumaczenia na kredyty treść przechodzi przez nasz serwer do dostawcy modelu; serwer nie przechowuje Twojego tekstu, tłumaczeń ani obrazów.
-• Klucze API, preferencje sformułowań i zapisane artykuły pozostają na Twoim urządzeniu i nie są synchronizowane przez Twoje konto przeglądarki.
-• Brak reklam, śledzenia i analityki podmiotów trzecich. Pełny kod źródłowy jest dostępny na licencji GPL-3.0.
+• Treść jest przetwarzana tylko wtedy, gdy poprosisz o tłumaczenie, lub na witrynach, które wyraźnie włączysz. Lokalne tłumaczenie tekstu pozostaje na urządzeniu.
+• Z własnym kluczem żądania trafiają bezpośrednio do wybranego dostawcy. Czytaj na głos wysyła tłumaczenie bezpośrednio do dostawcy mowy.
+• Tryb hostowany wysyła żądany tekst lub obrazy przez nasz serwer do dostawcy modelu. Nasz serwer nie przechowuje oryginalnego tekstu, obrazów ani tłumaczeń.
+• Pliki PDF, zapisane artykuły, przetłumaczone filmy, preferencje sformułowań i klucze API pozostają w lokalnej pamięci rozszerzenia i nie są synchronizowane przez konto przeglądarki.
+• Konta przechowują adres e-mail, nazwę użytkownika i dane potrzebne do logowania, użytkowania, kredytów i rozliczeń. Brak reklam, zestawów SDK śledzących i fingerprintingu urządzenia.
+• Cały kod wykonywalny jest zawarty w pakiecie. Kod źródłowy jest dostępny na licencji GPL-3.0.
 
-Napisy do wideo na żywo to funkcja eksperymentalna, domyślnie wyłączona. Mowa jest domyślnie rozpoznawana na Twoim urządzeniu; jeśli wyraźnie wybierzesz rozpoznawanie w chmurze, dźwięk jest wysyłany do usługi rozpoznawania mowy Twojej przeglądarki.
+▍Warto wiedzieć
 
-▍Znane ograniczenia
+Stron chronionych przez przeglądarkę i sklepów z rozszerzeniami nie można tłumaczyć. Pojedyncze żądanie tekstu jest ograniczone do 6,000 znaków; dłuższe treści są przetwarzane partiami. Fora, sieci społecznościowe i strony za logowaniem mogą nie zostać w pełni wykryte jako artykuły. Skrót: Alt+Shift+T lub Command+Shift+Y na macOS. Wymaga Chrome lub Edge 128 albo nowszego.
 
-• Strony chronione przez przeglądarkę, takie jak wewnętrzne strony chrome:// i sklepy z rozszerzeniami, nie mogą być używane.
-• Pojedyncze zaznaczenie może zawierać do 6,000 znaków; dłuższe zaznaczenia są obcinane z powiadomieniem.
-• Czytanie dwujęzyczne wykrywa artykuły na podstawie struktury strony; fora, sieci społecznościowe i strony za logowaniem mogą nie zostać wykryte w pełni.
-• Zeskanowane i chronione hasłem pliki PDF nie są jeszcze obsługiwane.
-• Dostępne języki, rozpoznawanie obrazów i strumieniowanie zależą od wybranego dostawcy i modelu.
+Niezależny projekt; niepowiązany z OpenAI, DeepSeek, DeepL. Nazwy wskazują zgodne usługi i pozostają znakami towarowymi ich właścicieli.
 
-Wymaga Chrome lub Edge 128 lub nowszego.
-
-Niezależny projekt o otwartym kodzie źródłowym, niepowiązany z OpenAI, DeepSeek, DeepL ani ich podmiotami stowarzyszonymi, przez nie wspierany ani sponsorowany. ChatGPT, DeepSeek, DeepL i inne nazwy są znakami towarowymi ich właścicieli i są używane wyłącznie do identyfikacji kompatybilnych usług.
-
+Strona: https://huaci.app/
 Wsparcie: support@huaci.app
-Strona internetowa: https://huaci.app/
-Kod źródłowy i zgłoszenia problemów: https://github.com/csswork/AiTranslation
+Kod źródłowy i zgłoszenia: https://github.com/csswork/AiTranslation
 Polityka prywatności: https://huaci.app/privacy.html

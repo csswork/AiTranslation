@@ -1,66 +1,67 @@
-Lesen und übersetzen: Webartikel in eine zweisprachige Seite mit paralleler Anzeige verwandeln oder Text markieren, Rechtsklick und Übersetzung direkt auf der Seite sehen.
+Lesen Sie das Web in Ihrer eigenen Sprache, ohne die Seite zu verlassen. Übersetzen Sie ausgewählten Text, ganze Artikel, Bilder, PDFs, Screenshots und Online-Video-Untertitel direkt dort, wo Sie sie sehen.
 
-Huaci – KI-Übersetzer & zweisprachiger Reader ist eine Open-Source-Erweiterung für Microsoft Edge zum zweisprachigen Lesen und Übersetzen von markiertem Text, Webseitenbereichen, Bildern und ganzen PDF-Dokumenten. Gehostete Übersetzung ohne API-Schlüssel nutzen oder eigenes OpenAI-, DeepSeek- oder DeepL-Konto verbinden.
+Huaci – KI-Übersetzer & zweisprachiger Reader ist eine Open-Source-Erweiterung für Microsoft Edge. Nutzen Sie gehostete Übersetzungen ohne API-Schlüssel, verbinden Sie Ihr eigenes OpenAI-, DeepSeek- oder DeepL-Konto oder übersetzen Sie Text kostenlos auf Ihrem Gerät, sofern der Browser dies unterstützt.
 
-LOKALE UND AUTOMATISCHE WEBSITE-ÜBERSETZUNG (NEU IN 2.3.0)
+ÜBERSETZEN WÄHREND SIE LESEN
 
-• Lokale Textübersetzung: Auf unterstützten Browsern und Geräten Sprachpaare in den Einstellungen herunterladen und offline kostenlos ohne API-Schlüssel oder Guthaben übersetzen. Text bleibt auf dem Gerät. Nutzbar für Markierungen, Seitenbereiche, Websites, Textfeld, PDFs, zweisprachiges Lesen und erkannte Untertitel. Verfügbarkeit und Sprachen hängen von Browser und heruntergeladenen Paketen ab. Lokaler Modus bietet keine Bilderkennung und keine alternativen Formulierungen; nicht unterstützte Steuerelemente werden ausgeblendet.
-• Automatische Website-Übersetzung: Rechtsklick und „Diese Website übersetzen“ aktivieren. Text nahe dem sichtbaren Bereich wird beim Scrollen übersetzt, auch bei späteren Besuchen, bis deaktiviert. Wiederholter Text verwendet vorhandene Übersetzungen erneut. In den Einstellungen separaten Anbieter wählen; bei erster Nutzung eines kostenpflichtigen Anbieters wird Bestätigung verlangt.
-• Natürlichere Formulierungen: Überarbeitete Stilrichtlinien verbessern Ausdruck, Terminologie und Ton für Chinesisch und andere Zielsprachen.
-• Bessere automatische Bildübersetzung: Verbesserte Textformen, Schriftgrößen, Ausrichtung, vertikaler Text und Hintergrundfarben. Passage verschieben, Übersetzung bearbeiten oder skalieren oder nur diese Passage neu übersetzen. Exportierte Bilder behalten Änderungen. Optional Soundeffekte übersetzen; erkannte Bilder werden auf der aktuellen Seite zwischengespeichert, mit Navigation zwischen den Bildern.
+• Ausgewählter Text: Text markieren, rechtsklicken und „Übersetzen nach…“ wählen oder die schwebende Schaltfläche verwenden. Die Übersetzung erscheint in einem verschiebbaren Popup; Sie können das Original aufklappen, das Ergebnis kopieren oder die Zielsprache wechseln.
+• Übersetzung beim Überfahren: Zeiger auf einen Absatz setzen und Alt (Option auf dem Mac) allein drücken. Die Übersetzung erscheint unter dem Absatz; erneut drücken zum Einklappen. Taste in den Einstellungen ändern oder Funktion deaktivieren.
+• Ganze Websites: Rechtsklicken und „Diese Website übersetzen“ aktivieren. Text in der Nähe des Sichtbereichs wird beim Scrollen übersetzt, auch bei späteren Besuchen, bis Sie die Funktion ausschalten. Die erste Nutzung eines kostenpflichtigen Anbieters erfordert eine Bestätigung.
+• Webseitenbereiche: Fügen Sie einen Übersetzungsbutton zu dem Bereich einer Website hinzu, den Sie häufig nutzen. Regeln werden pro Domain gespeichert; der Originaltext kann wiederhergestellt werden.
+• Übersetzungsbereich: Fügen Sie längeren Text ein und vergleichen Sie Quelle und Übersetzung nebeneinander.
 
 ZWEISPRACHIGES LESEN
 
-Auf einer gewöhnlichen Webseite ohne Textmarkierung Rechtsklick und „Diesen Artikel zweisprachig lesen“ wählen. Die Erweiterung erkennt Titel und Textkörper auf dem Gerät, lässt Navigation, Seitenleisten, Werbeplätze und Empfehlungs-Widgets aus und öffnet eine saubere Leseseite neben dem Tab, wobei jeder Originalabsatz neben seiner Übersetzung ausgerichtet ist. Nur der bereinigte Artikeltext wird mit dem gewählten Übersetzungsmodus verarbeitet.
+Rechtsklicken Sie auf einer normalen Webseite ohne Textauswahl und wählen Sie „Diesen Artikel zweisprachig lesen“. Titel und Haupttext werden auf Ihrem Gerät erkannt, Navigation und Werbeplätze ausgelassen, und eine saubere Leseseite öffnet sich mit jedem Absatz neben seiner Übersetzung. Passen Sie Layout, helles oder dunkles Erscheinungsbild, Schrift und Breite an. Speichern Sie einen Artikel mit Übersetzung auf Ihrem Gerät und öffnen Sie ihn später erneut, ohne ihn noch einmal zu übersetzen.
 
-• Nebeneinander, gestapelt, nur Übersetzung oder nur Original; helles, dunkles oder systemabhängiges Erscheinungsbild; anpassbare Farbpalette, Schrift, Größe, Zeilenhöhe und Seitenbreite.
-• Artikel mit Übersetzung auf dem Gerät speichern und später über die Liste rechts erneut öffnen, ohne erneut zu übersetzen; gespeicherte Artikel jederzeit löschbar.
+VIDEO-UNTERTITEL
 
-ALTERNATIVE FORMULIERUNGEN UND FORMULIERUNGSVORLIEBEN
+• Zweisprachige Untertitel für Online-Videos: Auf YouTube, Bilibili, Netflix, Coursera, Udemy und TED klicken Sie auf die Untertitel-Schaltfläche im Player. Die Erweiterung liest die bereits vorhandenen Untertitel des Videos, einschließlich automatischer, und zeigt Original und Übersetzung zusammen an. Nur Untertitel in der Nähe der Wiedergabeposition werden übersetzt. Andere Videos mit Untertitelspur können über das Toolbar-Popup gestartet werden.
+• Ganze Videos: Rechtsklicken Sie auf ein direkt gehostetes Video (bis 100 MB und 10 Minuten) und wählen Sie „Dieses Video übersetzen“, oder nutzen Sie die Schaltfläche auf TikTok. Sprache wird auf Ihrem Gerät erkannt, sofern unterstützt. Wenn Sie ChatGPT mit eigenem Schlüssel wählen, wird das Audio stattdessen zur Transkription an OpenAI gesendet. Übersetzte Videos und Untertitel bleiben auf Ihrem Gerät.
+• Live-Untertitel sind experimentell und standardmäßig deaktiviert. Tab-Audio wird nur dann an den Browser-Sprachdienst (Microsoft Azure in Edge) gesendet, wenn Sie ausdrücklich die Cloud-Erkennung wählen.
 
-Auf der Leseseite, im Auswahl-Popup, im Übersetzungsfeld und auf der PDF-Seite auf ein Wort in der Übersetzung klicken (oder einige Wörter markieren), um alternative Wiedergaben mit kurzen Hinweisen zu sehen, oder eigene eingeben. Die Auswahl wird auf dem Gerät als Formulierungsvorliebe gespeichert und auf spätere Übersetzungen mit demselben Ausgangsbegriff angewendet. Verwaltung in den Einstellungen. DeepL und lokale Übersetzung bieten keine alternativen Formulierungen.
+Spracherkennung hängt von Browser, Gerät und Sprache ab; nicht jedes Video kann übersetzt werden.
 
-ÜBERSETZUNGSWERKZEUGE
+BILDER, SCREENSHOTS UND PDFS
 
-• Zweisprachiges Lesen: wie oben beschrieben.
-• Markierter Text: Text in jeder Sprache, auch Chinesisch, in einem verschiebbaren Popup übersetzen. Ergebnis streamen, wo unterstützt, Original zum Vergleich ausklappen, Übersetzung kopieren oder Zielsprache ändern.
-• Webseitenbereiche: Einem ausgewählten Teil einer Website eine Übersetzungsschaltfläche hinzufügen. Regeln werden pro Domain gespeichert, Originaltext wiederherstellbar.
-• Bilder: Text erkennen, jede Passage entlang ihrer Konturen umreißen und die Übersetzung über das Original legen, ohne dass sich Passagen überdecken. Vertikaler japanischer Text bleibt vertikal, wenn er ins Chinesische, Japanische oder Koreanische übersetzt wird. Erkannte Formen vor dem Übersetzen überprüfen und bearbeiten, einen ausgewählten Bereich übersetzen und das übersetzte Bild exportieren. Erkennung erfordert ein visionfähiges Modell; der gehostete Modus umfasst die Bilderkennung.
-• Ganze PDFs: PDF im Browser öffnen und die Ganzdokument-Übersetzung aus dem Kontextmenü wählen. Das PDF wird lokal analysiert; nur der extrahierte Text wird mit dem gewählten Übersetzungsmodus verarbeitet. Original und Übersetzung vergleichen, Seitenlayout, Abbildungen und Tabellen beibehalten und drucken oder als PDF speichern. Gescannte Seiten ohne extrahierbaren Text werden von der Ganzdokument-Übersetzung nicht unterstützt.
-• Übersetzungsfeld: Passage in eine eigene Ansicht mit Ausgangs- und Zieltext einfügen, Ausgangs- und Zielsprache wählen und ohne Webseitenauswahl übersetzen.
+• Bilder: Text erkennen und die Übersetzung über das Original legen, entlang der Buchstabenform. Tabellen und Listen werden Zelle für Zelle übersetzt; vertikaler japanischer Text kann vertikal bleiben. Passen Sie jede Passage an und exportieren Sie das übersetzte Bild.
+• Screenshot-Übersetzung: Einen Bereich oder das ganze Fenster aufnehmen, mit Kästen, Pfeilen und Stift annotieren, den Text direkt übersetzen und dann herunterladen oder kopieren. Der ausgewählte Bereich wird erst beim Klick auf Übersetzen gesendet.
+• Ganze PDFs: Rechtsklicken Sie im PDF-Viewer des Browsers, um das Dokument mit erhaltenem Layout, Abbildungen und Tabellen zu übersetzen. Vergleichen Sie beide Versionen und drucken oder speichern Sie als PDF. Die Datei wird lokal analysiert; nur extrahierter Text wird übersetzt. Gescannte Seiten ohne extrahierbaren Text werden nicht unterstützt.
+
+Bilderkennung erfordert ein vision-fähiges Modell. Der gehostete Modus enthält es; DeepL und lokale Übersetzung nicht.
+
+IHRE WORTE, IHRE STIMME
+
+• Klicken Sie in einer Übersetzung auf ein Wort, um alternative Formulierungen mit kurzen Hinweisen zu sehen, oder geben Sie eigene ein. Ihre Auswahl wird auf Ihrem Gerät gespeichert und bei späteren Übersetzungen angewendet. DeepL und lokale Übersetzung bieten keine Alternativen.
+• Vorlesen: In den Einstellungen aktivieren und einen eigenen MiniMax-, ElevenLabs-, Google Gemini- oder OpenAI-Schlüssel hinzufügen, um Übersetzungen im Übersetzungsbereich abzuspielen. Wählen Sie eine Stimme pro Sprache.
+• Übersetzungs-Cache: Mit eigenem API-Schlüssel wird wiederholter Text aus einem verschlüsselten Cache auf Ihrem Gerät wiederverwendet, statt erneut angefragt zu werden.
 
 24 SPRACHEN
 
-Vereinfachtes Chinesisch, Traditionelles Chinesisch, Englisch, Spanisch, Portugiesisch, Französisch, Deutsch, Italienisch, Niederländisch, Russisch, Ukrainisch, Polnisch, Türkisch, Arabisch, Hebräisch, Persisch, Hindi, Bengalisch, Urdu, Indonesisch, Vietnamesisch, Thai, Japanisch oder Koreanisch. Oberflächensprache, Ausgangssprache und Übersetzungsziel sind unabhängig. Anbieterunterstützung variiert je nach Sprache und Funktion. Von rechts nach links laufende Oberflächen werden unterstützt.
+Vereinfachtes Chinesisch, traditionelles Chinesisch, Englisch, Spanisch, Portugiesisch, Französisch, Deutsch, Italienisch, Niederländisch, Russisch, Ukrainisch, Polnisch, Türkisch, Arabisch, Hebräisch, Persisch, Hindi, Bengali, Urdu, Indonesisch, Vietnamesisch, Thailändisch, Japanisch und Koreanisch. Oberfläche, Quell- und Zielsprachen sind unabhängig. Die Unterstützung variiert je nach Anbieter und Funktion.
 
-KONTEN, KOSTENLOSE TESTPHASE UND OPTIONALE ABONNEMENTS
+KOSTENLOSE TESTPHASE UND OPTIONALES ABONNEMENT
 
-Gehostete Übersetzung benötigt keinen API-Schlüssel. Eine neue berechtigte Browserinstallation erhält eine Gast-Testphase; Anmeldung mit E-Mail-Bestätigungscode oder Google bietet ein Konto und zusätzliche Testguthaben. Testguthaben verfallen nicht und werden nach übersetzter Textmenge abgezogen (1 Guthaben pro 500 Zeichen); fehlgeschlagene Übersetzungen werden nicht berechnet. Guthaben, Abonnement und Nutzung werden mit dem Nutzerzentrum unter https://app.huaci.app/ geteilt.
+Gehostete Übersetzung benötigt keinen API-Schlüssel. Eine neue berechtigte Installation erhält eine Gast-Testphase; die Anmeldung per E-Mail-Code oder Google fügt Testguthaben hinzu. Guthaben verfallen nicht: 1 Guthaben deckt 500 Zeichen, und fehlgeschlagene Übersetzungen werden nicht berechnet.
 
-Nach Aufbrauchen der Testguthaben erfordert gehostete Übersetzung ein aktives Abonnement. Aktuelle Tarife: US$2.99 pro Monat oder US$29.99 pro Jahr zuzüglich anwendbarer Steuern. Abonnements verlängern sich automatisch, bis gekündigt. Zukünftige Verlängerung im Nutzerzentrum kündigen; Zugang bleibt bis zum Ende des bezahlten Zeitraums. Gehostete Nutzung unterliegt Grenzen zur angemessenen Nutzung und Missbrauchsprävention. Creem wickelt Zahlungen ab. Aktuellen Preis und Bedingungen vor dem Kauf auf der Tarifseite bestätigen: https://app.huaci.app/plans .
+Nach Aufbrauchen des Testguthabens erfordert die gehostete Übersetzung ein Abonnement: US$2.99 pro Monat oder US$29.99 pro Jahr, zuzüglich anwendbarer Steuern. Abonnements verlängern sich automatisch, bis sie im Nutzerzentrum gekündigt werden; der Zugang bleibt bis zum Ende des bezahlten Zeitraums bestehen. Es gelten angemessene Nutzungsgrenzen. Creem wickelt Zahlungen ab. Prüfen Sie vor dem Kauf den aktuellen Preis und die Bedingungen: https://app.huaci.app/plans .
 
-Installation der Erweiterung und Nutzung des eigenen API-Schlüssels sind kostenlos. Der gewählte API-Anbieter kann separat berechnen. Für den Bring-your-own-key-Modus ist kein Abonnement dieser Erweiterung erforderlich. DeepL bietet keine Bilderkennung.
-
-EXPERIMENTELLE VIDEOUNTERTITEL
-
-Optionale Video-Untertitel sind standardmäßig deaktiviert. Spracherkennung hängt von Browserversion, Gerät und Sprache ab und ist möglicherweise nicht verfügbar. Lokale Erkennung wird verwendet, wenn unterstützt; sie wechselt nie stillschweigend zur Cloud-Erkennung. Nur bei ausdrücklicher Wahl der Cloud-Erkennung wird Tab-Audio an den Browser-Sprachdienst (Microsoft Azure in Edge) gesendet. Erkannter Text folgt dem gewählten Übersetzungsmodus. Wir bieten keine gehostete Audio-/Video-Transkription an. Diese experimentelle Funktion garantiert nicht, dass jedes Video übersetzt werden kann.
+Die Erweiterung ist kostenlos installierbar und mit eigenem API-Schlüssel nutzbar; Ihr Anbieter kann separat berechnen. Lokale Textübersetzung ist kostenlos und benötigt weder Schlüssel noch Guthaben. Verfügbarkeit und Sprachen hängen vom Browser und den heruntergeladenen Sprachpaketen ab.
 
 DATENSCHUTZ
 
-• Lokale Textübersetzung bleibt auf dem Gerät. Automatische Übersetzung läuft nur auf Websites, die ausdrücklich aktiviert wurden, auch bei späteren Besuchen.
-• Bring-your-own-key-Anfragen gehen direkt an den gewählten Anbieter oder HTTPS-Endpunkt. Der Schlüssel bleibt im lokalen Speicher der Erweiterung und wird nicht über das Browserkonto synchronisiert.
-• Der gehostete Modus sendet angeforderten Text oder Bilder über unseren Server an einen Modellanbieter. Unser Server speichert weder Originaltext, Bilder noch Übersetzungen.
-• Ganze PDF-Dateien werden lokal verarbeitet und nicht hochgeladen. Zweisprachiges Lesen erkennt Artikel auf dem Gerät; gespeicherte Artikel und Formulierungsvorlieben bleiben im lokalen Speicher der Erweiterung.
-• Konten speichern E-Mail-Adresse, Benutzernamen und für Authentifizierung, Nutzung, Guthaben und Abrechnung erforderliche Aufzeichnungen. Keine Werbung, keine Tracking-SDKs, kein Device-Fingerprinting.
-• Der gesamte ausführbare Erweiterungscode ist im Paket enthalten. Quellcode unter GPL-3.0 verfügbar.
+• Inhalte werden nur verarbeitet, wenn Sie eine Übersetzung anfordern oder auf Websites, die Sie ausdrücklich aktivieren. Lokale Textübersetzung bleibt auf Ihrem Gerät.
+• Mit eigenem Schlüssel gehen Anfragen direkt an den gewählten Anbieter. Vorlesen sendet die Übersetzung direkt an Ihren Sprachdienst.
+• Der gehostete Modus sendet den angeforderten Text oder Bilder über unseren Server an einen Modellanbieter. Unser Server speichert Originaltext, Bilder oder Übersetzungen nicht.
+• PDF-Dateien, gespeicherte Artikel, übersetzte Videos, Formulierungspräferenzen und API-Schlüssel bleiben im lokalen Speicher der Erweiterung und werden nicht über Ihr Browserkonto synchronisiert.
+• Konten speichern E-Mail-Adresse, Benutzername und die für Anmeldung, Nutzung, Guthaben und Abrechnung nötigen Daten. Keine Werbung, keine Tracking-SDKs, kein Device-Fingerprinting.
+• Der gesamte ausführbare Code ist im Paket enthalten. Der Quellcode ist unter GPL-3.0 verfügbar.
 
-ERSTE SCHRITTE
+GUT ZU WISSEN
 
-Erweiterung installieren, bevorzugte Zielsprache wählen und gehostete Testphase nutzen oder eigenen API-Schlüssel in den Einstellungen konfigurieren. Auf einer gewöhnlichen Webseite ohne Textmarkierung Rechtsklick und „Diesen Artikel zweisprachig lesen“ wählen, oder Text markieren und „Übersetzen nach…“ wählen. Tastenkürzel: Alt+Shift+T oder Command+Shift+Y unter macOS.
+Browser-geschützte Seiten und Erweiterungs-Stores können nicht übersetzt werden. Einzelne Textanfragen sind auf 6,000 Zeichen begrenzt; längere Inhalte werden in Stapeln verarbeitet. Foren, soziale Netzwerke und Seiten hinter einem Login werden möglicherweise nicht vollständig als Artikel erkannt. Tastenkürzel: Alt+Shift+T oder Command+Shift+Y unter macOS.
 
-Durch den Browser geschützte Seiten und Erweiterungs-Stores erlauben keine Übersetzungs-Overlays. Einzelne Textanfragen sind auf 6,000 Zeichen begrenzt; PDF-, Bereichs- und zweisprachige Leseübersetzungen verwenden Stapel. Artikelerkennung ist heuristisch, daher werden Foren, soziale Netzwerke und Seiten hinter einer Anmeldung möglicherweise nicht vollständig erkannt. Benutzerdefinierte API-Endpunkte erfordern HTTPS und die Berechtigung für den gewählten Host.
-
-Unabhängiges Projekt; nicht mit Microsoft, OpenAI, DeepSeek oder DeepL verbunden. Namen kennzeichnen kompatible Dienste und bleiben Marken ihrer Eigentümer.
+Unabhängiges Projekt; nicht mit Microsoft, OpenAI, DeepSeek, DeepL oder den genannten Videoplattformen verbunden. Namen kennzeichnen kompatible Dienste und bleiben Marken ihrer Eigentümer.
 
 Website: https://huaci.app/
 Support: support@huaci.app

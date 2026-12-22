@@ -1,23 +1,36 @@
-Huaci wprowadza tłumaczenie AI na czytaną stronę: zaznaczony tekst, artykuły dwujęzyczne, obrazy, pliki PDF i wybrane witryny tłumaczone automatycznie.
+Huaci przenosi tłumaczenie AI na stronę, którą czytasz: zaznaczony tekst, artykuły dwujęzyczne, napisy do filmów online, obrazy, pliki PDF oraz witryny, które wybierzesz do automatycznego tłumaczenia.
 
 CZYTANIE I TŁUMACZENIE
-- Zaznacz tekst i kliknij prawym przyciskiem, aby przetłumaczyć, lub użyj pływającego przycisku zaznaczenia bądź skrótu klawiszowego.
+
+- Zaznacz tekst i kliknij prawym przyciskiem, aby przetłumaczyć, albo użyj pływającego przycisku zaznaczenia lub skrótu klawiszowego.
+- Tłumaczenie po najechaniu: zatrzymaj wskaźnik na akapicie i naciśnij sam klawisz Alt (Option na Macu). Tłumaczenie pojawi się pod akapitem; naciśnij ponownie, aby je zwinąć. Zmień klawisz lub wyłącz funkcję w Ustawieniach.
+- Dwujęzyczne napisy do filmów online: na YouTube, Bilibili, Netflix, Coursera, Udemy i TED kliknij przycisk napisów w odtwarzaczu. Huaci odczytuje napisy, które film już ma, w tym automatyczne, i pokazuje oryginał razem z tłumaczeniem. Nie pobiera filmu ani nie słucha jego dźwięku.
 - Czytaj artykuł w przejrzystym czytniku dwujęzycznym z wyrównanymi akapitami oryginału i tłumaczenia. Dostosuj układ, wygląd i typografię, a następnie zapisz artykuł i tłumaczenie w tej przeglądarce.
-- Dodaj przyciski tłumaczenia do często używanych obszarów strony.
-- Tłumacz tekst na obrazach. Przeglądaj i poprawiaj obszary tekstowe lokalnie, koryguj układ i eksportuj przetłumaczony obraz.
-- Otwórz okno rozszerzenia > Przetłumacz cały PDF, a następnie wybierz lokalny plik PDF z tekstem. Plik jest przetwarzany na Twoim urządzeniu; do tłumaczenia wysyłany jest tylko wyodrębniony tekst. Porównaj strony oryginału i tłumaczenia i wydrukuj wynik jako PDF.
-- Włącz opcję Przetłumacz tę witrynę w menu kontekstowym strony. Huaci zapamiętuje tę domenę lokalnie i tłumaczy tekst w pobliżu widoku podczas przeglądania, dopóki nie wyłączysz tej funkcji.
-- Kliknij słowo w tłumaczeniu, aby uzyskać alternatywne sformułowania u obsługiwanych dostawców AI, i zapisz preferowane terminy lokalnie.
+- Włącz Przetłumacz tę witrynę z menu kontekstowego strony. Huaci zapamiętuje tę domenę lokalnie i tłumaczy tekst w pobliżu widocznego obszaru podczas przeglądania, dopóki nie wyłączysz funkcji.
+- Dodaj przyciski tłumaczenia do obszarów strony, których regularnie używasz.
 
-WYBIERZ USŁUGĘ TŁUMACZENIA
-Korzystaj z tłumaczenia hostowanego z bezpłatnym okresem próbnym i kredytami na koncie albo podłącz własny klucz API OpenAI, DeepSeek, DeepL lub zgodny interfejs HTTPS. Funkcje dostawców się różnią; DeepL nie obsługuje rozpoznawania obrazów ani alternatywnych sformułowań.
+OBRAZY I PLIKI PDF
 
-Tłumaczenie hostowane to usługa płatna po wykorzystaniu bezpłatnych kredytów. Tekst jest rozliczany po 1 kredycie za 500 znaków Unicode, bez minimalnej opłaty za żądanie. Opcjonalne subskrypcje i aktualne ceny są pokazane na https://app.huaci.app/plans . W przypadku własnego klucza API dostawca może naliczyć opłaty za użycie. Zainstalowanie rozszerzenia nie rozpoczyna płatnej subskrypcji.
+- Tłumacz tekst na obrazach. Tłumaczenie podąża za kształtem oryginalnego tekstu, a tabele i listy są tłumaczone komórka po komórce. Popraw układ i wyeksportuj przetłumaczony obraz.
+- Otwórz okno rozszerzenia na pasku narzędzi > Przetłumacz cały PDF, a następnie wybierz lokalny plik PDF z tekstem. Plik jest przetwarzany na Twoim urządzeniu; do tłumaczenia wysyłany jest tylko wyodrębniony tekst. Porównaj strony oryginalne i przetłumaczone oraz wydrukuj wynik jako PDF.
+
+TWOJE SŁOWA, TWÓJ GŁOS
+
+- Kliknij słowo w tłumaczeniu, aby zobaczyć alternatywne sformułowania u obsługiwanych dostawców AI, i zapisz preferowane terminy lokalnie.
+- Czytaj na głos: włącz w Ustawieniach i dodaj własny klucz MiniMax, ElevenLabs, Google Gemini lub OpenAI, aby odtwarzać tłumaczenia w panelu tłumaczenia.
+- Z własnym kluczem API powtarzający się tekst jest ponownie wykorzystywany z zaszyfrowanej pamięci podręcznej na Twoim urządzeniu zamiast być ponownie żądany.
+
+WYBIERZ SWOJĄ USŁUGĘ TŁUMACZENIA
+
+Korzystaj z tłumaczenia hostowanego z darmowym okresem próbnym i środkami na koncie albo podłącz własne OpenAI, DeepSeek, DeepL lub zgodne API HTTPS. Funkcje dostawców się różnią; DeepL nie obsługuje rozpoznawania obrazów ani alternatywnych sformułowań.
+
+Tłumaczenie hostowane jest usługą płatną po wykorzystaniu darmowych środków. Tekst jest rozliczany po 1 kredycie za 500 znaków Unicode, bez minimalnej opłaty za żądanie. Opcjonalne subskrypcje i aktualne ceny są pokazane na https://app.huaci.app/plans . Przy użyciu własnego klucza API Twój dostawca może naliczać opłaty za użycie. Instalacja rozszerzenia nie rozpoczyna płatnej subskrypcji.
 
 PRYWATNOŚĆ
-Klucze dostawców, ustawienia, reguły witryn, preferencje sformułowań i zapisane artykuły pozostają w lokalnej pamięci rozszerzenia i nie są synchronizowane przez konto przeglądarki. Tłumaczenie hostowane wysyła żądaną treść do usługi konta Huaci i skonfigurowanych dostawców modeli; żądania z własnym kluczem trafiają do wybranego dostawcy. Całe pliki PDF nie są przesyłane. Huaci nie zbiera historii przeglądania.
 
-Wymagany jest Firefox na komputerach w wersji 142 lub nowszej. Firefox nie udostępnia wbudowanego Tłumacza ani interfejsów API dźwięku kart Chrome używanych przez eksperymentalne napisy do filmów, więc te funkcje są niedostępne w tej edycji. Chronionych stron przeglądarki i wbudowanego czytnika PDF nie można modyfikować; zamiast tego użyj wyboru lokalnego pliku PDF.
+Klucze dostawców, ustawienia, reguły witryn, preferencje sformułowań i zapisane artykuły pozostają w lokalnej pamięci rozszerzenia i nie są synchronizowane przez konto przeglądarki. Tłumaczenie hostowane wysyła żądaną treść do usługi konta Huaci i skonfigurowanych przez nią dostawców modeli; żądania z własnym kluczem trafiają do wybranego przez Ciebie dostawcy. Czytaj na głos wysyła tłumaczenie bezpośrednio do Twojego dostawcy mowy. Całe pliki PDF nie są przesyłane. Huaci nie zbiera Twojej historii przeglądania.
 
-Strona internetowa i polityka prywatności: https://huaci.app/ i https://huaci.app/privacy.html
+Wymagany jest Firefox na komputerze w wersji 142 lub nowszej. Firefox nie udostępnia wbudowanego Tłumacza przeglądarki ani funkcji audio Chrome używanych do filmów bez napisów, dlatego tłumaczenie lokalne, tłumaczenie całych filmów i napisy na żywo są niedostępne w tej edycji. Chronionych stron przeglądarki i wbudowanego czytnika PDF nie można modyfikować; użyj zamiast tego lokalnego wyboru pliku PDF.
+
+Witryna i polityka prywatności: https://huaci.app/ i https://huaci.app/privacy.html
 Pomoc: support@huaci.app

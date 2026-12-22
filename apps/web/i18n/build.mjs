@@ -233,6 +233,17 @@ function rewriteLinks(html, loc) {
   });
 }
 
+/**
+ * 演示视频有两版：标题、说明和界面是中文的 demo-*-zh.mp4，以及英文的 demo-*-en.mp4（封面 poster-* 同名）。
+ * 源页写中文版；简体、繁体中文页照用，其他语言换成英文版，时长取 data-video-duration-en。
+ */
+function localizeVideo(html, loc) {
+  if (loc.code.startsWith('zh')) return html.replace(/ data-video-duration-en="[^"]*"/g, '');
+  return html
+    .replace(/(assets\/(?:demo|poster)-[a-z]+)-zh\.(mp4|jpg)/g, '$1-en.$2')
+    .replace(/ data-video-duration="[^"]*" data-video-duration-en="([^"]*)"/g, ' data-video-duration="$1"');
+}
+
 function alternatesBlock(page) {
   const lines = [ALT_START];
   for (const loc of enabled()) lines.push('<link rel="alternate" hreflang="' + loc.htmlLang + '" href="' + urlFor(loc, page) + '" />');
@@ -254,7 +265,7 @@ function withAlternates(html, block) {
  * 结构化数据（JSON-LD）：只写进带 i18n:jsonld 占位的页面（首页与功能介绍页）。
  * 名称、简介、图片都取自这一页已经译好的 meta，各语言各自一份，不另外维护文案。
  * 功能介绍页：WebPage + BreadcrumbList（划词 › 功能 › 这一页，末项取 data-crumb 的文字）；
- * 有演示视频（.frame[data-video]）时加 VideoObject，封面是同名的 assets/poster-*.jpg，日期与时长取 data-video-date / data-video-duration；
+ * 有演示视频（.frame[data-video]）时加 VideoObject，封面是同名的 assets/poster-*.jpg，日期与时长取 data-video-date / data-video-duration（英文版时长见 localizeVideo）；
  * 页面里有常见问题（details.faq-item）时加 FAQPage，问答取自页面上已经译好的文字。
  * 它是不执行的数据块，CSP 的 script-src 不管它（test/csp.mjs 也跳过它）。
  */
@@ -354,7 +365,7 @@ function rewrite(html, loc, page) {
   out = out.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1' + url + '$2');
   out = out.replace(/(<meta property="og:url" content=")[^"]*(")/, '$1' + url + '$2');
   out = out.replace(/(<meta property="og:locale" content=")[^"]*(")/, '$1' + loc.ogLocale + '$2');
-  out = rewriteLinks(out, loc);
+  out = localizeVideo(rewriteLinks(out, loc), loc);
   // 非基础语言：删掉只给中文页看的整块内容（例如隐私页里那份英文原文）
   out = out.replace(new RegExp('<!--\\s*i18n:base-only[^>]*-->[\\s\\S]*?<!--\\s*/i18n:base-only\\s*-->', 'g'), '');
   // 那些页面里已经没有 #english 那一节了，指向它的链接（连同前后的「 · 」分隔符）必须一起去掉，

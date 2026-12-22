@@ -823,7 +823,7 @@
       "bilingual-reading.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-reader.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"assets/demo-reader-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -2117,7 +2117,7 @@
       "element-translation.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-element.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"assets/demo-element-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -2385,30 +2385,16 @@
       "hover-translation.html"
     ]
   },
-  "不用划选，按一下键就翻译": {
-    "kind": "text",
-    "tag": "li",
+  "@alt|悬停翻译演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
     "pages": [
       "hover-translation.html"
     ]
   },
-  "译文插在这一段下面，原文不动": {
+  "<a class=\"link\" href=\"assets/demo-hover-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
-    "tag": "li",
-    "pages": [
-      "hover-translation.html"
-    ]
-  },
-  "只翻鼠标所在的这一段": {
-    "kind": "text",
-    "tag": "li",
-    "pages": [
-      "hover-translation.html"
-    ]
-  },
-  "按键可以换，也可以关闭": {
-    "kind": "text",
-    "tag": "li",
+    "tag": "div",
     "pages": [
       "hover-translation.html"
     ]
@@ -2715,7 +2701,7 @@
       "image-translation.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-image.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"assets/demo-image-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -3487,7 +3473,7 @@
       "index.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-selection.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"assets/demo-selection-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -3587,7 +3573,7 @@
       "index.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-pdf.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"assets/demo-pdf-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -3645,7 +3631,7 @@
       "index.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-video.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"assets/demo-video-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -3702,7 +3688,7 @@
       "index.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-stream.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"assets/demo-stream-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -3759,7 +3745,7 @@
       "index.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-screenshot.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"assets/demo-screenshot-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -3844,7 +3830,7 @@
       "index.html"
     ]
   },
-  "<a class=\"link\" href=\"assets/demo-panel.mp4\">观看演示视频</a>": {
+  "<a class=\"link\" href=\"assets/demo-panel-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
     "tag": "div",
     "pages": [
@@ -4716,30 +4702,16 @@
       "local-translation.html"
     ]
   },
-  "免费，不需要 API Key": {
-    "kind": "text",
-    "tag": "li",
+  "@alt|本机翻译演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
     "pages": [
       "local-translation.html"
     ]
   },
-  "不消耗点数": {
+  "<a class=\"link\" href=\"assets/demo-local-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
-    "tag": "li",
-    "pages": [
-      "local-translation.html"
-    ]
-  },
-  "文字不离开电脑": {
-    "kind": "text",
-    "tag": "li",
-    "pages": [
-      "local-translation.html"
-    ]
-  },
-  "下载语言包后可离线使用": {
-    "kind": "text",
-    "tag": "li",
+    "tag": "div",
     "pages": [
       "local-translation.html"
     ]
@@ -4782,6 +4754,13 @@
   "翻译由浏览器内置的能力完成，不需要申请任何 API Key，也不扣点数。": {
     "kind": "text",
     "tag": "p",
+    "pages": [
+      "local-translation.html"
+    ]
+  },
+  "文字不离开电脑": {
+    "kind": "text",
+    "tag": "h3",
     "pages": [
       "local-translation.html"
     ]
@@ -8589,30 +8568,16 @@
       "website-translation.html"
     ]
   },
-  "右键勾选一次，持续生效": {
-    "kind": "text",
-    "tag": "li",
+  "@alt|整站翻译演示视频的画面": {
+    "kind": "attr",
+    "tag": "img",
     "pages": [
       "website-translation.html"
     ]
   },
-  "只翻滚动到的内容": {
+  "<a class=\"link\" href=\"assets/demo-site-zh.mp4\">观看演示视频</a>": {
     "kind": "text",
-    "tag": "li",
-    "pages": [
-      "website-translation.html"
-    ]
-  },
-  "相同文字只请求一次": {
-    "kind": "text",
-    "tag": "li",
-    "pages": [
-      "website-translation.html"
-    ]
-  },
-  "可单独选择翻译平台": {
-    "kind": "text",
-    "tag": "li",
+    "tag": "div",
     "pages": [
       "website-translation.html"
     ]

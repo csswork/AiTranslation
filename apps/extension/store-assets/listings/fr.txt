@@ -1,78 +1,69 @@
-Sélectionnez, cliquez avec le bouton droit et continuez à lire. Lisez des articles entiers côte à côte avec leur traduction, et traduisez le texte sélectionné, les images et les PDF directement là où ils se trouvent—sans changer d'onglet ni copier-coller.
+Lisez le web dans votre langue sans quitter la page. Traduisez le texte sélectionné, des articles entiers, des images, des PDF, des captures d'écran et les sous-titres de vidéos en ligne là où vous les voyez.
 
-Huaci – Traducteur IA et lecture bilingue est une extension de navigateur open source construite sur Manifest V3. Utilisez la traduction de texte locale gratuite lorsque prise en charge, des crédits hébergés sans clé, ou votre propre clé API OpenAI, DeepSeek ou DeepL.
+Huaci – Traducteur IA et lecture bilingue est une extension de navigateur open source basée sur Manifest V3. Utilisez la traduction hébergée sans clé API, connectez votre propre compte OpenAI, DeepSeek ou DeepL, ou traduisez gratuitement sur votre appareil lorsque le navigateur le permet.
 
-TRADUCTION DE SITE WEB LOCALE ET AUTOMATIQUE (NOUVEAU DANS LA 2.3.0)
+▍Traduire pendant la lecture
 
-• Traduction de texte locale : sur les navigateurs et appareils pris en charge, téléchargez des paires de langues dans les Paramètres et traduisez hors ligne gratuitement, sans clé API ni crédits. Le texte reste sur votre appareil. Utilisez-la pour les sélections, les régions de page, les sites web, le panneau de texte, les PDF, la lecture bilingue et les sous-titres reconnus. La disponibilité et les langues dépendent du navigateur et des packs téléchargés. Le mode local ne fournit pas de reconnaissance d'image ni de formulations alternatives ; les contrôles non pris en charge sont masqués.
-• Traduction automatique de site web : cliquez avec le bouton droit et activez « Traduire ce site web ». Le texte proche de la fenêtre d'affichage est traduit au fur et à mesure du défilement, y compris lors de visites ultérieures, jusqu'à ce que vous le désactiviez. Le texte répété sur une page réutilise les traductions. Choisissez un fournisseur distinct dans les Paramètres ; la première utilisation d'un fournisseur payant demande une confirmation.
-• Formulation plus naturelle : des guides de style révisés améliorent la formulation, la terminologie et le ton pour le chinois et d'autres langues cibles.
-• Meilleure traduction automatique des images : formes de texte, taille de police, alignement, texte vertical et couleurs d'arrière-plan améliorés. Déplacez un passage, modifiez sa traduction ou sa taille, ou retraduisez uniquement ce passage. Les images exportées conservent vos modifications. Traduisez éventuellement les effets sonores ; les images reconnues sont mises en cache sur la page actuelle, avec navigation entre les images.
+• Texte sélectionné : sélectionnez du texte, faites un clic droit et choisissez « Traduire vers… », ou utilisez le bouton flottant. La traduction s'affiche dans une fenêtre déplaçable ; développez l'original, copiez le résultat ou changez la langue cible.
+• Traduction au survol : placez le pointeur sur un paragraphe et appuyez sur Alt (Option sur Mac) seul. La traduction apparaît sous le paragraphe ; appuyez à nouveau pour la replier. Modifiez la touche ou désactivez-la dans les Paramètres.
+• Sites web entiers : faites un clic droit et activez « Traduire ce site web ». Le texte proche de la zone visible est traduit au défilement, y compris lors des visites ultérieures, jusqu'à désactivation. La première utilisation d'un fournisseur payant demande une confirmation.
+• Zones de page web : ajoutez un bouton de traduction à la partie d'un site que vous utilisez souvent. Les règles sont enregistrées par domaine et le texte original peut être restauré.
+• Panneau de traduction : collez un texte plus long et comparez la source et la traduction côte à côte.
 
 ▍Lecture bilingue
 
-Cliquez avec le bouton droit n'importe où sur une page sans sélectionner de texte et choisissez « Lire cet article en bilingue ». Une lumière balaie la page pendant que le titre et le corps sont détectés, puis une page de lecture épurée s'ouvre à côté avec chaque paragraphe original aligné à côté de sa traduction. La navigation, les barres latérales, les emplacements publicitaires et les widgets de recommandation sont exclus et jamais envoyés pour traduction.
+Faites un clic droit sur une page web ordinaire sans sélectionner de texte et choisissez « Lire cet article en bilingue ». Le titre et le corps sont détectés sur votre appareil, la navigation et les emplacements publicitaires sont exclus, et une page de lecture épurée s'ouvre avec chaque paragraphe à côté de sa traduction. Ajustez la mise en page, l'apparence claire ou sombre, la police et la largeur. Enregistrez un article avec sa traduction sur votre appareil et rouvrez-le plus tard sans le retraduire.
 
-• Côte à côte, chaque paire de paragraphes commence à la même hauteur ; vous pouvez aussi les empiler, ou afficher uniquement la traduction ou uniquement l'original
-• Apparence claire, sombre ou selon le système, plus palette de couleurs, police, taille, hauteur de ligne et largeur de page ajustables—tous mémorisés
-• « Enregistrer » conserve l'article et sa traduction sur votre appareil ; rouvrez-le depuis la liste à droite sans le retraduire, ou supprimez-le lorsque vous n'en avez plus besoin
+▍Sous-titres vidéo
 
-▍Cliquez sur un mot pour une autre formulation—et conservez vos termes préférés
+• Sous-titres bilingues pour vidéos en ligne : lorsque le bouton des sous-titres est disponible dans le lecteur, cliquez dessus. L'extension lit les sous-titres déjà présents dans la vidéo, y compris les automatiques, et affiche l'original et la traduction ensemble. Seuls les sous-titres proches de la position de lecture sont traduits. D'autres vidéos avec une piste de sous-titres peuvent être lancées depuis la fenêtre de la barre d'outils.
+• Vidéos entières : faites un clic droit sur une vidéo hébergée directement (jusqu'à 100 Mo et 10 minutes) et choisissez « Traduire cette vidéo », ou utilisez le bouton sur TikTok. La parole est reconnue sur votre appareil lorsque c'est pris en charge. Si vous sélectionnez ChatGPT avec votre propre clé, l'audio est envoyé à OpenAI pour la transcription à la place. Les vidéos et sous-titres traduits sont conservés sur votre appareil.
+• Les sous-titres en direct sont expérimentaux et désactivés par défaut. L'audio de l'onglet est envoyé au service de reconnaissance vocale de votre navigateur uniquement si vous choisissez explicitement la reconnaissance cloud.
 
-Sur la page de lecture, dans la fenêtre de sélection, dans le panneau de traduction et sur la page PDF, cliquez sur un mot dans la traduction—ou faites glisser sur quelques mots—pour voir plusieurs rendus alternatifs avec de courtes notes, ou tapez le vôtre. Remplacez le même mot ailleurs en une seule fois.
+La reconnaissance vocale dépend du navigateur, de l'appareil et de la langue, et toutes les vidéos ne peuvent pas être traduites.
 
-Les formulations que vous choisissez sont mémorisées sur votre appareil comme préférences de formulation : les traductions ultérieures de textes contenant le même terme source suivent votre choix. Consultez-les et supprimez-les dans les Paramètres.
+▍Images, captures d'écran et PDF
 
-▍Outils de traduction
+• Images : reconnaissez le texte et replacez la traduction sur l'original en suivant la forme des lettres. Les tableaux et listes sont traduits cellule par cellule, et le texte japonais vertical peut rester vertical. Ajustez n'importe quel passage et exportez l'image traduite.
+• Traduction de capture d'écran : capturez une zone ou la fenêtre entière, annotez avec des cadres, des flèches et un stylo, traduisez le texte sur place, puis téléchargez ou copiez l'image. La zone sélectionnée n'est envoyée qu'au clic sur Traduire.
+• PDF entiers : faites un clic droit dans la visionneuse PDF du navigateur pour traduire le document en conservant la mise en page, les figures et les tableaux. Comparez les deux versions et imprimez ou enregistrez en PDF. Le fichier est analysé localement ; seul le texte extrait est traduit. Les pages numérisées sans texte extractible ne sont pas prises en charge.
 
-• Texte sélectionné
-Sélectionnez du texte et choisissez « Traduire vers… » dans le menu contextuel. La traduction apparaît dans une fenêtre centrée, mot par mot lorsque le fournisseur prend en charge le streaming. Vous pouvez aussi utiliser le bouton flottant à côté d'une sélection, ou le raccourci ⌘⇧Y sur macOS / Alt+Shift+T ailleurs. La fenêtre peut être déplacée, affiche l'original à la demande, et retraduit l'original lorsque vous changez la langue cible.
+La reconnaissance d'image nécessite un modèle capable de vision. Le mode hébergé l'inclut ; DeepL et la traduction locale ne l'incluent pas.
 
-• Images
-Cliquez avec le bouton droit sur une image pour reconnaître son texte. Chaque passage est délimité le long de ses traits, et la traduction est replacée sur l'original sans que les passages se chevauchent. Le texte japonais vertical, comme dans les mangas, reste vertical lorsqu'il est traduit en chinois, japonais ou coréen. Examinez d'abord les formes détectées—déplacez, modifiez, supprimez ou dessinez-en de nouvelles—avant de traduire, ou sélectionnez uniquement les zones nécessaires (rectangles ou cercles). Téléchargez ou copiez le résultat sous forme de nouvelle image.
+▍Vos mots, votre voix
 
-• PDF entiers
-Dans la visionneuse PDF intégrée du navigateur, cliquez avec le bouton droit sans sélectionner de texte pour traduire l'intégralité du document dans une page à côté. Les traductions sont superposées aux positions d'origine, de sorte que la mise en page, les figures et les lignes de tableau restent en place. Comparez côte à côte, affichez uniquement la traduction ou uniquement l'original, et enregistrez le résultat au format PDF via la boîte de dialogue d'impression. Vous pouvez également déposer un PDF local sur la page de traduction.
+• Cliquez sur un mot dans une traduction pour voir des formulations alternatives avec de courtes notes, ou saisissez la vôtre. Vos choix sont enregistrés sur votre appareil et appliqués aux traductions ultérieures. DeepL et la traduction locale ne fournissent pas d'alternatives.
+• Lecture à voix haute : activez-la dans les Paramètres et ajoutez votre propre clé MiniMax, ElevenLabs, Google Gemini ou OpenAI pour lire les traductions dans le panneau de traduction. Choisissez une voix pour chaque langue.
+• Cache de traduction : avec votre propre clé API, le texte répété est réutilisé depuis un cache chiffré sur votre appareil au lieu d'être demandé à nouveau.
 
-• Régions de page
-Cliquez avec le bouton droit sur une zone d'une page pour y ajouter un bouton de traduction. Cliquez une fois pour remplacer le texte de cette zone par sa traduction, et à nouveau pour restaurer l'original. Les règles sont mémorisées par site web.
+▍24 langues
 
-• Panneau de traduction
-Une page dédiée avec l'original à gauche et la traduction à droite, pour les passages plus longs ou le texte provenant de l'extérieur du navigateur. Détectez automatiquement la langue source ou choisissez-la vous-même.
+Chinois simplifié, chinois traditionnel, anglais, espagnol, portugais, français, allemand, italien, néerlandais, russe, ukrainien, polonais, turc, arabe, hébreu, persan, hindi, bengali, ourdou, indonésien, vietnamien, thaï, japonais et coréen. L'interface, la langue source et la langue cible sont indépendantes. La prise en charge varie selon le fournisseur et la fonctionnalité.
 
-24 langues de l'interface et cibles : chinois simplifié, chinois traditionnel, anglais, espagnol, portugais, français, allemand, italien, néerlandais, russe, ukrainien, polonais, turc, arabe, hébreu, persan, hindi, bengali, ourdou, indonésien, vietnamien, thaï, japonais et coréen. Les langues de l'interface, source et cible sont des paramètres indépendants, et les interfaces en arabe, hébreu, persan et ourdou utilisent une disposition de droite à gauche.
+▍Essai gratuit et abonnement facultatif
 
-▍Modes de traduction
+La traduction hébergée ne nécessite aucune clé API. Une nouvelle installation éligible reçoit un essai invité, et la connexion par code e-mail ou Google ajoute des crédits d'essai. Les crédits n'expirent pas : 1 crédit couvre 500 caractères, et les traductions échouées ne sont pas facturées.
 
-• Traduction par crédits sans clé
-Une nouvelle installation éligible reçoit un essai invité (les réclamations sont limitées par réseau), et l'inscription par e-mail ou Google ajoute des crédits supplémentaires. Les crédits n'expirent jamais et sont déduits selon la quantité de texte réellement traduite (1 crédit pour 500 caractères) ; les traductions échouées ne sont pas facturées. Une fois les crédits d'essai épuisés, la traduction par crédits nécessite un abonnement, qui offre un usage illimité (usage raisonnable), se renouvelle automatiquement et peut être annulé à tout moment. Consultez le site web et votre centre de compte pour les montants d'essai et les prix actuels.
+Une fois les crédits d'essai épuisés, la traduction hébergée nécessite un abonnement. Il offre une utilisation illimitée dans des limites d'usage raisonnable, se renouvelle automatiquement et peut être annulé à tout moment. Consultez le site web et votre centre de compte pour les montants d'essai et les prix actuels.
 
-• Votre propre clé API
-Saisissez votre propre clé OpenAI, DeepSeek ou DeepL. Les requêtes vont directement de votre navigateur à ce fournisseur, qui vous facture l'usage. La reconnaissance d'image nécessite un modèle capable de vision ; DeepL n'offre pas de reconnaissance d'image ni de formulations alternatives.
+L'extension est gratuite à installer et à utiliser avec votre propre clé API ; votre fournisseur peut facturer séparément. La traduction locale de texte est gratuite et ne nécessite ni clé ni crédits. Sa disponibilité et ses langues dépendent du navigateur et des packs de langue que vous téléchargez.
 
 ▍Confidentialité
 
-• La traduction locale garde le texte sur votre appareil. Les modes en ligne envoient le contenu demandé au service choisi. La traduction automatique de site web traite le texte uniquement sur les sites web que vous activez explicitement, y compris lors de visites ultérieures.
-• Avec votre propre clé, le contenu va directement au fournisseur que vous avez choisi, jamais via nous.
-• Avec la traduction par crédits, le contenu passe par notre serveur vers un fournisseur de modèle ; le serveur ne stocke pas votre texte, vos traductions ou vos images.
-• Les clés API, les préférences de formulation et les articles enregistrés restent sur votre appareil et ne sont pas synchronisés via votre compte de navigateur.
-• Aucune publicité, aucun suivi ni analyse tiers. Le code source complet est disponible sous GPL-3.0.
+• Le contenu n'est traité que lorsque vous demandez une traduction ou sur les sites web que vous activez explicitement. La traduction locale de texte reste sur votre appareil.
+• Avec votre propre clé, les requêtes vont directement au fournisseur choisi. La lecture à voix haute envoie la traduction directement à votre fournisseur de synthèse vocale.
+• Le mode hébergé envoie le texte ou les images demandés via notre serveur à un fournisseur de modèle. Notre serveur ne conserve ni le texte original, ni les images, ni les traductions.
+• Les fichiers PDF, articles enregistrés, vidéos traduites, préférences de formulation et clés API restent dans le stockage local de l'extension et ne sont pas synchronisés via votre compte de navigateur.
+• Les comptes conservent l'adresse e-mail, le nom d'utilisateur et les données nécessaires à la connexion, à l'usage, aux crédits et à la facturation. Aucune publicité, aucun SDK de suivi et aucune empreinte d'appareil.
+• Tout le code exécutable est inclus dans le paquet. Le code source est disponible sous GPL-3.0.
 
-Les sous-titres vidéo en direct sont une fonctionnalité expérimentale, désactivée par défaut. La parole est reconnue sur votre appareil par défaut ; si vous choisissez explicitement la reconnaissance cloud, l'audio est envoyé au service de reconnaissance vocale de votre navigateur.
+▍Bon à savoir
 
-▍Limitations connues
+Les pages protégées par le navigateur et les boutiques d'extensions ne peuvent pas être traduites. Les demandes de texte unique sont limitées à 6,000 caractères ; les contenus plus longs utilisent des lots. Les forums, réseaux sociaux et pages derrière une connexion peuvent ne pas être entièrement détectés comme articles. Raccourci : Alt+Shift+T, ou Command+Shift+Y sur macOS. Nécessite Chrome ou Edge 128 ou version ultérieure.
 
-• Les pages protégées par le navigateur, telles que les pages internes chrome:// et les boutiques d'extensions, ne peuvent pas être utilisées.
-• Une seule sélection peut contenir jusqu'à 6,000 caractères ; les sélections plus longues sont tronquées avec un avis.
-• La lecture bilingue détecte les articles à partir de la structure de la page ; les forums, les réseaux sociaux et les pages derrière une connexion peuvent ne pas être détectés complètement.
-• Les PDF numérisés et protégés par mot de passe ne sont pas encore pris en charge.
-• Les langues disponibles, la reconnaissance d'image et le streaming dépendent du fournisseur et du modèle que vous choisissez.
+Projet indépendant ; non affilié à OpenAI, DeepSeek, DeepL. Les noms identifient des services compatibles et restent les marques de leurs propriétaires.
 
-Nécessite Chrome ou Edge 128 ou version ultérieure.
-
-Projet open source indépendant, non affilié à, approuvé par ou sponsorisé par OpenAI, DeepSeek, DeepL ou leurs affiliés. ChatGPT, DeepSeek, DeepL et d'autres noms sont des marques de leurs propriétaires respectifs et sont utilisés uniquement pour identifier des services compatibles.
-
-Assistance : support@huaci.app
 Site web : https://huaci.app/
-Code source et rapports de problèmes : https://github.com/csswork/AiTranslation
+Assistance : support@huaci.app
+Source et problèmes : https://github.com/csswork/AiTranslation
 Politique de confidentialité : https://huaci.app/privacy.html

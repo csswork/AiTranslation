@@ -1,69 +1,70 @@
-Lees terwijl je vertaalt: verander een webartikel in een tweetalige leespagina naast elkaar, of selecteer tekst, klik met de rechtermuisknop en zie de vertaling direct op de pagina.
+Lees het web in je eigen taal zonder de pagina te verlaten. Vertaal geselecteerde tekst, hele artikelen, afbeeldingen, pdf's, schermafbeeldingen en ondertitels van online video's direct waar je ze ziet.
 
-Huaci – AI-vertaler & tweetalige lezer is een open-source Microsoft Edge-extensie voor tweetalig lezen en voor het vertalen van geselecteerde tekst, webpagina-gebieden, afbeeldingen en volledige PDF-documenten. Gebruik gehoste vertaling zonder API-sleutel, of verbind je eigen OpenAI-, DeepSeek- of DeepL-account.
+Huaci – AI-vertaler & tweetalige lezer is een opensource-extensie voor Microsoft Edge. Gebruik gehoste vertaling zonder API-sleutel, koppel je eigen OpenAI-, DeepSeek- of DeepL-account, of vertaal gratis op je apparaat waar de browser dit ondersteunt.
 
-LOKALE EN AUTOMATISCHE WEBSITEPAGINAVERTALING (NIEUW IN 2.3.0)
+VERTALEN TIJDENS HET LEZEN
 
-• Lokale tekstvertaling: op ondersteunde browsers en apparaten kun je in Instellingen taalparen downloaden en gratis offline vertalen, zonder API-sleutel of credits. Tekst blijft op je apparaat. Gebruik het voor selecties, paginagebieden, websites, het tekstpaneel, PDF's, tweetalig lezen en herkende ondertitels. Beschikbaarheid en talen zijn afhankelijk van de browser en gedownloade pakketten. Lokale modus biedt geen beeldherkenning of alternatieve formuleringen; niet-ondersteunde bedieningselementen zijn verborgen.
-• Automatische websitepaginavvertaling: klik met de rechtermuisknop en schakel “Deze website vertalen” in. Tekst nabij de viewport wordt vertaald terwijl je scrolt, ook bij latere bezoeken, totdat je het uitschakelt. Herhaalde tekst op een pagina hergebruikt vertalingen. Kies een aparte provider in Instellingen; bij het eerste gebruik van een betaalde provider wordt om bevestiging gevraagd.
-• Natuurlijkere formulering: herziene stijlgidsen verbeteren de formulering, terminologie en toon voor Chinees en andere doeltalen.
-• Betere automatische afbeeldingsvertaling: verbeterde tekstvormen, lettergrootte, uitlijning, verticale tekst en achtergrondkleuren. Verplaats een passage, bewerk de vertaling of grootte ervan, of vertaal alleen die passage opnieuw. Geëxporteerde afbeeldingen behouden je bewerkingen. Vertaal optioneel geluidseffecten; herkende afbeeldingen worden op de huidige pagina in de cache opgeslagen, met navigatie tussen afbeeldingen.
+• Geselecteerde tekst: selecteer tekst, klik met de rechtermuisknop en kies “Vertaal naar…”, of gebruik de zwevende knop. De vertaling verschijnt in een verplaatsbaar pop-upvenster; klap het origineel uit, kopieer het resultaat of wissel de doeltaal.
+• Vertalen bij aanwijzen: houd de aanwijzer op een alinea en druk alleen op Alt (Option op Mac). De vertaling verschijnt onder de alinea; druk opnieuw om deze in te klappen. Wijzig de toets of schakel dit uit in Instellingen.
+• Hele websites: klik met de rechtermuisknop en schakel “Deze website vertalen” in. Tekst bij de viewport wordt vertaald terwijl je scrolt, ook bij latere bezoeken, tot je dit uitschakelt. Bij het eerste gebruik van een betaalde provider wordt om bevestiging gevraagd.
+• Webpagina-onderdelen: voeg een vertaalknop toe aan het deel van een website dat je vaak gebruikt. Regels worden per domein opgeslagen en de originele tekst kan worden hersteld.
+• Vertaalpaneel: plak langere tekst en vergelijk bron en vertaling naast elkaar.
 
 TWEETALIG LEZEN
 
-Klik met de rechtermuisknop op een gewone webpagina zonder tekst te selecteren en kies “Lees dit artikel tweetalig”. De extensie detecteert de titel en hoofdtekst van het artikel op je apparaat, laat navigatie, zijbalken, advertentieruimtes en aanbevelingswidgets weg, en opent een schone leespagina naast het tabblad met elke originele alinea naast de vertaling ervan. Alleen de opgeschoonde artikeltekst wordt verwerkt door de geselecteerde vertaalmodus.
+Klik met de rechtermuisknop op een gewone webpagina zonder tekst te selecteren en kies “Lees dit artikel tweetalig”. Titel en hoofdtekst worden op je apparaat gedetecteerd, navigatie en advertentieruimtes worden weggelaten, en een schone leespagina opent met elke alinea naast de vertaling. Pas de indeling, lichte of donkere weergave, het lettertype en de breedte aan. Sla een artikel met vertaling op je apparaat op en open het later opnieuw zonder opnieuw te vertalen.
 
-• Naast elkaar, gestapeld, alleen vertaling of alleen origineel; lichte, donkere of systeemvolgende weergave; aanpasbaar kleurenpalet, lettertype, grootte, regelhoogte en paginabreedte.
-• Sla een artikel met vertaling op je apparaat op en open het later opnieuw uit de lijst aan de rechterkant zonder het opnieuw te vertalen; verwijder opgeslagen artikelen op elk moment.
+VIDEO-ONDERTITELS
 
-ALTERNATIEVE FORMULERINGEN EN FORMULERINGSVOORKEUREN
+• Tweetalige ondertitels voor online video: klik op YouTube, Bilibili, Netflix, Coursera, Udemy en TED op de ondertitelknop in de speler. De extensie leest de ondertitels die de video al heeft, inclusief automatische, en toont origineel en vertaling samen. Alleen ondertitels nabij de afspeelpositie worden vertaald. Andere video's met een ondertitelspoor kunnen worden gestart via de pop-up op de werkbalk.
+• Hele video's: klik met de rechtermuisknop op een direct gehoste video (tot 100 MB en 10 minuten) en kies “Deze video vertalen”, of gebruik de knop op TikTok. Spraak wordt op je apparaat herkend waar ondersteund. Als je ChatGPT met je eigen sleutel selecteert, wordt de audio voor transcriptie naar OpenAI gestuurd. Vertaalde video's en ondertitels blijven op je apparaat.
+• Live ondertitels zijn experimenteel en standaard uit. Tab-audio wordt alleen naar de browserspraakdienst (Microsoft Azure in Edge) gestuurd als je expliciet cloudherkenning kiest.
 
-Klik op de leespagina, in de selectiepopup, in het vertaalpaneel en op de PDF-pagina op een woord in de vertaling (of selecteer een paar woorden) om alternatieve weergaven met korte notities te zien, of typ je eigen versie. Je keuzes worden op je apparaat opgeslagen als formuleringvoorkeuren en toegepast op latere vertalingen die dezelfde bronterm bevatten. Beheer ze in de instellingen. DeepL en lokale vertaling bieden geen alternatieve formuleringen.
+Spraakherkenning is afhankelijk van browser, apparaat en taal, en niet elke video kan worden vertaald.
 
-VERTAALHULPMIDDELEN
+AFBEELDINGEN, SCHERMAFBEELDINGEN EN PDF'S
 
-• Tweetalig lezen: hierboven beschreven.
-• Geselecteerde tekst: vertaal tekst in elke taal, inclusief Chinees, in een verplaatsbare popup. Stream het resultaat waar ondersteund, klap het origineel uit ter vergelijking, kopieer de vertaling of wijzig de doeltaal.
-• Webpagina-gebieden: voeg een vertaalknop toe aan een gekozen deel van een website. Regels worden per domein opgeslagen en je kunt de originele tekst herstellen.
-• Afbeeldingen: herken tekst, omlijn elke passage langs de contouren en plaats de vertaling terug over het origineel zonder dat passages elkaar overlappen. Verticale Japanse tekst blijft verticaal bij vertaling naar Chinees, Japans of Koreaans. Controleer en bewerk de gedetecteerde vormen vóór het vertalen, vertaal een geselecteerd gebied en exporteer de vertaalde afbeelding. Herkenning vereist een vision-capabel model; gehoste modus omvat beeldherkenning.
-• Volledige PDF's: open een PDF in de browser en kies volledige documentvertaling in het contextmenu. De PDF wordt lokaal geparseerd; alleen geëxtraheerde tekst wordt verwerkt door de geselecteerde vertaalmodus. Vergelijk het origineel en de vertaling, behoud de paginalay-out, figuren en tabellen, en print of sla op als PDF. Gescande pagina's zonder extraheerbare tekst worden niet ondersteund door volledige documentvertaling.
-• Vertaalpaneel: plak een passage in een speciale bron-en-vertaling-weergave, kies een bron- en doeltaal en vertaal deze zonder een webpagina-selectie.
+• Afbeeldingen: herken de tekst en plaats de vertaling over het origineel, in de vorm van de letters. Tabellen en lijsten worden cel voor cel vertaald en verticale Japanse tekst kan verticaal blijven. Pas elk fragment aan en exporteer de vertaalde afbeelding.
+• Schermafbeelding vertalen: leg een gebied of het hele venster vast, annoteer met kaders, pijlen en een pen, vertaal de tekst ter plaatse en download of kopieer het resultaat. Het geselecteerde gebied wordt alleen verzonden wanneer je op Vertalen klikt.
+• Hele pdf's: klik met de rechtermuisknop in de pdf-viewer van de browser om het document te vertalen met behoud van indeling, figuren en tabellen. Vergelijk beide versies en print of sla op als pdf. Het bestand wordt lokaal geparseerd; alleen geëxtraheerde tekst wordt vertaald. Gescande pagina's zonder extraheerbare tekst worden niet ondersteund.
+
+Beeldherkenning vereist een model met visuele mogelijkheden. De gehoste modus bevat dit; DeepL en lokale vertaling niet.
+
+JOUW WOORDEN, JOUW STEM
+
+• Klik op een woord in een vertaling om alternatieve formuleringen met korte notities te zien, of typ je eigen formulering. Je keuzes worden op je apparaat opgeslagen en toegepast op latere vertalingen. DeepL en lokale vertaling bieden geen alternatieven.
+• Voorlezen: schakel dit in via Instellingen en voeg je eigen MiniMax-, ElevenLabs-, Google Gemini- of OpenAI-sleutel toe om vertalingen in het vertaalpaneel af te spelen. Kies een stem per taal.
+• Vertaalcache: met je eigen API-sleutel wordt herhaalde tekst hergebruikt uit een versleutelde cache op je apparaat in plaats van opnieuw opgevraagd.
 
 24 TALEN
 
-Kies Vereenvoudigd Chinees, Traditioneel Chinees, Engels, Spaans, Portugees, Frans, Duits, Italiaans, Nederlands, Russisch, Oekraïens, Pools, Turks, Arabisch, Hebreeuws, Perzisch, Hindi, Bengaals, Urdu, Indonesisch, Vietnamees, Thai, Japans of Koreaans. Interfacetaal, brontaal en vertaaldoel zijn onafhankelijk. Providerondersteuning verschilt per taal en functie. Rechts-naar-links-interfaces worden ondersteund.
+Vereenvoudigd Chinees, Traditioneel Chinees, Engels, Spaans, Portugees, Frans, Duits, Italiaans, Nederlands, Russisch, Oekraïens, Pools, Turks, Arabisch, Hebreeuws, Perzisch, Hindi, Bengaals, Urdu, Indonesisch, Vietnamees, Thais, Japans en Koreaans. Interface-, bron- en doeltalen zijn onafhankelijk. Ondersteuning verschilt per provider en functie.
 
-ACCOUNTS, GRATIS PROEFPERIODE EN OPTIONELE ABONNEMENTEN
+GRATIS PROEFPERIODE EN OPTIONEEL ABONNEMENT
 
-Gehoste vertaling vereist geen API-sleutel. Een nieuwe in aanmerking komende browserinstallatie ontvangt een gastproefperiode; inloggen met een e-mailverificatiecode of Google biedt een account en extra proefcredits. Proefcredits verlopen niet en worden afgetrokken op basis van de hoeveelheid vertaalde tekst (1 credit per 500 tekens); mislukte vertalingen worden niet in rekening gebracht. Je saldo, abonnement en gebruik worden gedeeld met het gebruikerscentrum op https://app.huaci.app/ .
+Gehoste vertaling vereist geen API-sleutel. Een nieuwe in aanmerking komende installatie krijgt een gastproefperiode, en inloggen met een e-mailcode of Google voegt proeftegoed toe. Tegoed verloopt niet: 1 tegoed dekt 500 tekens en mislukte vertalingen worden niet in rekening gebracht.
 
-Nadat de proefcredits op zijn, vereist gehoste vertaling een actief abonnement. Huidige plannen zijn US$2.99 per maand of US$29.99 per jaar, plus toepasselijke belastingen. Abonnementen worden automatisch verlengd totdat ze worden opgezegd. Zeg toekomstige verlenging op in het gebruikerscentrum; toegang blijft tot het einde van de betaalde periode. Gehost gebruik is onderworpen aan redelijk gebruik en limieten ter voorkoming van misbruik. Creem verwerkt betalingen. Bevestig de huidige prijs en voorwaarden op de plannenpagina vóór aankoop: https://app.huaci.app/plans .
+Na het proeftegoed is voor gehoste vertaling een abonnement vereist: US$2.99 per maand of US$29.99 per jaar, plus toepasselijke belastingen. Abonnementen worden automatisch verlengd tot ze in het gebruikerscentrum worden opgezegd, en toegang blijft bestaan tot het betaalde tijdvak eindigt. Redelijke gebruikslimieten gelden. Creem verwerkt betalingen. Controleer de actuele prijs en voorwaarden vóór aankoop: https://app.huaci.app/plans .
 
-Het installeren van de extensie en het gebruik van je eigen API-sleutel zijn gratis. Je gekozen API-provider kan apart kosten in rekening brengen. Een abonnement op deze extensie is niet vereist voor bring-your-own-key-modus. DeepL biedt geen beeldherkenning.
-
-EXPERIMENTELE VIDEO-ONDERTITELS
-
-Optionele video-ondertitels zijn standaard uitgeschakeld. Spraakherkenning is afhankelijk van browserversie, apparaat en taal en is mogelijk niet beschikbaar. Lokale herkenning wordt gebruikt waar ondersteund; er wordt nooit stilzwijgend overgeschakeld naar cloudherkenning. Alleen als je expliciet cloudherkenning kiest, wordt tabaudio naar de browserspraakdienst verzonden (Microsoft Azure in Edge). Herkende tekst volgt je geselecteerde vertaalmodus. Wij bieden geen gehoste audio-/videotranscriptie. Deze experimentele functie is geen garantie dat elke video kan worden vertaald.
+De extensie is gratis te installeren en te gebruiken met je eigen API-sleutel; je provider kan afzonderlijk kosten in rekening brengen. Lokale tekstvertaling is gratis en vereist geen sleutel of tegoed. De beschikbaarheid en talen zijn afhankelijk van de browser en de taalpakketten die je downloadt.
 
 PRIVACY
 
-• Lokale tekstvertaling blijft op je apparaat. Automatische vertaling wordt alleen uitgevoerd op websites die je expliciet inschakelt, ook bij latere bezoeken.
-• Bring-your-own-key-verzoeken gaan rechtstreeks naar je gekozen provider of HTTPS-eindpunt. Je sleutel blijft in de lokale extensieopslag en wordt niet gesynchroniseerd via je browseraccount.
-• Gehoste modus verzendt gevraagde tekst of afbeeldingen via onze server naar een modelprovider. Onze server bewaart geen originele tekst, afbeeldingen of vertalingen.
-• Volledige PDF-bestanden worden lokaal verwerkt en niet geüpload. Tweetalig lezen detecteert artikelen op je apparaat; opgeslagen artikelen en formuleringvoorkeuren blijven in de lokale extensieopslag.
-• Accounts bewaren het e-mailadres, de gebruikersnaam en gegevens die nodig zijn voor authenticatie, gebruik, credits en facturering. Geen advertenties, tracking-SDK's of apparaatvingerafdrukken.
-• Alle uitvoerbare extensiecode is opgenomen in het pakket. Bron beschikbaar onder GPL-3.0.
+• Inhoud wordt alleen verwerkt wanneer je om een vertaling vraagt of op websites die je expliciet inschakelt. Lokale tekstvertaling blijft op je apparaat.
+• Met je eigen sleutel gaan verzoeken rechtstreeks naar je gekozen provider. Voorlezen stuurt de vertaling rechtstreeks naar je spraakprovider.
+• De gehoste modus stuurt de gevraagde tekst of afbeeldingen via onze server naar een modelprovider. Onze server bewaart originele tekst, afbeeldingen of vertalingen niet.
+• Pdf-bestanden, opgeslagen artikelen, vertaalde video's, woordvoorkeuren en API-sleutels blijven in lokale extensieopslag en worden niet gesynchroniseerd via je browseraccount.
+• Accounts bewaren het e-mailadres, de gebruikersnaam en gegevens die nodig zijn voor inloggen, gebruik, tegoed en facturering. Geen advertenties, tracking-SDK's of apparaatvingerafdrukken.
+• Alle uitvoerbare code is in het pakket opgenomen. Broncode is beschikbaar onder GPL-3.0.
 
-AAN DE SLAG
+GOED OM TE WETEN
 
-Installeer, selecteer je gewenste doeltaal en gebruik de gehoste proefperiode of configureer je eigen API-sleutel in de instellingen. Klik op een gewone webpagina met de rechtermuisknop zonder tekst te selecteren en kies “Lees dit artikel tweetalig”, of selecteer tekst en kies “Vertalen naar…”. Sneltoets: Alt+Shift+T, of Command+Shift+Y op macOS.
+Door de browser beveiligde pagina's en extensiestores kunnen niet worden vertaald. Losse tekstverzoeken zijn beperkt tot 6,000 tekens; langere inhoud gebruikt batches. Forums, sociale netwerken en pagina's achter een login worden mogelijk niet volledig als artikel gedetecteerd. Sneltoets: Alt+Shift+T, of Command+Shift+Y op macOS.
 
-Door de browser beschermde pagina's en extensiewinkels staan geen vertaaloverlays toe. Enkele tekstverzoeken zijn beperkt tot 6,000 tekens; PDF-, gebied- en tweetalig leesvertaling gebruiken batches. Artikeldetectie is heuristisch, dus forums, sociale netwerken en pagina's achter een login worden mogelijk niet volledig gedetecteerd. Aangepaste API-eindpunten vereisen HTTPS en toestemming voor de gekozen host.
-
-Onafhankelijk project; niet verbonden aan Microsoft, OpenAI, DeepSeek of DeepL. Namen identificeren compatibele diensten en blijven handelsmerken van hun eigenaren.
+Onafhankelijk project; niet verbonden aan Microsoft, OpenAI, DeepSeek, DeepL of de hierboven genoemde videoplatforms. Namen duiden op compatibele diensten en blijven handelsmerken van hun eigenaren.
 
 Website: https://huaci.app/
 Ondersteuning: support@huaci.app
-Bron en issues: https://github.com/csswork/AiTranslation
+Broncode en problemen: https://github.com/csswork/AiTranslation
 Privacybeleid: https://huaci.app/privacy.html
 Voorwaarden en terugbetalingen: https://huaci.app/terms.html
