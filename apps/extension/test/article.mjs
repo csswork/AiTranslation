@@ -46,6 +46,30 @@ function h(tag, attrs = {}, ...children) {
   console.log('✓ 段落与小标题，行内元素不插空格，<br> 保留换行，开头重复的大标题跳过');
 }
 
+/* --- 1b. 正文开头重复的大标题：中日韩标题 Readability 认不出来，由 toBlocks 去掉 --- */
+{
+  const run = (title, ...children) => A.toBlocks(h('article', {}, ...children), { title }).blocks.map((b) => `${b.type}:${b.text}`);
+  const zh = '什么是检索增强生成？';
+  const body = h('p', {}, '大语言模型文笔流畅，却算不上可靠的百科全书。问它一个训练时从未见过的话题，它可能编出一个自信又通顺的答案。');
+  const bodyText = `p:${body.textContent}`;
+
+  assert.deepEqual(run(zh, h('h1', {}, zh), body), [bodyText], '标题是第一块');
+  assert.deepEqual(run(zh, h('p', {}, '人工智能'), h('h1', {}, zh), h('p', {}, '2026 年 3 月 4 日'), body),
+    ['p:人工智能', 'p:2026 年 3 月 4 日', bodyText], '标题上方有栏目名');
+  assert.deepEqual(run('検索拡張生成とは？', h('p', {}, '人工知能'), h('h1', {}, '検索拡張生成とは?'), body), ['p:人工知能', bodyText], '日文标题，全角与半角标点');
+  assert.deepEqual(run('검색 증강 생성이란?', h('p', {}, '인공지능'), h('h2', {}, '검색 증강  생성이란'), body), ['p:인공지능', bodyText], '韩文标题，空白与标点不同');
+  for (const suffix of ['_晨间快讯', '｜晨间快讯', ' | 晨间快讯', ' - 晨间快讯', '——晨间快讯']) {
+    assert.deepEqual(run(zh + suffix, h('p', {}, '人工智能'), h('h1', {}, zh), body), ['p:人工智能', bodyText], `带站点名后缀：${suffix}`);
+  }
+
+  assert.deepEqual(run(zh, h('p', {}, '人工智能'), h('h1', {}, '检索增强生成入门'), body), ['p:人工智能', 'h2:检索增强生成入门', bodyText], '开头标题与文章标题不同时保留');
+  assert.deepEqual(run(zh, body, h('h2', {}, zh), body), [bodyText, `h2:${zh}`, bodyText], '正文之后的同名小标题保留');
+  assert.deepEqual(run(zh, h('h2', {}, '摘要'), h('h2', {}, zh), body), ['h2:摘要', `h2:${zh}`, bodyText], '已经有别的小标题时保留');
+  assert.deepEqual(run(zh, h('h1', {}, zh), h('h2', {}, zh), body), [`h2:${zh}`, bodyText], '只跳过一次');
+  assert.deepEqual(run('', h('h1', {}, '？'), body), ['h2:？', bodyText], '没有文章标题时不误删');
+  console.log('✓ 中日韩标题在正文开头不重复，栏目名、标点差异与站点名后缀不影响，正文中的同名小标题保留');
+}
+
 /* --- 2. 列表（含嵌套与编号）、引用、代码、分隔线 --- */
 {
   const { blocks } = A.toBlocks(h('article', {},

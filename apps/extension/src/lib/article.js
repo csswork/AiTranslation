@@ -210,6 +210,19 @@
   }
 
   /**
+   * 正文里的标题是不是文章的大标题：忽略空白、标点与大小写差异；文章标题带着站点名后缀
+   *（「标题_站点」「标题 | 站点」）时，只比前面那段。
+   */
+  function sameTitle(heading, title) {
+    const key = (text) => clean(text).normalize('NFKC').toLowerCase().replace(/[\s\p{P}]+/gu, '');
+    const own = key(heading);
+    if (!own) return false;
+    if (own === key(title)) return true;
+    const [main, ...rest] = clean(title).split(/\s*[|｜_»–—]\s*|\s+[-·]\s+/);
+    return rest.length > 0 && own === key(main);
+  }
+
+  /**
    * 文章节点 → 块列表。
    * @param {Node} root  Readability 返回的正文节点
    * @param {{ base?: string, title?: string }} options
@@ -218,7 +231,7 @@
     const blocks = [];
     let chars = 0;
     let full = false;
-    const titleKey = clean(title).toLowerCase();
+    let titleSkipped = false;
     const bylineKey = clean(byline).toLowerCase();
 
     const push = (block) => {
@@ -234,6 +247,13 @@
       if (type === 'p' && blocks.length < 2 && bylineKey && value.length < 160 && value.toLowerCase().includes(bylineKey)) return;
       for (const part of type === 'code' ? [value] : split(value)) push({ type, text: part, ...extra });
     };
+
+    /**
+     * 还在正文开头：前面只有栏目名、日期、题图这类零碎内容，没有别的小标题，也没有成段的正文。
+     * Readability 会去掉与标题重复的 h1 / h2，但它按拉丁字母切词，中日韩等文字的标题认不出来，要靠这里。
+     */
+    const atOpening = () => blocks.length <= 6
+      && blocks.every((block) => block.type === 'img' || block.type === 'hr' || (['p', 'li'].includes(block.type) && weight(block.text) < 60));
 
     let buffer = '';
     const flush = () => {
@@ -331,8 +351,8 @@
         flush();
         if (HEADINGS[tag]) {
           const text = inlineText(child);
-          // 正文开头重复的大标题跳过：阅读页顶部已经单独显示
-          if (!blocks.length && text.toLowerCase() === titleKey) continue;
+          // 正文开头重复的大标题跳过（只跳一次）：阅读页顶部已经单独显示
+          if (!titleSkipped && atOpening() && sameTitle(text, title)) { titleSkipped = true; continue; }
           if (text && !isAdLabel(text)) push({ type: HEADINGS[tag], text: text.slice(0, MAX_BLOCK_CHARS) });
         } else if (tag === 'p') {
           pushText('p', inlineText(child));
