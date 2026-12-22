@@ -111,7 +111,18 @@ for (const loc of enabled) {
       assert.match(asset, new RegExp('-' + edition + '\\.'), loc.code + '/' + page + ' 用错了视频版本：' + asset);
       assert.ok(fs.existsSync(ROOT + 'public/assets/' + asset), loc.code + '/' + page + ' 素材不存在：' + asset);
     }
-    if (loc.path) assert.ok(!html.includes('data-video-duration-en'), loc.code + '/' + page + ' 残留 data-video-duration-en');
+    if (loc.path) assert.ok(!/data-(?:cues|video-duration)-en=/.test(html), loc.code + '/' + page + ' 残留只给构建看的 -en 属性');
+    // 画面里没有文字：标题与说明都在页面上，时间点和说明一一对应、从 0 开始递增，视频地址带版本号（换片后不吃旧缓存）
+    const frames = html.split(/(?=<div class="frame[^"]*" data-video=)/).slice(1);
+    for (const frame of frames) {
+      const where = loc.code + '/' + page + ' ' + /data-video="([^"]+)"/.exec(frame)[1];
+      assert.match(where, /\.mp4\?v=[0-9a-f]{8}$/, where + ' 缺版本号');
+      const cues = (/ data-cues="([^"]*)"/.exec(frame)?.[1] || '').split(' ').map(Number);
+      const caps = [.../<ol class="demo-caps">([\s\S]*?)<\/ol>/.exec(frame)[1].matchAll(/<li>([^\n]+)<\/li>/g)];
+      assert.ok(caps.length >= 3 && caps.length === cues.length, where + ' 说明与时间点条数不一致');
+      assert.ok(cues[0] === 0 && cues.every((at, i) => i === 0 || at > cues[i - 1]), where + ' 时间点应从 0 开始递增');
+      assert.match(frame, /<div class="demo-title" aria-hidden="true"><span>[^<]+<\/span><\/div>/, where + ' 缺片头标题');
+    }
   }
 }
 

@@ -17,6 +17,7 @@
  * 不改的东西：<svg> 子树（首屏示意图是产品截图，保持原样）、HTML 注释、class/href 等非文案属性。
  */
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -234,14 +235,31 @@ function rewriteLinks(html, loc) {
 }
 
 /**
- * 演示视频有两版：标题、说明和界面是中文的 demo-*-zh.mp4，以及英文的 demo-*-en.mp4（封面 poster-* 同名）。
- * 源页写中文版；简体、繁体中文页照用，其他语言换成英文版，时长取 data-video-duration-en。
+ * 演示视频只有画面，标题与说明是页面上的文字，照常翻译。画面有两份：外文译成中文的 demo-*-zh.mp4，
+ * 和译成英文的 demo-*-en.mp4（封面 poster-* 同名）。源页写中文那份；简体、繁体中文页照用，
+ * 其他语言换成英文那份，说明的时间点和时长取带 -en 的属性。
  */
 function localizeVideo(html, loc) {
-  if (loc.code.startsWith('zh')) return html.replace(/ data-video-duration-en="[^"]*"/g, '');
+  if (loc.code.startsWith('zh')) return html.replace(/ data-(?:cues|video-duration)-en="[^"]*"/g, '');
   return html
     .replace(/(assets\/(?:demo|poster)-[a-z]+)-zh\.(mp4|jpg)/g, '$1-en.$2')
-    .replace(/ data-video-duration="[^"]*" data-video-duration-en="([^"]*)"/g, ' data-video-duration="$1"');
+    .replace(/ data-(cues|video-duration)="[^"]*" data-\1-en="([^"]*)"/g, ' data-$1="$2"');
+}
+
+/**
+ * 演示视频和封面的地址带上按文件内容算的版本号（?v=…）：/assets/ 缓存 7 天，重录后地址跟着变，老访客不会看到旧片。
+ * 「观看演示视频」的链接不加，它的原文是译文目录的键，不能随内容变。
+ */
+const fileVersions = new Map();
+function versionVideo(html) {
+  return html.replace(/((?:data-video|src)="\/?|content="https:\/\/[^"/]+\/)(assets\/(?:demo|poster)-[a-z-]+\.(?:mp4|jpg))(?:\?v=\w*)?"/g, (all, head, file) => {
+    if (!fileVersions.has(file)) {
+      const at = path.join(PUBLIC, file);
+      fileVersions.set(file, fs.existsSync(at) ? createHash('sha256').update(fs.readFileSync(at)).digest('hex').slice(0, 8) : '');
+    }
+    const version = fileVersions.get(file);
+    return head + file + (version ? '?v=' + version : '') + '"';
+  });
 }
 
 function alternatesBlock(page) {
@@ -308,9 +326,9 @@ function withJsonLd(html, loc, page) {
         ],
       },
     ];
-    const video = /<div class="frame" data-video="([^"]+)" data-video-date="([^"]+)" data-video-duration="([^"]+)"/.exec(html);
+    const video = /<div class="frame" data-video="([^"]+)"(?: data-cues="[^"]*")?(?: data-cues-en="[^"]*")? data-video-date="([^"]+)" data-video-duration="([^"]+)"/.exec(html);
     if (video) {
-      const file = video[1].replace(/^\/+/, '');
+      const file = video[1].replace(/^\/+/, '').replace(/\?.*$/, '');
       graph[1].video = { '@id': url + '#video' };
       graph.push({
         '@type': 'VideoObject', '@id': url + '#video', name: h1, description,
@@ -365,7 +383,7 @@ function rewrite(html, loc, page) {
   out = out.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1' + url + '$2');
   out = out.replace(/(<meta property="og:url" content=")[^"]*(")/, '$1' + url + '$2');
   out = out.replace(/(<meta property="og:locale" content=")[^"]*(")/, '$1' + loc.ogLocale + '$2');
-  out = localizeVideo(rewriteLinks(out, loc), loc);
+  out = versionVideo(localizeVideo(rewriteLinks(out, loc), loc));
   // 非基础语言：删掉只给中文页看的整块内容（例如隐私页里那份英文原文）
   out = out.replace(new RegExp('<!--\\s*i18n:base-only[^>]*-->[\\s\\S]*?<!--\\s*/i18n:base-only\\s*-->', 'g'), '');
   // 那些页面里已经没有 #english 那一节了，指向它的链接（连同前后的「 · 」分隔符）必须一起去掉，
@@ -391,7 +409,7 @@ function withVersion(html) {
 
 function refreshBase(page) {
   const html = read(pagePath(page));
-  const out = withJsonLd(withAlternates(withVersion(html), alternatesBlock(page)), byCode(BASE), page);
+  const out = withJsonLd(withAlternates(versionVideo(withVersion(html)), alternatesBlock(page)), byCode(BASE), page);
   if (out !== html) fs.writeFileSync(pagePath(page), out);
   return out !== html;
 }

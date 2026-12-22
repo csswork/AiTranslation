@@ -315,24 +315,46 @@ main, .nav, .foot { position: relative; z-index: 1; }
   display: block; width: 100%; height: 100%; object-fit: cover;
 }
 
-/* 视频就绪前压住的转圈层：展示框是快到视口时才开始拉视频的，
-   这一段空窗期给个「正在加载」的反馈，别让人以为是坏的。
-   就绪后视频淡入，转圈层淡出再移除。 */
-.frame-loading {
-  position: absolute; inset: 0; z-index: 2;
-  display: grid; place-content: center;
-  pointer-events: none;
-  background: var(--surface);
-  opacity: 1; transition: opacity .4s ease;
+/* 演示视频的片头标题与说明：视频里只有画面，文字都在页面上，随页面语言走（时间由 main.js 控制）。
+   标题盖住整个画面，加载时也一直显示着；开始播放后淡出。说明像字幕一样叠在画面下方，一次只显示一句。
+   字号按展示框的宽度算（cqi），框大框小都合适。没有脚本时两者都不显示，露出封面和视频链接。 */
+.frame[data-video] .frame-body { container-type: inline-size; }
+.demo-title, .demo-caps { display: none; pointer-events: none; }
+.js .demo-title {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 6%;
+  background: var(--bg); text-align: center; transition: opacity .25s ease;
 }
-.frame-loading.is-gone { opacity: 0; }
-.frame-loading .ring {
-  width: 24px; height: 24px; border-radius: 50%;
-  border: 2px solid var(--ring-track);
-  border-top-color: var(--text-2);
-  animation: frame-spin 900ms linear infinite;
+.demo-title span {
+  padding: .06em .2em; font: 700 clamp(1.5rem, 8.5cqi, 5.5rem)/1.3 var(--font-serif); text-wrap: balance;
+  background: linear-gradient(light-dark(#cfd1f6, #3b3e86), light-dark(#cfd1f6, #3b3e86)) no-repeat 0 0 / 0 100%;
 }
-@keyframes frame-spin { to { transform: rotate(360deg); } }
+:root:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .demo-title span { font-size: clamp(1.3rem, 6.4cqi, 4.2rem); }
+[dir="rtl"] .demo-title span { background-position: 100% 0; }
+/* 「划词」的选区扫过标题 */
+.is-titling .demo-title span { animation: demo-select .55s .15s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes demo-select { to { background-size: 100% 100%; } }
+.is-playing .demo-title { opacity: 0; }
+
+.js .demo-caps {
+  position: absolute; inset: auto 0 5%; z-index: 2; display: grid; justify-items: center; align-items: end;
+  margin: 0; padding: 0 5%; list-style: none;
+}
+.demo-caps li {
+  grid-area: 1 / 1; padding: .3em .8em; border-radius: .3em; opacity: 0; transition: opacity .15s ease;
+  background: rgba(18, 18, 17, .82); color: #fff; text-align: center; text-wrap: balance;
+  font: 600 clamp(.8rem, 2.6cqi, 1.6rem)/1.35 var(--font-sans);
+}
+.is-playing .demo-caps li.is-on { opacity: 1; }
+.demo-caps kbd {
+  display: inline-block; margin: 0 .15em; padding: 0 .5em; border-radius: .3em; background: #fff; color: #1d1c19;
+  font: inherit; font-size: .82em; line-height: 1.5; box-shadow: 0 .14em 0 #b9b5a9;
+}
+/* 减少动效或省流量：不自动播放，不盖标题，说明给播放控件让出位置 */
+.is-manual .demo-title, .is-broken .demo-title, .is-broken .demo-caps { display: none; }
+.is-manual .demo-caps { bottom: 4.5rem; }
+/* 素材署名（CC BY） */
+.demo-credit { margin: 0; padding: .35rem .75rem; border-top: 1px solid var(--line); font-size: .7rem; color: var(--text-3); }
+
 .frame-body video { opacity: 0; transition: opacity .45s ease; }
 /* 整份视频翻译的示意画面（没有演示视频）：视频画面 + 双语字幕 + 播放进度 + 右下角的完成提示 */
 .vmock { display: grid; place-items: center; padding: 7% 8% 11%; }
@@ -425,8 +447,7 @@ main, .nav, .foot { position: relative; z-index: 1; }
 
 .frame-body video.is-ready { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .frame-loading .ring { animation: none; }
-  .frame-body video, .frame-loading { transition: none; }
+  .frame-body video { transition: none; }
 }
 
 /* 视频没放进来之前的占位，做成有意为之的样子而不是破图 */

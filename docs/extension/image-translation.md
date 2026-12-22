@@ -174,7 +174,7 @@ sequenceDiagram
 
 `apps/web/public/assets/demo-image-zh.mp4` 与 `demo-image-en.mp4` 由仓库外的 `tools/capture/` 录制（不进 git）：
 
-- 演示图是 Pepper&Carrot 第 1 话日文版第 2 页（CC BY 4.0，署名在画面右下角）；
+- 演示图是 Pepper&Carrot 第 1 话日文版第 2 页（CC BY 4.0，署名在展示框下方）；
 - 假接口扮演识图模型，按补白后的正方形坐标返回每块文字；译文是预先写好的演示文案；
 - 镜头：右键漫画 → 译文写回气泡 → 原图 / 译文切换 → 下载。
 

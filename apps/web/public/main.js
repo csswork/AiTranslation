@@ -678,61 +678,93 @@
     /*
      * 播放只在演示真正到位时发生：大半个展示框进入视口（全屏分页里就是这一屏停稳）才开始，
      * 每次进来都从头播，让人看到完整的一遍；离开视口或切到别的标签页立刻暂停。
+     *
+     * 视频里只有画面，没有任何文字说明。片头标题（.demo-title）和说明（.demo-caps）是页面上的文字，
+     * 随页面语言走：每一遍先显示标题，再播放；播放时按 data-cues 的时间点（秒，和说明一一对应）
+     * 换说明，叠在画面下方。标题在视频加载时也一直显示着，不需要另外的加载提示。
      */
-    const visible = new Set();
-    const play = (video) => {
-      const started = video.play();
-      // 浏览器可能因为自动播放策略拒绝，静默吞掉即可
-      if (started && typeof started.catch === 'function') started.catch(() => {});
+    const TITLE_MS = 1300;
+    const REST_MS = 700; // 播完停一下再重来
+    const demos = new Map();
+
+    const demo = (frame, video) => {
+      const lines = [...frame.querySelectorAll('.demo-caps li')];
+      const cues = (frame.dataset.cues || '').split(' ').filter(Boolean).map(Number);
+      let timer = 0;
+      let raf = 0;
+
+      const caption = () => {
+        const now = cues.filter((at) => at <= video.currentTime + 0.02).length - 1;
+        lines.forEach((line, i) => line.classList.toggle('is-on', i === now));
+      };
+      const follow = () => {
+        caption();
+        raf = requestAnimationFrame(follow);
+      };
+      const stop = () => {
+        clearTimeout(timer);
+        cancelAnimationFrame(raf);
+      };
+      const play = () => {
+        const started = video.play();
+        // 浏览器可能因为自动播放策略拒绝，静默吞掉即可
+        if (started && typeof started.catch === 'function') started.catch(() => {});
+      };
+      const start = () => {
+        stop();
+        video.pause();
+        video.currentTime = 0;
+        frame.classList.remove('is-playing', 'is-titling');
+        void frame.offsetWidth; // 让标题的动画重新开始
+        frame.classList.add('is-titling');
+        timer = setTimeout(play, TITLE_MS);
+      };
+
+      video.addEventListener('playing', () => {
+        frame.classList.add('is-playing');
+        cancelAnimationFrame(raf);
+        follow();
+      });
+      video.addEventListener('pause', () => cancelAnimationFrame(raf));
+      // 自己拖进度条时说明也要跟上
+      video.addEventListener('seeked', caption);
+      video.addEventListener('ended', () => {
+        if (!manual) timer = setTimeout(start, REST_MS);
+      });
+      return { start, pause: () => { stop(); video.pause(); } };
     };
+
+    const visible = new Set();
     const playback = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const video = entry.target;
+          const item = demos.get(entry.target);
           if (entry.isIntersecting) {
-            visible.add(video);
-            video.currentTime = 0;
-            if (!document.hidden) play(video);
+            visible.add(item);
+            if (!document.hidden) item.start();
           } else {
-            visible.delete(video);
-            video.pause();
+            visible.delete(item);
+            item.pause();
           }
         }
       },
       { threshold: 0.6 },
     );
     document.addEventListener('visibilitychange', () => {
-      visible.forEach((video) => (document.hidden ? video.pause() : play(video)));
+      visible.forEach((item) => (document.hidden ? item.pause() : item.start()));
     });
 
     /**
      * 挂上视频。文件不存在时（用户还没把录屏放进 assets/）
-     * error 事件会把它摘掉，CSS 里的 .ph 占位层原样留着。
-     *
-     * 等待期间压一层转圈：视频是滚到视口附近才开始拉的，
-     * 这一两秒里如果什么都不给，展示框就是一块空白。
+     * error 事件会把它摘掉，标题也撤下，CSS 里的 .ph 占位层原样留着。
      */
     const attach = (frame) => {
       const src = frame.dataset.video;
       const body = frame.querySelector('.frame-body');
       if (!src || !body) return;
 
-      const loading = document.createElement('div');
-      loading.className = 'frame-loading';
-      loading.setAttribute('aria-hidden', 'true');
-      loading.innerHTML = '<span class="ring"></span>';
-      body.appendChild(loading);
-
-      const dropLoading = () => {
-        loading.classList.add('is-gone');
-        loading.addEventListener('transitionend', () => loading.remove(), { once: true });
-        // 万一 transitionend 没来（元素被隐藏等），兜一个底
-        setTimeout(() => loading.remove(), 800);
-      };
-
       const video = document.createElement('video');
       video.muted = true; // 必须在 play() 之前，否则自动播放会被拦
-      video.loop = true;
       video.playsInline = true;
       // 已经离这一屏只差一屏了：正常情况直接拉够能播的数据；省流量时只拿首帧和时长
       video.preload = manual ? 'metadata' : 'auto';
@@ -740,7 +772,11 @@
       video.setAttribute('playsinline', '');
       video.setAttribute('aria-label', '功能演示');
       // 减少动效或省流量时不自动播放，改成给一套控件让用户自己决定
-      if (manual) video.controls = true;
+      if (manual) {
+        video.controls = true;
+        frame.classList.add('is-manual');
+      }
+      demos.set(video, demo(frame, video));
 
       video.addEventListener(
         'loadeddata',
@@ -749,7 +785,6 @@
           body.querySelectorAll('img').forEach((img) => img.remove());
           frame.classList.add('has-media');
           video.classList.add('is-ready'); // 淡入，避免第一帧闪一下黑
-          dropLoading();
           if (!manual) playback.observe(video);
         },
         { once: true },
@@ -759,7 +794,8 @@
         'error',
         () => {
           video.remove();
-          dropLoading();
+          demos.delete(video);
+          frame.classList.add('is-broken');
         },
         { once: true },
       );
