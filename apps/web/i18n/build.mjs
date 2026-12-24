@@ -354,7 +354,7 @@ function withJsonLd(html, loc, page) {
         applicationSubCategory: 'Translation',
         operatingSystem: 'Windows, macOS, Linux, ChromeOS',
         softwareVersion: EXTENSION_VERSION,
-        browserRequirements: 'Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)',
+        browserRequirements: `Google Chrome ${MINIMUM_CHROME}+, Microsoft Edge ${MINIMUM_CHROME}+ or Mozilla Firefox 142+ (desktop)`,
         license: 'https://github.com/csswork/AiTranslation/blob/main/LICENSE',
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -399,7 +399,7 @@ function rewrite(html, loc, page) {
  *   data-latest-release 的链接      → 指向更新日志里这一版的条目（changelog.html#vX-Y-Z）
  * 更新日志的条目内容仍要手写；--check 会核对该条目存在。
  */
-const EXTENSION_VERSION = JSON.parse(read(path.resolve(ROOT, '../extension/manifest.json'))).version;
+const { version: EXTENSION_VERSION, minimum_chrome_version: MINIMUM_CHROME } = JSON.parse(read(path.resolve(ROOT, '../extension/manifest.json')));
 const releaseAnchor = (version) => 'v' + version.replace(/\./g, '-');
 function withVersion(html) {
   return html

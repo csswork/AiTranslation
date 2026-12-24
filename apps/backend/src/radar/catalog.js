@@ -47,7 +47,7 @@ export const LINKS = {
 };
 
 /** 给模型看的产品事实（英文写，模型按帖子语言改写）。 */
-export const FACTS = `Product: Huaci (划词) – AI Translator & Bilingual Reader. Browser extension for Chrome, Edge (116+) and Firefox (142+), desktop only. The source code is public on GitHub for inspection, but the license forbids commercial use, redistribution and derivative works: say "source-available", never "open source". The person posting the reply is its developer.
+export const FACTS = `Product: Huaci (划词) – AI Translator & Bilingual Reader. Browser extension for Chrome, Edge (128+) and Firefox (142+), desktop only. The source code is public on GitHub for inspection, but the license forbids commercial use, redistribution and derivative works: say "source-available", never "open source". The person posting the reply is its developer.
 Website: ${LINKS.website}  Chrome Web Store: ${LINKS.chrome}  Source: ${LINKS.github}
 Facts (do not claim anything beyond these):
 - "Local translation" platform: uses the browser's built-in Translator API (Chrome 138+ desktop, Edge 148+). Free, no API key, no account, text never leaves the computer, works offline after downloading a language pack. Text only (no image translation with this platform). Not available in Firefox.

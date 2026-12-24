@@ -126,4 +126,19 @@ for (const loc of enabled) {
   }
 }
 
+// 最低浏览器版本以扩展为准（Chrome、Edge 在 manifest，Firefox 在打包脚本）：首页与安装页的正文、结构化数据都要写对
+const minimum = JSON.parse(fs.readFileSync(ROOT + '../extension/manifest.json', 'utf8')).minimum_chrome_version;
+const firefox = /strict_min_version: '(\d+)/.exec(fs.readFileSync(ROOT + '../extension/scripts/prepare-store-package.mjs', 'utf8'))[1];
+for (const loc of enabled) {
+  const dir = ROOT + 'public' + (loc.path ? '/' + loc.path + '/' : '/');
+  for (const page of ['index.html', 'install.html']) {
+    const html = fs.readFileSync(dir + page, 'utf8');
+    const stated = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''))
+      .filter((text) => /Chrome|Edge/.test(text)).flatMap((text) => text.match(/(?<!\d)1\d\d(?!\d)/g) || []);
+    assert.deepEqual([...new Set(stated)].sort(), [minimum, firefox].sort(), loc.code + '/' + page + ' 写的最低浏览器版本与扩展不一致');
+  }
+  const [app] = graph(fs.readFileSync(dir + 'index.html', 'utf8'), loc.code)('SoftwareApplication');
+  assert.equal(app.browserRequirements, `Google Chrome ${minimum}+, Microsoft Edge ${minimum}+ or Mozilla Firefox ${firefox}+ (desktop)`, loc.code);
+}
+
 console.log(FEATURES.length + ' 个功能介绍页 × ' + enabled.length + ' 种语言：子菜单、标题、结构化数据、视频与站点地图通过');

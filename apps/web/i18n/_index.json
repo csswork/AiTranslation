@@ -4525,7 +4525,7 @@
       "index.html"
     ]
   },
-  "Chrome 应用商店、Microsoft Edge 加载项商店和 Firefox 附加组件商店都能安装。Chrome 与 Edge 需要 116 或更高版本，Firefox 需要 142 或更高的桌面版。Brave 等 Chromium 内核浏览器从 Chrome 应用商店安装。": {
+  "Chrome 应用商店、Microsoft Edge 加载项商店和 Firefox 附加组件商店都能安装。Chrome 与 Edge 需要 128 或更高版本，Firefox 需要 142 或更高的桌面版。Brave 等 Chromium 内核浏览器从 Chrome 应用商店安装。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -4688,14 +4688,14 @@
       "install.html"
     ]
   },
-  "需要 Chrome 116 或更高版本的电脑版。打开 <a class=\"link\" href=\"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj\" target=\"_blank\" rel=\"noopener\">Chrome 应用商店页面</a>，点「添加至 Chrome」。": {
+  "需要 Chrome 128 或更高版本的电脑版。打开 <a class=\"link\" href=\"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj\" target=\"_blank\" rel=\"noopener\">Chrome 应用商店页面</a>，点「添加至 Chrome」。": {
     "kind": "text",
     "tag": "p",
     "pages": [
       "install.html"
     ]
   },
-  "需要 Edge 116 或更高版本。打开 <a class=\"link\" href=\"https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe\" target=\"_blank\" rel=\"noopener\">Edge 加载项商店页面</a>，点「获取」。": {
+  "需要 Edge 128 或更高版本。打开 <a class=\"link\" href=\"https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe\" target=\"_blank\" rel=\"noopener\">Edge 加载项商店页面</a>，点「获取」。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -4926,7 +4926,7 @@
       "install.html"
     ]
   },
-  "支持 Chrome、Edge 116 及以上版本和 Firefox 142 及以上的桌面版；Brave 等 Chromium 内核浏览器从 Chrome 应用商店安装。": {
+  "支持 Chrome、Edge 128 及以上版本和 Firefox 142 及以上的桌面版；Brave 等 Chromium 内核浏览器从 Chrome 应用商店安装。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -8100,7 +8100,7 @@
       "translation-panel.html"
     ]
   },
-  "在设置里打开「语音朗读」并填入自己语音平台的 Key（MiniMax、ElevenLabs、Google Gemini 或 OpenAI），译文右下角会出现喇叭，按译文语言选音色。": {
+  "在设置里打开「语音朗读」并填入自己语音平台的 Key（MiniMax、ElevenLabs 或 Google Gemini），译文右下角会出现喇叭，按译文语言选音色。": {
     "kind": "text",
     "tag": "p",
     "pages": [
