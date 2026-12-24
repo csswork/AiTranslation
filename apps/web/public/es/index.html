@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Huaci – Traductor con IA y lectura bilingüe · El texto extranjero en la web, selecciónalo y haz clic derecho para entenderlo</title>
-<meta name="description" content="Extensión de traducción de código abierto para Chrome / Edge / Firefox, compatible con lectura bilingüe, selección de texto, imágenes, PDF completos, vídeos completos, regiones de páginas web y un panel de traducción independiente, con 24 idiomas de interfaz y de destino. Permite usar tu propia API Key, o iniciar sesión para probar sin Key o suscribirte." />
+<meta name="description" content="Extensión de traducción para Chrome / Edge / Firefox con código fuente público, compatible con lectura bilingüe, traducción por selección, imágenes, PDF completos, vídeos completos, áreas de páginas web y un panel de traducción independiente, con 24 idiomas de interfaz y de destino. Permite usar tu propia API Key o, tras iniciar sesión, probar sin Key o suscribirte." />
 <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
 <link rel="icon" href="/assets/icon128.png" />
@@ -37,7 +37,7 @@
 <meta property="og:image:alt" content="Huaci: selecciona, haz clic derecho y sigue leyendo." />
 <meta name="twitter:card" content="summary_large_image" />
 <!-- i18n:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/es/#app","name":"Huaci","url":"https://huaci.app/es/","description":"Extensión de traducción de código abierto para Chrome / Edge / Firefox, compatible con lectura bilingüe, selección de texto, imágenes, PDF completos, vídeos completos, regiones de páginas web y un panel de traducción independiente, con 24 idiomas de interfaz y de destino. Permite usar tu propia API Key, o iniciar sesión para probar sin Key o suscribirte.","image":"https://huaci.app/assets/og.png","inLanguage":"es","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.7.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/es/#app","name":"Huaci","url":"https://huaci.app/es/","description":"Extensión de traducción para Chrome / Edge / Firefox con código fuente público, compatible con lectura bilingüe, traducción por selección, imágenes, PDF completos, vídeos completos, áreas de páginas web y un panel de traducción independiente, con 24 idiomas de interfaz y de destino. Permite usar tu propia API Key o, tras iniciar sesión, probar sin Key o suscribirte.","image":"https://huaci.app/assets/og.png","inLanguage":"es","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.7.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://github.com/csswork/AiTranslation/blob/main/LICENSE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
 <!-- /i18n:jsonld -->
 <link rel="stylesheet" href="/styles.css" />
 <!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
@@ -114,7 +114,7 @@
         <p class="install-note" data-install-note hidden>Este navegador no admite extensiones: abra esta página en un ordenador con Chrome, Edge, Firefox u otro navegador basado en Chromium.</p>
         <button class="copy-link" type="button" data-copy-link hidden><span data-copy-state="idle">Copiar enlace de esta página</span> <span data-copy-state="done" hidden>Copiado</span></button>
         <ul class="hero-meta">
-          <li>Código abierto y gratuito</li>
+          <li>La extensión es gratuita y el código fuente es público</li>
           <li>24 idiomas</li>
           <li>Chrome · Edge · Firefox</li>
         </ul>
@@ -916,11 +916,11 @@
         </div>
         <div class="fact">
           <b>Sin anuncios ni estadísticas de terceros</b>
-          <p>No se muestran anuncios, no se realiza seguimiento, no se integran SDK de estadísticas de terceros y no se venden ni alquilan datos. El código de la extensión y del servidor es público bajo GPL-3.0, para que puedas verificarlo tú mismo.</p>
+          <p>Sin anuncios, sin rastreo, sin SDK de estadísticas de terceros y sin venta ni alquiler de datos. El código de la extensión y del servidor es público y puede verificarse por cuenta propia.</p>
         </div>
       </div>
 
-      <p class="after-facts reveal">Consulta la explicación completa en la <a class="link" href="/es/privacy.html">Política de privacidad</a> y los <a class="link" href="/es/terms.html">Términos del servicio</a>, así como <a class="link" href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">todo el código fuente público bajo GPL-3.0</a>.</p>
+      <p class="after-facts reveal">Para la explicación completa, consulta la <a class="link" href="/es/privacy.html">Política de privacidad</a> y los <a class="link" href="/es/terms.html">Términos del servicio</a>, así como <a class="link" href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">todo el código fuente público</a>.</p>
     </div>
   </section>
 
@@ -1024,10 +1024,10 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-in">
-      <p>© 2026 Haibo · Publicado bajo GPL-3.0</p>
+      <p>© 2026 Haibo · Código fuente público, uso sujeto a licencia</p>
       <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/es/privacy.html">Política de privacidad</a> <a href="/es/terms.html">Términos del servicio</a> <a href="/es/changelog.html">Registro de cambios</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">Informar de un problema</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
     </div>
-    <p class="foot-note">Este proyecto es una obra de código abierto independiente y no tiene ninguna vinculación, autorización ni colaboración con OpenAI, DeepSeek, DeepL ni sus empresas filiales. ChatGPT, DeepSeek, DeepL y otros nombres son marcas registradas de sus respectivos titulares y se mencionan aquí solo para describir las API a las que puede conectarse esta extensión.</p>
+    <p class="foot-note">Este proyecto es un desarrollo independiente y no tiene ninguna afiliación, autorización ni relación de colaboración con OpenAI, DeepSeek, DeepL ni sus empresas asociadas. Los nombres ChatGPT, DeepSeek, DeepL, etc. son marcas registradas de sus respectivos titulares y se mencionan aquí únicamente para indicar las API que esta extensión puede integrar.</p>
   </div>
 </footer>
 

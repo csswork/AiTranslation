@@ -1,6 +1,6 @@
 Lees het web in je eigen taal zonder de pagina te verlaten. Vertaal geselecteerde tekst, hele artikelen, afbeeldingen, pdf's, schermafbeeldingen en ondertitels van online video's direct waar je ze ziet.
 
-Huaci – AI-vertaler & tweetalige lezer is een opensource-extensie voor Microsoft Edge. Gebruik gehoste vertaling zonder API-sleutel, koppel je eigen OpenAI-, DeepSeek- of DeepL-account, of vertaal gratis op je apparaat waar de browser dit ondersteunt.
+Huaci – AI-vertaler & tweetalige lezer is een extensie voor Microsoft Edge. Gebruik gehoste vertaling zonder API-sleutel, koppel je eigen OpenAI-, DeepSeek- of DeepL-account, of vertaal gratis op je apparaat waar de browser dit ondersteunt.
 
 VERTALEN TIJDENS HET LEZEN
 
@@ -55,7 +55,7 @@ PRIVACY
 • De gehoste modus stuurt de gevraagde tekst of afbeeldingen via onze server naar een modelprovider. Onze server bewaart originele tekst, afbeeldingen of vertalingen niet.
 • Pdf-bestanden, opgeslagen artikelen, vertaalde video's, woordvoorkeuren en API-sleutels blijven in lokale extensieopslag en worden niet gesynchroniseerd via je browseraccount.
 • Accounts bewaren het e-mailadres, de gebruikersnaam en gegevens die nodig zijn voor inloggen, gebruik, tegoed en facturering. Geen advertenties, tracking-SDK's of apparaatvingerafdrukken.
-• Alle uitvoerbare code is in het pakket opgenomen. Broncode is beschikbaar onder GPL-3.0.
+• Alle uitvoerbare code is in het pakket opgenomen. De broncode is openbaar in te zien op GitHub.
 
 GOED OM TE WETEN
 

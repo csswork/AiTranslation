@@ -133,4 +133,4 @@ Die [Architekturdokumentation](../architecture.md) beschreibt Zuständigkeiten, 
 
 [Website](https://huaci.app/) · [Quellcode](https://github.com/csswork/AiTranslation)
 
-Veröffentlicht unter [GPL-3.0](../../LICENSE).
+Der Quellcode ist aus Gründen der Transparenz öffentlich, das Projekt ist aber **nicht Open Source**: Kommerzielle Nutzung, Weitergabe und abgeleitete Werke sind ohne schriftliche Genehmigung nicht gestattet. Siehe [LICENSE](../../LICENSE). Frühere, unter GPL-3.0 veröffentlichte Versionen bleiben unter dieser Lizenz verfügbar.

@@ -158,7 +158,7 @@ Account, credit, order, and usage records are kept until you delete your account
 - Sell or rent your data, or use it for advertising
 - Train models on what you translate
 
-All extension and server source code is public under GPL-3.0, so you can verify the above: [github.com/csswork/AiTranslation](https://github.com/csswork/AiTranslation).
+All extension and server source code is public, so you can verify the above: [github.com/csswork/AiTranslation](https://github.com/csswork/AiTranslation).
 
 ### Permissions
 
@@ -331,7 +331,7 @@ For questions or data requests, email [support@huaci.app](mailto:support@huaci.a
 - 不出售、不出租你的数据，也不用于广告
 - 不用你的翻译内容训练模型
 
-扩展与服务端的全部源代码以 GPL-3.0 公开，可自行核实： [github.com/csswork/AiTranslation](https://github.com/csswork/AiTranslation)。
+扩展与服务端的全部源代码均已公开，可自行核实： [github.com/csswork/AiTranslation](https://github.com/csswork/AiTranslation)。
 
 ### 权限说明
 

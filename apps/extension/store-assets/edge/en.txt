@@ -1,6 +1,6 @@
 Read the web in your own language without leaving the page. Translate selected text, whole articles, images, PDFs, screenshots and online video subtitles right where you see them.
 
-Huaci – AI Translator & Bilingual Reader is an open-source Microsoft Edge extension. Use hosted translation without an API key, connect your own OpenAI, DeepSeek or DeepL account, or translate text on your device for free where the browser supports it.
+Huaci – AI Translator & Bilingual Reader is a Microsoft Edge extension. Use hosted translation without an API key, connect your own OpenAI, DeepSeek or DeepL account, or translate text on your device for free where the browser supports it.
 
 TRANSLATE AS YOU READ
 
@@ -55,7 +55,7 @@ PRIVACY
 • Hosted mode sends the requested text or images through our server to a model provider. Our server does not retain original text, images or translations.
 • PDF files, saved articles, translated videos, wording preferences and API keys stay in local extension storage and are not synced through your browser account.
 • Accounts keep the email address, username and records needed for sign-in, usage, credits and billing. No advertising, tracking SDKs or device fingerprinting.
-• All executable code is included in the package. Source is available under GPL-3.0.
+• All executable code is included in the package. The source code is public on GitHub for anyone to inspect.
 
 GOOD TO KNOW
 

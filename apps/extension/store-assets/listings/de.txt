@@ -1,6 +1,6 @@
 Lesen Sie das Web in Ihrer eigenen Sprache, ohne die Seite zu verlassen. Übersetzen Sie ausgewählten Text, ganze Artikel, Bilder, PDFs, Screenshots und Untertitel von Online-Videos direkt dort, wo Sie sie sehen.
 
-Huaci – KI-Übersetzer & zweisprachiger Reader ist eine Open-Source-Browsererweiterung auf Basis von Manifest V3. Nutzen Sie gehostete Übersetzungen ohne API-Schlüssel, verbinden Sie Ihr eigenes OpenAI-, DeepSeek- oder DeepL-Konto oder übersetzen Sie Text kostenlos auf Ihrem Gerät, sofern der Browser dies unterstützt.
+Huaci – KI-Übersetzer & zweisprachiger Reader ist eine Browsererweiterung auf Basis von Manifest V3. Nutzen Sie gehostete Übersetzungen ohne API-Schlüssel, verbinden Sie Ihr eigenes OpenAI-, DeepSeek- oder DeepL-Konto oder übersetzen Sie Text kostenlos auf Ihrem Gerät, sofern der Browser dies unterstützt.
 
 ▍Übersetzen beim Lesen
 
@@ -55,7 +55,7 @@ Die Erweiterung ist kostenlos installierbar und mit eigenem API-Schlüssel nutzb
 • Der gehostete Modus sendet den angeforderten Text oder Bilder über unseren Server an einen Modellanbieter. Unser Server speichert Originaltext, Bilder oder Übersetzungen nicht.
 • PDF-Dateien, gespeicherte Artikel, übersetzte Videos, Formulierungsvorlieben und API-Schlüssel bleiben im lokalen Speicher der Erweiterung und werden nicht über Ihr Browserkonto synchronisiert.
 • Konten speichern E-Mail-Adresse, Benutzername und die für Anmeldung, Nutzung, Guthaben und Abrechnung nötigen Daten. Keine Werbung, keine Tracking-SDKs, kein Geräte-Fingerprinting.
-• Der gesamte ausführbare Code ist im Paket enthalten. Der Quellcode ist unter GPL-3.0 verfügbar.
+• Der gesamte ausführbare Code ist im Paket enthalten. Der Quellcode ist auf GitHub öffentlich einsehbar.
 
 ▍Gut zu wissen
 

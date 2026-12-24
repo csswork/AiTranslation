@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>劃詞 – AI 翻譯與雙語閱讀 · 網頁裡的外文，選中右鍵就讀懂</title>
-<meta name="description" content="開源 Chrome / Edge / Firefox 翻譯擴充功能，支援雙語閱讀、劃詞、圖片、整份 PDF、整份影片、網頁區域與獨立翻譯面板，提供 24 種介面與目標語言。可自帶 API Key，也可登入後免 Key 試用或訂閱。" />
+<meta name="description" content="原始碼公開的 Chrome / Edge / Firefox 翻譯擴充功能，支援雙語閱讀、劃詞、圖片、整份 PDF、整份影片、網頁區域與獨立翻譯面板，提供 24 種介面與目標語言。可自帶 API Key，也可登入後免 Key 試用或訂閱。" />
 <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
 <link rel="icon" href="/assets/icon128.png" />
@@ -37,7 +37,7 @@
 <meta property="og:image:alt" content="劃詞：選中，右鍵，然後接著讀。" />
 <meta name="twitter:card" content="summary_large_image" />
 <!-- i18n:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"劃詞","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/zh-Hant/#app","name":"劃詞","url":"https://huaci.app/zh-Hant/","description":"開源 Chrome / Edge / Firefox 翻譯擴充功能，支援雙語閱讀、劃詞、圖片、整份 PDF、整份影片、網頁區域與獨立翻譯面板，提供 24 種介面與目標語言。可自帶 API Key，也可登入後免 Key 試用或訂閱。","image":"https://huaci.app/assets/og.png","inLanguage":"zh-Hant","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.7.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"劃詞","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/zh-Hant/#app","name":"劃詞","url":"https://huaci.app/zh-Hant/","description":"原始碼公開的 Chrome / Edge / Firefox 翻譯擴充功能，支援雙語閱讀、劃詞、圖片、整份 PDF、整份影片、網頁區域與獨立翻譯面板，提供 24 種介面與目標語言。可自帶 API Key，也可登入後免 Key 試用或訂閱。","image":"https://huaci.app/assets/og.png","inLanguage":"zh-Hant","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.7.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://github.com/csswork/AiTranslation/blob/main/LICENSE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
 <!-- /i18n:jsonld -->
 <link rel="stylesheet" href="/styles.css" />
 <!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
@@ -114,7 +114,7 @@
         <p class="install-note" data-install-note hidden>這個瀏覽器無法安裝擴充功能：請在電腦上用 Chrome、Edge、Firefox 或其他 Chromium 核心瀏覽器開啟本頁。</p>
         <button class="copy-link" type="button" data-copy-link hidden><span data-copy-state="idle">複製本頁連結</span> <span data-copy-state="done" hidden>已複製</span></button>
         <ul class="hero-meta">
-          <li>開源免費</li>
+          <li>擴充功能免費，原始碼公開</li>
           <li>24 種語言</li>
           <li>Chrome · Edge · Firefox</li>
         </ul>
@@ -916,11 +916,11 @@
         </div>
         <div class="fact">
           <b>沒有廣告和第三方統計</b>
-          <p>不放廣告，不做埋點，不接第三方統計 SDK，不出售或出租資料。擴充功能和伺服器端的程式碼都以 GPL-3.0 公開，可以自行核對。</p>
+          <p>不放廣告，不做埋點，不接第三方統計 SDK，不出售或出租資料。擴充功能與服務端的程式碼都已公開，可以自行核對。</p>
         </div>
       </div>
 
-      <p class="after-facts reveal">完整說明見<a class="link" href="/zh-Hant/privacy.html">隱私政策</a>與<a class="link" href="/zh-Hant/terms.html">服務條款</a>，以及 <a class="link" href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GPL-3.0 下公開的全部原始碼</a>。</p>
+      <p class="after-facts reveal">完整說明見<a class="link" href="/zh-Hant/privacy.html">隱私政策</a>與<a class="link" href="/zh-Hant/terms.html">服務條款</a>，以及 <a class="link" href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">公開的全部原始碼</a>。</p>
     </div>
   </section>
 
@@ -1024,10 +1024,10 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-in">
-      <p>© 2026 Haibo · 以 GPL-3.0 發布</p>
+      <p>© 2026 Haibo · 原始碼公開，使用須遵守授權</p>
       <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/zh-Hant/privacy.html">隱私政策</a> <a href="/zh-Hant/terms.html">服務條款</a> <a href="/zh-Hant/changelog.html">更新日誌</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">回報問題</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
     </div>
-    <p class="foot-note">本專案為獨立的開源作品，與 OpenAI、DeepSeek、DeepL 及其關係企業無任何隸屬、授權或合作關係。 ChatGPT、DeepSeek、DeepL 等名稱為其各自權利人的商標，此處僅用於說明本擴充功能可以串接的 API。</p>
+    <p class="foot-note">本專案為獨立開發的作品，與 OpenAI、DeepSeek、DeepL 及其關聯公司無任何隸屬、授權或合作關係。ChatGPT、DeepSeek、DeepL 等名稱為其各自權利人的商標，此處僅用於說明本擴充功能可以接入的 API。</p>
   </div>
 </footer>
 

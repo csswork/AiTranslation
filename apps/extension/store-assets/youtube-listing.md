@@ -57,7 +57,7 @@ LINKS
 • Chrome Web Store: https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj
 • Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe
 • Firefox Add-ons: https://addons.mozilla.org/firefox/addon/huaci-ai-translator/
-• Source code (GPL-3.0): https://github.com/csswork/AiTranslation
+• Source code: https://github.com/csswork/AiTranslation
 • Privacy policy: https://huaci.app/privacy.html
 
 CHAPTERS
@@ -83,7 +83,7 @@ YouTube 的硬规则是：第一条必须从 `0:00` 开始、每条至少 10 秒
 ## Tags（YouTube 标签框，全部加起来不超过 500 字符）
 
 ```
-chrome extension, edge extension, firefox addon, image translation, bilingual reader, pdf translation, website translation, selection translator, right-click translate, ai translation, chatgpt, deepseek, deepl, browser extension, open source
+chrome extension, edge extension, firefox addon, image translation, bilingual reader, pdf translation, website translation, selection translator, right-click translate, ai translation, chatgpt, deepseek, deepl, browser extension
 ```
 
 ---

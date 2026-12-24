@@ -133,4 +133,4 @@ Consultez la [documentation d’architecture](../architecture.md) pour les respo
 
 [Site officiel](https://huaci.app/) · [Code source](https://github.com/csswork/AiTranslation)
 
-Publié sous licence [GPL-3.0](../../LICENSE).
+Le code source est public par souci de transparence, mais le projet **n'est pas open source** : l'usage commercial, la redistribution et les œuvres dérivées sont interdits sans autorisation écrite. Voir [LICENSE](../../LICENSE). Les versions antérieures publiées sous GPL-3.0 restent disponibles sous cette licence.

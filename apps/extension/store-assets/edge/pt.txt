@@ -1,6 +1,6 @@
 Leia a web no seu idioma sem sair da página. Traduza texto selecionado, artigos inteiros, imagens, PDFs, capturas de tela e legendas de vídeos online onde você os vê.
 
-Huaci – Tradutor de IA e leitor bilíngue é uma extensão de código aberto para Microsoft Edge. Use tradução hospedada sem chave de API, conecte sua própria conta OpenAI, DeepSeek ou DeepL, ou traduza texto no seu dispositivo gratuitamente onde o navegador oferecer suporte.
+Huaci – Tradutor de IA e leitor bilíngue é uma extensão para Microsoft Edge. Use tradução hospedada sem chave de API, conecte sua própria conta OpenAI, DeepSeek ou DeepL, ou traduza texto no seu dispositivo gratuitamente onde o navegador oferecer suporte.
 
 TRADUZA ENQUANTO LÊ
 
@@ -55,7 +55,7 @@ PRIVACIDADE
 • O modo hospedado envia o texto ou as imagens solicitados por meio do nosso servidor a um provedor de modelo. Nosso servidor não retém texto original, imagens nem traduções.
 • Arquivos PDF, artigos salvos, vídeos traduzidos, preferências de redação e chaves de API ficam no armazenamento local da extensão e não são sincronizados pela sua conta do navegador.
 • As contas guardam o endereço de e-mail, o nome de usuário e os registros necessários para login, uso, créditos e cobrança. Sem publicidade, SDKs de rastreamento ou impressão digital do dispositivo.
-• Todo o código executável está incluído no pacote. O código-fonte está disponível em GPL-3.0.
+• Todo o código executável está incluído no pacote. O código-fonte pode ser consultado publicamente no GitHub.
 
 BOM SABER
 

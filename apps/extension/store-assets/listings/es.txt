@@ -1,6 +1,6 @@
 Lee la web en tu idioma sin salir de la página. Traduce texto seleccionado, artículos completos, imágenes, PDF, capturas de pantalla y subtítulos de video en línea justo donde los ves.
 
-Huaci – Traductor de IA y lector bilingüe es una extensión de navegador de código abierto basada en Manifest V3. Usa traducción alojada sin clave de API, conecta tu propia cuenta de OpenAI, DeepSeek o DeepL, o traduce texto en tu dispositivo gratis donde el navegador lo admita.
+Huaci – Traductor de IA y lector bilingüe es una extensión de navegador basada en Manifest V3. Usa traducción alojada sin clave de API, conecta tu propia cuenta de OpenAI, DeepSeek o DeepL, o traduce texto en tu dispositivo gratis donde el navegador lo admita.
 
 ▍Traduce mientras lees
 
@@ -55,7 +55,7 @@ La extensión es gratuita de instalar y usar con tu propia clave de API; tu prov
 • El modo alojado envía el texto o las imágenes solicitados a través de nuestro servidor a un proveedor de modelos. Nuestro servidor no conserva el texto original, las imágenes ni las traducciones.
 • Los archivos PDF, artículos guardados, videos traducidos, preferencias de redacción y claves de API permanecen en el almacenamiento local de la extensión y no se sincronizan mediante tu cuenta del navegador.
 • Las cuentas conservan la dirección de correo electrónico, el nombre de usuario y los registros necesarios para el inicio de sesión, el uso, los créditos y la facturación. Sin publicidad, SDK de seguimiento ni huella digital del dispositivo.
-• Todo el código ejecutable está incluido en el paquete. El código fuente está disponible bajo GPL-3.0.
+• Todo el código ejecutable está incluido en el paquete. El código fuente se puede consultar públicamente en GitHub.
 
 ▍Conviene saber
 

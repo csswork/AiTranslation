@@ -82,7 +82,7 @@ flowchart LR
 | 其余扩展测试 | `apps/extension/test/` |
 | `VIDEO-AUDIO-TRANSLATION.md` | `docs/extension/video-audio-translation.md` |
 
-根目录 `test/run.sh`、`package.sh` 保留为统一入口。`LICENSE` 与已有公开链接使用的 `PRIVACY.md` 保留在根目录。`.vercel/`、`.env.local` 与忽略的本地工具不迁入应用发布目录。
+根目录 `test/run.sh`、`package.sh` 保留为统一入口。`LICENSE`（源码公开，禁止商用、再分发与改作）与已有公开链接使用的 `PRIVACY.md` 保留在根目录。`.vercel/`、`.env.local` 与忽略的本地工具不迁入应用发布目录。
 
 ## 发布和配置
 

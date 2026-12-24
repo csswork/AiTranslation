@@ -134,4 +134,4 @@ See [architecture](docs/architecture.md) for responsibilities, old directory map
 
 [Website](https://huaci.app/) · [Source](https://github.com/csswork/AiTranslation)
 
-Released under [GPL-3.0](LICENSE).
+The source is public for transparency but is **not open source**: commercial use, redistribution and derivative works are not permitted without written permission. See [LICENSE](LICENSE). Earlier versions published under GPL-3.0 remain available under that license.

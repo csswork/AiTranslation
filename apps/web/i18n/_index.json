@@ -318,7 +318,7 @@
       "404.html"
     ]
   },
-  "© 2026 Haibo · 以 GPL-3.0 发布": {
+  "© 2026 Haibo · 源码公开，使用须遵守许可": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -1399,7 +1399,7 @@
       "website-translation.html"
     ]
   },
-  "本项目为独立的开源作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。 ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。": {
+  "本项目为独立开发的作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。 ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -2093,7 +2093,7 @@
       "changelog.html"
     ]
   },
-  "本项目为独立的开源作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。 ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标。": {
+  "本项目为独立开发的作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。 ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -3137,7 +3137,7 @@
       "index.html"
     ]
   },
-  "@meta:description|开源 Chrome / Edge / Firefox 翻译扩展，支持双语阅读、划词、图片、整份 PDF、整份视频、网页区域与独立翻译面板，提供 24 种界面与目标语言。可自带 API Key，也可登录后免 Key 试用或订阅。": {
+  "@meta:description|源码公开的 Chrome / Edge / Firefox 翻译扩展，支持双语阅读、划词、图片、整份 PDF、整份视频、网页区域与独立翻译面板，提供 24 种界面与目标语言。可自带 API Key，也可登录后免 Key 试用或订阅。": {
     "kind": "attr",
     "tag": "meta",
     "pages": [
@@ -3200,7 +3200,7 @@
       "index.html"
     ]
   },
-  "开源免费": {
+  "扩展免费，源码公开": {
     "kind": "text",
     "tag": "li",
     "pages": [
@@ -4313,7 +4313,7 @@
       "privacy.html"
     ]
   },
-  "不放广告，不做埋点，不接第三方统计 SDK，不出售或出租数据。扩展和服务端的代码都以 GPL-3.0 公开，可以自己核对。": {
+  "不放广告，不做埋点，不接第三方统计 SDK，不出售或出租数据。扩展和服务端的代码都已公开，可以自己核对。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -4321,7 +4321,7 @@
       "privacy.html"
     ]
   },
-  "完整说明见<a class=\"link\" href=\"privacy.html\">隐私政策</a>与<a class=\"link\" href=\"terms.html\">服务条款</a>，以及 <a class=\"link\" href=\"https://github.com/csswork/AiTranslation\" target=\"_blank\" rel=\"noopener\">GPL-3.0 下公开的全部源码</a>。": {
+  "完整说明见<a class=\"link\" href=\"privacy.html\">隐私政策</a>与<a class=\"link\" href=\"terms.html\">服务条款</a>，以及 <a class=\"link\" href=\"https://github.com/csswork/AiTranslation\" target=\"_blank\" rel=\"noopener\">公开的全部源码</a>。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -4898,7 +4898,7 @@
       "install.html"
     ]
   },
-  "不需要。扩展免费、开源，从官方商店安装即可。": {
+  "不需要。扩展免费，源码公开，从官方商店安装即可。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -5614,7 +5614,7 @@
       "pricing.html"
     ]
   },
-  "@meta:description|划词的价格说明：扩展免费开源；本机翻译免费；自带 OpenAI、DeepSeek 或 DeepL Key 不收费；不想申请 Key 可以用点数翻译，装好先送试用点数，订阅后不限量，首次付款 7 天内可全额退款。": {
+  "@meta:description|划词的价格说明：扩展免费，源码公开；本机翻译免费；自带 OpenAI、DeepSeek 或 DeepL Key 不收费；不想申请 Key 可以用点数翻译，装好先送试用点数，订阅后不限量，首次付款 7 天内可全额退款。": {
     "kind": "attr",
     "tag": "meta",
     "pages": [
@@ -5628,7 +5628,7 @@
       "pricing.html"
     ]
   },
-  "@meta:og:description|划词的价格说明：扩展免费开源；本机翻译免费；自带 OpenAI、DeepSeek 或 DeepL Key 不收费；不想申请 Key 可以用点数翻译，装好先送试用点数，订阅后不限量，首次付款 7 天内可全额退款。": {
+  "@meta:og:description|划词的价格说明：扩展免费，源码公开；本机翻译免费；自带 OpenAI、DeepSeek 或 DeepL Key 不收费；不想申请 Key 可以用点数翻译，装好先送试用点数，订阅后不限量，首次付款 7 天内可全额退款。": {
     "kind": "attr",
     "tag": "meta",
     "pages": [
@@ -5859,7 +5859,7 @@
       "pricing.html"
     ]
   },
-  "扩展本身免费、开源。用浏览器的本机翻译或自己的 API Key 都不收我们的费用；不想申请 Key，可以先用试用点数，用完再决定要不要订阅。": {
+  "扩展本身免费，源码公开。用浏览器的本机翻译或自己的 API Key 都不收我们的费用；不想申请 Key，可以先用试用点数，用完再决定要不要订阅。": {
     "kind": "text",
     "tag": "p",
     "pages": [
@@ -6888,7 +6888,7 @@
       "privacy.html"
     ]
   },
-  "扩展与服务端的全部源代码以 GPL-3.0 公开，可自行核实： <a class=\"link\" href=\"https://github.com/csswork/AiTranslation\" target=\"_blank\" rel=\"noopener\">github.com/csswork/AiTranslation</a>。": {
+  "扩展与服务端的全部源代码均已公开，可自行核实： <a class=\"link\" href=\"https://github.com/csswork/AiTranslation\" target=\"_blank\" rel=\"noopener\">github.com/csswork/AiTranslation</a>。": {
     "kind": "text",
     "tag": "p",
     "pages": [

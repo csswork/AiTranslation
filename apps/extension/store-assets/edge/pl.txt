@@ -1,6 +1,6 @@
 Czytaj strony internetowe w swoim języku bez opuszczania strony. Tłumacz zaznaczony tekst, całe artykuły, obrazy, pliki PDF, zrzuty ekranu i napisy do filmów online tam, gdzie je widzisz.
 
-Huaci – tłumacz AI i czytnik dwujęzyczny to rozszerzenie Microsoft Edge o otwartym kodzie źródłowym. Korzystaj z tłumaczenia hostowanego bez klucza API, podłącz własne konto OpenAI, DeepSeek lub DeepL albo tłumacz tekst lokalnie na urządzeniu za darmo, jeśli przeglądarka to obsługuje.
+Huaci – tłumacz AI i czytnik dwujęzyczny to rozszerzenie Microsoft Edge. Korzystaj z tłumaczenia hostowanego bez klucza API, podłącz własne konto OpenAI, DeepSeek lub DeepL albo tłumacz tekst lokalnie na urządzeniu za darmo, jeśli przeglądarka to obsługuje.
 
 TŁUMACZ PODCZAS CZYTANIA
 
@@ -55,7 +55,7 @@ PRYWATNOŚĆ
 • Tryb hostowany wysyła żądany tekst lub obrazy przez nasz serwer do dostawcy modelu. Nasz serwer nie przechowuje oryginalnego tekstu, obrazów ani tłumaczeń.
 • Pliki PDF, zapisane artykuły, przetłumaczone filmy, preferencje sformułowań i klucze API pozostają w lokalnej pamięci rozszerzenia i nie są synchronizowane przez konto przeglądarki.
 • Konta przechowują adres e-mail, nazwę użytkownika i dane potrzebne do logowania, użytkowania, kredytów i rozliczeń. Brak reklam, zestawów SDK śledzących i fingerprintingu urządzenia.
-• Cały kod wykonywalny jest zawarty w pakiecie. Źródła są dostępne na licencji GPL-3.0.
+• Cały kod wykonywalny jest zawarty w pakiecie. Kod źródłowy można publicznie przejrzeć na GitHubie.
 
 WARTO WIEDZIEĆ
 

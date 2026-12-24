@@ -133,4 +133,4 @@ Chrome 开发者模式“加载已解压的扩展”应选择 **`apps/extension`
 
 官网：<https://huaci.app/> · 源码：<https://github.com/csswork/AiTranslation>
 
-以 [GPL-3.0](../../LICENSE) 发布。
+源码公开是为了透明、方便核实，但本项目**不是开源软件**：未经书面许可，不得商用、再分发或改作。见 [LICENSE](../../LICENSE)。此前以 GPL-3.0 发布的版本仍适用该许可。

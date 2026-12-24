@@ -1,6 +1,6 @@
 Baca web dalam bahasa Anda sendiri tanpa meninggalkan halaman. Terjemahkan teks terpilih, seluruh artikel, gambar, PDF, tangkapan layar, dan subtitle video online langsung di tempat Anda melihatnya.
 
-Huaci – Penerjemah AI & Pembaca Bilingual adalah ekstensi browser open-source berbasis Manifest V3. Gunakan terjemahan hosted tanpa API key, hubungkan akun OpenAI, DeepSeek, atau DeepL Anda sendiri, atau terjemahkan teks di perangkat Anda secara gratis jika browser mendukungnya.
+Huaci – Penerjemah AI & Pembaca Bilingual adalah ekstensi browser berbasis Manifest V3. Gunakan terjemahan hosted tanpa API key, hubungkan akun OpenAI, DeepSeek, atau DeepL Anda sendiri, atau terjemahkan teks di perangkat Anda secara gratis jika browser mendukungnya.
 
 ▍Terjemahkan saat membaca
 
@@ -55,7 +55,7 @@ Ekstensi gratis dipasang dan digunakan dengan API key Anda sendiri; penyedia And
 • Mode hosted mengirim teks atau gambar yang diminta melalui server kami ke penyedia model. Server kami tidak menyimpan teks asli, gambar, atau terjemahan.
 • File PDF, artikel tersimpan, video terjemahan, preferensi kata, dan API key tetap di penyimpanan ekstensi lokal dan tidak disinkronkan melalui akun browser Anda.
 • Akun menyimpan alamat email, nama pengguna, dan catatan yang diperlukan untuk masuk, penggunaan, kredit, dan penagihan. Tidak ada iklan, SDK pelacakan, atau fingerprinting perangkat.
-• Semua kode yang dapat dieksekusi disertakan dalam paket. Sumber tersedia di bawah GPL-3.0.
+• Semua kode yang dapat dieksekusi disertakan dalam paket. Kode sumber dapat dilihat publik di GitHub.
 
 ▍Perlu diketahui
 

@@ -1,6 +1,6 @@
 Đọc web bằng ngôn ngữ của bạn mà không rời khỏi trang. Dịch văn bản đã chọn, toàn bộ bài viết, hình ảnh, PDF, ảnh chụp màn hình và phụ đề video trực tuyến ngay tại chỗ bạn đang xem.
 
-Huaci – Trình dịch AI & Đọc song ngữ là tiện ích trình duyệt mã nguồn mở xây dựng trên Manifest V3. Dùng bản dịch máy chủ không cần khóa API, kết nối tài khoản OpenAI, DeepSeek hoặc DeepL của riêng bạn, hoặc dịch văn bản ngay trên thiết bị miễn phí khi trình duyệt hỗ trợ.
+Huaci – Trình dịch AI & Đọc song ngữ là tiện ích trình duyệt xây dựng trên Manifest V3. Dùng bản dịch máy chủ không cần khóa API, kết nối tài khoản OpenAI, DeepSeek hoặc DeepL của riêng bạn, hoặc dịch văn bản ngay trên thiết bị miễn phí khi trình duyệt hỗ trợ.
 
 ▍Dịch khi đọc
 
@@ -55,7 +55,7 @@ Tiện ích miễn phí cài đặt và sử dụng với khóa API của riêng
 • Chế độ máy chủ gửi văn bản hoặc hình ảnh được yêu cầu qua máy chủ của chúng tôi đến nhà cung cấp mô hình. Máy chủ của chúng tôi không lưu giữ văn bản gốc, hình ảnh hay bản dịch.
 • Tệp PDF, bài viết đã lưu, video đã dịch, tùy chọn từ ngữ và khóa API nằm trong bộ nhớ tiện ích cục bộ và không được đồng bộ qua tài khoản trình duyệt.
 • Tài khoản lưu địa chỉ email, tên người dùng và hồ sơ cần thiết cho đăng nhập, sử dụng, tín dụng và thanh toán. Không quảng cáo, không SDK theo dõi, không lấy dấu vân tay thiết bị.
-• Toàn bộ mã thực thi được đóng gói sẵn. Mã nguồn có tại GPL-3.0.
+• Toàn bộ mã thực thi được đóng gói sẵn. Mã nguồn được công khai trên GitHub để mọi người xem.
 
 ▍Lưu ý
 

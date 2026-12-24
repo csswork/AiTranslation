@@ -1,6 +1,6 @@
 Sayfadan ayrılmadan web'i kendi dilinizde okuyun. Seçili metni, tüm makaleleri, görselleri, PDF'leri, ekran görüntülerini ve çevrimiçi video altyazılarını tam gördüğünüz yerde çevirin.
 
-Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu, açık kaynaklı bir Microsoft Edge uzantısıdır. API anahtarı olmadan barındırılan çeviriyi kullanın, kendi OpenAI, DeepSeek veya DeepL hesabınızı bağlayın ya da tarayıcının desteklediği yerlerde metni cihazınızda ücretsiz çevirin.
+Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu, bir Microsoft Edge uzantısıdır. API anahtarı olmadan barındırılan çeviriyi kullanın, kendi OpenAI, DeepSeek veya DeepL hesabınızı bağlayın ya da tarayıcının desteklediği yerlerde metni cihazınızda ücretsiz çevirin.
 
 OKURKEN ÇEVİRİ
 
@@ -55,7 +55,7 @@ GİZLİLİK
 • Barındırılan mod, istenen metin veya görselleri sunucumuz aracılığıyla bir model sağlayıcısına gönderir. Sunucumuz orijinal metni, görselleri veya çevirileri saklamaz.
 • PDF dosyaları, kaydedilen makaleler, çevrilmiş videolar, ifade tercihleri ve API anahtarları yerel uzantı depolamasında kalır ve tarayıcı hesabınız üzerinden eşitlenmez.
 • Hesaplar; oturum açma, kullanım, krediler ve faturalandırma için gereken e-posta adresini, kullanıcı adını ve kayıtları tutar. Reklam, izleme SDK'ları veya cihaz parmak izi yoktur.
-• Tüm çalıştırılabilir kod pakete dahildir. Kaynak kodu GPL-3.0 altında mevcuttur.
+• Tüm çalıştırılabilir kod pakete dahildir. Kaynak kodu GitHub üzerinde herkesin incelemesine açıktır.
 
 BİLMENİZ İYİ OLUR
 

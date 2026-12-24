@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Huaci – AI 번역 및 이중 언어 읽기 · 웹페이지 속 외국어, 선택 후 우클릭으로 바로 이해</title>
-<meta name="description" content="오픈 소스 Chrome / Edge / Firefox 번역 확장 프로그램으로, 이중 언어 읽기, 텍스트 선택, 이미지, 전체 PDF, 전체 동영상, 웹페이지 영역 및 독립 번역 패널을 지원하며 24가지 인터페이스 및 대상 언어를 제공합니다. 자체 API Key를 사용하거나 로그인 후 Key 없이 체험 또는 구독할 수 있습니다." />
+<meta name="description" content="소스가 공개된 Chrome / Edge / Firefox 번역 확장 프로그램으로, 이중 언어 읽기, 선택 번역, 이미지, 전체 PDF, 전체 동영상, 웹페이지 영역 및 독립 번역 패널을 지원하며 24개 인터페이스 및 대상 언어를 제공합니다. 자체 API Key를 사용할 수 있으며, 로그인 후 Key 없이 체험하거나 구독할 수도 있습니다." />
 <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
 <link rel="icon" href="/assets/icon128.png" />
@@ -37,7 +37,7 @@
 <meta property="og:image:alt" content="Huaci: 선택하고, 우클릭한 뒤, 계속 읽으세요." />
 <meta name="twitter:card" content="summary_large_image" />
 <!-- i18n:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/ko/#app","name":"Huaci","url":"https://huaci.app/ko/","description":"오픈 소스 Chrome / Edge / Firefox 번역 확장 프로그램으로, 이중 언어 읽기, 텍스트 선택, 이미지, 전체 PDF, 전체 동영상, 웹페이지 영역 및 독립 번역 패널을 지원하며 24가지 인터페이스 및 대상 언어를 제공합니다. 자체 API Key를 사용하거나 로그인 후 Key 없이 체험 또는 구독할 수 있습니다.","image":"https://huaci.app/assets/og.png","inLanguage":"ko","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.7.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://huaci.app/#website","url":"https://huaci.app/","name":"Huaci","inLanguage":["zh-Hans","en","zh-Hant","ja","ko","es","pt","fr","de","ru","ar"]},{"@type":"SoftwareApplication","@id":"https://huaci.app/ko/#app","name":"Huaci","url":"https://huaci.app/ko/","description":"소스가 공개된 Chrome / Edge / Firefox 번역 확장 프로그램으로, 이중 언어 읽기, 선택 번역, 이미지, 전체 PDF, 전체 동영상, 웹페이지 영역 및 독립 번역 패널을 지원하며 24개 인터페이스 및 대상 언어를 제공합니다. 자체 API Key를 사용할 수 있으며, 로그인 후 Key 없이 체험하거나 구독할 수도 있습니다.","image":"https://huaci.app/assets/og.png","inLanguage":"ko","applicationCategory":"BrowserApplication","applicationSubCategory":"Translation","operatingSystem":"Windows, macOS, Linux, ChromeOS","softwareVersion":"2.7.0","browserRequirements":"Google Chrome 116+, Microsoft Edge 116+ or Mozilla Firefox 142+ (desktop)","license":"https://github.com/csswork/AiTranslation/blob/main/LICENSE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","downloadUrl":"https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","sameAs":["https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj","https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe","https://addons.mozilla.org/firefox/addon/huaci-ai-translator/","https://github.com/csswork/AiTranslation"]}]}</script>
 <!-- /i18n:jsonld -->
 <link rel="stylesheet" href="/styles.css" />
 <!-- 语言：按存储的选择或浏览器语言尽早跳转。外链脚本，不受 CSP 的 sha256 限制 -->
@@ -114,7 +114,7 @@
         <p class="install-note" data-install-note hidden>이 브라우저에는 확장 프로그램을 설치할 수 없습니다. 컴퓨터에서 Chrome, Edge, Firefox 또는 기타 Chromium 기반 브라우저로 이 페이지를 여세요.</p>
         <button class="copy-link" type="button" data-copy-link hidden><span data-copy-state="idle">이 페이지 링크 복사</span> <span data-copy-state="done" hidden>복사됨</span></button>
         <ul class="hero-meta">
-          <li>오픈 소스 무료</li>
+          <li>확장 프로그램 무료, 소스 공개</li>
           <li>24개 언어</li>
           <li>Chrome · Edge · Firefox</li>
         </ul>
@@ -916,11 +916,11 @@
         </div>
         <div class="fact">
           <b>광고와 제3자 통계 없음</b>
-          <p>광고를 넣지 않고, 트래킹을 하지 않으며, 제3자 통계 SDK를 연동하지 않고, 데이터를 판매하거나 대여하지 않습니다. 확장 프로그램과 서버 코드는 모두 GPL-3.0으로 공개되어 직접 확인할 수 있습니다.</p>
+          <p>광고를 넣지 않고, 추적을 하지 않으며, 제3자 통계 SDK를 연결하지 않고, 데이터를 판매하거나 대여하지 않습니다. 확장 프로그램과 서버 측 코드가 모두 공개되어 있으므로 직접 확인할 수 있습니다.</p>
         </div>
       </div>
 
-      <p class="after-facts reveal">자세한 내용은 <a class="link" href="/ko/privacy.html">개인정보 처리방침</a>과 <a class="link" href="/ko/terms.html">서비스 약관</a>, 그리고 <a class="link" href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GPL-3.0으로 공개된 전체 소스 코드</a>를 참고하세요.</p>
+      <p class="after-facts reveal">전체 설명은 <a class="link" href="/ko/privacy.html">개인정보 처리방침</a>과 <a class="link" href="/ko/terms.html">서비스 약관</a>, 그리고 <a class="link" href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">공개된 전체 소스 코드</a>를 참고하세요.</p>
     </div>
   </section>
 
@@ -1024,10 +1024,10 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-in">
-      <p>© 2026 Haibo · GPL-3.0으로 배포</p>
+      <p>© 2026 Haibo · 소스 공개, 사용 시 라이선스 준수 필요</p>
       <nav class="foot-links"><a href="https://github.com/csswork/AiTranslation" target="_blank" rel="noopener">GitHub</a> <a href="/ko/privacy.html">개인정보 처리방침</a> <a href="/ko/terms.html">서비스 약관</a> <a href="/ko/changelog.html">변경 로그</a> <a href="https://github.com/csswork/AiTranslation/issues" target="_blank" rel="noopener">문제 신고</a> <a href="mailto:support@huaci.app">support@huaci.app</a></nav>
     </div>
-    <p class="foot-note">이 프로젝트는 독립적인 오픈 소스 작업물이며, OpenAI, DeepSeek, DeepL 및 그 계열사와 어떠한 제휴, 승인, 협력 관계도 없습니다. ChatGPT, DeepSeek, DeepL 등의 명칭은 각 권리자의 상표이며, 여기서는 이 확장 프로그램이 연동할 수 있는 API를 설명하기 위해서만 사용되었습니다.</p>
+    <p class="foot-note">이 프로젝트는 독립적으로 개발된 작품이며, OpenAI, DeepSeek, DeepL 및 그 계열사와 어떠한 제휴, 승인 또는 협력 관계도 없습니다. ChatGPT, DeepSeek, DeepL 등의 명칭은 각 권리자의 상표이며, 여기서는 이 확장 프로그램이 연결할 수 있는 API를 설명하기 위해서만 사용됩니다.</p>
   </div>
 </footer>
 

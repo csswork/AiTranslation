@@ -98,7 +98,7 @@ function footer(ui) {
   return html`<footer class="foot">
   <div class="wrap">
     <div class="foot-in">
-      <p>${t('© 2026 Haibo · 以 GPL-3.0 发布')}</p>
+      <p>${t('© 2026 Haibo · 源码公开，使用须遵守许可')}</p>
       <nav class="foot-links">
         <a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a>
         <a href="${site(ui, 'privacy.html')}">${t('隐私政策')}</a>
@@ -108,7 +108,7 @@ function footer(ui) {
         <a href="mailto:${ui.links.support}">${ui.links.support}</a>
       </nav>
     </div>
-    <p class="foot-note">${t('本项目为独立的开源作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。 ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。')}</p>
+    <p class="foot-note">${t('本项目为独立开发的作品，与 OpenAI、DeepSeek、DeepL 及其关联公司无任何隶属、授权或合作关系。 ChatGPT、DeepSeek、DeepL 等名称为其各自权利人的商标，此处仅用于说明本扩展可以接入的 API。')}</p>
   </div>
 </footer>`;
 }
