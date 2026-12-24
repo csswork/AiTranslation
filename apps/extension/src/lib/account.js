@@ -358,14 +358,27 @@
     });
   }
 
-  const failure = (status, data) => (FAILURES[status] || (() => new AccountError(t('点数翻译失败（$1）', [status]), 'failed')))(data);
+  /**
+   * 可以自动再试的失败（见 providers.js 的 withRetry）：502 是模型一时出错或后端正在重启，扣的点会退回；429 是请求太密。
+   * 断网不重试：请求可能已经处理完并扣了点。
+   */
+  const RETRY_DELAYS = [1500, 5000];
+  function failure(status, data) {
+    const error = (FAILURES[status] || (() => new AccountError(t('点数翻译失败（$1）', [status]), 'failed')))(data);
+    if (status === 502 || (status === 429 && data.error !== 'fair_use')) error.retryDelays = RETRY_DELAYS;
+    return error;
+  }
 
   /**
-   * 托管请求统一处理认证、余额同步和错误。
+   * 托管请求统一处理认证、余额同步、错误和暂时性失败的重试。
    */
   async function hostedRequest(path, body, signal, options = {}) {
     // 新安装时离线没领到访客试用：第一次使用点数翻译时补领（不打开欢迎页）。
     if (!(await readToken())) await claimGuest().catch(() => null);
+    return globalThis.AITrProviders.withRetry(() => hostedOnce(path, body, signal, options), { signal });
+  }
+
+  async function hostedOnce(path, body, signal, options) {
     const result = await call(path, { method: 'POST', body, signal, ...options });
     const { response, data, token } = result;
     if (!data) return result; // 流式响应由调用方读取

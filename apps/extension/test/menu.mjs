@@ -385,6 +385,43 @@ const settle = () => new Promise((r) => setTimeout(r, 60));
   console.log('✓ 双语阅读：只注入顶层框架，文章存会话存储，阅读页开在右边，旧文章自动清理');
 }
 
+/* --- 3d1. 已打开的标签页补注入：文件与 manifest 一致，读视频字幕的脚本进主世界且只在新安装时补 --- */
+{
+  const manifest = JSON.parse(fs.readFileSync(`${ROOT}/manifest.json`, 'utf8'));
+  const [resident, hook] = manifest.content_scripts;
+  assert.deepEqual([resident.matches, hook.js, hook.world], [['<all_urls>'], ['src/content/stream-hook.js'], 'MAIN']);
+  const open = async (reason) => {
+    const { state, chrome } = boot();
+    await settle();
+    chrome.runtime.getManifest = () => manifest;
+    chrome.tabs.sendMessage = async () => { throw new Error('Receiving end does not exist'); }; // 页面里没有可用的脚本
+    // 5 是 YouTube，6 是普通网页
+    chrome.tabs.query = async ({ url }) => (url === undefined ? [] : url.includes('<all_urls>') ? [{ id: 5 }, { id: 6 }]
+      : url.some((pattern) => pattern.includes('youtube.com')) ? [{ id: 5 }] : []);
+    const injected = [];
+    chrome.scripting.executeScript = async ({ target, files, world }) => { injected.push([target.tabId, files, world]); return []; };
+    await state.listeners.installed({ reason, previousVersion: reason === 'update' ? '2.7.0' : undefined });
+    await settle();
+    return { injected, state, chrome };
+  };
+  const { injected } = await open('install');
+  assert.deepEqual(injected.sort((a, b) => a[0] - b[0]), [
+    [5, resident.js, 'ISOLATED'],
+    [5, hook.js, 'MAIN'],
+    [6, resident.js, 'ISOLATED'],
+  ], '隔离环境读不到播放器数据，字幕脚本必须进主世界');
+  const updated = await open('update');
+  assert.deepEqual(updated.injected.map(([id, files, world]) => [id, files === hook.js, world]), [[5, false, 'ISOLATED'], [6, false, 'ISOLATED']],
+    '更新后主世界里旧的那份还在，不重复注入');
+
+  // 点菜单时按需补注入（没有脚本的标签页）用的是同一份清单
+  updated.injected.length = 0;
+  await updated.state.listeners.clicked({ menuItemId: 'ai-reader', frameId: 0 }, { id: 9, windowId: 2 });
+  assert.deepEqual(updated.injected, [[9, resident.js, undefined]]);
+  assert.ok(resident.js.includes('src/content/hover.js'));
+  console.log('✓ 补注入：文件与 manifest 一致，字幕脚本进主世界，更新时不重复包装网页');
+}
+
 /* --- 3d2. 截图翻译：先截可见区域，再注入编辑器把图交给顶层框架 --- */
 {
   const { state, chrome } = boot();

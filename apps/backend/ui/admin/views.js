@@ -286,6 +286,7 @@ const ERRORS = {
   image_parse: '图片识别：模型回复无法解析',
   image_shape: '图片识别：模型回复格式不对',
   image_failed: '图片识别失败',
+  interrupted: '请求中途服务重启或中断',
   error: '未知错误',
 };
 const errorLabel = (code) => {

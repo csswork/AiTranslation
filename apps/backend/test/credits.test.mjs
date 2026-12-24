@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { before, beforeEach, after, test } from 'node:test';
 import { createSession, validateWebSession } from '../src/auth/sessions.js';
+import { watchInterrupted } from '../src/credits/interrupted.js';
 import { adjustCredits, creditBalance, refundCredits, reserveCredits } from '../src/credits/ledger.js';
 import { countCharacters, creditsToUnits, creditView, displayCredits } from '../src/credits/units.js';
 import { transaction } from '../src/db/index.js';
@@ -96,4 +97,32 @@ test('跨多笔发放的预扣和失败返还逐单位准确，重复返还幂�
   assert.equal(await creditBalance(pool, a.userId), 10n);
   await pool.query("UPDATE credit_ledger SET expires_at = now() - interval '1 second' WHERE id = (SELECT id FROM credit_ledger WHERE entry_type = 'adjust' LIMIT 1)");
   assert.equal(await creditBalance(pool, a.userId), 5n);
+});
+
+test('进程中途结束的请求：重启后记为失败并返还预扣，不动启动之后的请求，重复执行不会多退', async () => {
+  const a = await account({ hosted: () => new Promise(() => {}) }); // 模型一直没返回，进程就被结束了
+  a.request(['x'.repeat(100)]);
+  const events = async () => (await pool.query('SELECT chars, status, error FROM usage_events WHERE user_id = $1 ORDER BY chars', [a.userId])).rows;
+  while (!(await events()).length) await new Promise((resolve) => setTimeout(resolve, 5));
+  assert.equal(await creditBalance(pool, a.userId), 400n, '预扣了 100 单位');
+
+  const startedAt = new Date();
+  // 重启之后新来的请求，还在进行中
+  const { rows: [live] } = await pool.query(
+    "INSERT INTO usage_events (user_id, kind, chars, cost_units, status, created_at) VALUES ($1, 'text', 200, 200, 'pending', $2) RETURNING id",
+    [a.userId, new Date(startedAt.getTime() + 1000)]);
+  await transaction(pool, (client) => reserveCredits(client, a.userId, 200n, live.id));
+
+  const logs = [];
+  const log = { log: (line) => logs.push(line), error: (line) => logs.push(line) };
+  assert.equal(await watchInterrupted(pool, { startedAt, log }), 1);
+  assert.deepEqual(await events(), [
+    { chars: 100, status: 'failed', error: 'interrupted' },
+    { chars: 200, status: 'pending', error: null },
+  ]);
+  assert.equal(await creditBalance(pool, a.userId), 300n, '退回 100，进行中的 200 仍预扣着');
+  assert.equal(await watchInterrupted(pool, { startedAt, log }), 0);
+  assert.equal(await creditBalance(pool, a.userId), 300n);
+  assert.equal(logs.length, 1, '没有要处理的就不写日志');
+  assert.match(await a.web.text('/usage'), /失败（已返还）/);
 });

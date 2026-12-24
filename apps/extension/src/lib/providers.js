@@ -200,6 +200,36 @@
   const PARAM_COMPLAINT =
     /param|unsupported|unrecognized|unknown field|not support|invalid_request/i;
 
+  /**
+   * 暂时性失败自动重试，不用等用户点「重试」：限流（429）和服务端出错（5xx）最多再试两次，断网再试一次。
+   * 错误上的 retryDelays 是每次重试前等多少毫秒，没有就不重试。服务端用 Retry-After 说了等多久就照办，
+   * 要等超过 RETRY_AFTER_MAX 的直接报错；拖了 RETRY_WITHIN 以上才失败的（连接超时、网关超时）也直接报错，
+   * 免得用户等上几倍的时间。
+   */
+  const RETRY_DELAYS = [1000, 3000];
+  const RECONNECT_DELAYS = [1000];
+  const RETRY_AFTER_MAX = 10_000;
+  const RETRY_WITHIN = 8000;
+
+  const pause = (ms, signal) => new Promise((resolve, reject) => {
+    const cancel = () => { clearTimeout(timer); reject(new DOMException('Aborted', 'AbortError')); };
+    const timer = setTimeout(() => { signal?.removeEventListener('abort', cancel); resolve(); }, ms);
+    signal?.addEventListener('abort', cancel, { once: true });
+  });
+
+  async function withRetry(run, { signal, retry = true } = {}) {
+    for (let attempt = 0; ; attempt += 1) {
+      const started = Date.now();
+      try {
+        return await run();
+      } catch (err) {
+        const delay = err?.retryDelays?.[attempt];
+        if (!retry || delay === undefined || signal?.aborted || Date.now() - started > RETRY_WITHIN) throw err;
+        await pause(delay, signal);
+      }
+    }
+  }
+
   /** 用词偏好（见 terms.js）：原文里出现了用户改过的词，就按用户的译法翻。 */
   async function termsFor(texts, targetId) {
     try {
@@ -395,10 +425,10 @@
       } catch {
         /* 忽略：地址不合法时直接显示原始字符串 */
       }
-      throw new TranslateError(
+      throw Object.assign(new TranslateError(
         t("无法连接 $1，请检查网络、代理，或接口地址是否填错", [host]),
         provider.isCustomBaseUrl ? 'open-options' : null
-      );
+      ), { retryDelays: RECONNECT_DELAYS });
     }
   }
 
@@ -416,7 +446,18 @@
     }
   }
 
-  function failureFor(status, detail, provider) {
+  function failureFor(response, detail, provider) {
+    const { status } = response;
+    const error = statusError(status, detail, provider);
+    // 额度用完的 429（insufficient_quota）等多久都一样
+    if (status >= 500 || (status === 429 && !/quota/i.test(detail))) {
+      const after = Number(response.headers?.get?.('retry-after')) * 1000;
+      error.retryDelays = !(after > 0) ? RETRY_DELAYS : after > RETRY_AFTER_MAX ? [] : RETRY_DELAYS.map(() => after);
+    }
+    return error;
+  }
+
+  function statusError(status, detail, provider) {
     const tail = detail ? `（${detail}）` : '';
     switch (status) {
       case 400:
@@ -446,7 +487,12 @@
     }
   }
 
-  async function request({ provider, text, image, targetLanguage, system, stream, signal, json, temperature, maxTemperature }) {
+  /** retry 为 false 时失败立刻报错（测试连接、逐行翻译的实时字幕）。 */
+  function request({ signal, retry, ...args }) {
+    return withRetry(() => requestOnce({ ...args, signal }), { signal, retry });
+  }
+
+  async function requestOnce({ provider, text, image, targetLanguage, system, stream, signal, json, temperature, maxTemperature }) {
     const url = endpointOf(provider.baseUrl);
     const args = { provider, text, image, targetLanguage, system, stream, json, temperature, maxTemperature };
 
@@ -466,10 +512,10 @@
         signal,
       });
       if (retry.ok) return retry;
-      throw failureFor(retry.status, await readDetail(retry), provider);
+      throw failureFor(retry, await readDetail(retry), provider);
     }
 
-    throw failureFor(response.status, detail, provider);
+    throw failureFor(response, detail, provider);
   }
 
   /** 逐行解析 SSE，吐出 data: 后面的 JSON 字符串。 */
@@ -1018,6 +1064,7 @@
         targetCode: S.deeplCode(settings.target),
         context: before,
         signal,
+        retry: false,
       });
       return String(out || '').trim();
     }
@@ -1033,6 +1080,7 @@
       system: captionSystemPrompt(target),
       stream: false,
       signal,
+      retry: false,
     });
     const data = await response.json();
     const content = String(data?.choices?.[0]?.message?.content || '').trim();
@@ -1083,7 +1131,7 @@
         if (err?.name === 'AbortError') throw err;
         throw new TranslateError(t("网络请求失败：$1", [err?.message || err]));
       }
-      if (!response.ok) throw failureFor(response.status, await readDetail(response), { ...provider, model: TRANSCRIBE_MODEL });
+      if (!response.ok) throw failureFor(response, await readDetail(response), { ...provider, model: TRANSCRIBE_MODEL });
       const raw = await response.json();
       // 只留用得到的字段：缓存里不存整份回复
       data = {
@@ -1425,9 +1473,9 @@
       });
     } catch (error) {
       if (signal?.aborted || error?.name === 'AbortError') throw error;
-      throw new TranslateError(t('无法读取 DeepL 支持的语言，请重试。'));
+      throw Object.assign(new TranslateError(t('无法读取 DeepL 支持的语言，请重试。')), { retryDelays: RECONNECT_DELAYS });
     }
-    if (!response.ok) throw failureFor(response.status, await readDetail(response), provider);
+    if (!response.ok) throw failureFor(response, await readDetail(response), provider);
     const languages = await response.json();
     if (!Array.isArray(languages) || !languages.every((item) => typeof item.lang === 'string')) {
       throw new TranslateError(t('无法读取 DeepL 支持的语言，请重试。'));
@@ -1436,7 +1484,11 @@
     return languages;
   }
 
-  async function deeplTranslate({ provider, texts, targetCode, sourceCode, context = '', signal }) {
+  function deeplTranslate({ signal, retry, ...args }) {
+    return withRetry(() => deeplOnce({ ...args, signal }), { signal, retry });
+  }
+
+  async function deeplOnce({ provider, texts, targetCode, sourceCode, context = '', signal }) {
     if (!provider.apiKey) {
       throw new TranslateError(t("还没有配置 $1 的 API Key", [provider.label]), 'open-options');
     }
@@ -1473,7 +1525,7 @@
       } catch {
         /* 忽略 */
       }
-      throw new TranslateError(t("无法连接 $1，请检查网络或代理", [host]));
+      throw Object.assign(new TranslateError(t("无法连接 $1，请检查网络或代理", [host])), { retryDelays: RECONNECT_DELAYS });
     }
 
     if (!response.ok) {
@@ -1488,7 +1540,7 @@
           'open-options'
         );
       }
-      throw failureFor(response.status, detail, provider);
+      throw failureFor(response, detail, provider);
     }
 
     const data = await response.json();
@@ -1523,6 +1575,7 @@
         provider,
         texts: ['Hello! This is a connection test.'],
         targetCode: S.deeplCode(settings.target),
+        retry: false,
       });
       if (!sample) throw new TranslateError(t("接口通了，但没有返回译文"));
       return { model: provider.label, sample: sample.trim().slice(0, 60) };
@@ -1532,6 +1585,7 @@
       text: 'Hello! This is a connection test.',
       targetLanguage: globalThis.AITrSettings.targetPrompt(settings),
       stream: false,
+      retry: false,
     });
     const data = await response.json();
     const content = data?.choices?.[0]?.message?.content;
@@ -1616,6 +1670,7 @@
     normalizeBox,
     detectScale,
     testConnection,
+    withRetry,
     TranslateError,
   };
 })();

@@ -39,7 +39,7 @@ function boot(production = false, firefox = false) {
   };
   const calls = [];
   const tabs = [], notifications = [], updates = [];
-  const context = vm.createContext({ console: { info() {}, warn() {} }, URL, URLSearchParams, Date, setTimeout, TextDecoder, TextEncoder, AbortController, crypto: webcrypto, btoa,
+  const context = vm.createContext({ console: { info() {}, warn() {} }, URL, URLSearchParams, Date, setTimeout, clearTimeout, DOMException, TextDecoder, TextEncoder, AbortController, crypto: webcrypto, btoa,
     AITrI18n: { ready: Promise.resolve(), t: (s) => s, onChange() {} },
     AITrSettings: { migrateSettings: async () => {}, loadSettings: async () => ({ provider: 'hosted' }), isHosted: (id) => id === 'hosted', targetMenu: () => 'English', supportsVision: () => false },
     chrome: { runtime, storage: { local: area(store), session: area({}), onChanged: changes },
@@ -53,6 +53,7 @@ function boot(production = false, firefox = false) {
     fetch: async (url, init) => { calls.push({ url, init }); return { ok: true, status: 200, json: async () => ({ ...signedIn }) }; },
   });
   vm.runInContext(source('src/lib/env.js'), context);
+  vm.runInContext(source('src/lib/providers.js'), context);
   vm.runInContext(source('src/lib/account.js'), context);
   vm.runInContext(source('src/lib/sites.js'), context);
   vm.runInContext(source('src/lib/transcript.js'), context);
@@ -376,6 +377,32 @@ const sse = (events) => {
   await assert.rejects(collect(context.AITrAccount.translateStream({ text: 'Hello', target: 'de' })), (err) => err.code === 'network', '没有结束事件视为断开');
   context.fetch = async () => ({ ok: false, status: 402, headers: { get: () => 'application/json' }, json: async () => ({ error: 'insufficient_credits', kind: 'member' }) });
   await assert.rejects(collect(context.AITrAccount.translateStream({ text: 'Hello', target: 'de' })), (err) => err.code === 'insufficient_credits');
+}
+
+// 后端重启、模型一时出错（502）和请求太密（429）自动再试；会重复扣点或等也没用的不试。
+{
+  const { context } = boot(true);
+  const waits = [];
+  context.setTimeout = (fn, ms) => { waits.push(ms); return setTimeout(fn, 0); };
+  const run = async (...replies) => {
+    waits.length = 0;
+    let sent = 0;
+    context.fetch = async () => {
+      const [status, body] = replies[Math.min(sent++, replies.length - 1)];
+      if (!status) throw new TypeError('Failed to fetch');
+      return { ok: status === 200, status, headers: { get: () => 'application/json' }, json: async () => { if (!body) throw new SyntaxError('HTML'); return body; } };
+    };
+    const result = await context.AITrAccount.translate({ texts: ['Hello'], target: 'fr' }).then((out) => out[0], (err) => err.code);
+    return { result, sent, waits: [...waits] };
+  };
+  const ok = [200, { translations: ['Bonjour'] }];
+  assert.deepEqual(await run([502], ok), { result: 'Bonjour', sent: 2, waits: [1500] }, '重启期间反向代理回的 502 没有 JSON');
+  assert.deepEqual(await run([502], [502, { error: 'translation_failed' }], ok), { result: 'Bonjour', sent: 3, waits: [1500, 5000] });
+  assert.deepEqual(await run([502]), { result: 'translation_failed', sent: 3, waits: [1500, 5000] }, '一直失败照常报错');
+  assert.deepEqual(await run([429, { error: 'rate_limited' }], ok), { result: 'Bonjour', sent: 2, waits: [1500] });
+  assert.deepEqual(await run([429, { error: 'fair_use' }]), { result: 'fair_use', sent: 1, waits: [] });
+  assert.deepEqual(await run([402, { error: 'insufficient_credits' }]), { result: 'insufficient_credits', sent: 1, waits: [] });
+  assert.deepEqual(await run([0]), { result: 'network', sent: 1, waits: [] }, '断网时请求可能已经扣了点，不自动重发');
 }
 
 // 翻译面板经长连接取流：只接受扩展自己的页面。

@@ -52,34 +52,8 @@ const READER_KEEP = 8;
 const PORT_NAME = 'ai-translate-panel';
 const VIDEO_FILE = 'src/content/video.js';
 const OFFSCREEN_URL = 'src/offscreen/offscreen.html';
-// 必须与 manifest 的 content_scripts 保持一致
-const CONTENT_FILES = [
-  'src/lib/lifecycle.js',
-  'src/lib/languages.js',
-  'src/lib/messages.js',
-  'src/lib/i18n.js',
-  'src/lib/settings.js',
-  'src/lib/requests.js',
-  'src/lib/lang.js',
-  'src/lib/rules.js',
-  'src/lib/selector.js',
-  'src/lib/tiles.js',
-  'src/lib/regions.js',
-  'src/lib/image-render.js',
-  'src/lib/text-shapes.js',
-  'src/lib/region-picker.js',
-  'src/lib/shape-editor.js',
-  'src/lib/word-picker.js',
-  'src/lib/sites.js',
-  'src/lib/segments.js',
-  'src/lib/stream-subtitles.js',
-  'src/content/content.js',
-  'src/content/elements.js',
-  'src/content/image.js',
-  'src/content/pdf.js',
-  'src/content/site.js',
-  'src/content/stream-subtitles.js',
-];
+/** 常驻内容脚本，直接取 manifest 里匹配所有网页的那一组：不另写一份，加了新文件不会漏。 */
+const contentFiles = () => chrome.runtime.getManifest().content_scripts.find(({ matches }) => matches.includes('<all_urls>')).js;
 
 /** `${tabId}:${frameId}` -> 该框架最近一次上报的选中文字（保留换行）。 */
 const selections = new Map();
@@ -222,7 +196,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   // 先记下已打开的标签页，再打开欢迎页：欢迎页会按 manifest 自动注入，不能再补一次
   const openTabs = await tabsByContentScript();
   if (details.reason === 'install') onFirstInstall();
-  injectOpenTabs(openTabs);
+  injectOpenTabs(openTabs, details.reason === 'install');
 });
 
 /**
@@ -594,7 +568,7 @@ async function ensureContentScript(tabId) {
   try {
     await chrome.scripting.executeScript({
       target: { tabId, frameIds: [0] },
-      files: CONTENT_FILES,
+      files: contentFiles(),
     });
   } catch (err) {
     console.warn("[Huaci] Could not inject scripts:", err?.message);
@@ -620,19 +594,23 @@ async function tabsByContentScript() {
  * 新安装或更新后，已打开的页面里没有可用的内容脚本（更新后只剩联系不上扩展的旧脚本，
  * 它们会自行撤掉，见 lifecycle.js），划词按钮要等刷新页面才出现。这里按 manifest 补注入一次。
  * 已有可用脚本的标签页跳过；休眠的标签页重新载入时会自动注入；注入不了的页面（商店、chrome:// 等）忽略。
+ * 主世界的脚本（读视频字幕的 stream-hook.js）只在新安装时补：它不依赖扩展，更新后页面里旧的那份照常工作，
+ * 再注入一份会重复包装网页的 fetch。
  */
-async function injectOpenTabs(groups) {
+async function injectOpenTabs(groups, firstInstall) {
   const ready = new Map(); // tabId -> 是否已有可用脚本，每个标签页只 ping 一次
   const hasScript = (tabId) => {
     if (!ready.has(tabId)) ready.set(tabId, ping(tabId));
     return ready.get(tabId);
   };
-  const jobs = groups.flatMap(({ entry, tabs }) => tabs.map(async (tab) => {
+  const wanted = groups.filter(({ entry }) => firstInstall || entry.world !== 'MAIN');
+  const jobs = wanted.flatMap(({ entry, tabs }) => tabs.map(async (tab) => {
     if (tab.id == null || tab.discarded || (await hasScript(tab.id))) return;
     try {
       await chrome.scripting.executeScript({
         target: { tabId: tab.id, allFrames: Boolean(entry.all_frames) },
         files: entry.js,
+        world: entry.world || 'ISOLATED',
       });
     } catch {
       /* 没有权限注入的页面 */

@@ -76,8 +76,8 @@ const expected = (texts) => texts.map((text) => `译:${text}`);
   mock(() => reply(''));
   await assert.rejects(P.translateBatch({ texts: ['a'], settings, targetId: 'zh-Hans' }), /没有返回任何内容/);
 
-  mock(() => ({ ok: false, status: 429, json: async () => ({}), text: async () => 'rate limited' }));
-  await assert.rejects(P.translateBatch({ texts: ['a', 'b', 'c'], settings, targetId: 'zh-Hans' }), /请求太频繁/);
+  mock(() => ({ ok: false, status: 402, json: async () => ({}), text: async () => 'Insufficient Balance' }));
+  await assert.rejects(P.translateBatch({ texts: ['a', 'b', 'c'], settings, targetId: 'zh-Hans' }), /余额不足/);
   assert.equal(calls.length, 1, '额度、网络等错误不拆');
   console.log('✓ 单段改用普通翻译兜底；网络、额度错误不拆');
 }

@@ -64,7 +64,7 @@ sudoedit /etc/huaci/backend.env
 
 ### 日常发布：GitHub Actions
 
-推到 `main` 且改动了 `apps/backend/**` 时，[`deploy-backend.yml`](../../../.github/workflows/deploy-backend.yml) 先用 PostgreSQL 服务容器跑 `check:i18n` 与后端测试，通过后把已提交的 `apps/backend` 打包传到 `/srv/huaci/releases/<sha>`，再执行 [`release.sh`](release.sh)：`npm ci --omit=dev` → 迁移 → 切换 `/srv/huaci/current` → 重启 → 检查 `/healthz`，保留最近 5 个版本。PR 只跑测试；也可在 Actions 页面手动触发。
+推到 `main` 且改动了 `apps/backend/**` 时，[`deploy-backend.yml`](../../../.github/workflows/deploy-backend.yml) 先用 PostgreSQL 服务容器跑 `check:i18n` 与后端测试，通过后把已提交的 `apps/backend` 打包传到 `/srv/huaci/releases/<sha>`，再执行 [`release.sh`](release.sh)：`npm ci --omit=dev` → 迁移 → 切换 `/srv/huaci/current` → 重启 → 检查 `/healthz`，保留最近 5 个版本。重启时进行中的托管请求最多等 5 秒，没做完的由新进程启动后记为失败并返还预扣的点数。PR 只跑测试；也可在 Actions 页面手动触发。
 
 仓库 Secret：`DEPLOY_HOST`（服务器 IP）、`DEPLOY_SSH_KEY`（部署私钥）、`DEPLOY_KNOWN_HOSTS`（服务器主机公钥，`ssh-keyscan -t ed25519 -p <端口> <IP>` 的输出）、`DEPLOY_PORT`（可选，SSH 端口，默认 22）。
 

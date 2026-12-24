@@ -115,14 +115,14 @@ export async function reserveCredits(client, userId, cost, usageEventId) {
   return true;
 }
 
-/** 托管请求失败：按原扣点逐笔返还到原来的发放上；重复调用不会重复返还。 */
-export async function refundCredits(db, usageEventId) {
+/** 托管请求失败：按原扣点逐笔返还到原来的发放上；重复调用不会重复返还。可以一次传多个请求的 ID。 */
+export async function refundCredits(db, usageEventIds) {
   await db.query(
     `INSERT INTO credit_ledger (user_id, entry_type, amount_units, grant_id, usage_event_id, idempotency_key)
      SELECT user_id, 'refund', -amount_units, grant_id, usage_event_id, 'refund:' || id
-     FROM credit_ledger WHERE usage_event_id = $1 AND entry_type = 'usage'
+     FROM credit_ledger WHERE usage_event_id = ANY($1::uuid[]) AND entry_type = 'usage'
      ON CONFLICT (idempotency_key) DO NOTHING`,
-    [usageEventId],
+    [[].concat(usageEventIds)],
   );
 }
 
