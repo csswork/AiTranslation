@@ -17,7 +17,7 @@ GAMBAR DAN PDF
 KATA DAN SUARA ANDA
 
 - Klik kata dalam terjemahan untuk melihat pilihan kata lain pada penyedia AI yang mendukung, dan simpan istilah pilihan Anda secara lokal.
-- Bacakan: aktifkan di Pengaturan dan tambahkan kunci MiniMax, ElevenLabs, Google Gemini, atau OpenAI milik Anda untuk memutar terjemahan di panel terjemahan.
+- Bacakan: aktifkan di Pengaturan dan tambahkan kunci MiniMax, ElevenLabs, atau Google Gemini milik Anda untuk memutar terjemahan di panel terjemahan.
 - Dengan kunci API sendiri, teks berulang diambil dari cache terenkripsi di perangkat Anda alih-alih diminta ulang.
 
 PILIH LAYANAN TERJEMAHAN

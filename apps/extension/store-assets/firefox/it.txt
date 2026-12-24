@@ -17,7 +17,7 @@ IMMAGINI E PDF
 LE TUE PAROLE, LA TUA VOCE
 
 - Fai clic su una parola in una traduzione per ottenere formulazioni alternative sui provider AI supportati e salva localmente i termini preferiti.
-- Lettura ad alta voce: attivala nelle Impostazioni e aggiungi la tua chiave MiniMax, ElevenLabs, Google Gemini o OpenAI per riprodurre le traduzioni nel pannello di traduzione.
+- Lettura ad alta voce: attivala nelle Impostazioni e aggiungi la tua chiave MiniMax, ElevenLabs o Google Gemini per riprodurre le traduzioni nel pannello di traduzione.
 - Con la tua chiave API, il testo ripetuto viene riutilizzato da una cache crittografata sul tuo dispositivo invece di essere richiesto di nuovo.
 
 SCEGLI IL TUO SERVIZIO DI TRADUZIONE

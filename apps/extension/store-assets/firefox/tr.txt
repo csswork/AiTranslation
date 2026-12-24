@@ -17,7 +17,7 @@ GÖRSELLER VE PDF'LER
 SİZİN SÖZCÜKLERİNİZ, SİZİN SESİNİZ
 
 - Desteklenen yapay zeka sağlayıcılarında alternatif ifadeler için çevirideki bir sözcüğe tıklayın ve tercih ettiğiniz terimleri yerel olarak kaydedin.
-- Sesli oku: Ayarlar'dan etkinleştirin ve çevirileri çeviri panelinde oynatmak için kendi MiniMax, ElevenLabs, Google Gemini veya OpenAI anahtarınızı ekleyin.
+- Sesli oku: Ayarlar'dan etkinleştirin ve çevirileri çeviri panelinde oynatmak için kendi MiniMax, ElevenLabs veya Google Gemini anahtarınızı ekleyin.
 - Kendi API anahtarınızla, tekrarlanan metin yeniden istenmek yerine cihazınızdaki şifreli önbellekten kullanılır.
 
 ÇEVİRİ HİZMETİNİZİ SEÇİN

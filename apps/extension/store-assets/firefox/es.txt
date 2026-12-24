@@ -17,7 +17,7 @@ IMÁGENES Y PDF
 TUS PALABRAS, TU VOZ
 
 - Haz clic en una palabra de una traducción para ver alternativas de redacción en los proveedores de IA compatibles, y guarda tus términos preferidos localmente.
-- Lectura en voz alta: actívala en Ajustes y añade tu propia clave de MiniMax, ElevenLabs, Google Gemini u OpenAI para reproducir traducciones en el panel de traducción.
+- Lectura en voz alta: actívala en Ajustes y añade tu propia clave de MiniMax, ElevenLabs o Google Gemini para reproducir traducciones en el panel de traducción.
 - Con tu propia clave de API, el texto repetido se reutiliza desde una caché cifrada en tu dispositivo en lugar de solicitarse de nuevo.
 
 ELIGE TU SERVICIO DE TRADUCCIÓN

@@ -33,7 +33,7 @@ Nhận diện hình ảnh cần mô hình có khả năng thị giác. Chế đ�
 NGÔN TỪ CỦA BẠN, GIỌNG NÓI CỦA BẠN
 
 • Nhấp vào một từ trong bản dịch để xem cách diễn đạt thay thế kèm ghi chú ngắn, hoặc tự nhập. Lựa chọn của bạn được lưu trên thiết bị và áp dụng cho các bản dịch sau. DeepL và dịch cục bộ không cung cấp phương án thay thế.
-• Đọc thành tiếng: bật trong Cài đặt và thêm khóa MiniMax, ElevenLabs, Google Gemini hoặc OpenAI của riêng bạn để phát bản dịch trong bảng dịch. Chọn giọng cho từng ngôn ngữ.
+• Đọc thành tiếng: bật trong Cài đặt và thêm khóa MiniMax, ElevenLabs hoặc Google Gemini của riêng bạn để phát bản dịch trong bảng dịch. Chọn giọng cho từng ngôn ngữ.
 • Bộ nhớ đệm dịch: với khóa API riêng, văn bản lặp lại được dùng lại từ bộ nhớ đệm mã hóa trên thiết bị thay vì yêu cầu lại.
 
 24 NGÔN NGỮ

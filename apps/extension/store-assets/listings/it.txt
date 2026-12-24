@@ -33,7 +33,7 @@ Il riconoscimento delle immagini richiede un modello con capacità visive. La mo
 ▍Le tue parole, la tua voce
 
 • Fai clic su una parola in una traduzione per vedere alternative con brevi note, oppure digita la tua. Le tue scelte vengono salvate sul tuo dispositivo e applicate alle traduzioni successive. DeepL e la traduzione locale non forniscono alternative.
-• Lettura ad alta voce: attivala nelle Impostazioni e aggiungi la tua chiave MiniMax, ElevenLabs, Google Gemini o OpenAI per riprodurre le traduzioni nel pannello di traduzione. Scegli una voce per ogni lingua.
+• Lettura ad alta voce: attivala nelle Impostazioni e aggiungi la tua chiave MiniMax, ElevenLabs o Google Gemini per riprodurre le traduzioni nel pannello di traduzione. Scegli una voce per ogni lingua.
 • Cache di traduzione: con la tua chiave API, il testo ripetuto viene riutilizzato da una cache crittografata sul tuo dispositivo invece di essere richiesto di nuovo.
 
 ▍24 lingue

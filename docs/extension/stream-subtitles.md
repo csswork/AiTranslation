@@ -97,7 +97,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | `src/lib/stream-subtitles.js` | 纯函数：多格式字幕解析（YouTube json3/XML、Bilibili JSON、Netflix TTML/DFXP、TED JSON、WebVTT/SRT、TextTrack）、ASR 合句、选轨排序、进度优先分批调度、时间二分查找 |
-| `src/content/stream-hook.js` | 主世界捕获脚本（`world: "MAIN"`, `document_start`）：YouTube / Bilibili / Netflix / Coursera / Udemy / TED 清单与字幕响应捕获 |
+| `src/content/stream-hook.js` | 主世界捕获脚本（`world: "MAIN"`, `document_start`）：YouTube / Bilibili / Netflix / Coursera / Udemy / TED 清单与字幕响应捕获。新安装时后台给已打开的页面补注入一份（`background.js` 的 `injectOpenTabs`），YouTube 不用刷新；Netflix、Udemy 这类只在加载视频时给出清单的站点，正开着的那个视频仍要刷新 |
 | `src/content/stream-subtitles.js` | 隔离世界控制器、播放器开关按钮、首次引导气泡、双语浮层、原生字幕隐藏与 `word-picker` 接入 |
 | `src/background.js`、`src/popup/`、`src/options/`、`src/lib/settings.js` | 右键菜单优先分流、扩展弹窗一键开关与设置项持久化 |
 

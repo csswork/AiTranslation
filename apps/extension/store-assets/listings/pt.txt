@@ -33,7 +33,7 @@ O reconhecimento de imagens precisa de um modelo com capacidade de visão. O mod
 ▍Suas palavras, sua voz
 
 • Clique em uma palavra em uma tradução para ver alternativas de redação com notas curtas, ou digite a sua. Suas escolhas são salvas no seu dispositivo e aplicadas a traduções posteriores. DeepL e tradução local não oferecem alternativas.
-• Leitura em voz alta: ative nas Configurações e adicione sua própria chave MiniMax, ElevenLabs, Google Gemini ou OpenAI para reproduzir traduções no painel de tradução. Escolha uma voz para cada idioma.
+• Leitura em voz alta: ative nas Configurações e adicione sua própria chave MiniMax, ElevenLabs ou Google Gemini para reproduzir traduções no painel de tradução. Escolha uma voz para cada idioma.
 • Cache de tradução: com sua própria chave de API, textos repetidos são reutilizados de um cache criptografado no seu dispositivo em vez de serem solicitados novamente.
 
 ▍24 idiomas

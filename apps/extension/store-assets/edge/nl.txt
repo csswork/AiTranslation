@@ -33,7 +33,7 @@ Beeldherkenning vereist een model met visuele mogelijkheden. De gehoste modus be
 JOUW WOORDEN, JOUW STEM
 
 • Klik op een woord in een vertaling om alternatieve formuleringen met korte notities te zien, of typ je eigen formulering. Je keuzes worden op je apparaat opgeslagen en toegepast op latere vertalingen. DeepL en lokale vertaling bieden geen alternatieven.
-• Voorlezen: schakel dit in via Instellingen en voeg je eigen MiniMax-, ElevenLabs-, Google Gemini- of OpenAI-sleutel toe om vertalingen in het vertaalpaneel af te spelen. Kies een stem per taal.
+• Voorlezen: schakel dit in via Instellingen en voeg je eigen MiniMax-, ElevenLabs- of Google Gemini-sleutel toe om vertalingen in het vertaalpaneel af te spelen. Kies een stem per taal.
 • Vertaalcache: met je eigen API-sleutel wordt herhaalde tekst hergebruikt uit een versleutelde cache op je apparaat in plaats van opnieuw opgevraagd.
 
 24 TALEN

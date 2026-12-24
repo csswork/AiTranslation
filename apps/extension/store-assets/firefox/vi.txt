@@ -17,7 +17,7 @@ HÌNH ẢNH VÀ PDF
 NGÔN TỪ CỦA BẠN, GIỌNG NÓI CỦA BẠN
 
 - Nhấp một từ trong bản dịch để xem cách diễn đạt thay thế trên các nhà cung cấp AI được hỗ trợ, và lưu thuật ngữ ưa thích cục bộ.
-- Đọc thành tiếng: bật trong Cài đặt và thêm khóa MiniMax, ElevenLabs, Google Gemini hoặc OpenAI của riêng bạn để phát bản dịch trong bảng dịch.
+- Đọc thành tiếng: bật trong Cài đặt và thêm khóa MiniMax, ElevenLabs hoặc Google Gemini của riêng bạn để phát bản dịch trong bảng dịch.
 - Với khóa API của riêng bạn, văn bản lặp lại được dùng lại từ bộ nhớ đệm mã hóa trên thiết bị thay vì gửi yêu cầu lại.
 
 CHỌN DỊCH VỤ DỊCH CỦA BẠN

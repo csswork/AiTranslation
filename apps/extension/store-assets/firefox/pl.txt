@@ -17,7 +17,7 @@ OBRAZY I PLIKI PDF
 TWOJE SŁOWA, TWÓJ GŁOS
 
 - Kliknij słowo w tłumaczeniu, aby zobaczyć alternatywne sformułowania u obsługiwanych dostawców AI, i zapisz preferowane terminy lokalnie.
-- Czytaj na głos: włącz w Ustawieniach i dodaj własny klucz MiniMax, ElevenLabs, Google Gemini lub OpenAI, aby odtwarzać tłumaczenia w panelu tłumaczenia.
+- Czytaj na głos: włącz w Ustawieniach i dodaj własny klucz MiniMax, ElevenLabs lub Google Gemini, aby odtwarzać tłumaczenia w panelu tłumaczenia.
 - Z własnym kluczem API powtarzający się tekst jest ponownie wykorzystywany z zaszyfrowanej pamięci podręcznej na Twoim urządzeniu zamiast być ponownie żądany.
 
 WYBIERZ SWOJĄ USŁUGĘ TŁUMACZENIA

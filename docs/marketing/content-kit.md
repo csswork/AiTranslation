@@ -98,7 +98,7 @@ node tools/content/make.mjs manga-zh --only=compose  # 只重做某一步：scri
 
 ### 配音
 
-- **中文**：MiniMax。**英文和日文**：ElevenLabs 或 OpenAI。扩展的朗读功能已经接过这几家，请求方式可以照抄 `src/lib/tts.js`。
+- **中文**：MiniMax。**英文和日文**：ElevenLabs。扩展的朗读功能已经接过这两家，请求方式可以照抄 `src/lib/tts.js`。
 - Key 放在本机 `.env.local`（`CONTENT_TTS_PROVIDER`、`MINIMAX_API_KEY` 等），不进仓库。
 - 成本：一条 30 秒的视频约 150 个汉字的旁白，按 MiniMax 的定价不到 1 元。
 

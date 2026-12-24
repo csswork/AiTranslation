@@ -17,7 +17,7 @@ IMAGES ET PDF
 VOS MOTS, VOTRE VOIX
 
 - Cliquez sur un mot dans une traduction pour obtenir d'autres formulations auprès des fournisseurs IA compatibles, et enregistrez localement vos termes préférés.
-- Lecture à voix haute : activez-la dans les Paramètres et ajoutez votre propre clé MiniMax, ElevenLabs, Google Gemini ou OpenAI pour lire les traductions dans le panneau de traduction.
+- Lecture à voix haute : activez-la dans les Paramètres et ajoutez votre propre clé MiniMax, ElevenLabs ou Google Gemini pour lire les traductions dans le panneau de traduction.
 - Avec votre propre clé API, les textes répétés sont réutilisés depuis un cache chiffré sur votre appareil au lieu d'être redemandés.
 
 CHOISIR VOTRE SERVICE DE TRADUCTION

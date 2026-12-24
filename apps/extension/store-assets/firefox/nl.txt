@@ -17,7 +17,7 @@ AFBEELDINGEN EN PDF'S
 JOUW WOORDEN, JOUW STEM
 
 - Klik op een woord in een vertaling voor alternatieve formuleringen bij ondersteunde AI-providers en sla je voorkeurstermen lokaal op.
-- Voorlezen: schakel het in via Instellingen en voeg je eigen MiniMax-, ElevenLabs-, Google Gemini- of OpenAI-sleutel toe om vertalingen in het vertaalpaneel af te spelen.
+- Voorlezen: schakel het in via Instellingen en voeg je eigen MiniMax-, ElevenLabs- of Google Gemini-sleutel toe om vertalingen in het vertaalpaneel af te spelen.
 - Met je eigen API-sleutel wordt herhaalde tekst hergebruikt uit een versleutelde cache op je apparaat in plaats van opnieuw opgevraagd.
 
 KIES JE VERTAALDIENST

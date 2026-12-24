@@ -17,7 +17,7 @@ BILDER UND PDFS
 IHRE WORTE, IHRE STIMME
 
 - In einer Übersetzung auf ein Wort klicken, um bei unterstützten KI-Anbietern alternative Formulierungen zu erhalten, und bevorzugte Begriffe lokal speichern.
-- „Vorlesen“: In den Einstellungen aktivieren und einen eigenen MiniMax-, ElevenLabs-, Google Gemini- oder OpenAI-Schlüssel hinzufügen, um Übersetzungen im Übersetzungsbereich abzuspielen.
+- „Vorlesen“: In den Einstellungen aktivieren und einen eigenen MiniMax-, ElevenLabs- oder Google Gemini-Schlüssel hinzufügen, um Übersetzungen im Übersetzungsbereich abzuspielen.
 - Mit eigenem API-Schlüssel wird wiederholter Text aus einem verschlüsselten Cache auf Ihrem Gerät wiederverwendet, statt erneut angefragt zu werden.
 
 ÜBERSETZUNGSDIENST WÄHLEN

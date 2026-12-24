@@ -33,7 +33,7 @@ Bilderkennung erfordert ein vision-fähiges Modell. Der gehostete Modus enthält
 IHRE WORTE, IHRE STIMME
 
 • Klicken Sie in einer Übersetzung auf ein Wort, um alternative Formulierungen mit kurzen Hinweisen zu sehen, oder geben Sie eigene ein. Ihre Auswahl wird auf Ihrem Gerät gespeichert und bei späteren Übersetzungen angewendet. DeepL und lokale Übersetzung bieten keine Alternativen.
-• Vorlesen: In den Einstellungen aktivieren und einen eigenen MiniMax-, ElevenLabs-, Google Gemini- oder OpenAI-Schlüssel hinzufügen, um Übersetzungen im Übersetzungsbereich abzuspielen. Wählen Sie eine Stimme pro Sprache.
+• Vorlesen: In den Einstellungen aktivieren und einen eigenen MiniMax-, ElevenLabs- oder Google Gemini-Schlüssel hinzufügen, um Übersetzungen im Übersetzungsbereich abzuspielen. Wählen Sie eine Stimme pro Sprache.
 • Übersetzungs-Cache: Mit eigenem API-Schlüssel wird wiederholter Text aus einem verschlüsselten Cache auf Ihrem Gerät wiederverwendet, statt erneut angefragt zu werden.
 
 24 SPRACHEN

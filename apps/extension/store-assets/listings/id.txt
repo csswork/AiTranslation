@@ -33,7 +33,7 @@ Pengenalan gambar memerlukan model yang mampu memproses visual. Mode hosted meny
 ▍Kata-kata Anda, suara Anda
 
 • Klik kata dalam terjemahan untuk melihat alternatif kata dengan catatan singkat, atau ketik sendiri. Pilihan Anda disimpan di perangkat dan diterapkan pada terjemahan berikutnya. DeepL dan terjemahan lokal tidak menyediakan alternatif.
-• Bacakan: aktifkan di Pengaturan dan tambahkan key MiniMax, ElevenLabs, Google Gemini, atau OpenAI Anda sendiri untuk memutar terjemahan di panel terjemahan. Pilih suara untuk setiap bahasa.
+• Bacakan: aktifkan di Pengaturan dan tambahkan key MiniMax, ElevenLabs, atau Google Gemini Anda sendiri untuk memutar terjemahan di panel terjemahan. Pilih suara untuk setiap bahasa.
 • Cache terjemahan: dengan API key sendiri, teks berulang digunakan ulang dari cache terenkripsi di perangkat Anda alih-alih diminta lagi.
 
 ▍24 bahasa

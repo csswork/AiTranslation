@@ -33,7 +33,7 @@ La reconnaissance d'image nécessite un modèle capable de vision. Le mode hébe
 ▍Vos mots, votre voix
 
 • Cliquez sur un mot dans une traduction pour voir des formulations alternatives avec de courtes notes, ou saisissez la vôtre. Vos choix sont enregistrés sur votre appareil et appliqués aux traductions ultérieures. DeepL et la traduction locale ne fournissent pas d'alternatives.
-• Lecture à voix haute : activez-la dans les Paramètres et ajoutez votre propre clé MiniMax, ElevenLabs, Google Gemini ou OpenAI pour lire les traductions dans le panneau de traduction. Choisissez une voix pour chaque langue.
+• Lecture à voix haute : activez-la dans les Paramètres et ajoutez votre propre clé MiniMax, ElevenLabs ou Google Gemini pour lire les traductions dans le panneau de traduction. Choisissez une voix pour chaque langue.
 • Cache de traduction : avec votre propre clé API, le texte répété est réutilisé depuis un cache chiffré sur votre appareil au lieu d'être demandé à nouveau.
 
 ▍24 langues

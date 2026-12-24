@@ -33,7 +33,7 @@ Rozpoznawanie obrazów wymaga modelu obsługującego wizję. Tryb hostowany go z
 ▍Twoje słowa, twój głos
 
 • Kliknij słowo w tłumaczeniu, aby zobaczyć alternatywne sformułowania z krótkimi uwagami, lub wpisz własne. Twoje wybory są zapisywane na urządzeniu i stosowane w późniejszych tłumaczeniach. DeepL i tłumaczenie lokalne nie oferują alternatyw.
-• Czytaj na głos: włącz w Ustawieniach i dodaj własny klucz MiniMax, ElevenLabs, Google Gemini lub OpenAI, aby odtwarzać tłumaczenia w panelu tłumaczenia. Wybierz głos dla każdego języka.
+• Czytaj na głos: włącz w Ustawieniach i dodaj własny klucz MiniMax, ElevenLabs lub Google Gemini, aby odtwarzać tłumaczenia w panelu tłumaczenia. Wybierz głos dla każdego języka.
 • Pamięć podręczna tłumaczeń: z własnym kluczem API powtarzający się tekst jest pobierany z zaszyfrowanej pamięci podręcznej na urządzeniu zamiast być ponownie wysyłany.
 
 ▍24 języków

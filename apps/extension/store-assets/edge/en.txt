@@ -33,7 +33,7 @@ Image recognition needs a vision-capable model. Hosted mode includes it; DeepL a
 YOUR WORDS, YOUR VOICE
 
 • Click a word in a translation to see alternative wordings with short notes, or type your own. Your choices are saved on your device and applied to later translations. DeepL and local translation do not provide alternatives.
-• Read aloud: turn it on in Settings and add your own MiniMax, ElevenLabs, Google Gemini or OpenAI key to play translations in the translation panel. Choose a voice for each language.
+• Read aloud: turn it on in Settings and add your own MiniMax, ElevenLabs or Google Gemini key to play translations in the translation panel. Choose a voice for each language.
 • Translation cache: with your own API key, repeated text is reused from an encrypted cache on your device instead of being requested again.
 
 24 LANGUAGES

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { after, before, beforeEach, test } from 'node:test';
-import { KEYWORDS } from '../src/radar/catalog.js';
+import { FACTS, KEYWORDS } from '../src/radar/catalog.js';
 import { screen } from '../src/radar/filter.js';
 import { setRadarStatus } from '../src/radar/inbox.js';
 import { cleanup, createFetchJson, runRadar } from '../src/radar/run.js';
@@ -259,4 +260,9 @@ test('管理端：标记已回复记下实际发出的文字并写审计，可�
   assert.equal((await a.post(`/radar/${id}/status`, { status: 'deleted' })).headers.get('location'), '/radar');
   assert.equal((await a.post('/radar/not-a-uuid/status', { status: 'ignored' })).status, 404);
   assert.equal(await setRadarStatus(pool, '00000000-0000-0000-0000-000000000000', 'ignored'), null);
+});
+
+test('产品事实里的最低浏览器版本与扩展 manifest 一致', () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL('../../extension/manifest.json', import.meta.url), 'utf8'));
+  assert.ok(FACTS.includes(`Chrome, Edge (${manifest.minimum_chrome_version}+)`));
 });

@@ -17,7 +17,7 @@ IMAGES AND PDFS
 YOUR WORDS, YOUR VOICE
 
 - Click a word in a translation for alternative wording on supported AI providers, and save your preferred terms locally.
-- Read aloud: turn it on in Settings and add your own MiniMax, ElevenLabs, Google Gemini or OpenAI key to play translations in the translation panel.
+- Read aloud: turn it on in Settings and add your own MiniMax, ElevenLabs or Google Gemini key to play translations in the translation panel.
 - With your own API key, repeated text is reused from an encrypted cache on your device instead of being requested again.
 
 CHOOSE YOUR TRANSLATION SERVICE
