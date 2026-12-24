@@ -1,4 +1,4 @@
-// 语音朗读：设置的校验、显示喇叭的条件，以及四个语音平台的请求形态与音频解析。
+// 语音朗读：设置的校验、显示喇叭的条件，以及三个语音平台的请求形态与音频解析。
 import { installExtensionFixture } from './extension-fixture.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ const base = S.normalize(null);
 assert.equal(base.tts.enabled, false);
 assert.equal(base.tts.provider, 'minimax');
 assert.equal(base.tts.minimax.region, 'global');
-assert.equal('region' in base.tts.openai, false);
+assert.equal('region' in base.tts.gemini, false);
 const messy = S.normalize({ schemaVersion: 2, tts: { enabled: 'yes', provider: 'nope', minimax: { apiKey: ' k ', region: 'mars', extra: 1 } } });
 assert.equal(messy.tts.enabled, false, '只认 true');
 assert.equal(messy.tts.provider, 'minimax');
@@ -24,19 +24,22 @@ assert.deepEqual(picked.tts.minimax.voices, { ja: 'Japanese_KindLady' }, '按语
 assert.equal(S.normalize(S.normalize({ schemaVersion: 2, tts: { enabled: true } })).tts.enabled, true, '保存后再读不丢');
 console.log('✓ 设置校验');
 
-/* 2. 喇叭出现的条件：打开开关且当前平台有 Key；OpenAI 可以沿用 ChatGPT 的 Key 与地址 */
+/* 2. 喇叭出现的条件：打开开关且当前平台有 Key */
 const on = (tts, extra = {}) => S.normalize({ ...base, ...extra, tts: { ...base.tts, enabled: true, ...tts } });
 assert.equal(S.ttsReady(base), false);
 assert.equal(S.ttsReady(on({})), false, '没有 Key 不显示');
 assert.equal(S.ttsReady({ ...on({ minimax: { apiKey: 'k' } }), tts: { ...on({ minimax: { apiKey: 'k' } }).tts, enabled: false } }), false, '关着不显示');
 assert.equal(S.ttsReady(on({ minimax: { apiKey: 'k' } })), true);
 assert.equal(S.ttsReady(on({ provider: 'elevenlabs', minimax: { apiKey: 'k' } })), false, 'Key 按平台分开');
-const chat = on({ provider: 'openai' }, { openai: { apiKey: 'sk-chat', model: '', baseUrl: 'https://proxy.example/v1' } });
-assert.equal(S.ttsReady(chat), true, 'OpenAI 沿用 ChatGPT 的 Key');
-assert.equal(S.resolveTts(chat).baseUrl, 'https://proxy.example/v1');
-const own = on({ provider: 'openai', openai: { apiKey: 'sk-own' } }, { openai: { apiKey: 'sk-chat', model: '', baseUrl: 'https://proxy.example/v1' } });
-assert.equal(S.resolveTts(own).apiKey, 'sk-own');
-assert.equal(S.resolveTts(own).baseUrl, 'https://api.openai.com/v1', '自己的语音 Key 用官方地址');
+// 撤下的 OpenAI：换到填过 Key 的平台；都没填就回到默认平台，不拿 ChatGPT 的翻译 Key 去朗读
+const retired = on({ provider: 'openai', openai: { apiKey: 'sk-own' }, gemini: { apiKey: 'gk' } });
+assert.equal(retired.tts.provider, 'gemini');
+assert.equal(S.ttsReady(retired), true, '朗读按钮还在');
+assert.equal('openai' in retired.tts, false);
+const chatOnly = on({ provider: 'openai' }, { openai: { apiKey: 'sk-chat', model: '', baseUrl: '' } });
+assert.equal(chatOnly.tts.provider, 'minimax');
+assert.equal(S.ttsReady(chatOnly), false);
+assert.equal(chatOnly.openai.apiKey, 'sk-chat', '翻译用的 ChatGPT Key 不受影响');
 assert.equal(S.resolveTts(on({ minimax: { apiKey: 'k', region: 'cn' } })).baseUrl, 'https://api.minimaxi.com');
 console.log('✓ 显示条件与平台参数');
 
@@ -107,16 +110,13 @@ assert.equal(calls, 2);
 assert.deepEqual(cap.body.generationConfig.speechConfig.voiceConfig, { voice: 'Kore' });
 console.log('✓ Google Gemini');
 
+const eleven = on({ provider: 'elevenlabs', elevenlabs: { apiKey: 'el' } });
 reply(ok({}));
-await T.synthesize({ settings: chat, text: 'Hello' });
-assert.equal(cap.url, 'https://proxy.example/v1/audio/speech');
-assert.equal(cap.init.headers.Authorization, 'Bearer sk-chat');
-assert.deepEqual(cap.body, { model: 'gpt-4o-mini-tts', input: 'Hello', voice: 'alloy', response_format: 'mp3' });
-await T.synthesize({ settings: chat, text: 'x'.repeat(9000) });
-assert.equal(cap.body.input.length, 4096, 'OpenAI 一次最多 4096 字');
-reply(() => ({ ok: false, status: 401, text: async () => JSON.stringify({ error: { message: 'Incorrect API key' } }) }));
-await assert.rejects(T.synthesize({ settings: chat, text: 'x' }), (err) => err.action === 'open-options' && /Incorrect API key/.test(err.message));
-console.log('✓ OpenAI');
+await T.synthesize({ settings: eleven, text: 'x'.repeat(9000) });
+assert.equal(cap.body.text.length, 5000, '一次最多 5000 字');
+reply(() => ({ ok: false, status: 401, text: async () => JSON.stringify({ detail: { message: 'Invalid API key' } }) }));
+await assert.rejects(T.synthesize({ settings: eleven, text: 'x' }), (err) => err.action === 'open-options' && /Invalid API key/.test(err.message));
+console.log('✓ 字数上限与错误说明');
 
 /* 4. 同一段译文、同样的平台模型音色才复用上一次的音频 */
 const s1 = on({ minimax: { apiKey: 'a' } });

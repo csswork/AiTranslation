@@ -129,20 +129,8 @@
       baseUrl: 'https://generativelanguage.googleapis.com',
       keyUrl: 'https://aistudio.google.com/apikey',
     },
-    openai: {
-      id: 'openai',
-      label: 'OpenAI',
-      // OpenAI 已公布这几个语音模型的下线日期（2027-01-06），到时在这里换成新模型
-      defaultModel: 'gpt-4o-mini-tts',
-      models: ['gpt-4o-mini-tts', 'tts-1', 'tts-1-hd'],
-      defaultVoice: 'alloy',
-      voices: ['alloy', 'ash', 'ballad', 'coral', 'echo', 'fable', 'nova', 'onyx', 'sage', 'shimmer', 'verse', 'marin', 'cedar'],
-      // Key 留空时用 ChatGPT 平台的 Key 与接口地址（见 resolveTts）
-      baseUrl: 'https://api.openai.com/v1',
-      keyUrl: 'https://platform.openai.com/api-keys',
-    },
   };
-  const TTS_ORDER = ['minimax', 'elevenlabs', 'gemini', 'openai'];
+  const TTS_ORDER = ['minimax', 'elevenlabs', 'gemini'];
 
   /** 需要用户自带 API Key 的平台（各自保存一份 Key / 模型 / 地址配置）。 */
   const KEY_PROVIDERS = PROVIDER_ORDER.filter((id) => !['hosted', 'local'].includes(PROVIDERS[id].kind));
@@ -249,9 +237,11 @@
   /** 语音朗读的配置：开关、当前语音平台，以及每个语音平台各自的 Key / 模型 / 音色。 */
   function normalizeTts(raw) {
     const input = raw && typeof raw === 'object' ? raw : {};
+    // 选的平台已经撤下（2.7.0 有过 OpenAI）时，换成填过 Key 的平台，朗读按钮不至于消失
+    const keyed = TTS_ORDER.find((id) => str(input[id]?.apiKey));
     const out = {
       enabled: input.enabled === true,
-      provider: TTS_PROVIDERS[input.provider] ? input.provider : TTS_ORDER[0],
+      provider: TTS_PROVIDERS[input.provider] ? input.provider : keyed || TTS_ORDER[0],
     };
     for (const id of TTS_ORDER) {
       const conf = input[id] && typeof input[id] === 'object' ? input[id] : {};
@@ -378,7 +368,7 @@
   }
 
   /**
-   * 语音朗读当前平台「可以直接发请求」的参数。OpenAI 的 Key 留空时沿用 ChatGPT 平台的 Key 与接口地址。
+   * 语音朗读当前平台「可以直接发请求」的参数。
    * 给了 languageId 时，这种语言单独选过的音色优先；voice 为空表示交给平台默认（MiniMax 按语言选）。
    */
   function resolveTts(settings, languageId) {
@@ -386,14 +376,13 @@
     const def = TTS_PROVIDERS[tts.provider] || TTS_PROVIDERS[TTS_ORDER[0]];
     const conf = tts[def.id] || {};
     const region = def.regions ? def.regions[conf.region] || def.regions.global : null;
-    const chat = def.id === 'openai' && !conf.apiKey ? resolveProvider(settings, 'openai') : null;
     return {
       id: def.id,
       label: def.label,
-      apiKey: str(conf.apiKey) || chat?.apiKey || '',
+      apiKey: str(conf.apiKey),
       model: str(conf.model) || def.defaultModel,
       voice: (languageId && conf.voices?.[languageId]) || str(conf.voice) || def.defaultVoice,
-      baseUrl: region?.baseUrl || chat?.baseUrl || def.baseUrl,
+      baseUrl: region?.baseUrl || def.baseUrl,
       keyUrl: region?.keyUrl || def.keyUrl,
     };
   }

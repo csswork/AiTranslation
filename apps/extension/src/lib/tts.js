@@ -1,5 +1,5 @@
 /**
- * 语音朗读的请求层：把一段译文交给所选语音平台（MiniMax、ElevenLabs、Google Gemini、OpenAI），
+ * 语音朗读的请求层：把一段译文交给所选语音平台（MiniMax、ElevenLabs、Google Gemini），
  * 拿回一段可以直接播放的音频 Blob。与 lang.js 一样，不能使用 import / export。
  *
  * 平台定义、Key 与开关在 settings.js（TTS_PROVIDERS / resolveTts / ttsReady）。
@@ -17,9 +17,8 @@
     }
   }
 
-  /** 一次最多读这么多字：OpenAI 的上限是 4096，其余平台给到 5000，避免一次花掉太多用量。 */
-  const MAX_CHARS = { openai: 4096 };
-  const maxChars = (id) => MAX_CHARS[id] || 5000;
+  /** 一次最多读这么多字，避免一次花掉太多用量。 */
+  const MAX_CHARS = 5000;
 
   /** 译文语言 → MiniMax 的 language_boost；没有对应的交给它自动判断。 */
   const MINIMAX_LANGS = {
@@ -118,7 +117,7 @@
 
   /**
    * 喇叭旁音色下拉的候选：{ id, label } 列表。MiniMax 按译文语言列系统音色；
-   * ElevenLabs 取账户里的音色（取不到用预置音色）；Gemini、OpenAI 的音色不分语言，全部列出。
+   * ElevenLabs 取账户里的音色（取不到用预置音色）；Gemini 的音色不分语言，全部列出。
    */
   async function voiceOptions(settings, languageId) {
     const provider = AITrSettings.resolveTts(settings);
@@ -173,7 +172,7 @@
     }
   }
 
-  /** 各平台错误体的说明文字：OpenAI / Gemini 的 error.message，ElevenLabs 的 detail。 */
+  /** 各平台错误体的说明文字：Gemini 的 error.message，ElevenLabs 的 detail。 */
   async function readDetail(response) {
     let text = '';
     try {
@@ -308,19 +307,7 @@
     return pcmToWav(bytes, rate);
   }
 
-  /** OpenAI /audio/speech：直接返回 mp3 字节。 */
-  async function openai({ provider, text, signal }) {
-    const response = await post(`${provider.baseUrl}/audio/speech`, {
-      provider, signal,
-      headers: { Authorization: `Bearer ${provider.apiKey}` },
-      body: { model: provider.model, input: text, voice: provider.voice, response_format: 'mp3' },
-    });
-    const blob = await response.blob();
-    if (!blob.size) throw new SpeechError(t("$1 没有返回音频", [provider.label]));
-    return new Blob([blob], { type: 'audio/mpeg' });
-  }
-
-  const ENGINES = { minimax, elevenlabs, gemini, openai };
+  const ENGINES = { minimax, elevenlabs, gemini };
 
   /**
    * 把文字合成为语音。languageId 是译文的语言（翻译面板的目标语言），
@@ -330,7 +317,7 @@
   async function synthesize({ settings, text, languageId, signal }) {
     const provider = AITrSettings.resolveTts(settings, languageId);
     if (!provider.apiKey) throw new SpeechError(t("还没有填写 $1 的 API Key", [provider.label]), 'open-options');
-    const input = String(text || '').trim().slice(0, maxChars(provider.id));
+    const input = String(text || '').trim().slice(0, MAX_CHARS);
     if (!input) throw new SpeechError(t("没有可以朗读的文字"));
     const blob = await ENGINES[provider.id]({ provider, text: input, languageId, signal });
     return { blob, key: cacheKey(settings, input, languageId) };
@@ -339,12 +326,12 @@
   /** 同一段文字、同一平台模型音色 → 同一个 key；不含 Key 本身。 */
   function cacheKey(settings, text, languageId) {
     const provider = AITrSettings.resolveTts(settings, languageId);
-    const input = String(text || '').trim().slice(0, maxChars(provider.id));
+    const input = String(text || '').trim().slice(0, MAX_CHARS);
     return JSON.stringify([provider.id, provider.baseUrl, provider.model, voiceFor(provider, languageId), languageId || '', input]);
   }
 
   globalThis.AITrTts = {
-    SpeechError, synthesize, cacheKey, maxChars, voiceFor, pcmToWav, voiceOptions, voiceLabel, prettyVoice,
+    SpeechError, synthesize, cacheKey, voiceFor, pcmToWav, voiceOptions, voiceLabel, prettyVoice,
     MINIMAX_VOICES, MINIMAX_LIBRARY,
   };
 })();

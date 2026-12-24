@@ -122,7 +122,6 @@
     ttsRegion: $('ttsRegion'),
     ttsKey: $('ttsKey'),
     ttsToggleKey: $('ttsToggleKey'),
-    ttsKeyHelp: $('ttsKeyHelp'),
     ttsKeyLink: $('ttsKeyLink'),
     ttsModel: $('ttsModel'),
     ttsModelList: $('ttsModelList'),
@@ -1100,13 +1099,11 @@
     minimax: k("中文音色自然，价格低。"),
     elevenlabs: k("音色多、最接近真人，价格较高。"),
     gemini: k("支持的语言最多，价格低。"),
-    openai: k("可以直接使用 ChatGPT 平台的 Key。"),
   };
   const TTS_VOICE_HELP = {
     minimax: k("留空时按译文的语言自动选系统音色；也可以填 MiniMax 的音色 ID（区分大小写）。"),
     elevenlabs: k("填 ElevenLabs「Voices」页面里复制的音色 ID；留空使用预置音色 George。"),
     gemini: k("Gemini 的预置音色名，留空使用 Kore。语言由模型自动判断。"),
-    openai: k("OpenAI 的预置音色名，留空使用 alloy。"),
   };
   let ttsAudio = null;
 
@@ -1152,8 +1149,6 @@
     if (def.regions) el.ttsRegion.value = conf.region;
 
     el.ttsKey.value = conf.apiKey;
-    el.ttsKey.placeholder = def.id === 'openai' && resolved.apiKey && !conf.apiKey ? t("使用 ChatGPT 的 Key") : '';
-    el.ttsKeyHelp.textContent = def.id === 'openai' ? t("留空时使用 ChatGPT 平台的 Key。") : '';
     el.ttsKeyLink.href = resolved.keyUrl;
     el.ttsKeyLink.textContent = t("$1 控制台", [def.label]);
 
