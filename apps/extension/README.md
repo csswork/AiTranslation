@@ -2,14 +2,17 @@
 
 划词 – AI 翻译与双语阅读（formerly “AI 划词翻译 / AI Translator”; renamed in 2.2.0, same extension IDs and store listings).
 
-A Chrome, Edge and Firefox extension for bilingual reading and translating selected text, websites, images, whole PDF documents and experimental video captions. Use free on-device text translation where supported, hosted credits, or your own OpenAI, DeepSeek or DeepL API key.
+A Chrome, Edge and Firefox extension for bilingual reading and translating selected text, websites, images, screenshots, whole PDF documents and videos. Use free on-device text translation where supported, hosted credits, or your own OpenAI, DeepSeek or DeepL API key. Released versions and their changes are listed in the [changelog](https://huaci.app/en/changelog.html).
 
-- **Online streaming bilingual subtitles (dev source):** directly reads existing subtitle tracks (including auto-generated captions) on **YouTube, Bilibili, Netflix, Coursera, Udemy, TED** and any site using standard HTML5 `<track>` / WebVTT. Translates batches ahead of playback time for zero-lag synced bilingual captions, supports track switching, display modes (bilingual / translation / original), font sizing, and click-a-word alternatives (`word-picker.js`). Works across Chrome, Edge and Firefox without extra permissions. See [stream subtitles](../../docs/extension/stream-subtitles.md).
+- **Hover translation:** rest the pointer on a paragraph and tap Alt (Option on Mac) on its own; the translation appears below that paragraph, and another tap collapses it. Settings can change the key to Ctrl or Shift, or turn it off. See [hover translation](../../docs/extension/hover-translation.md).
+- **Full video translation:** right-click a web video → *Translate this video*. The extension downloads the file (up to 100 MB and 10 minutes), recognizes the speech on the device, or through OpenAI when ChatGPT is the provider, then translates the whole transcript and shows bilingual subtitles on the video. On TikTok, use the button on the video. Not available in Firefox. See [full video translation](../../docs/extension/video-file-translation.md).
+- **Read aloud:** off by default. With your own MiniMax, ElevenLabs or Google Gemini key, the translation panel reads translations aloud and remembers a voice per language. See [read aloud](../../docs/extension/read-aloud.md).
+- **Online streaming bilingual subtitles:** directly reads existing subtitle tracks (including auto-generated captions) on **YouTube, Bilibili, Netflix, Coursera, Udemy, TED** and any site using standard HTML5 `<track>` / WebVTT. Translates batches ahead of playback time for zero-lag synced bilingual captions, supports track switching, display modes (bilingual / translation / original), font sizing, and click-a-word alternatives (`word-picker.js`). Works across Chrome, Edge and Firefox without extra permissions. See [stream subtitles](../../docs/extension/stream-subtitles.md).
 - **Screenshot translation:** right-click a page → *Screenshot translation*. The visible area freezes; drag to select a region (or capture the whole window) and edit it in place — move or resize the selection at any time, add rectangle, circle, arrow, line and pen annotations, click *Translate* to recognize and translate the text in the selection (only when clicked), then download a PNG or copy to the clipboard. Captured with `chrome.tabs.captureVisibleTab`; nothing leaves the device unless you translate. See [screenshot translation](../../docs/extension/screenshot-translation.md).
-- **Translation cache (2.4.0):** results from your own API key and DeepL are encrypted and kept on this device, so repeated text is shown without another request. Covers selection, region, website, bilingual reading, whole-PDF, image and alternative-wording translation; changing language, model, style or wording preferences translates again, and **Retranslate** bypasses it. Manage or clear it in Settings; hosted credits and local translation do not use it. See [local cache](../../docs/extension/local-cache.md).
-- **Local translation (2.3.0):** download browser-managed language packs in Settings, then translate text offline without a key, credits or uploading text. Available only when the browser provides the Translator API. Image recognition and alternative wordings are unavailable in this mode. See [local translation](../../docs/extension/local-translation.md).
-- **Automatic website translation (2.3.0):** enable “Translate this website” in the context menu to translate text near the viewport, including future visits. Disable it to restore the original. A separate provider can be chosen; paid providers require confirmation on first use. See [website translation](../../docs/extension/site-translation.md).
-- **Translation quality (2.3.0):** revised style guides for Chinese and other targets; improved automatic image shapes, font sizing, alignment and background colors. Edit, move or retranslate individual image passages, optionally translate sound effects, and retain edits in exported images.
+- **Translation cache:** results from your own API key and DeepL are encrypted and kept on this device, so repeated text is shown without another request. Covers selection, region, website, bilingual reading, whole-PDF, image and alternative-wording translation; changing language, model, style or wording preferences translates again, and **Retranslate** bypasses it. Manage or clear it in Settings; hosted credits and local translation do not use it. See [local cache](../../docs/extension/local-cache.md).
+- **Local translation:** download browser-managed language packs in Settings, then translate text offline without a key, credits or uploading text. Available only when the browser provides the Translator API. Image recognition and alternative wordings are unavailable in this mode. See [local translation](../../docs/extension/local-translation.md).
+- **Automatic website translation:** enable “Translate this website” in the context menu to translate text near the viewport, including future visits. Disable it to restore the original. A separate provider can be chosen; paid providers require confirmation on first use. See [website translation](../../docs/extension/site-translation.md).
+- **Image editing:** translated passages follow the shape, font size, alignment and background color of the original text. Edit, move or retranslate individual passages, optionally translate sound effects, and keep the edits in exported images.
 
 - **24 language choices throughout the extension:** Simplified Chinese, Traditional Chinese, English, Spanish, Portuguese (Brazil), French, German, Italian, Dutch, Russian, Ukrainian, Polish, Turkish, Arabic, Hebrew, Persian, Hindi, Bengali, Urdu, Indonesian, Vietnamese, Thai, Japanese and Korean.
 - **Independent preferences:** interface language, default translation target, and source language are separate. A new installation chooses its default target from Chrome's language; upgrades preserve the existing target and API configuration.
@@ -17,8 +20,8 @@ A Chrome, Edge and Firefox extension for bilingual reading and translating selec
 - **Temporary target changes:** the selection popup retranslates the original text. Its star button explicitly saves the current target as the default. The text panel remembers its own source/target choices, and swaps only when a source has been selected.
 - **Images:** changing the target reuses recognized source text; changing the image clears that cache.
 - **Whole PDFs:** in Chrome's built-in PDF viewer, right-click with nothing selected → **Translate entire PDF** opens a translation page next to the PDF (or drop any PDF file onto that page). Translations are laid over the original positions, so layout, figures and tables stay in place; view side by side, translation only or original only, and save the result through the print dialog (**Save as PDF**). See [PDF translation](../../docs/extension/pdf-translation.md).
-- **Better wording:** in the reading page, selection popup, translation panel and PDF page, click a word in the translation (or drag over a few words) to see alternative renderings, or type your own. Replacements are remembered as wording preferences on this device (for example 功能 → *feature*) and applied to later translations that contain the same source term; manage them in Settings. New in 2.2.0. See [alternatives and wording preferences](../../docs/extension/word-alternatives.md).
-- **Bilingual reading:** on an ordinary web page, right-click with nothing selected → **Read this article bilingually**. A scan animation runs over the page while the article's title and body are detected (Mozilla Readability, on the device), then a clean reading page opens next to the tab with each original paragraph aligned beside its translation. Ad placeholders and sponsored modules are stripped before the article is detected. Switch between side by side, stacked, translation only and original only; light, dark or follow-system appearance, color palette, font, size, line height, width and dimming are adjustable and remembered. **Save** keeps the article with its translation in this browser (IndexedDB); saved articles are listed in a drawer on the right, open without translating again, and can be deleted. New in 2.2.0. See [bilingual reading](../../docs/extension/reader.md).
+- **Better wording:** in the reading page, selection popup, translation panel and PDF page, click a word in the translation (or drag over a few words) to see alternative renderings, or type your own. Replacements are remembered as wording preferences on this device (for example 功能 → *feature*) and applied to later translations that contain the same source term; manage them in Settings. See [alternatives and wording preferences](../../docs/extension/word-alternatives.md).
+- **Bilingual reading:** on an ordinary web page, right-click with nothing selected → **Read this article bilingually**. A scan animation runs over the page while the article's title and body are detected (Mozilla Readability, on the device), then a clean reading page opens next to the tab with each original paragraph aligned beside its translation. Ad placeholders and sponsored modules are stripped before the article is detected. Switch between side by side, stacked, translation only and original only; light, dark or follow-system appearance, color palette, font, size, line height, width and dimming are adjustable and remembered. **Save** keeps the article with its translation in this browser (IndexedDB); saved articles are listed in a drawer on the right, open without translating again, and can be deleted. See [bilingual reading](../../docs/extension/reader.md).
 - **Regions:** translation uses a fixed target for all batches, preserves originals, and supports restoring the source. Failed batches restore completed portions rather than leaving mixed languages.
 - **RTL:** Arabic, Hebrew, Persian and Urdu interfaces use right-to-left layout. Original and translated text have independent direction; opening an overlay does not change the host page's direction.
 - **Provider capabilities:** DeepL language support is checked against the configured API. Unsupported pairs return an error without switching to a different language. Vision requires a vision-capable provider/model.
@@ -49,7 +52,7 @@ Choose your interface language and default translation target independently, the
 
 ### Account and credits (hosted mode)
 
-Version **2.4.0** was released on **2026-11-23** and is available from the Chrome, Edge and Firefox stores. It adds an on-device translation cache for your own API key and DeepL, and refines the translation style guides. See [the 2.4.0 release record](../../docs/extension/releases/2.4.0.md). Accounts, hosted trials and subscriptions are available at `app.huaci.app`; bring-your-own-key providers remain available.
+Accounts, hosted trials and subscriptions are available at `app.huaci.app`; bring-your-own-key providers remain available.
 
 Besides bring-your-own-key, the first provider is **点数翻译** (credit translation), which needs no API key. New installs use it by default.
 
@@ -85,9 +88,12 @@ src/
     elements.js            Region (element) translation buttons from saved rules
     image.js               In-page image translation overlay
     site.js                Automatic translation on websites explicitly enabled by the user
+    hover.js               Translates the paragraph under the pointer when the key is tapped
     pdf.js                 Built-in PDF viewer: reports PDF tabs and hands the file's bytes to the PDF page
     reader.js              Bilingual reading: scan animation + article detection, injected on demand
     video.js               Experimental video caption overlay, injected on demand
+    video-file.js          Full video translation overlay, injected on demand; video-notice.js shows background progress
+    tiktok.js              “Translate video” button on TikTok pages
     stream-hook.js         MAIN-world subtitle track capture for YouTube, Bilibili, Netflix, Coursera, Udemy and TED
     stream-subtitles.js    Streaming bilingual subtitle overlay, player button and batch scheduler
     screenshot.js          Screenshot translation: in-place selection, annotations, translate, download / copy; injected on demand
@@ -95,6 +101,9 @@ src/
     annotations.js         Vector annotation geometry and drawing for screenshots (rect, ellipse, arrow, line, pen)
     stream-subtitles.js    Pure parsers (YouTube json3/XML, Bilibili JSON, Netflix TTML/DFXP, TED JSON, WebVTT/SRT) and batch scheduler
     providers.js           OpenAI-compatible, DeepL and hosted requests, SSE parsing, error mapping
+    cache.js               Encrypted on-device cache for bring-your-own-key translations
+    tts.js                 Read-aloud requests to MiniMax, ElevenLabs and Google Gemini
+    video-file.js          Full video translation jobs; transcript.js handles word timing and subtitle splitting
     local.js               Browser Translator / LanguageDetector and language-pack management
     sites.js               Locally stored automatic website translation list
     env.js                 Store vs. unpacked build: account, API and website origins
@@ -116,8 +125,9 @@ src/
   translate/               Standalone text translation panel
   image/                   Image translation page
   pdf/                     Whole-PDF translation page: render, translate in place, compare, print to PDF
-  vendor/pdfjs/            Mozilla pdf.js 6.3.289 (legacy build, Apache-2.0), unmodified; see its README
+  vendor/pdfjs/            Mozilla pdf.js 6.3.289 (standard build, Apache-2.0), unmodified; see its README
   reader/                  Bilingual reading page: aligned original and translation, reading styles
+  videos/                  Translated videos: watch, edit the subtitles, delete
   vendor/readability/      Mozilla Readability 0.6.0 (Apache-2.0), unmodified; see its README
   manage/                  Region translation rule management (not the VPS admin interface)
   offscreen/               Offscreen document for tab audio capture and speech recognition
@@ -149,6 +159,8 @@ Development-only files live beside the runtime: `i18n/` (UI catalogs and languag
 
 - **Rejected parameters fall back gracefully.** Both providers keep changing their model lineups and parameters, and users can type in any model name. So when a request comes back 400 complaining about a parameter, it is retried once with a minimal body (`model` / `messages` / `stream` only), rather than failing outright over one unsupported field. Non-parameter 400s are not retried.
 
+- **Transient failures retry on their own.** Rate limits (429) and server errors (5xx) are retried up to twice, honoring `Retry-After`, and a lost connection once, so one hiccup does not stop a whole-page translation. Exhausted quotas, invalid keys and slow timeouts are reported at once. Hosted requests are not resent after a lost connection, because the server may already have charged for them.
+
 - **Where the API key lives.** `chrome.storage.local` — on this machine only. It is not synced through the Chrome account. The key is sent only to the configured provider endpoint to authenticate requests.
 
 ## Known limitations
@@ -177,20 +189,4 @@ Catalog generation tools are development-only; the shipped extension does not do
 
 ## License
 
-Released under the [GNU General Public License v3.0](../../LICENSE).
-
-    Huaci — a browser extension for AI translation and bilingual reading
-    Copyright (C) 2026  Haibo
-
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+The source is public for transparency but is **not open source**: commercial use, redistribution and derivative works are not permitted without written permission. See [LICENSE](../../LICENSE). Earlier versions published under GPL-3.0 remain available under that license.

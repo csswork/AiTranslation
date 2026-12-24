@@ -1,6 +1,6 @@
 # VPS 部署说明（草案）
 
-状态：生产环境自 2026-11-26 起运行在东京 VPS（Debian 13，SSH 端口 59594），数据库为同机 PostgreSQL 18，每 15 分钟加密备份到 Cloudflare R2（见 [容灾手册](../../../docs/backend/disaster-recovery.md)）。原 AWS EC2 + RDS 已于 2026-12-06 删除，RDS 最终数据归档在 R2 `archive/`。生产环境必须使用 Resend 发信（`MAIL_TRANSPORT=resend`），否则配置校验会拒绝启动。
+状态：生产环境自 2026-11-26 起运行在东京 VPS（Debian 13），数据库为同机 PostgreSQL 18，每 15 分钟加密备份到 Cloudflare R2（见 [容灾手册](../../../docs/backend/disaster-recovery.md)）。原 AWS EC2 + RDS 已于 2026-12-06 删除，RDS 最终数据归档在 R2 `archive/`。生产环境必须使用 Resend 发信（`MAIL_TRANSPORT=resend`），否则配置校验会拒绝启动。
 
 ## 运行方式
 

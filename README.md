@@ -8,17 +8,26 @@ Read articles in other languages and translate images and PDFs right in your bro
 
 [Website](https://huaci.app/) · [Chrome Web Store](https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj) · [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/) · [Extension guide](apps/extension/README.md)
 
-## What’s new in 2.4.0
+## Features
 
-Released **2026-11-23** and available from the Chrome Web Store, Microsoft Edge Add-ons and Firefox Add-ons. See the [full changelog](https://huaci.app/en/changelog.html#v2-4-0) and [release record](docs/extension/releases/2.4.0.md).
+- **[Selection translation](https://huaci.app/en/selection-translation.html)**: select text on a web page and right-click to see the translation
+- **[Hover translation](https://huaci.app/en/hover-translation.html)**: hover over a paragraph and press a key to translate
+- **[Image translation](https://huaci.app/en/image-translation.html)**: text in manga and web images replaced with translations in its original position
+- **[PDF translation](https://huaci.app/en/pdf-translation.html)**: translate the whole document in one go, keep the layout, no file upload
+- **[Bilingual reading](https://huaci.app/en/bilingual-reading.html)**: turn foreign-language articles into a side-by-side reading page with each paragraph in the original and its translation
+- **[Screenshot translation](https://huaci.app/en/screenshot-translation.html)**: select any area on the screen, annotate, and translate in one step
+- **[Online video bilingual subtitles](https://huaci.app/en/video-subtitles.html)**: watch the original and translation together on YouTube, Bilibili, and Netflix
+- **[Full video translation](https://huaci.app/en/video-translation.html)**: bilingual subtitles for web videos without subtitles
+- **[Site-wide translation](https://huaci.app/en/website-translation.html)**: check once, and every page on the site is translated automatically
+- **[Element translation](https://huaci.app/en/element-translation.html)**: add a translation button to the region you read most on a web page
+- **[Translation panel](https://huaci.app/en/translation-panel.html)**: paste in text that isn't on a web page and translate it
+- **[Local translation](https://huaci.app/en/local-translation.html)**: free, no Key needed, and text never leaves your computer
 
-- **On-device translation cache:** translations from your own API key (ChatGPT, DeepSeek and other OpenAI-compatible models) and DeepL are encrypted and stored on your device. Repeated text is shown from the cache without another request, saving tokens and character quota. It covers selection, region, website, bilingual reading, whole-PDF, image and alternative-wording translation; region and website translation fill in cached paragraphs first. Changing the language, model, style or wording preferences translates again, and **Retranslate** bypasses the cache. Turn it off, view the entry count or clear it in Settings. Hosted credits and on-device translation do not use this cache.
-- **Translation style:** the style guides gain examples for more consistent wording, terminology and tone.
-- **Now on Firefox:** install from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/) (desktop Firefox 142 or later). Accounts, credits and subscriptions are shared with the Chrome and Edge versions. Firefox does not offer on-device translation or video captions; whole PDFs are opened from the toolbar popup.
+Works in desktop Chrome, Edge and Firefox with the same account, credits and subscription. Firefox does not offer local translation or full video translation, and opens whole PDFs from the toolbar popup. See the [changelog](https://huaci.app/en/changelog.html) for what changed in each version.
 
 ## Preview
 
-These screenshots and recordings were captured on **2026-11-13** using a **2.2.0 source build** loaded in Chrome, with real models for recognition and translation. They illustrate bilingual reading, alternative wording and image translation; the version update is described above. See the [Extension guide](apps/extension/README.md#account-and-credits-hosted-mode) for store availability.
+These screenshots and recordings were captured on **2026-11-13** using a **2.2.0 source build** loaded in Chrome, with real models for recognition and translation. They illustrate bilingual reading, alternative wording and image translation; later versions may look slightly different.
 
 **Image recognition and translation:** Detect text, overlay translations following the text shapes, compare with the original, edit individual translations, or select regions manually.
 
@@ -48,7 +57,7 @@ One repository, three applications: an HTML website on Vercel, a backend on a VP
 | --- | --- | --- | --- |
 | Website | [apps/web](apps/web/README.md) | Vercel | Product pages, privacy, terms, and changelog in 11 languages; the header reads the sign-in state from app.huaci.app |
 | Backend | [apps/backend](apps/backend/README.md) | VPS | Authentication, account and admin interfaces, extension API, guest trials, precise credit accounting, hosted text and images, and Creem subscriptions; the first release is deployed |
-| Extension | [apps/extension](apps/extension/README.md) | Chrome / Edge / Firefox | 2.4.0 available in the Chrome, Edge and Firefox stores. [Release record](docs/extension/releases/2.4.0.md) |
+| Extension | [apps/extension](apps/extension/README.md) | Chrome / Edge / Firefox | Available in the Chrome, Edge and Firefox stores. [Changelog](https://huaci.app/en/changelog.html) |
 
 ## Layout
 

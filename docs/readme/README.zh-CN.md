@@ -8,17 +8,26 @@
 
 [官网](https://huaci.app/) · [Chrome 商店](https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj) · [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe) · [Firefox 商店](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/) · [扩展使用说明](../../apps/extension/README.md)
 
-## 2.4.0 更新
+## 功能
 
-已于 **2026-11-23** 发布，可从 Chrome、Microsoft Edge 和 Firefox 商店安装或更新。查看[完整更新日志](https://huaci.app/changelog.html#v2-4-0)与[发布记录](../extension/releases/2.4.0.md)。
+- **[划词翻译](https://huaci.app/selection-translation.html)**：选中网页上的文字，右键就看到译文
+- **[悬停翻译](https://huaci.app/hover-translation.html)**：鼠标停在一段上，按一下键就翻译
+- **[图片翻译](https://huaci.app/image-translation.html)**：漫画和网页图片里的文字，按原来的位置换成译文
+- **[PDF 翻译](https://huaci.app/pdf-translation.html)**：整份文档一次翻完，版面不变，文件不上传
+- **[双语阅读](https://huaci.app/bilingual-reading.html)**：把外文文章变成一段原文、一段译文的对照阅读页
+- **[截图翻译](https://huaci.app/screenshot-translation.html)**：框选屏幕上的任意区域，标注、翻译，一步完成
+- **[在线视频双语字幕](https://huaci.app/video-subtitles.html)**：YouTube、Bilibili、Netflix 上原文和译文一起看
+- **[整份视频翻译](https://huaci.app/video-translation.html)**：没有字幕的网页视频，也能看双语字幕
+- **[整站翻译](https://huaci.app/website-translation.html)**：勾选一次，这个网站的页面都自动翻译
+- **[元素翻译](https://huaci.app/element-translation.html)**：给网页上常看的那一块，加一个翻译按钮
+- **[翻译面板](https://huaci.app/translation-panel.html)**：不在网页上的文字，粘贴进来就翻译
+- **[本机翻译](https://huaci.app/local-translation.html)**：免费、不需要 Key，文字不离开你的电脑
 
-- **本机译文缓存**：自带 Key（ChatGPT、DeepSeek 等大模型）与 DeepL 的翻译结果加密保存在本机，同样的内容再次翻译时直接使用，不再请求平台，节省 Token 和字符额度。覆盖划词、区域、整站、双语阅读、整份 PDF、图片识别和点词换说法；区域与整站翻译先填上已缓存的段落。换了语言、模型、风格或用词偏好会重新翻译，「重新翻译」可跳过缓存；可在设置页关闭、查看条数和清除。点数翻译与本机翻译不使用这项缓存。
-- **译文风格**：风格指南补充了示例，措辞、术语和语气更稳定。
-- **Firefox 版上架**：可从 [Firefox 附加组件商店](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/)安装（桌面版 Firefox 142 及以上），账户、点数与订阅和 Chrome、Edge 版通用。Firefox 暂不支持本机翻译和视频字幕；整份 PDF 从工具栏弹窗选择文件翻译。
+支持桌面版 Chrome、Edge 与 Firefox，账户、点数和订阅通用。Firefox 暂不支持本机翻译和整份视频翻译，整份 PDF 从工具栏弹窗选择文件翻译。每个版本的变化见[更新日志](https://huaci.app/changelog.html)。
 
 ## 功能预览
 
-以下截图与录屏拍摄于 **2026-11-13**，使用加载到 Chrome 的 **2.2.0 源码版**，识别和翻译均调用真实模型，展示双语阅读、换说法与图片翻译。新版变化见上方更新说明，商店状态见[扩展说明](../../apps/extension/README.md#account-and-credits-hosted-mode)。
+以下截图与录屏拍摄于 **2026-11-13**，使用加载到 Chrome 的 **2.2.0 源码版**，识别和翻译均调用真实模型，展示双语阅读、换说法与图片翻译。之后的版本界面可能略有不同。
 
 **图片识别与翻译**：识别图中文字、按文字形状覆盖译文，切换原图对照，点击单段修改，也能手动框选范围。
 
@@ -48,7 +57,7 @@
 | --- | --- | --- | --- |
 | 网站 | [apps/web](../../apps/web/README.md) | Vercel | 宣传、隐私、条款、更新日志与 11 种语言页面；页头账户入口读取 app.huaci.app 的登录状态 |
 | 后端 | [apps/backend](../../apps/backend/README.md) | VPS | 认证、用户与管理员界面、扩展 API、访客试用、精确点数账本、托管文字与图片、Creem 订阅首版，已部署上线 |
-| 扩展 | [apps/extension](../../apps/extension/README.md) | 用户的 Chrome / Edge / Firefox | 2.4.0 已在 Chrome、Edge 与 Firefox 商店上线；[发布记录](../extension/releases/2.4.0.md) |
+| 扩展 | [apps/extension](../../apps/extension/README.md) | 用户的 Chrome / Edge / Firefox | 已在 Chrome、Edge 与 Firefox 商店上线；[更新日志](https://huaci.app/changelog.html) |
 
 ## 目录
 

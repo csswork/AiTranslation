@@ -15,6 +15,8 @@ import { uiContext } from '../ui/account/context.js';
 import { accountRoutes } from '../ui/account/routes.js';
 import { errorPage } from '../ui/account/views.js';
 
+const HEALTH_TIMEOUT_MS = 3000;
+
 export function createApp({
   config, pool, mailer, google = null, googleIdToken = null, hosted = null, creem = null, settings = createSettings(pool, config), log = console,
 }) {
@@ -32,7 +34,20 @@ export function createApp({
     return c.body(asset.body, 200, { 'Content-Type': asset.type, 'Cache-Control': cache });
   });
 
-  app.get('/healthz', (c) => c.text('ok'));
+  // 监控与发布脚本用：数据库查得到才算正常。连接池占满或数据库卡住时查询会一直等，所以限时。
+  app.get('/healthz', async (c) => {
+    let timer;
+    const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), HEALTH_TIMEOUT_MS); });
+    try {
+      await Promise.race([pool.query('SELECT 1'), timeout]);
+      return c.text('ok');
+    } catch (err) {
+      log.error(`健康检查失败，数据库不可用：${err.code || err.message}`);
+      return c.text('database unavailable', 503);
+    } finally {
+      clearTimeout(timer);
+    }
+  });
 
   // 管理端：独立主机名，整棵路由交给管理员界面（自带同源校验、管理员会话和二步验证）。
   if (adminHost) {

@@ -8,17 +8,26 @@
 
 [公式サイト](https://huaci.app/) · [Chrome ウェブストア](https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj) · [Edge アドオン](https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe) · [Firefox アドオン](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/) · [拡張機能ガイド](../../apps/extension/README.md)
 
-## 2.4.0 の更新
+## 機能
 
-**2026-11-23** に公開し、Chrome ウェブストア、Microsoft Edge アドオン、Firefox アドオンから入手できます。[更新履歴](https://huaci.app/ja/changelog.html#v2-4-0)と[リリース記録](../extension/releases/2.4.0.md)をご覧ください。
+- **[選択翻訳](https://huaci.app/ja/selection-translation.html)**：Web ページ上の文字を選択し、右クリックで訳文を表示
+- **[ホバー翻訳](https://huaci.app/ja/hover-translation.html)**：段落にマウスを置いてキーを一度押すだけで翻訳
+- **[画像翻訳](https://huaci.app/ja/image-translation.html)**：漫画やWebページ画像内の文字を、元の位置に訳文で置き換える
+- **[PDF 翻訳](https://huaci.app/ja/pdf-translation.html)**：文書全体を一度に翻訳、レイアウトはそのまま、ファイルはアップロードしない
+- **[二言語リーディング](https://huaci.app/ja/bilingual-reading.html)**：外国語の記事を、原文と訳文が交互に並ぶ対訳リーディングページに
+- **[スクリーンショット翻訳](https://huaci.app/ja/screenshot-translation.html)**：画面上の任意の領域を範囲選択し、注釈と翻訳を一度に完了
+- **[オンライン動画のバイリンガル字幕](https://huaci.app/ja/video-subtitles.html)**：YouTube、Bilibili、Netflix で原文と訳文を一緒に表示
+- **[動画全体の翻訳](https://huaci.app/ja/video-translation.html)**：字幕のないウェブ動画でもバイリンガル字幕を表示
+- **[サイト全体翻訳](https://huaci.app/ja/website-translation.html)**：一度チェックすれば、このサイトのページがすべて自動翻訳
+- **[要素翻訳](https://huaci.app/ja/element-translation.html)**：Web ページでよく見る領域に翻訳ボタンを追加
+- **[翻訳パネル](https://huaci.app/ja/translation-panel.html)**：ウェブページにないテキストも、貼り付けるだけで翻訳
+- **[ローカル翻訳](https://huaci.app/ja/local-translation.html)**：無料、Key 不要、テキストはパソコンの外に出ません
 
-- **端末内の訳文キャッシュ**：自分の API キー（ChatGPT、DeepSeek などの大規模言語モデル）と DeepL の翻訳結果を暗号化して端末に保存します。同じ内容は再リクエストせずキャッシュから表示し、トークンや文字数の枠を節約します。選択テキスト、領域、サイト、対訳リーダー、PDF 全体、画像、言い換えに対応し、領域とサイトの翻訳ではキャッシュ済みの段落を先に表示します。言語、モデル、スタイル、用語の設定を変えると翻訳し直し、「再翻訳」でキャッシュを使わずに翻訳できます。設定でオフにしたり、件数の確認や削除ができます。クレジット翻訳と端末内翻訳はこのキャッシュを使いません。
-- **訳文のスタイル**：スタイルガイドに例を追加し、表現、用語、語調をより安定させました。
-- **Firefox 版を公開**：[Firefox アドオン](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/)からインストールできます（デスクトップ版 Firefox 142 以降）。アカウント、クレジット、サブスクリプションは Chrome 版・Edge 版と共通です。Firefox では端末内翻訳と動画字幕に対応していません。PDF 全体の翻訳はツールバーのポップアップからファイルを選びます。
+デスクトップ版の Chrome、Edge、Firefox で利用でき、アカウント、クレジット、サブスクリプションは共通です。Firefox はローカル翻訳と動画全体の翻訳に対応しておらず、PDF 全体の翻訳はツールバーのポップアップからファイルを選びます。各バージョンの変更点は[更新履歴](https://huaci.app/ja/changelog.html)をご覧ください。
 
 ## プレビュー
 
-以下は **2026-11-13** に Chrome へ読み込んだ **2.2.0 ソース版**のスクリーンショットと操作録画です。認識と翻訳には実際のモデルを使用し、バイリンガル読書、言い換え、画像翻訳を紹介しています。新版の変更点は上記、ストアの状況は[拡張機能ガイド](../../apps/extension/README.md#account-and-credits-hosted-mode)をご覧ください。
+以下は **2026-11-13** に Chrome へ読み込んだ **2.2.0 ソース版**のスクリーンショットと操作録画です。認識と翻訳には実際のモデルを使用し、バイリンガル読書、言い換え、画像翻訳を紹介しています。以降のバージョンでは画面が多少異なる場合があります。
 
 **画像内テキストの認識と翻訳：** 文字を認識し、その形に沿って訳文を重ねます。原画像との比較、個別の訳文の編集、手動での範囲選択ができます。
 
@@ -48,7 +57,7 @@
 | --- | --- | --- | --- |
 | サイト | [apps/web](../../apps/web/README.md) | Vercel | 製品紹介、プライバシー、利用規約、更新履歴を 11 言語で提供。ヘッダーは app.huaci.app のログイン状態を取得 |
 | バックエンド | [apps/backend](../../apps/backend/README.md) | VPS | 認証、アカウント画面、管理者画面、拡張機能 API、ゲスト試用、正確なクレジット管理、テキスト・画像のホスト型翻訳、Creem サブスクリプションの初版をデプロイ済み |
-| 拡張機能 | [apps/extension](../../apps/extension/README.md) | Chrome / Edge / Firefox | 2.4.0 を Chrome、Edge、Firefox の各ストアで公開中。[リリース記録](../extension/releases/2.4.0.md) |
+| 拡張機能 | [apps/extension](../../apps/extension/README.md) | Chrome / Edge / Firefox | Chrome、Edge、Firefox の各ストアで公開中。[更新履歴](https://huaci.app/ja/changelog.html) |
 
 ## ディレクトリ構成
 

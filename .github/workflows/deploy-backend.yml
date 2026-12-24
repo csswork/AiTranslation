@@ -64,6 +64,13 @@ jobs:
       - run: npm run check:i18n
       - run: npm test
 
+      # 扩展与后台各有一份提示词，对照测试在扩展那边；不一致就不发布
+      - name: 提示词与扩展一致
+        run: |
+          for name in style-guide alternatives image; do
+            node "../extension/test/$name.mjs"
+          done
+
   deploy:
     needs: test
     if: github.event_name != 'pull_request'

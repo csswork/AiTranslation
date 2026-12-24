@@ -4,6 +4,14 @@ import assert from 'node:assert/strict';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 
+// 整份视频翻译登记任务后有 60 秒的作废定时器（lib/video-file.js）：测试跑完不等它，否则进程要多挂一分钟
+const { setTimeout: schedule } = globalThis;
+globalThis.setTimeout = (fn, ms, ...args) => {
+  const timer = schedule(fn, ms, ...args);
+  if (ms >= 5000) timer.unref();
+  return timer;
+};
+
 function boot(initialSettings = { target: 'zh-Hans', provider: 'deepseek' }) {
   const state = {
     items: new Map(),

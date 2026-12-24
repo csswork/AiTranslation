@@ -87,7 +87,7 @@ flowchart LR
 ## 发布和配置
 
 - Vercel 项目仍使用**仓库根目录**作为 Root Directory。根目录 `vercel.json` 指向 `apps/web/public`，网站访问 URL 保持原样。
-- 网站 CI 检查网站多语言、覆盖范围和 CSP，网站相关改动才触发部署。后端后续建立单独的 VPS 发布流程。
+- 网站 CI 检查网站多语言、覆盖范围和 CSP，网站相关改动才触发部署。后端由 `deploy-backend.yml` 测试后发布到 VPS；扩展由 `test-extension.yml` 测试，安装包仍人工上传商店。
 - 扩展打包进入临时目录，拷入运行文件及统一 `LICENSE`，产物生成到 `dist/extension/`。不包含网站、后端、环境文件、开发脚本、测试或商店素材。`src/vendor/pdfjs/`（pdf.js 及其字体、字符映射，约 4.7MB）属于运行文件，随 `src/` 打包，ZIP 约 2.8MB。
 - 开发期翻译 Key 可继续放在根目录 `.env.local`；扩展生成器优先读取应用自己的 `.env.local`。文件不随发布产物分发，也不执行其中的代码。
 - 服务端新增密钥与数据库连接配置应放在 VPS 环境中。浏览器侧只接收需要公开的 API 地址与 OAuth 公共标识。

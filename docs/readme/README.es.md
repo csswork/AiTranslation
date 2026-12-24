@@ -8,17 +8,26 @@ Lee artículos en otros idiomas y traduce imágenes y PDF directamente en el nav
 
 [Sitio web](https://huaci.app/) · [Chrome Web Store](https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj) · [Complementos de Edge](https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe) · [Complementos de Firefox](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/) · [Guía de la extensión](../../apps/extension/README.md)
 
-## Novedades de la versión 2.4.0
+## Funciones
 
-Publicada el **2026-11-23** y disponible en Chrome Web Store, Microsoft Edge Add-ons y Firefox Add-ons. Consulta el [registro de cambios](https://huaci.app/es/changelog.html#v2-4-0) y las [notas de la versión](../extension/releases/2.4.0.md).
+- **[Traducción de selección](https://huaci.app/es/selection-translation.html)**: selecciona texto en una página web y ve la traducción con clic derecho
+- **[Traducción al pasar el cursor](https://huaci.app/es/hover-translation.html)**: coloca el cursor sobre un párrafo y pulsa una tecla para traducir
+- **[Traducción de imágenes](https://huaci.app/es/image-translation.html)**: el texto de cómics e imágenes web se sustituye por la traducción en su posición original
+- **[Traducción de PDF](https://huaci.app/es/pdf-translation.html)**: traduce todo el documento de una vez, sin alterar el diseño, sin subir el archivo
+- **[Lectura bilingüe](https://huaci.app/es/bilingual-reading.html)**: convierte artículos en otro idioma en una página de lectura comparada, con un párrafo original y su traducción
+- **[Traducción de capturas](https://huaci.app/es/screenshot-translation.html)**: selecciona cualquier zona de la pantalla, anota y traduce en un solo paso
+- **[Subtítulos bilingües para vídeo en línea](https://huaci.app/es/video-subtitles.html)**: original y traducción juntos en YouTube, Bilibili y Netflix
+- **[Traducción de vídeo completo](https://huaci.app/es/video-translation.html)**: subtítulos bilingües también para vídeos web sin subtítulos
+- **[Traducción de sitios completos](https://huaci.app/es/website-translation.html)**: marca una vez y todas las páginas de este sitio se traducen automáticamente
+- **[Traducción de elementos](https://huaci.app/es/element-translation.html)**: añade un botón de traducción a la zona que consultas habitualmente en una página web
+- **[Panel de traducción](https://huaci.app/es/translation-panel.html)**: el texto que no está en una página web, pégalo aquí y se traduce
+- **[Traducción local](https://huaci.app/es/local-translation.html)**: gratis, sin Key y sin que el texto salga de tu ordenador
 
-- **Caché local de traducciones**: las traducciones hechas con tu propia clave API (ChatGPT, DeepSeek y otros modelos) y con DeepL se cifran y se guardan en tu dispositivo. El texto repetido se muestra desde la caché sin una nueva solicitud, ahorrando tokens y cuota de caracteres. Funciona con texto seleccionado, zonas de página, sitios, lectura bilingüe, PDF completos, imágenes y expresiones alternativas; la traducción de zonas y sitios muestra primero los párrafos en caché. Al cambiar de idioma, modelo, estilo o preferencias de vocabulario se vuelve a traducir, y **Volver a traducir** omite la caché. Desde Ajustes puedes desactivarla, ver cuántas entradas hay y vaciarla. La traducción con créditos y la traducción local no usan esta caché.
-- **Estilo de traducción**: las guías de estilo incorporan ejemplos para una expresión, terminología y tono más uniformes.
-- **Ya disponible en Firefox**: instálala desde [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/) (Firefox de escritorio 142 o posterior). La cuenta, los créditos y la suscripción se comparten con las versiones de Chrome y Edge. Firefox no ofrece traducción local ni subtítulos de vídeo; los PDF completos se abren desde la ventana emergente de la barra de herramientas.
+Funciona en Chrome, Edge y Firefox de escritorio con la misma cuenta, los mismos créditos y la misma suscripción. Firefox no ofrece traducción local ni traducción de vídeo completo, y los PDF completos se abren desde la ventana emergente de la barra de herramientas. Consulta los cambios de cada versión en el [registro de cambios](https://huaci.app/es/changelog.html).
 
 ## Vista previa
 
-Estas capturas y grabaciones se realizaron el **2026-11-13** con una **versión 2.2.0 cargada desde el código fuente** en Chrome y modelos reales para el reconocimiento y la traducción. Muestran la lectura bilingüe, las expresiones alternativas y la traducción de imágenes. Las novedades se describen arriba; consulta la [guía de la extensión](../../apps/extension/README.md#account-and-credits-hosted-mode) para conocer la disponibilidad en las tiendas.
+Estas capturas y grabaciones se realizaron el **2026-11-13** con una **versión 2.2.0 cargada desde el código fuente** en Chrome y modelos reales para el reconocimiento y la traducción. Muestran la lectura bilingüe, las expresiones alternativas y la traducción de imágenes. Las versiones posteriores pueden verse algo distintas.
 
 **Reconocimiento y traducción de imágenes:** Detecta el texto, superpone la traducción siguiendo su forma, compara con el original, edita traducciones individuales o selecciona zonas manualmente.
 
@@ -48,7 +57,7 @@ Un repositorio, tres aplicaciones: un sitio HTML en Vercel, un backend en un VPS
 | --- | --- | --- | --- |
 | Sitio web | [apps/web](../../apps/web/README.md) | Vercel | Presentación, privacidad, condiciones e historial de cambios en 11 idiomas; la cabecera consulta el estado de sesión en app.huaci.app |
 | Backend | [apps/backend](../../apps/backend/README.md) | VPS | Autenticación, interfaces de usuario y administración, API de la extensión, prueba para visitantes, contabilidad precisa de créditos, traducción alojada de texto e imágenes y suscripciones con Creem; primera versión desplegada |
-| Extensión | [apps/extension](../../apps/extension/README.md) | Chrome / Edge / Firefox | 2.4.0 disponible en las tiendas de Chrome, Edge y Firefox. [Notas de la versión](../extension/releases/2.4.0.md) |
+| Extensión | [apps/extension](../../apps/extension/README.md) | Chrome / Edge / Firefox | Disponible en las tiendas de Chrome, Edge y Firefox. [Registro de cambios](https://huaci.app/es/changelog.html) |
 
 ## Estructura
 

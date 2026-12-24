@@ -63,7 +63,7 @@ age-keygen -o huaci-backup.key   # 屏幕上的 Public key 填进 AGE_RECIPIENTS
 | --- | --- | --- |
 | 备份在跑 | 每次成功请求 `HC_BACKUP_URL`（healthchecks.io，周期 15 分钟、宽限 15 分钟） | 30 分钟没收到 |
 | 备份能恢复 | 每周演练成功请求 `HC_DRILL_URL`（周期 7 天、宽限 1 天） | 8 天没收到 |
-| 服务在线 | UptimeRobot 每 5 分钟请求 `https://app.huaci.app/healthz` | 连续失败 |
+| 服务与数据库在线 | UptimeRobot 每 5 分钟请求 `https://app.huaci.app/healthz`；它会查一次数据库，3 秒内查不到就返回 503 | 连续失败 |
 
 每周演练（`huaci-restore-drill`）从 R2 取最新的 15 分钟备份与最新的每日备份，分别解密并恢复到临时库 `huaci_drill`，检查迁移版本与线上一致、用户数正常、R2 最新备份不超过 1 小时，然后删除临时库。
 
@@ -132,7 +132,9 @@ sudo bash deploy/restore-server.sh --identity /root/huaci-backup.key --backup-en
 
 ## 从 AWS 迁到 VPS
 
-旧环境：EC2 新加坡 + RDS（PostgreSQL 18）。新环境：东京 VPS，SSH 端口 59594，同机还有 hysteria（UDP 443）和演示站点（TCP 18080）。
+旧环境：EC2 新加坡 + RDS（PostgreSQL 18）。新环境：东京 VPS，同机还有 hysteria（UDP 443）和演示站点（TCP 18080）。
+
+仓库是公开的，服务器的真实 IP 与 SSH 端口不写在这里：源站只放行 Cloudflare，公开地址就等于绕过它。下文用 `<服务器 IP>`、`<SSH 端口>` 代替，实际值由运维者自己保管，部署时用 GitHub Secrets 里的 `DEPLOY_HOST`、`DEPLOY_PORT`。
 
 ### 准备（用户无感）
 
@@ -141,16 +143,16 @@ sudo bash deploy/restore-server.sh --identity /root/huaci-backup.key --backup-en
 3. `/etc/huaci/firewall.env` 写 `EXTRA_TCP=18080`、`EXTRA_UDP=443`，运行 `huaci-firewall apply`，另开 SSH 确认能登录后 `huaci-firewall confirm`。
 4. 把旧机的 `/etc/huaci/backend.env` 拷到新机，`DATABASE_URL` 改成 `postgres://huaci@/huaci?host=/var/run/postgresql`，`NODE_EXTRA_CA_CERTS` 留空。
 5. 按上文「首次启用」配好备份。
-6. 演练：旧机 `pg_dump --format=custom` 导出 RDS，经运维者电脑传到新机，`huaci-restore --target huaci --force`；把当前版本的代码放到 `/srv/huaci/releases/<sha>` 并运行 `release.sh`；用 `curl --resolve app.huaci.app:443:185.220.197.197 https://app.huaci.app/healthz`（Let's Encrypt 证书还没签下来时加 `-k`）检查。两边各跑一次 `db-summary.sql` 对比。
+6. 演练：旧机 `pg_dump --format=custom` 导出 RDS，经运维者电脑传到新机，`huaci-restore --target huaci --force`；把当前版本的代码放到 `/srv/huaci/releases/<sha>` 并运行 `release.sh`；用 `curl --resolve app.huaci.app:443:<服务器 IP> https://app.huaci.app/healthz`（Let's Encrypt 证书还没签下来时加 `-k`）检查。两边各跑一次 `db-summary.sql` 对比。
 
 ### 切换（停服约 10 分钟）
 
 1. 旧机 `sudo systemctl stop huaci-backend`。
 2. 旧机导出 RDS → 传到新机 → `huaci-restore --target huaci --force <文件>`；两边的 `db-summary.sql` 必须逐行一致。
 3. 新机 `systemctl start huaci-backend`，`/healthz` 正常。
-4. Cloudflare：`app`、`admin` 的 A 记录改为 `185.220.197.197`（保持橙色云）。
+4. Cloudflare：`app`、`admin` 的 A 记录改为 `<服务器 IP>`（保持橙色云）。
 5. 验证网页登录、扩展登录、Google 登录、文字与图片托管翻译、管理端二步验证；在 Creem 后台重发一个测试 Webhook。
-6. GitHub Secrets：`DEPLOY_HOST`、`DEPLOY_PORT=59594`、`DEPLOY_KNOWN_HOSTS`（`ssh-keyscan -t ed25519 -p 59594 185.220.197.197`）。
+6. GitHub Secrets：`DEPLOY_HOST`、`DEPLOY_PORT`、`DEPLOY_KNOWN_HOSTS`（`ssh-keyscan -t ed25519 -p <SSH 端口> <服务器 IP>`）。
 7. 新机手动运行一次 `huaci-backup`，确认心跳到达。
 
 回退（切换后 1 小时内）：A 记录改回旧 IP，旧机 `systemctl start huaci-backend`。回退前先在新机导出切换后产生的数据，之后补回 RDS。

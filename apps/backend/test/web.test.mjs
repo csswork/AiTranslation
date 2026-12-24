@@ -64,6 +64,22 @@ test('从官网进入登录：完成后回到官网原页面；白名单外的�
   assert.equal((await other.post('/login/verify', { code: mailbox.last() })).headers.get('location'), '/');
 });
 
+test('健康检查：数据库查得到才返回 200，连不上或一直不回应返回 503', async (t) => {
+  const check = async (query) => {
+    const { app, config } = buildApp({ pool: query ? { query } : pool });
+    const res = await app.request(`${config.appOrigin}/healthz`);
+    return [res.status, await res.text()];
+  };
+  assert.deepEqual(await check(), [200, 'ok']);
+  assert.deepEqual(await check(async () => { throw Object.assign(new Error('refused'), { code: 'ECONNREFUSED' }); }), [503, 'database unavailable']);
+
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const stuck = check(() => new Promise(() => {}));
+  await new Promise((resolve) => setImmediate(resolve));
+  t.mock.timers.tick(3000);
+  assert.equal((await stuck)[0], 503, '数据库卡住时不会跟着一直等');
+});
+
 test('页头与页脚的链接与官网首页一致', async () => {
   const { app, config } = buildApp({ pool });
   const page = await browser(app, config).text('/login');

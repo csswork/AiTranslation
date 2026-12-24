@@ -1,0 +1,43 @@
+# 测试浏览器扩展。安装包由人工打包上传商店，这里只检查，不发布，也不需要任何 Secret。
+#
+# 扩展与后台各有一份的提示词由扩展测试对照；只改后台时由 deploy-backend.yml 跑同样的对照。
+
+name: Test extension
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/extension/**'
+      - 'LICENSE'
+      - '.github/workflows/test-extension.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/extension/**'
+      - 'LICENSE'
+      - '.github/workflows/test-extension.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: test-extension-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: 扩展测试
+        run: bash apps/extension/test/run.sh
+
+      - name: 界面译文与生成文件
+        run: node apps/extension/scripts/build-extension-i18n.mjs --check

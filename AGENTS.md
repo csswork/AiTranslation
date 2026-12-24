@@ -65,7 +65,7 @@
 - 保持已有公开 URL 和语言路径。根目录 `PRIVACY.md` 保留既有公开链接。
 - 源码公开是为了透明，但不是开源：自 2026-12-23 起根目录 `LICENSE` 为 PolyForm Strict 1.0.0 加官方安装包使用许可，未经许可不得商用、再分发或改作；此前以 GPL-3.0 发布的版本仍适用该许可。对外文案写「源码公开」（英文 source-available / the source code is public），不写「开源」或 GPL；保留仓库链接。
 - 官网的当前最新版本只来自 `apps/extension/manifest.json`：`build:web` 把它写进标了 `data-extension-version`（版本号）和 `data-latest-release`（指向更新日志该版条目的链接）的元素以及结构化数据，不要手改这些地方；发布时提升 manifest 版本、手写更新日志条目（`id="vX-Y-Z"`、`data-release-version`）后跑 `build:web`，`check:web` 会核对。最低浏览器版本同样以 manifest 的 `minimum_chrome_version` 为准：结构化数据由构建写入，首页与安装页正文手写，`test/seo.mjs` 核对。其余正文不写「随某版本上线」这类会过时的版本号。
-- 每个已发布的功能有一个功能介绍页（清单在 `apps/web/test/feature-pages.json`），页头「功能」是列出全部功能页的子菜单；用户端页头的 `FEATURE_PAGES` 与之同序同结构。功能页的结构、演示视频封面与结构化数据约定见 `apps/web/README.md`「功能介绍页与 SEO」，`test/seo.mjs` 检查。新增或下线功能时同步功能页、子菜单（两边）、首页「详细了解」链接与清单；未发布的功能不写进网站。页头的隐私、价格、安装分别是 `privacy.html`、`pricing.html`、`install.html` 单独页。
+- 每个已发布的功能有一个功能介绍页（清单在 `apps/web/test/feature-pages.json`），页头「功能」是列出全部功能页的子菜单；用户端页头的 `FEATURE_PAGES` 与之同序同结构。功能页的结构、演示视频封面与结构化数据约定见 `apps/web/README.md`「功能介绍页与 SEO」，`test/seo.mjs` 检查。新增或下线功能时同步功能页、子菜单（两边）、首页「详细了解」链接、清单与各语言 README 的功能列表（README 不写版本号，每版变化只放更新日志）；未发布的功能不写进网站。页头的隐私、价格、安装分别是 `privacy.html`、`pricing.html`、`install.html` 单独页。
 - 官网至少提供登录入口和登录后状态展示。完整注册、账户、订阅和账单属于 VPS 用户管理界面（规划 `app.huaci.app`），官网链接过去，当前按这个边界安排。
 - 官网页头的账户入口由 `main.js` 读取用户端 `/api/web/session` 后显示；`ACCOUNT_ORIGIN` 在本地指向 `localhost:8787`，在 `huaci.app` 与 `www.huaci.app` 指向 `https://app.huaci.app`（已加入 CSP `connect-src`）；后端 `WEB_ORIGINS` 与扩展 `AITrEnv` 需同时包含这两个官网来源。
 - 官网与 VPS 用户管理界面的页头、页脚（含账户入口样式）保持同一结构、类名、样式和链接，两边各自维护；改动任一边时同步另一边，后端测试会对照官网首页检查链接。
@@ -101,6 +101,7 @@
 - 扩展开发翻译生成器优先读取 `apps/extension/.env.local`，不存在时使用根目录 `.env.local`，也支持进程环境。现有根目录文件不需要移动。
 - 环境文件按文本解析，不执行其中的代码。只在任务需要时读取配置，不在日志、工具输出、文档、测试夹具或提交中暴露实际密钥。
 - 后端模型 Key、支付密钥、OAuth 客户端密钥与数据库连接配置由 VPS 服务端管理。
+- 仓库是公开的：文档、注释和测试里不写服务器真实 IP 与 SSH 端口，用 `<服务器 IP>`、`<SSH 端口>` 代替。
 
 ## 验证命令
 
@@ -115,6 +116,8 @@ npm run check:web
 npm run build:web
 npm run package:extension
 ```
+
+推送到 `main` 或提 PR 时，扩展由 `test-extension.yml` 测试（不发布，安装包仍人工上传商店），网站与后端由各自的部署工作流先测试再发布；后端发布前另跑扩展里的提示词对照测试。
 
 根目录 `bash test/run.sh` 与 `bash package.sh` 是兼容入口。应用目录内也可独立运行自己的 `test/run.sh`。
 

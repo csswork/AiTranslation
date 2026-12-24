@@ -8,17 +8,26 @@ Lesen Sie fremdsprachige Artikel und übersetzen Sie Bilder und PDFs direkt im B
 
 [Website](https://huaci.app/) · [Chrome Web Store](https://chromewebstore.google.com/detail/ai-translator/hogimafgjmlpdlnepojgigjkhaccbcbj) · [Edge-Add-ons](https://microsoftedge.microsoft.com/addons/detail/mojcgjimlkkbohomcijkmoefpeekmohe) · [Firefox-Add-ons](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/) · [Anleitung zur Erweiterung](../../apps/extension/README.md)
 
-## Neu in 2.4.0
+## Funktionen
 
-Am **2026-11-23** veröffentlicht und im Chrome Web Store, bei Microsoft Edge Add-ons und bei Firefox Add-ons erhältlich. Siehe [Änderungsprotokoll](https://huaci.app/de/changelog.html#v2-4-0) und [Veröffentlichungsnotizen](../extension/releases/2.4.0.md).
+- **[Auswahlübersetzung](https://huaci.app/de/selection-translation.html)**: Text auf einer Webseite markieren, per Rechtsklick die Übersetzung sehen
+- **[Hover-Übersetzung](https://huaci.app/de/hover-translation.html)**: Maus auf einen Absatz halten, Taste drücken und übersetzen
+- **[Bildübersetzung](https://huaci.app/de/image-translation.html)**: Text in Manga und Web-Bildern wird an der ursprünglichen Stelle durch die Übersetzung ersetzt
+- **[PDF-Übersetzung](https://huaci.app/de/pdf-translation.html)**: das gesamte Dokument in einem Durchgang übersetzen, Layout unverändert, Datei wird nicht hochgeladen
+- **[Zweisprachiges Lesen](https://huaci.app/de/bilingual-reading.html)**: Fremdsprachige Artikel als Vergleichsseite mit Original und Übersetzung Absatz für Absatz
+- **[Screenshot-Übersetzung](https://huaci.app/de/screenshot-translation.html)**: Beliebigen Bereich auf dem Bildschirm auswählen, markieren und übersetzen in einem Schritt
+- **[Zweisprachige Untertitel in Online-Videos](https://huaci.app/de/video-subtitles.html)**: Original und Übersetzung gemeinsam auf YouTube, Bilibili und Netflix ansehen
+- **[Vollständige Videoübersetzung](https://huaci.app/de/video-translation.html)**: Zweisprachige Untertitel auch für Webvideos ohne Untertitel
+- **[Website-Übersetzung](https://huaci.app/de/website-translation.html)**: Einmal aktivieren, alle Seiten dieser Website werden automatisch übersetzt
+- **[Elementübersetzung](https://huaci.app/de/element-translation.html)**: Fügen Sie dem Bereich einer Webseite, den Sie regelmäßig lesen, eine Übersetzungsschaltfläche hinzu
+- **[Übersetzungsbereich](https://huaci.app/de/translation-panel.html)**: Text, der nicht auf einer Webseite steht, einfach einfügen und übersetzen
+- **[Lokale Übersetzung](https://huaci.app/de/local-translation.html)**: kostenlos, kein Key nötig, Texte verlassen deinen Computer nicht
 
-- **Lokaler Übersetzungscache**: Übersetzungen mit Ihrem eigenen API-Schlüssel (ChatGPT, DeepSeek und andere Modelle) und DeepL werden verschlüsselt auf Ihrem Gerät gespeichert. Bereits übersetzte Texte erscheinen ohne neue Anfrage aus dem Cache und sparen Tokens und Zeichenkontingent. Der Cache gilt für markierten Text, Seitenbereiche, Websites, das zweisprachige Lesen, ganze PDFs, Bilder und alternative Formulierungen; Bereichs- und Website-Übersetzung zeigen zwischengespeicherte Absätze zuerst. Nach einem Wechsel von Sprache, Modell, Stil oder Wortpräferenzen wird neu übersetzt, und **Neu übersetzen** umgeht den Cache. In den Einstellungen lässt er sich abschalten, die Anzahl der Einträge anzeigen und leeren. Übersetzung mit Guthaben und lokale Übersetzung nutzen diesen Cache nicht.
-- **Übersetzungsstil**: Die Stilvorgaben enthalten nun Beispiele für einheitlichere Formulierungen, Terminologie und Tonalität.
-- **Jetzt für Firefox**: Installation über [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/huaci-ai-translator/) (Desktop-Firefox ab Version 142). Konto, Guthaben und Abonnement gelten auch für die Chrome- und Edge-Version. Firefox bietet keine lokale Übersetzung und keine Videountertitel; ganze PDFs werden über das Symbolleisten-Pop-up geöffnet.
+Läuft in Chrome, Edge und Firefox auf dem Desktop; Konto, Guthaben und Abonnement gelten überall. Firefox bietet weder lokale Übersetzung noch vollständige Videoübersetzung; ganze PDFs werden dort über das Symbolleisten-Pop-up geöffnet. Was sich in den einzelnen Versionen geändert hat, steht im [Änderungsprotokoll](https://huaci.app/de/changelog.html).
 
 ## Vorschau
 
-Diese Screenshots und Aufnahmen entstanden am **2026-11-13** mit einer in Chrome geladenen **Quellcodeversion 2.2.0** und echten Modellen für Erkennung und Übersetzung. Sie zeigen zweisprachiges Lesen, alternative Formulierungen und Bildübersetzung. Die Neuerungen stehen oben; Angaben zur Store-Verfügbarkeit enthält die [Anleitung zur Erweiterung](../../apps/extension/README.md#account-and-credits-hosted-mode).
+Diese Screenshots und Aufnahmen entstanden am **2026-11-13** mit einer in Chrome geladenen **Quellcodeversion 2.2.0** und echten Modellen für Erkennung und Übersetzung. Sie zeigen zweisprachiges Lesen, alternative Formulierungen und Bildübersetzung. Spätere Versionen können etwas anders aussehen.
 
 **Bilderkennung und Übersetzung:** Text erkennen, Übersetzungen entlang der Textformen einblenden, mit dem Original vergleichen, einzelne Übersetzungen bearbeiten oder Bereiche manuell auswählen.
 
@@ -48,7 +57,7 @@ Ein Repository, drei Anwendungen: eine HTML-Website auf Vercel, ein Backend auf 
 | --- | --- | --- | --- |
 | Website | [apps/web](../../apps/web/README.md) | Vercel | Produktseiten, Datenschutz, Nutzungsbedingungen und Änderungsprotokoll in 11 Sprachen; der Kopfbereich fragt den Anmeldestatus bei app.huaci.app ab |
 | Backend | [apps/backend](../../apps/backend/README.md) | VPS | Authentifizierung, Benutzer- und Verwaltungsoberflächen, Erweiterungs-API, Gasttest, genaue Guthabenabrechnung, gehostete Text- und Bildübersetzung sowie Creem-Abonnements; erste Version bereitgestellt |
-| Erweiterung | [apps/extension](../../apps/extension/README.md) | Chrome / Edge / Firefox | 2.4.0 in den Stores von Chrome, Edge und Firefox verfügbar. [Veröffentlichungsnotizen](../extension/releases/2.4.0.md) |
+| Erweiterung | [apps/extension](../../apps/extension/README.md) | Chrome / Edge / Firefox | In den Stores von Chrome, Edge und Firefox verfügbar. [Änderungsprotokoll](https://huaci.app/de/changelog.html) |
 
 ## Verzeichnisstruktur
 

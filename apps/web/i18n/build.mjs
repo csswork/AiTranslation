@@ -386,9 +386,9 @@ function rewrite(html, loc, page) {
   out = versionVideo(localizeVideo(rewriteLinks(out, loc), loc));
   // 非基础语言：删掉只给中文页看的整块内容（例如隐私页里那份英文原文）
   out = out.replace(new RegExp('<!--\\s*i18n:base-only[^>]*-->[\\s\\S]*?<!--\\s*/i18n:base-only\\s*-->', 'g'), '');
-  // 那些页面里已经没有 #english 那一节了，指向它的链接（连同前后的「 · 」分隔符）必须一起去掉，
+  // 那些页面里已经没有 #english 那一节了，指向它的链接（连同前面的「 · 」分隔符）必须一起去掉，
   // 否则读者点到的是一条死锚点。译文里若已删掉这个链接，这行正则不会命中。
-  out = out.replace(/<a\b[^>]*href="#english"[^>]*>[\s\S]*?<\/a>\s*·\s*/g, '');
+  out = out.replace(/\s*·\s*<a\b[^>]*href="#english"[^>]*>[\s\S]*?<\/a>/g, '');
   return withJsonLd(withAlternates(out, alternatesBlock(page)), loc, page);
 }
 
