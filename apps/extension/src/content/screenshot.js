@@ -21,6 +21,7 @@
   const Render = globalThis.AITrImageRender;
   const Tiles = globalThis.AITrTiles;
   const Shapes = globalThis.AITrTextShapes;
+  const TextLines = globalThis.AITrTextLines;
   const Regions = globalThis.AITrRegions;
   const Lang = globalThis.AITrLang;
   const { signal: lifeSignal, onRetire } = globalThis.AITrLifecycle;
@@ -698,6 +699,12 @@
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(crop, 0, 0, sw, sh);
     const { parts, plan } = Tiles.squareParts(canvas, sw, sh);
+    // 每行文字的位置由本机检测给出，与识图同时进行；检测不了、读不全时 placeShapes 退回按笔画勾形状（见 lib/text-lines.js）
+    const locating = TextLines.find({
+      grabbed: { parts, plan, fullHeight: sh, width: sw, height: sh, natural, source: crop },
+      providerId: settings.provider, surface: 'screenshot',
+      request: (message) => AITrRequests.request(message, { signal }),
+    });
     const perTile = [];
     for (let i = 0; i < parts.length; i += 1) {
       say(parts.length > 1 ? t('正在找出文字范围 $1/$2…', [i + 1, parts.length]) : t('正在找出图中的文字范围…'), 'busy');
@@ -710,7 +717,9 @@
     }
     const blocks = Tiles.mergeBlocks(perTile, plan, sh);
     // 只有数字和符号的块（时间、页码、百分比）不用翻译，也不勾形状、不覆盖
-    const found = Shapes.findShapes(ctx, sw, sh, blocks.filter((b) => Lang.shouldOffer(b.text)), natural);
+    const words = blocks.filter((b) => Lang.shouldOffer(b.text));
+    const located = words.length ? await TextLines.late(locating) : null;
+    const found = Shapes.placeShapes(ctx, sw, sh, words, located, natural);
     return { shapes: found.shapes, ctx, width: sw, height: sh, natural };
   }
 

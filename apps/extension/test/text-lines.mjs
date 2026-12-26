@@ -47,6 +47,43 @@ const own = (blocks, lines, read) => L.assign(blocks, lines, read, W, H);
   assert.deepEqual(own(blocks, lines, ['森の奥には', '', '']), [0, 0, -1]);
 }
 {
+  // 英文列表：上一条的灰色小字紧贴在下一条标题上方，不是注音，收进来会被抹掉又没有译文
+  const blocks = [{ text: 'Why our database migration took', box: box(60, 100, 500, 36) }, { text: 'A visual guide to lock free queues', box: box(60, 170, 500, 36) }];
+  const lines = [row(60, 100, 500, 40), row(90, 143, 260, 26), row(60, 170, 500, 40)];
+  assert.deepEqual(own(blocks, lines, ['Why our database migration took', '97 points by tinker | past', 'A visual guide to lock free queues']), [0, -1, 1]);
+  // 框整体偏下、把灰字框了进来，也不收
+  const shifted = [{ ...blocks[0], box: box(60, 125, 500, 50) }, blocks[1]];
+  assert.deepEqual(own(shifted, [lines[0], row(60, 143, 260, 34), lines[2]], ['Why our database migration took', '97 points by tinker | past', 'A visual guide to lock free queues']), [0, -1, 1]);
+  // 没读出字的也不收
+  assert.deepEqual(own(blocks, lines, ['Why our database migration took', '', 'A visual guide to lock free queues']), [0, -1, 1]);
+}
+{
+  // 碰巧有两个字母相同的「past」、毫不相干的一行，都不归旁边的标题
+  const blocks = [{ text: 'Building a keyboard from scrap aluminium', box: box(60, 100, 500, 50) }];
+  assert.deepEqual(own(blocks, [row(60, 100, 460, 40), row(200, 142, 50, 26), row(60, 142, 130, 30)], ['Building a keyboard from scrap aluminium', '| past', '188 points by oakleaf']), [0, -1, -1]);
+}
+{
+  // 一行里不只有要翻译的字：编号、时间单独成一截，导航的几项各归各的
+  const cut = (blocks, lines, read) => {
+    const out = L.split(blocks, lines, read, W, H);
+    return out.read.map((text, i) => [text, ...[0, 2].map((k) => Math.round(out.lines[i].quad[k][0] * W))]);
+  };
+  const near = (value, want) => assert.ok(Math.abs(value - want) <= 14, `${value} 应在 ${want} 附近`);
+  const title = { text: 'Reverse engineering a thermostat', box: box(80, 100, 400, 36) };
+  const [index, rest] = cut([title], [row(50, 100, 430, 40)], ['7. Reverse engineering a thermostat']);
+  assert.deepEqual([index[0], rest[0]], ['7.', 'Reverse engineering a thermostat']);
+  near(rest[1], 74);
+  assert.equal(rest[2], 480);
+  const stamped = cut([{ text: 'Nadia', box: box(50, 100, 80, 36) }], [row(50, 100, 160, 40)], ['Nadia 10:12']);
+  assert.deepEqual(stamped.map((s) => s[0]), ['Nadia', '10:12']);
+  const nav = cut(['new', 'threads', 'submit'].map((text, i) => ({ text, box: box(50 + i * 90, 100, 80, 30) })), [row(50, 100, 270, 40)], ['new | threads | submit']);
+  assert.deepEqual(nav.map((s) => s[0]).filter((s) => s !== '|'), ['new', 'threads', 'submit']);
+  assert.deepEqual(cut([{ text: 'art', box: box(50, 100, 60, 30) }], [row(50, 100, 100, 40)], ['start']).map((s) => s[0]), ['start'], '不从词中间切');
+  assert.deepEqual(cut([title], [row(50, 100, 430, 40)], ['Reverse engineering a thermostat']).map((s) => s[0]), ['Reverse engineering a thermostat'], '整行都要翻译的不切');
+  const { rows, others } = L.match([title], { lines: [row(50, 100, 430, 40)], read: ['7. Reverse engineering a thermostat'] }, W, H);
+  assert.deepEqual([rows[0].map((r) => r.text), others.length], [['Reverse engineering a thermostat'], 1], '编号记为不翻译的文字，遮盖让开');
+}
+{
   // 只有数字的行：段落里真有这个数字、又缺着字才收
   const blocks = [{ text: 'TOP 10', box: box(50, 100, 220, 44) }, { text: '86 ratings', box: box(120, 300, 120, 40) }];
   const lines = [row(50, 100, 110, 44), row(190, 100, 70, 44), row(120, 300, 120, 40), row(100, 300, 18, 40)];
@@ -98,6 +135,10 @@ const good = { 'detect-text': { ok: true, lines: detected }, 'read-image': { ok:
   assert.deepEqual(sent.map((m) => m.type), ['detect-text', 'read-image']);
   assert.equal(sent[1].purpose, 'lines');
   assert.equal(sent[1].fresh, true, '重新识别时读字也不用缓存');
+  assert.equal(sent[1].surface, undefined, '右键翻译图片不带 surface，按图片翻译统计');
+  sent.length = 0;
+  await run(good, { surface: 'screenshot' });
+  assert.equal(sent[1].surface, 'screenshot', '截图翻译的读字请求记在截图翻译名下');
   assert.equal(await run({ ...good, 'detect-text': { ok: false, error: 'detect_unsupported' } }), null, 'Firefox 或检测出错');
   assert.equal(await run({ ...good, 'detect-text': new Error('port closed') }), null, '连接断开');
   assert.equal(await run({ ...good, 'detect-text': { ok: true, lines: [] } }), null, '没检测到文字');
@@ -117,7 +158,7 @@ assert.equal(await L.late(Promise.resolve(7), 1000), 7);
 {
   const blocks = ['甲乙丙', '丁戊己', '庚辛壬'].map((text, i) => ({ text, box: box(50, 100 + i * 100, 200, 36) }));
   assert.equal(L.match(blocks, null, W, H), null);
-  assert.equal(L.match(blocks, { lines: detected, read: ['甲乙丙', 'zzz', 'yyy'] }, W, H).filter((r) => r.length).length, 3, '读错的两行按位置归入');
+  assert.equal(L.match(blocks, { lines: detected, read: ['甲乙丙', '離む揚', '囗乂乙'] }, W, H).rows.filter((r) => r.length).length, 3, '读错的两行按位置归入');
   assert.equal(L.match(blocks, { lines: detected.slice(0, 1), read: ['甲乙丙'] }, W, H), null, '大半段落没有行：不可信');
 }
 
@@ -207,6 +248,20 @@ const hold = (shape, glyphs, note) => { for (const g of glyphs) for (const [x, y
   const ctx = picture((x, y) => (edged(x, y) ? [0, 0, 0] : [(x * 7 + y * 3) % 200, (x * 5) % 160, (y * 9) % 180]), white);
   const { shapes: [shape] } = S.shapesFromLines(ctx, W, H, [{ text: '白字压在照片', box: box(195, 295, 280, 50) }], [[{ ...around(outline, 6), text: '白字压在照片' }]]);
   hold(shape, outline, '连描边一起盖住');
+}
+{
+  // 切点落在字和字之间的空白；紧贴在标题下面、不翻译的小字不被盖住
+  const index = word(60, 300, 1, 40, [90, 90, 90]);
+  const title = word(130, 300, 6, 40, [0, 0, 0]);
+  const note = word(130, 346, 8, 20, [120, 120, 120]);
+  const ctx = picture(() => [255, 255, 255], [...index, ...title, ...note]);
+  const blocks = [{ text: '标题里的六字', box: box(130, 300, 270, 40) }];
+  const located = { lines: [row(52, 290, 350, 60), row(122, 340, 190, 34)], read: ['1 标题里的六字', '灰色的小字不用翻译'] };
+  const matched = L.match(blocks, located, W, H, ctx);
+  const { shapes: [shape] } = S.shapesFromLines(ctx, W, H, blocks, matched.rows, undefined, matched.others);
+  hold(shape, title, '标题');
+  assert.ok(!covered(shape, 78, 318), '编号不盖');
+  for (const c of note) assert.ok(!covered(shape, c.x + 2, c.y + 12), `下面的小字不盖：${c.x}`);
 }
 {
   // 有的段落没配上行：这一段仍按老办法勾，其余按行；结果按原来的顺序

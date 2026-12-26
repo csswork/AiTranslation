@@ -78,10 +78,12 @@
    *    只用来在相同的字里挑近的、排除离得太远的。
    * 2. 同一段里配到的行分成了几堆时，留下字最多的一堆，另外几堆只有就在段落的框里才留。
    * 3. 其余的行（读错了字、只有一个字）：挨着哪段已有的行、又像那段的字或那段还缺着字，就归哪段；
-   *    还没有行的段落，收框附近大小合适的行。夹在段落里、和旁边一样粗的行，大模型漏读了也归这一段。
+   *    还没有行的段落，收框附近大小合适的行。中日韩文字的段落里，
+   *    夹在框里、和旁边一样粗、起点也对齐的行，大模型漏读了也归这一段（英文网页里这样的行多半是另一条的说明）。
    *    不能只看字像不像：「フージャー」和隔壁气泡的「フォージャーさん」更像，单个的「し」在哪段都找得到。
    * 4. 只有数字、符号的行（名次、时间、!?）：那段文字里真有它，又挨着或就在框里。
-   * 5. 紧挨着已配好的行、又细得多的（注音，竖排在右边，横排在上边）：跟着那一行。
+   * 5. 紧挨着已配好的行、又细得多的（注音，竖排在右边，横排在上边）：跟着那一行。只有中日韩文字才有注音：
+   *    英文网页里标题上方的灰色小字是上一条的，收进来会被盖掉又没有译文。
    * @param {Array<{text: string, box: {x,y,w,h}}>} blocks 大模型分好的段落，坐标 0-1
    * @param {Array<{quad: number[][]}>} lines 检测出的行，坐标 0-1
    * @param {string[]} read 每一行读出的文字，没读到的是 undefined
@@ -154,12 +156,17 @@
         blocks.forEach((block, j) => {
           const { gap } = distance[i][j];
           const share = words[i].length > 1 ? contained(words[i], texts[j]) : 0;
-          const like = share >= 0.5;
+          // 英文读字很少出错：对不上的就是别的内容，不因为段落还缺字就收；两三个字母碰巧相同也不算像
+          const latin = /\p{Script=Latin}/u.test(words[i]);
+          const like = share >= 0.5 && (!latin || share * words[i].length >= 3);
+          if (latin && !like) return;
           const started = own.includes(j);
           if (started ? !beside(i, j) : gap > (like ? 0.12 : 0.05)) return;
           // 没有行的段落：不收比整段文字还长出一大截的行
           if (!started && line.room > need(block.text) * 1.8 + 1) return;
-          const within = gap === 0 && members(j).some((k) => adjacent(line, info[k]) && Math.abs(Math.log(line.thick / info[k].thick)) < 0.3);
+          const within = gap === 0 && (block.text.match(CJK) || []).length > 0 && members(j).some((k) => adjacent(line, info[k])
+            && Math.abs(Math.log(line.thick / info[k].thick)) < 0.25
+            && Math.abs(block.vertical === true ? line.y0 - info[k].y0 : line.x0 - info[k].x0) < line.thick * 0.8);
           if (!lacking(j, line) && share < 0.8 && !within) return;
           const score = share + (started ? 0.3 : 0) + (gap < 0.01 ? 0.3 : 0) - gap * 4;
           if (!pick || score > pick.score) pick = { i, j, score };
@@ -189,9 +196,9 @@
     // 5. 注音
     const settled = [...own];
     info.forEach((line, i) => {
-      if (own[i] >= 0 || (words[i] && !lettered[i])) return;
+      if (own[i] >= 0 || (words[i] && !lettered[i]) || /\p{Script=Latin}/u.test(words[i])) return;
       const host = info.findIndex((other, j) => {
-        if (j === i || settled[j] < 0 || line.thick > other.thick * 0.7) return false;
+        if (j === i || settled[j] < 0 || line.thick > other.thick * 0.7 || !(blocks[settled[j]].text.match(CJK) || []).length) return false;
         if (blocks[settled[j]].vertical === true ? line.x0 + line.x1 <= other.x0 + other.x1 : line.y0 + line.y1 >= other.y0 + other.y1) return false;
         const pad = other.thick * 0.35;
         return line.x0 < other.x1 + pad && line.x1 > other.x0 - pad && line.y0 < other.y1 + pad && line.y1 > other.y0 - pad;
@@ -199,6 +206,115 @@
       if (host >= 0) own[i] = settled[host];
     });
     return own;
+  }
+
+  /** 一个字符大约多宽（字号的倍数）：切开一行时估位置用。 */
+  const charWidth = (ch) => (/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7af\uff00-\uffef]/.test(ch) ? 1 : /[\s.,:;|!'()[\]il]/.test(ch) ? 0.3 : 0.55);
+
+  /**
+   * 估出的切点挪到最近的空白处：沿行的方向找没有笔画的一段，取附近最宽的那段的中间。读不到像素时原样返回。
+   * @param at 沿行方向的像素坐标
+   */
+  function snap(ctx, line, vertical, at, width, height) {
+    const x0 = Math.max(0, Math.floor(line.x0));
+    const y0 = Math.max(0, Math.floor(line.y0));
+    const w = Math.min(width, Math.ceil(line.x1)) - x0;
+    const h = Math.min(height, Math.ceil(line.y1)) - y0;
+    if (!ctx || w < 4 || h < 4) return at;
+    let image;
+    try { image = ctx.getImageData(x0, y0, w, h); } catch { return at; }
+    const { data } = image;
+    const bg = globalThis.AITrImageRender.dominantColor([image]);
+    if (!bg) return at;
+    const start = vertical ? y0 : x0;
+    const reach = line.thick * 1.2;
+    const [along, across] = vertical ? [h, w] : [w, h];
+    const blank = (a) => {
+      let ink = 0;
+      for (let c = 0; c < across; c += 1) {
+        const p = (vertical ? a * w + c : c * w + a) * 4;
+        if (Math.max(Math.abs(data[p] - bg.r), Math.abs(data[p + 1] - bg.g), Math.abs(data[p + 2] - bg.b)) > 48) ink += 1;
+      }
+      return ink <= across * 0.04;
+    };
+    let best = null;
+    let from = -1;
+    const first = Math.max(0, Math.floor(at - start - reach));
+    const last = Math.min(along - 1, Math.ceil(at - start + reach));
+    for (let a = first; a <= last + 1; a += 1) {
+      if (a <= last && blank(a)) { if (from < 0) from = a; continue; }
+      if (from < 0) continue;
+      const middle = start + (from + a) / 2;
+      // 宽的空白优先，差不多宽时取近的
+      const score = a - from - Math.abs(middle - at) * 0.25;
+      if (!best || score > best.score) best = { score, middle };
+      from = -1;
+    }
+    return best ? best.middle : at;
+  }
+
+  /**
+   * 一行里不只有要翻译的字时切开：检测把「1. 标题」「Nadia 10:12」、导航栏的几项框成一行，
+   * 而段落里没有编号、时间，或者几项各是一段。整行盖住，编号和时间就被抹掉了。
+   * 按读出的文字找到各段在行里的位置，切成几截；多出来的（编号、时间、分隔线）单独成一截，不归任何一段。
+   */
+  function split(blocks, lines, read, width, height, ctx = null) {
+    const side = Math.max(width, height);
+    const out = { lines: [], read: [] };
+    const keep = (line, text) => { out.lines.push(line); out.read.push(text); };
+    lines.forEach((line, i) => {
+      const raw = String(read[i] ?? '').normalize('NFKC');
+      // 去掉标点空格后的每个字，对应原文里的第几个字符
+      const at = [];
+      let bare = '';
+      [...raw].forEach((ch, k) => { const p = plain(ch); for (const c of p) { bare += c; at.push(k); } });
+      const px = measure(line.quad.map(([x, y]) => [x * width, y * height]));
+      const vertical = px.y1 - px.y0 > (px.x1 - px.x0) * 1.3;
+      const [q0, q1] = line.quad;
+      const level = Math.abs(Math.sin(2 * Math.atan2((q1[1] - q0[1]) * height, (q1[0] - q0[0]) * width))) < 0.12;
+      const cuts = [];
+      if (level && hasLetter(bare)) {
+        const near = blocks.filter((block) => {
+          if (!block.box) return false;
+          const text = plain(block.text);
+          if (text.length < 2 || text.length >= bare.length || !bare.includes(text)) return false;
+          const x0 = block.box.x * width;
+          const y0 = block.box.y * height;
+          return Math.hypot(Math.max(x0 - px.x1, px.x0 - x0 - block.box.w * width, 0), Math.max(y0 - px.y1, px.y0 - y0 - block.box.h * height, 0)) / side <= 0.05;
+        }).map((block) => plain(block.text));
+        // 长的先占位置，互不重叠
+        for (const text of near.sort((a, b) => b.length - a.length)) {
+          for (let from = bare.indexOf(text); from >= 0; from = bare.indexOf(text, from + 1)) {
+            const to = from + text.length;
+            // 要从词的边上切：「art」不能从「start」里切出来
+            const [a, b] = [at[from], at[to - 1]];
+            const chars = [...raw];
+            const joined = (x, y) => /\p{Script=Latin}/u.test(chars[x] || '') && /\p{Script=Latin}/u.test(chars[y] || '');
+            if (joined(a - 1, a) || joined(b, b + 1) || cuts.some((cut) => from < cut.to && to > cut.from)) continue;
+            cuts.push({ from, to, a, b: b + 1 });
+            break;
+          }
+        }
+      }
+      if (!cuts.length) { keep(line, read[i]); return; }
+      cuts.sort((m, n) => m.from - n.from);
+      const chars = [...raw];
+      const total = chars.reduce((sum, ch) => sum + charWidth(ch), 0);
+      const [lo, hi] = vertical ? [px.y0, px.y1] : [px.x0, px.x1];
+      // 框两头各比字长出一点
+      const margin = Math.min(px.thick * 0.2, (hi - lo) * 0.05);
+      const place = (k) => lo + margin + ((hi - lo - margin * 2) * chars.slice(0, k).reduce((sum, ch) => sum + charWidth(ch), 0)) / total;
+      const marks = [0, ...cuts.flatMap(({ a, b }) => [a, b]), chars.length];
+      const spots = marks.map((k, n) => (n === 0 ? lo : n === marks.length - 1 ? hi
+        : k === 0 ? lo : k === chars.length ? hi : snap(ctx, px, vertical, place(k), width, height)));
+      for (let n = 0; n + 1 < marks.length; n += 1) {
+        if (marks[n + 1] <= marks[n] || spots[n + 1] - spots[n] < 1) continue;
+        const text = chars.slice(marks[n], marks[n + 1]).join('').trim();
+        const [x0, y0, x1, y1] = vertical ? [px.x0, spots[n], px.x1, spots[n + 1]] : [spots[n], px.y0, spots[n + 1], px.y1];
+        keep({ ...line, quad: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => [x / width, y / height]) }, text);
+      }
+    });
+    return out;
   }
 
   /** 长图分块检测时，相邻两块的重叠处同一行会出现两次，留大的那个。 */
@@ -272,11 +388,14 @@
 
   /**
    * 检测每一行的位置并读出文字。与「找段落」的识图请求同时进行，不多等。
-   * @param {object} grabbed content/image.js 的 grabImage 结果（要能读到像素）
+   * 右键翻译图片与截图翻译共用。
+   * @param {object} grabbed 送检的图（要能读到像素）：parts、plan、fullHeight、width、height 同 AITrTiles.squareParts 的那份画布，
+   *   source 与 natural 是原图和它的尺寸（从原图裁各行）
+   * @param {string} [surface] 截图翻译传 'screenshot'，读字的识图请求记在截图翻译名下
    * @param {(message: object) => Promise<object>} request 发给 service worker
    * @returns {Promise<{lines: Array<{quad: number[][]}>, read: string[]}|null>} 出错、没有文字、读不全都是 null
    */
-  async function find({ grabbed, request, providerId, fresh = false, sheet = drawSheet }) {
+  async function find({ grabbed, request, providerId, surface, fresh = false, sheet = drawSheet }) {
     try {
       const found = await Promise.all(grabbed.parts.map(async (part, index) => {
         const reply = await request({ type: 'detect-text', image: part.image, frame: part.frame });
@@ -287,7 +406,7 @@
       const lines = dedupe(found.flat(), grabbed.width, grabbed.height);
       if (!lines.length || lines.length > MAX_LINES) return null;
       const { image, size } = sheet(grabbed.source, grabbed.natural, lines);
-      const reply = await request({ type: 'read-image', purpose: 'lines', fresh, image, imageSize: size, providerId });
+      const reply = await request({ type: 'read-image', purpose: 'lines', surface, fresh, image, imageSize: size, providerId });
       if (!reply?.ok) return null;
       const read = new Array(lines.length);
       for (const { id, text } of reply.blocks || []) if (Number.isInteger(id) && id >= 1 && id <= lines.length) read[id - 1] = text;
@@ -308,15 +427,22 @@
 
   /**
    * 每段文字各有哪几行。能配上行的段落太少说明这张图检测或读字不可靠，返回 null。
-   * @returns {Array<Array<{quad: number[][], text: string}>>|null} 与 blocks 等长，配不上的是空数组
+   * @param ctx 用来把切点挪到空白处，可以没有
+   * @returns {{rows: Array<Array<{quad: number[][], text: string}>>, others: Array<{quad: number[][]}>}|null}
+   *   rows 与 blocks 等长，配不上的是空数组；others 是读得出字、但不属于任何一段的行（不翻译，遮盖要让开）
    */
-  function match(blocks, located, width, height) {
+  function match(blocks, located, width, height, ctx = null) {
     if (!located || !blocks.length) return null;
-    const own = assign(blocks, located.lines, located.read, width, height);
-    const out = blocks.map(() => []);
-    own.forEach((j, i) => { if (j >= 0) out[j].push({ quad: located.lines[i].quad, text: String(located.read[i] ?? '') }); });
-    return out.filter((list) => list.length).length >= blocks.length * TRUST ? out : null;
+    const { lines, read } = split(blocks, located.lines, located.read, width, height, ctx);
+    const own = assign(blocks, lines, read, width, height);
+    const rows = blocks.map(() => []);
+    const others = [];
+    own.forEach((j, i) => {
+      if (j >= 0) rows[j].push({ quad: lines[i].quad, text: String(read[i] ?? '') });
+      else if (plain(read[i])) others.push({ quad: lines[i].quad });
+    });
+    return rows.filter((list) => list.length).length >= blocks.length * TRUST ? { rows, others } : null;
   }
 
-  globalThis.AITrTextLines = { MAX_LINES, measure, need, contained, assign, dedupe, sheetLayout, drawSheet, find, late, match };
+  globalThis.AITrTextLines = { MAX_LINES, measure, need, contained, assign, split, dedupe, sheetLayout, drawSheet, find, late, match };
 })();

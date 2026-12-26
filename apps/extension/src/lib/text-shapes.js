@@ -1171,9 +1171,11 @@
       // 少数字母才有的下伸部分没算进这一条里，下边多留一点
       const from = vertical ? x0 : y0;
       const fine = runs.every((run) => run === best || run.end - run.start + 1 < size * 0.25);
-      const clip = (unit) => (fine ? [from + best.start - unit * 0.3, from + best.end + 1 + unit * (cjk ? 0.3 : 0.38)] : null);
+      // 字的下边：连同紧接在下面、够不上门槛的那几排（几个字母的尾巴）
+      const foot = (unit) => from + best.end + 1 + Math.min(below, unit * 0.3);
+      const clip = (unit) => (fine ? [from + best.start - unit * 0.3, foot(unit) + unit * 0.3] : null);
       // 字所在的那一条，连同紧挨着的描边（白字黑边）：遮盖让开画面线条时，这里不让
-      const band = (unit) => (fine ? [from + best.start - unit * 0.12, from + best.end + 1 + unit * (cjk ? 0.12 : 0.3)] : null);
+      const band = (unit) => (fine ? [from + best.start - unit * 0.12, foot(unit) + unit * 0.12] : null);
       // 量出的高矮和字数对不上（多半混进了注音）：字号用推算的
       if (!trusted) return { ...none, ring, ink, clip: clip(guess), band: band(guess) };
       const beside = [[best.start - em * 0.3, best.start - em * 0.1], [best.end + 1 + em * (tail ? 0.3 : 0.12), best.end + 1 + em * (tail ? 0.42 : 0.32)]]
@@ -1328,9 +1330,10 @@
    * 按检测出的行勾形状：每段盖住自己那几行（见 text-lines.js），不再从大模型给的框里猜哪些像素是字。
    * 没有配上行的段落、音效字仍按 findShapes 的老办法。
    * @param {Array<Array<{quad: number[][], text: string}>>} rows 与 blocks 等长，每段的行，坐标 0-1
+   * @param {Array<{quad: number[][]}>} [others] 不翻译的文字（标题下的灰色小字、时间），遮盖让开它们
    * @returns 与 findShapes 相同
    */
-  function shapesFromLines(ctx, width, height, blocks, rows, natural = { w: width, h: height }) {
+  function shapesFromLines(ctx, width, height, blocks, rows, natural = { w: width, h: height }, others = []) {
     const { measure } = globalThis.AITrTextLines;
     const g = Math.max(1, Math.ceil(Math.max(width, height) / GRID));
     const gw = Math.ceil(width / g);
@@ -1428,6 +1431,18 @@
     // 让开伸进来的气泡描边、画面线条
     const core = new Uint8Array(gw * gh);
     for (const item of items) giveWay(item, final, core, g, gw, gh);
+    // 不翻译的文字盖住就没了：除了字本身所在的那一条，都让开
+    for (const { quad } of others) {
+      const line = measure(quad.map(([x, y]) => [x * width, y * height]));
+      // 检测框比字大一圈，让开的范围往里收一点
+      const inset = line.thick * 0.12;
+      for (let gy = Math.max(0, Math.floor((line.y0 + inset) / g)); gy <= Math.min(gh - 1, Math.floor((line.y1 - inset) / g)); gy += 1) {
+        for (let gx = Math.max(0, Math.floor((line.x0 + inset) / g)); gx <= Math.min(gw - 1, Math.floor((line.x1 - inset) / g)); gx += 1) {
+          const gi = gy * gw + gx;
+          if (!core[gi]) final[gi] = -2;
+        }
+      }
+    }
     separate(final, gw, gh);
     // 同一段的行与行之间、行尾的凹口填平，连成一片
     for (const item of items) if (bounds[item.id].x1 >= 0) closeGaps(final, item.id, gw, gh, bounds[item.id], (item.glyph * JOIN) / g);
@@ -1473,8 +1488,8 @@
   function placeShapes(ctx, width, height, blocks, located, natural = { w: width, h: height }) {
     if (ctx && located) {
       try {
-        const rows = globalThis.AITrTextLines.match(blocks, located, width, height);
-        const found = rows && shapesFromLines(ctx, width, height, blocks, rows, natural);
+        const matched = globalThis.AITrTextLines.match(blocks, located, width, height, ctx);
+        const found = matched && shapesFromLines(ctx, width, height, blocks, matched.rows, natural, matched.others);
         if (found?.shapes.length) return found;
       } catch (err) {
         console.warn('[Huaci] image text lines:', err?.message);
