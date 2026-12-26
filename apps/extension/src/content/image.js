@@ -25,6 +25,7 @@
   const Regions = globalThis.AITrRegions;
   const Render = globalThis.AITrImageRender;
   const Shapes = globalThis.AITrTextShapes;
+  const TextLines = globalThis.AITrTextLines;
   const Editor = globalThis.AITrShapeEditor;
   const Picker = globalThis.AITrRegionPicker;
   // 扩展更新后旧脚本要撤掉自己（见 lifecycle.js）：页面级监听都带上这个 signal
@@ -1328,12 +1329,16 @@
   }
 
   /**
-   * 自动识别的第一步：让模型找出值得翻译的文字块（忽略小字），再按笔画勾成互不重叠的多边形。
-   * 长图同样分块识别再合并。被新的操作打断时返回 null。
+   * 自动识别的第一步：让模型找出值得翻译的文字块（忽略小字），再勾成互不重叠的多边形。
+   * 每段文字在哪里由本机的文字检测给出（text-lines.js），与识图同时进行；检测不了、读不全、配不上时，
+   * 退回按模型的框找笔画勾形状。长图同样分块识别再合并。被新的操作打断时返回 null。
+   * fresh：「重新识别」时不用本机缓存里的识别结果。
    */
-  /** fresh：「重新识别」时不用本机缓存里的识别结果。 */
   async function detectShapes(result, signal, token, { fresh = false } = {}) {
     const { grabbed, settings } = result;
+    // 读不到像素时没有图可以检测
+    const locating = grabbed.ctx ? TextLines.find({ grabbed, providerId: settings.provider, fresh,
+      request: (message) => AITrRequests.request(message, { signal }) }) : null;
     const total = grabbed.parts.length;
     const perTile = [];
     for (let i = 0; i < total; i += 1) {
@@ -1352,9 +1357,11 @@
     progress(t('正在勾出文字形状…'));
     // 只有数字和符号的块（聊天截图里的时间、页码、百分比）不用翻译，也不勾形状、不覆盖
     const words = blocks.filter((b) => Lang.shouldOffer(b.text));
+    const located = locating && words.length ? await TextLines.late(locating) : null;
+    if (token !== generation) return null;
     // 读不到像素（跨域图）时按原图尺寸退回模型的矩形
     const found = grabbed.ctx
-      ? Shapes.findShapes(grabbed.ctx, grabbed.width, grabbed.height, words, grabbed.natural)
+      ? Shapes.placeShapes(grabbed.ctx, grabbed.width, grabbed.height, words, located, grabbed.natural)
       : Shapes.findShapes(null, grabbed.natural.w, grabbed.natural.h, words, grabbed.natural);
     // 识别出的原始文字块留着：读不到像素时，改过的形状要从这里挑文字
     return { ...found, blocks };

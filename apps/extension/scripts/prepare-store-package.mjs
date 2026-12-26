@@ -40,6 +40,13 @@ export function prepareStorePackage(root, staging, target = 'chrome') {
     delete manifest.side_panel;
     // 没有 offscreen 就做不了整份视频翻译：TikTok 的浮动按钮也不装
     manifest.content_scripts = manifest.content_scripts.filter((script) => !script.js.includes('src/content/tiktok.js'));
+    // 没有 offscreen 也跑不了本机文字检测：图片翻译走按笔画勾形状的老办法，模型、运行库和 wasm 权限都不带
+    for (const name of ['src/vendor/onnxruntime', 'src/vendor/pp-ocr', 'src/offscreen/text-detect.js', 'src/offscreen/text-detect-core.mjs', 'src/offscreen/text-detect-worker.mjs']) {
+      fs.rmSync(path.join(staging, name), { recursive: true });
+    }
+    const offscreen = path.join(staging, 'src/offscreen/offscreen.html');
+    fs.writeFileSync(offscreen, fs.readFileSync(offscreen, 'utf8').replace(/^.*src="text-detect\.js".*\n/m, ''));
+    delete manifest.content_security_policy;
     manifest.browser_specific_settings = { gecko: {
       id: 'huaci@huaci.app',
       strict_min_version: '142.0',

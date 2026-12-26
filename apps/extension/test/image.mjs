@@ -164,18 +164,18 @@ for (const content of ['{}', '[170,640,830,810]']) {
 }
 console.log('✓ 只有一块时模型直接给对象（或包在对象里）也能取出文字块');
 
-// 三种识图提示词与后台托管同一份，都要求只有一块时也返回数组
+// 识图提示词与后台托管同一份，都要求返回数组
 {
   const { createHostedTranslator } = await import('../../backend/src/translation/hosted.js');
   let hostedBody;
   const hosted = createHostedTranslator({ hosted: { apiKey: 'k', baseUrl: 'https://model.test', model: 'm' } },
     { fetchImpl: async (url, init) => { hostedBody = JSON.parse(init.body); return Response.json({ choices: [{ message: { content: '[]' } }] }); } });
-  for (const purpose of ['text', 'regions', 'regions-sfx']) {
+  for (const purpose of ['text', 'regions', 'regions-sfx', 'lines']) {
     reply('[]');
     await P.readImageText({ image: 'x', settings, model: 'm', purpose });
     await hosted.readImageText({ image: 'x', purpose });
     assert.equal(captured.body.messages[0].content, hostedBody.messages[0].content, purpose);
-    assert.match(hostedBody.messages[0].content, /even when there is only one block/, purpose);
+    assert.match(hostedBody.messages[0].content, purpose === 'lines' ? /only a JSON array/ : /even when there is only one block/, purpose);
   }
   console.log('✓ 识图提示词与后台一致');
 }
@@ -212,6 +212,13 @@ assert.doesNotMatch(captured.body.messages[0].content, /small sound effects/);
 assert.deepEqual(od.blocks.map((b) => b.sfx), [true, false]);
 console.log('✓ 找文字范围用单独的提示词，忽略小字');
 
+// 读编号拼图：只有编号和文字，没有坐标；读不出字的行也留着
+reply(JSON.stringify([{ id: 2, text: 'B' }, { id: '1', text: 'A' }, { id: 3, text: '' }, { text: '没有编号' }]));
+od = await P.readImageText({ image: 'x', settings, model: 'm', purpose: 'lines' });
+assert.match(captured.body.messages[0].content, /contact sheet/);
+assert.deepEqual(od.blocks.map((b) => [b.id, b.text]), [[2, 'B'], [1, 'A'], [3, ''], [undefined, '没有编号']]);
+console.log('✓ 读编号拼图返回编号与文字');
+
 // 点数模式同样支持识图：后台直接使用账户服务，扩展页面只能通过后台固定消息调用。
 assert.equal(S.supportsVision('hosted'), true);
 const hostedSettings = S.normalize({ ...settings, provider: 'hosted' });
@@ -231,6 +238,8 @@ assert.deepEqual(sent, { type: 'hosted-read-image', image: 'page-image' });
 ok(out.blocks[0].box, 0.2, 0.1, 0.03, 0.6);
 await P.readImageText({ image: 'page-image', settings: hostedSettings, purpose: 'regions' });
 assert.deepEqual(sent, { type: 'hosted-read-image', image: 'page-image', purpose: 'regions' }, '找文字范围时把用途交给后台');
+await P.readImageText({ image: 'sheet', settings: hostedSettings, purpose: 'lines' });
+assert.equal(sent.purpose, 'lines', '读编号拼图时也把用途交给后台');
 chrome.runtime.sendMessage = async () => ({ ok: false, error: 'insufficient credits', action: 'open-options' });
 await assert.rejects(P.readImageText({ image: 'x', settings: hostedSettings }), err => err.action === 'open-options');
 console.log('✓ 点数模式无需自带 Key，识图在后台调用，坐标和错误处理完整保留');

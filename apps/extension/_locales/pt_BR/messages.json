@@ -3955,6 +3955,9 @@
   "m_7f455e2ff0be83d7": {
     "message": "Tradução de imagens mais precisa; novos recursos: passe o mouse para traduzir um parágrafo e ouça a tradução em voz alta."
   },
+  "m_2f899a84de61c489": {
+    "message": "Ler o áudio de vídeos, realizar reconhecimento de fala e gerar legendas de vídeo; localizar texto em imagens neste dispositivo"
+  },
   "extensionName": {
     "message": "Huaci – Tradutor de IA e leitor bilíngue"
   },

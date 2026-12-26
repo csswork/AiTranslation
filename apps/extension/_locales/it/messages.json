@@ -3955,6 +3955,9 @@
   "m_7f455e2ff0be83d7": {
     "message": "Traduzione delle immagini più accurata; nuove funzioni: passa il mouse per tradurre un paragrafo, ascolta la traduzione."
   },
+  "m_2f899a84de61c489": {
+    "message": "Legge l'audio dei video, esegue il riconoscimento vocale e genera i sottotitoli dei video; individua la posizione del testo nelle immagini su questo dispositivo"
+  },
   "extensionName": {
     "message": "Huaci – Traduttore AI e lettore bilingue"
   },

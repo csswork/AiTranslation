@@ -5,7 +5,7 @@
 保留的文件：标准构建 `build/pdf.mjs`、`build/pdf.worker.mjs` 及其 source map、`cmaps/`、`standard_fonts/`。
 标准构建会直接调用几项比扩展最低版本（Chrome 128）更新的内置 API，由扩展自己的 `src/pdf/compat.js` 在缺少时补上；
 worker 入口是 `src/pdf/worker.mjs`（先载入补丁再载入本目录的 `pdf.worker.mjs`）。
-不保留 `wasm/`：页面以 `useWasm: false` 加载，不放开 `wasm-unsafe-eval`；JPEG 2000 与 JBIG2 图片因此不解码，不影响文字提取。
+不保留 `wasm/`：页面以 `useWasm: false` 加载（manifest 里的 `wasm-unsafe-eval` 只供图片翻译的文字检测使用，Firefox 包没有）；JPEG 2000 与 JBIG2 图片因此不解码，不影响文字提取。
 升级时整目录替换并同步本说明里的版本号。
 
 2026-11-15：为处理 Chrome 商店 Red Titanium 可读性警告，改用同版本官方未压缩 legacy 文件，并保留对应 source map。所有上游文件均原样复制，没有解压后重新格式化或修改。

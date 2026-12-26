@@ -963,5 +963,6 @@
   "续买": "Verlängern",
   "一次性年付": "Einmalige Jahreszahlung",
   "一次性月付": "Einmalige Monatszahlung",
-  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "Genauere Bildübersetzung; neue Funktionen: Absatz per Hover übersetzen, Übersetzungen vorlesen."
+  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "Genauere Bildübersetzung; neue Funktionen: Absatz per Hover übersetzen, Übersetzungen vorlesen.",
+  "读取视频的声音，做语音识别，生成视频字幕；在本机找出图片里文字的位置": "Audio aus Videos lesen, Spracherkennung durchführen und Untertitel für Videos erzeugen; Textpositionen in Bildern auf diesem Gerät finden"
 }

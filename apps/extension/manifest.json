@@ -57,6 +57,7 @@
         "src/lib/regions.js",
         "src/lib/image-render.js",
         "src/lib/text-shapes.js",
+        "src/lib/text-lines.js",
         "src/lib/region-picker.js",
         "src/lib/shape-editor.js",
         "src/lib/word-picker.js",
@@ -103,6 +104,9 @@
       "run_at": "document_idle"
     }
   ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
   "side_panel": {
     "default_path": "src/translate/translate.html"
   },

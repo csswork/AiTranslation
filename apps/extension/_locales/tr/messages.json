@@ -3955,6 +3955,9 @@
   "m_7f455e2ff0be83d7": {
     "message": "Daha doğru görsel çevirisi; yeni özellikler: bir paragrafı üzerine gelerek çevirme, çeviriyi sesli okuma."
   },
+  "m_2f899a84de61c489": {
+    "message": "Videoların sesini okuyun, konuşma tanıma yapın ve video altyazıları oluşturun; bu cihazda görsellerdeki metnin konumunu bulun"
+  },
   "extensionName": {
     "message": "Huaci – Yapay zeka çevirmeni ve iki dilli okuyucu"
   },

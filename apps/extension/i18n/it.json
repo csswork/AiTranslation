@@ -963,5 +963,6 @@
   "续买": "Rinnova",
   "一次性年付": "Pagamento annuale una tantum",
   "一次性月付": "Pagamento mensile una tantum",
-  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "Traduzione delle immagini più accurata; nuove funzioni: passa il mouse per tradurre un paragrafo, ascolta la traduzione."
+  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "Traduzione delle immagini più accurata; nuove funzioni: passa il mouse per tradurre un paragrafo, ascolta la traduzione.",
+  "读取视频的声音，做语音识别，生成视频字幕；在本机找出图片里文字的位置": "Legge l'audio dei video, esegue il riconoscimento vocale e genera i sottotitoli dei video; individua la posizione del testo nelle immagini su questo dispositivo"
 }

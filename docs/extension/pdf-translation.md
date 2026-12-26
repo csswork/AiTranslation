@@ -123,7 +123,7 @@ PDF 只有一串带坐标的文字片段，没有段落。按内容流顺序做�
 
 - **不新增权限**：用到的 `contextMenus`、`storage`、`<all_urls>` 内容脚本、`tabs.connect` 都是已有能力；`storage.session` 不需要额外声明。
 - **文件不上传**：PDF 在本机解析和渲染，翻译记录（文件与译文）只存在扩展自己的 IndexedDB；只有提取出的文字按所选模式发给翻译平台或点数服务，与划词、区域翻译相同。点数服务不保存原文与译文。
-- **CSP 不变**：pdf.js 以纯 JS 方式运行（wasm 改用自带的 JS 回退），扩展页面不需要 `wasm-unsafe-eval`。
+- **不需要 wasm**：pdf.js 以纯 JS 方式运行（wasm 改用自带的 JS 回退）。manifest 里的 `wasm-unsafe-eval` 是图片翻译的本机文字检测用的（见 [image-translation.md](image-translation.md)），Firefox 包没有。
 - **安装包变大**：`src/vendor/pdfjs` 约 4.7MB（字符映射 1.6MB、标准字体 0.8MB、wasm 回退 0.6MB、主体与 worker 约 1.8MB），ZIP 从约 0.5MB 增到约 2.8MB。
 
 ## 五、限制

@@ -32,10 +32,19 @@ try {
       assert.equal(manifest.side_panel, undefined, 'Firefox 没有 chrome.sidePanel');
       assert.ok(!manifest.content_scripts.some((script) => script.js.includes('src/content/tiktok.js')), 'Firefox has no whole-video translation, so no TikTok button');
       assert.equal(manifest.minimum_chrome_version, undefined);
+      assert.equal(manifest.content_security_policy, undefined, 'Firefox runs no wasm');
+      for (const name of ['vendor/onnxruntime', 'vendor/pp-ocr', 'offscreen/text-detect.js', 'offscreen/text-detect-core.mjs', 'offscreen/text-detect-worker.mjs']) {
+        assert.ok(!fs.existsSync(path.join(staging, 'src', name)), `Firefox has no offscreen document, so no text detection: ${name}`);
+      }
+      assert.doesNotMatch(fs.readFileSync(path.join(staging, 'src/offscreen/offscreen.html'), 'utf8'), /text-detect/);
       assert.equal(manifest.browser_specific_settings.gecko.id, 'huaci@huaci.app');
       assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required, ['authenticationInfo', 'websiteContent']);
       assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.optional, ['technicalAndInteraction']);
     } else {
+      assert.equal(manifest.content_security_policy.extension_pages, "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'");
+      for (const name of ['vendor/onnxruntime/ort-wasm-simd-threaded.wasm', 'vendor/pp-ocr/inference.onnx', 'offscreen/text-detect-worker.mjs']) {
+        assert.ok(fs.existsSync(path.join(staging, 'src', name)), name);
+      }
       assert.ok(manifest.permissions.includes('sidePanel') && manifest.side_panel?.default_path === 'src/translate/translate.html', '侧边栏默认打开翻译面板');
       const tiktok = manifest.content_scripts.find((script) => script.js.includes('src/content/tiktok.js'));
       assert.deepEqual(tiktok?.matches, ['https://www.tiktok.com/*'], 'TikTok button only on TikTok, top frame');

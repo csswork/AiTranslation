@@ -3955,6 +3955,9 @@
   "m_7f455e2ff0be83d7": {
     "message": "Genauere Bildübersetzung; neue Funktionen: Absatz per Hover übersetzen, Übersetzungen vorlesen."
   },
+  "m_2f899a84de61c489": {
+    "message": "Audio aus Videos lesen, Spracherkennung durchführen und Untertitel für Videos erzeugen; Textpositionen in Bildern auf diesem Gerät finden"
+  },
   "extensionName": {
     "message": "Huaci – KI-Übersetzer & zweisprachiger Reader"
   },

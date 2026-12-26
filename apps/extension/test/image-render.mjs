@@ -260,7 +260,19 @@ console.log('✓ 圆形选区：只在圆内找字，文字排进内接矩形，
   assert.equal(R.VERTICAL_FORMS['「'], '﹁');
   assert.equal(R.verticalTarget('zh-Hant'), true);
   assert.equal(R.verticalTarget('en'), false, '拉丁文字不竖排');
-  console.log('✓ 按形状排版：竖排、加宽、溢出与贴边');
+  {
+  // 行尾的省略号占地方，要算进长度：以前按能悬挂的标点略过，「……」会伸到气泡外面
+  const measure = (text, size) => [...text].length * size;
+  const rect = { x: 100, y: 100, w: 50, h: 82 };
+  const tall = R.layoutShape('这样啊……抱歉……', rect, { w: 600, h: 900 }, measure, { vertical: true, glyph: 17 });
+  assert.ok(Math.max(...tall.lines.map((l) => [...l].length)) * tall.size * 1.05 <= rect.h + 0.5, '竖排的一列不超出形状');
+  const wide = R.layoutShape('这样啊……', { x: 100, y: 100, w: 80, h: 30 }, { w: 90, h: 900 }, measure, { glyph: 20 });
+  assert.ok(Math.max(...wide.lines.map((l) => measure(l, wide.size))) <= 81.5, '横排也一样');
+  assert.ok(R.layoutShape('阿尼亚·福杰', { x: 0, y: 0, w: 60, h: 66 }, { w: 600, h: 900 }, measure, { vertical: true, glyph: 20 }).lines.every((l) => !l.startsWith('·')), '间隔号不放在行首');
+  const even = R.layoutShape('这个要交给妈妈哦', { x: 0, y: 0, w: 82, h: 89 }, { w: 600, h: 900 }, measure, { vertical: true, glyph: 12 });
+  assert.ok(even.lines.length === 2 && even.lines.every((l) => [...l].length >= 3), `最后一列不只剩一个字：${even.lines}`);
+}
+console.log('✓ 按形状排版：竖排、加宽、溢出与贴边');
 }
 
 /* ---- 按形状排版：左对齐的段落贴左、从上排起；居中的多行各行排匀；竖排各列排匀 ---- */

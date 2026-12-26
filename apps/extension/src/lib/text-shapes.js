@@ -63,6 +63,9 @@
    */
   const ROUND = 0.12;
 
+  /** 按检测行勾形状时，同一段的行与行之间不超过两倍这么宽的空隙填平。 */
+  const JOIN = 0.45;
+
   const DIAG = Math.SQRT2;
 
   /**
@@ -134,7 +137,7 @@
   }
 
   /** 一块的格子：补上被它围住的空格（别的块的格子不动），再分成四连通的几片，返回保留的片。 */
-  function pieces(final, id, gw, gh, bounds) {
+  function pieces(final, id, gw, gh, bounds, keep = KEEP_PART) {
     const x0 = Math.max(0, bounds.x0 - 1);
     const y0 = Math.max(0, bounds.y0 - 1);
     const x1 = Math.min(gw - 1, bounds.x1 + 1);
@@ -190,7 +193,7 @@
       }
     }
     const largest = Math.max(0, ...parts.map((cells) => cells.length));
-    return parts.filter((cells) => cells.length >= largest * KEEP_PART);
+    return parts.filter((cells) => cells.length >= largest * keep);
   }
 
   /**
@@ -674,6 +677,77 @@
     return { em, lines: lines.length, align };
   }
 
+  /** 不同块的格子挨在一起时两边各退一格：轮廓简化会偏出不到一格，留出两格就不会压到对方。 */
+  function separate(final, gw, gh) {
+    const touching = [];
+    for (let i = 0; i < final.length; i += 1) {
+      const id = final[i];
+      if (id < 0) continue;
+      const x = i % gw;
+      const y = (i / gw) | 0;
+      outer: for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
+          const other = final[ny * gw + nx];
+          if (other >= 0 && other !== id) { touching.push(i); break outer; }
+        }
+      }
+    }
+    for (const i of touching) final[i] = -1;
+  }
+
+  /** 单看一段定不下来的，参照旁边的几段：单行文字的对齐方式、同一列表里各项的字号。 */
+  function harmonize(shapes, width, height) {
+    // 只有一行的横排文字看不出对齐方式：和旁边左对齐（右对齐）的多行文字起点对齐的，跟着它
+    // （标题和正文、列表的各项）；找不到就居中（气泡）
+    for (const shape of shapes) {
+      if (shape.vertical || shape.lines > 1 || shape.fallback) continue;
+      const tol = shape.glyph * height * 0.6;
+      const x0 = shape.bounds.x * width;
+      const x1 = (shape.bounds.x + shape.bounds.w) * width;
+      for (const other of shapes) {
+        if (other === shape || other.vertical || other.lines < 2) continue;
+        if (other.align === 'left' && Math.abs(other.bounds.x * width - x0) <= tol) { shape.align = 'left'; break; }
+        if (other.align === 'right' && Math.abs((other.bounds.x + other.bounds.w) * width - x1) <= tol) { shape.align = 'right'; break; }
+      }
+    }
+    // 同一列表里同一种样式的几项（起点对齐、量出的字号或单行形状的高矮相差不到四成）用同一个字号：每项单独量时，
+    // 带下伸笔画的词（Japan、Mongolia）、框画得松紧不同的项量出来有大有小，译文跟着忽大忽小
+    const listed = shapes.filter((shape) => !shape.fallback && !shape.sfx);
+    const root = listed.map((_, i) => i);
+    const find = (i) => (root[i] === i ? i : (root[i] = find(root[i])));
+    for (let i = 0; i < listed.length; i += 1) {
+      for (let j = i + 1; j < listed.length; j += 1) {
+        const a = listed[i];
+        const b = listed[j];
+        if (a.vertical !== b.vertical) continue;
+        const least = Math.min(a.glyph, b.glyph) * height;
+        // 字号量偏了的单行项（量成了 x 高度），形状的高矮仍和同列的其他项差不多
+        const across = (shape) => (shape.vertical ? shape.bounds.w * width : shape.bounds.h * height);
+        const single = a.lines <= 1 && b.lines <= 1;
+        if (Math.max(a.glyph, b.glyph) / Math.min(a.glyph, b.glyph) > 1.4 &&
+          !(single && Math.max(across(a), across(b)) / Math.min(across(a), across(b)) <= 1.4)) continue;
+        // 横排看左边，竖排看上边
+        const offset = a.vertical ? Math.abs(a.bounds.y - b.bounds.y) * height : Math.abs(a.bounds.x - b.bounds.x) * width;
+        if (offset <= least * 0.6) root[find(i)] = find(j);
+      }
+    }
+    const styles = new Map();
+    listed.forEach((shape, i) => {
+      const key = find(i);
+      if (!styles.has(key)) styles.set(key, []);
+      styles.get(key).push(shape);
+    });
+    for (const group of styles.values()) {
+      if (group.length < 3) continue;
+      const sizes = group.map((shape) => shape.glyph).sort((a, b) => a - b);
+      const median = sizes[sizes.length >> 1];
+      for (const shape of group) shape.glyph = median;
+    }
+  }
+
   /**
    * 把识别出的文字块勾成互不重叠的多边形。
    * @param ctx 送检那份画布（读不到像素时传 null，退回矩形）
@@ -946,24 +1020,7 @@
       }
     }
 
-    // 不同块的格子挨在一起时两边各退一格：轮廓简化会偏出不到一格，留出两格就不会压到对方
-    const touching = [];
-    for (let i = 0; i < final.length; i += 1) {
-      const id = final[i];
-      if (id < 0) continue;
-      const x = i % gw;
-      const y = (i / gw) | 0;
-      outer: for (let dy = -1; dy <= 1; dy += 1) {
-        for (let dx = -1; dx <= 1; dx += 1) {
-          const nx = x + dx;
-          const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
-          const other = final[ny * gw + nx];
-          if (other >= 0 && other !== id) { touching.push(i); break outer; }
-        }
-      }
-    }
-    for (const i of touching) final[i] = -1;
+    separate(final, gw, gh);
 
     // 收边：每块填平自己的凹口（只填没人要的格子，和别的块之间仍隔两格）。退回模型矩形的块本来就是方的，不用收
     for (const item of items) {
@@ -1020,53 +1077,410 @@
         fallback: item.fallback,
       });
     }
-    // 只有一行的横排文字看不出对齐方式：和旁边左对齐（右对齐）的多行文字起点对齐的，跟着它
-    // （标题和正文、列表的各项）；找不到就居中（气泡）
-    for (const shape of shapes) {
-      if (shape.vertical || shape.lines > 1 || shape.fallback) continue;
-      const tol = shape.glyph * height * 0.6;
-      const x0 = shape.bounds.x * width;
-      const x1 = (shape.bounds.x + shape.bounds.w) * width;
-      for (const other of shapes) {
-        if (other === shape || other.vertical || other.lines < 2) continue;
-        if (other.align === 'left' && Math.abs(other.bounds.x * width - x0) <= tol) { shape.align = 'left'; break; }
-        if (other.align === 'right' && Math.abs((other.bounds.x + other.bounds.w) * width - x1) <= tol) { shape.align = 'right'; break; }
-      }
-    }
-    // 同一列表里同一种样式的几项（起点对齐、量出的字号或单行形状的高矮相差不到四成）用同一个字号：每项单独量时，
-    // 带下伸笔画的词（Japan、Mongolia）、框画得松紧不同的项量出来有大有小，译文跟着忽大忽小
-    const listed = shapes.filter((shape) => !shape.fallback && !shape.sfx);
-    const root = listed.map((_, i) => i);
-    const find = (i) => (root[i] === i ? i : (root[i] = find(root[i])));
-    for (let i = 0; i < listed.length; i += 1) {
-      for (let j = i + 1; j < listed.length; j += 1) {
-        const a = listed[i];
-        const b = listed[j];
-        if (a.vertical !== b.vertical) continue;
-        const least = Math.min(a.glyph, b.glyph) * height;
-        // 字号量偏了的单行项（量成了 x 高度），形状的高矮仍和同列的其他项差不多
-        const across = (shape) => (shape.vertical ? shape.bounds.w * width : shape.bounds.h * height);
-        const single = a.lines <= 1 && b.lines <= 1;
-        if (Math.max(a.glyph, b.glyph) / Math.min(a.glyph, b.glyph) > 1.4 &&
-          !(single && Math.max(across(a), across(b)) / Math.min(across(a), across(b)) <= 1.4)) continue;
-        // 横排看左边，竖排看上边
-        const offset = a.vertical ? Math.abs(a.bounds.y - b.bounds.y) * height : Math.abs(a.bounds.x - b.bounds.x) * width;
-        if (offset <= least * 0.6) root[find(i)] = find(j);
-      }
-    }
-    const styles = new Map();
-    listed.forEach((shape, i) => {
-      const key = find(i);
-      if (!styles.has(key)) styles.set(key, []);
-      styles.get(key).push(shape);
-    });
-    for (const group of styles.values()) {
-      if (group.length < 3) continue;
-      const sizes = group.map((shape) => shape.glyph).sort((a, b) => a - b);
-      const median = sizes[sizes.length >> 1];
-      for (const shape of group) shape.glyph = median;
-    }
+    harmonize(shapes, width, height);
     return { shapes, small };
+  }
+
+  /**
+   * 按检测出的一行，量字号、底色和字的颜色。位置已经准了，这里只看像素。
+   * 底色：先取框外一圈最常见的颜色，量出字的上下边以后改取紧挨着字的那一条（框比气泡大时，框外是气泡外面的颜色）；
+   * 字的颜色：偏离底色的像素里最常见的一种；它要是正好夹在底色和离底色最远的那种颜色中间，
+   * 就只是笔画边缘的过渡色，改用最远的那种。
+   * 字号有两种量法：沿行的方向投影字的颜色，量出字有多高；中日韩文一个字占一个字号的长度，用行长除以读出的字数。
+   * 检测框的粗细不能直接当字号：它比字大多少忽大忽小（实测 1.0–1.9 倍）。
+   * @param art strangers 认出的画面线条（窄气泡两侧的描边常在框里），量的时候跳过
+   */
+  function lineLook(ctx, width, height, line, vertical, text, art = null) {
+    const Render = globalThis.AITrImageRender;
+    const [p, q, r] = line.quad;
+    const sides = [Math.hypot(q[0] - p[0], q[1] - p[1]), Math.hypot(r[0] - q[0], r[1] - q[1])];
+    const short = Math.min(...sides);
+    const long = Math.max(...sides);
+    const chars = String(text || '').replace(/\s/g, '');
+    const cjk = isCjk(text);
+    // 行长除以字数：框两头各比字长出一点，合起来约 0.4 个字。混着拉丁字母、只有一两个字时不准，不用
+    const pitch = chars.length >= 3 && (chars.match(CJK) || []).length >= chars.length * 0.8 && long > short * 1.5
+      ? Math.min(short, long / (chars.length + 0.4)) : 0; // 字距拉得很开时会偏大，字不会比框还粗
+    const guess = pitch || short / (cjk ? 1.5 : 1.35);
+    const x0 = Math.max(0, Math.floor(line.x0));
+    const y0 = Math.max(0, Math.floor(line.y0));
+    const w = Math.min(width, Math.ceil(line.x1)) - x0;
+    const h = Math.min(height, Math.ceil(line.y1)) - y0;
+    const none = { em: guess, ring: [], ink: null };
+    if (!ctx || w < 4 || h < 4) return none;
+    try {
+      const ring = Render.ringStrips({ x: x0, y: y0, w, h }, width, height, Math.max(2, Math.round(short * 0.09)))
+        .map((strip) => ctx.getImageData(strip.x, strip.y, strip.w, strip.h));
+      const bg = Render.dominantColor(ring);
+      const { data } = ctx.getImageData(x0, y0, w, h);
+      const off = (i, c) => Math.max(Math.abs(data[i] - c.r), Math.abs(data[i + 1] - c.g), Math.abs(data[i + 2] - c.b));
+      const skip = (i) => {
+        if (!art) return false;
+        const x = x0 + ((i / 4) % w) - art.x0;
+        const y = y0 + (((i / 4) / w) | 0) - art.y0;
+        return x >= 0 && y >= 0 && x < art.w && y < art.h && art.kind[y * art.w + x] === 3;
+      };
+      const far = [];
+      let hidden = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const d = off(i, bg);
+        if (d < 64) continue;
+        if (skip(i)) hidden += 1; else far.push(d);
+      }
+      // 字和画面粘成一块时整行都被认作画面：这时不跳过
+      if (hidden > (hidden + far.length) * 0.6) return lineLook(ctx, width, height, line, vertical, text);
+      const most = (least) => {
+        const marked = new Uint8ClampedArray(data.length);
+        for (let i = 0; i < data.length; i += 4) if (off(i, bg) >= least && !skip(i)) marked.set([data[i], data[i + 1], data[i + 2], 255], i);
+        return Render.dominantColor([{ data: marked }]);
+      };
+      const [common, farthest] = far.length ? [most(64), most(Math.max(64, far.sort((c, d) => c - d)[Math.floor(far.length * 0.9)] * 0.7))] : [];
+      const gap = (c, d) => Math.max(Math.abs(c.r - d.r), Math.abs(c.g - d.g), Math.abs(c.b - d.b));
+      const between = common && farthest && gap(common, bg) + gap(common, farthest) <= gap(bg, farthest) * 1.15;
+      const ink = (between ? farthest : common) || null;
+      // 倾斜的字投影会糊成一片
+      if (!ink || Math.abs(Math.sin(2 * Math.atan2(q[1] - p[1], q[0] - p[0]))) > 0.12) return { ...none, ring, ink };
+      const across = vertical ? w : h;
+      const count = new Uint32Array(across);
+      for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) if (off((y * w + x) * 4, ink) <= 60 && !skip((y * w + x) * 4)) count[vertical ? x : y] += 1;
+      // 连着的几排算一条，只隔一两排的接上；留墨最多的那条，旁边的注音、气泡描边是另外几条
+      // 拉丁文字的上伸部分（L、d、F）只有几根竖线，门槛要低
+      const floor = Math.max(1, Math.max(...count) * (cjk ? 0.1 : 0.04));
+      const join = short * 0.06;
+      const runs = [];
+      let best = null;
+      for (let i = 0; i < across; i += 1) {
+        if (count[i] < floor) continue;
+        let run = runs.at(-1);
+        if (run && i - run.end - 1 <= join) { run.end = i; run.mass += count[i]; }
+        else runs.push(run = { start: i, end: i, mass: count[i] });
+        if (!best || run.mass >= best.mass) best = run;
+      }
+      // 字的高度占字号的比例，同 lineMetrics
+      const size = best.end - best.start + 1;
+      // 下伸的字母（g p y）太少时够不上门槛，那一截落在这一条外面，量到的仍是大写字高
+      let below = 0;
+      while (best.end + 1 + below < across && count[best.end + 1 + below] > 0) below += 1;
+      const tail = !cjk && below >= size * 0.15;
+      // 拉丁文字量到的高度：全是 a e o 这样的矮字母只有 0.52 个字号，有大写或上伸部的 0.72，再算上下伸部多 0.2
+      const tall = /[^\p{Ll}\s\p{P}]|[bdfhklt]/u.test(text) ? 0.72 : 0.52;
+      const em = size / (cjk ? 0.92 : /[gjpqy]/.test(text) && !tail ? tall + 0.18 : tall);
+      const trusted = pitch ? Math.abs(Math.log(em / pitch)) < 0.22 : em > short * 0.4 && em < short * (cjk ? 1.05 : 1.5);
+      // 检测框对小字偏松（能比字大近一倍，会压到气泡描边、分隔线）：按量出的上下边收紧。
+      // 其余几条都很细（描边、分隔线）才收；有一定宽度的可能是注音、断开的笔画，收了会露出来。
+      // 少数字母才有的下伸部分没算进这一条里，下边多留一点
+      const from = vertical ? x0 : y0;
+      const fine = runs.every((run) => run === best || run.end - run.start + 1 < size * 0.25);
+      const clip = (unit) => (fine ? [from + best.start - unit * 0.3, from + best.end + 1 + unit * (cjk ? 0.3 : 0.38)] : null);
+      // 字所在的那一条，连同紧挨着的描边（白字黑边）：遮盖让开画面线条时，这里不让
+      const band = (unit) => (fine ? [from + best.start - unit * 0.12, from + best.end + 1 + unit * (cjk ? 0.12 : 0.3)] : null);
+      // 量出的高矮和字数对不上（多半混进了注音）：字号用推算的
+      if (!trusted) return { ...none, ring, ink, clip: clip(guess), band: band(guess) };
+      const beside = [[best.start - em * 0.3, best.start - em * 0.1], [best.end + 1 + em * (tail ? 0.3 : 0.12), best.end + 1 + em * (tail ? 0.42 : 0.32)]]
+        .map(([a, b]) => [Math.max(0, Math.round(from + a)), Math.min(vertical ? width : height, Math.round(from + b))])
+        .filter(([a, b]) => b > a)
+        .map(([a, b]) => (vertical ? ctx.getImageData(a, y0, b - a, h) : ctx.getImageData(x0, a, w, b - a)));
+      return { em, ring: beside.length ? beside : ring, ink, mass: best.mass, clip: clip(em), band: band(em) };
+    } catch {
+      return none;
+    }
+  }
+
+  /**
+   * 认出一段文字周围不是字的线条（气泡描边、伸进来的画面）：偏离底色的像素连成块，
+   * 伸到这几行外面去的、又大又空的一圈就是画面。
+   * @returns {{x0, y0, w, h, kind: Uint8Array, parts: number[][]}|null} kind 是 1 底色、2 字、3 画面；
+   *   parts 是每个字块的外接框 [x0, y0, x1, y1]（画布坐标）。读不到像素、范围太大、底色不干净时返回 null
+   */
+  function strangers(ctx, width, height, lines, em, bg) {
+    if (!ctx || !bg) return null;
+    const x0 = Math.max(0, Math.floor(Math.min(...lines.map((line) => line.x0)) - em));
+    const y0 = Math.max(0, Math.floor(Math.min(...lines.map((line) => line.y0)) - em));
+    const w = Math.min(width, Math.ceil(Math.max(...lines.map((line) => line.x1)) + em)) - x0;
+    const h = Math.min(height, Math.ceil(Math.max(...lines.map((line) => line.y1)) + em)) - y0;
+    // 整页的大段文字不查：量大，旁边也多半没有描边
+    if (w < 1 || h < 1 || w * h > 1_500_000) return null;
+    let data;
+    try { ({ data } = ctx.getImageData(x0, y0, w, h)); } catch { return null; }
+    const dark = (i) => Math.max(Math.abs(data[i * 4] - bg.r), Math.abs(data[i * 4 + 1] - bg.g), Math.abs(data[i * 4 + 2] - bg.b)) >= 64;
+    const slack = em * 0.2;
+    const near = (x, y) => lines.some((line) => x >= line.x0 - slack && x <= line.x1 + slack && y >= line.y0 - slack && y <= line.y1 + slack);
+    const kind = new Uint8Array(w * h);
+    const parts = [];
+    for (let start = 0; start < w * h; start += 1) {
+      if (kind[start]) continue;
+      if (!dark(start)) { kind[start] = 1; continue; }
+      const part = [start];
+      kind[start] = 2;
+      let out = 0;
+      let edge = false;
+      const box = [Infinity, Infinity, -Infinity, -Infinity];
+      for (let k = 0; k < part.length; k += 1) {
+        const i = part[k];
+        const x = i % w;
+        const y = (i / w) | 0;
+        box[0] = Math.min(box[0], x0 + x);
+        box[1] = Math.min(box[1], y0 + y);
+        box[2] = Math.max(box[2], x0 + x);
+        box[3] = Math.max(box[3], y0 + y);
+        if (!near(x0 + x, y0 + y)) out += 1;
+        // 图片自己的边缘不算「伸出去」
+        if ((x === 0 && x0 > 0) || (y === 0 && y0 > 0) || (x === w - 1 && x0 + w < width) || (y === h - 1 && y0 + h < height)) edge = true;
+        for (let ny = Math.max(0, y - 1); ny <= Math.min(h - 1, y + 1); ny += 1) {
+          for (let nx = Math.max(0, x - 1); nx <= Math.min(w - 1, x + 1); nx += 1) {
+            const j = ny * w + nx;
+            if (kind[j]) continue;
+            if (dark(j)) { kind[j] = 2; part.push(j); } else kind[j] = 1;
+          }
+        }
+      }
+      // 又大又空的一圈：小气泡的描边会整个落在检测框里
+      const [bw, bh] = [box[2] - box[0] + 1, box[3] - box[1] + 1];
+      const hollow = Math.min(bw, bh) > em * 1.6 && part.length < bw * bh * 0.2;
+      if (edge || hollow || out > part.length * 0.3) for (const i of part) kind[i] = 3;
+      else parts.push(box);
+    }
+    // 只在干净的底色（气泡、文字框）上才认：照片、渐变底上字的描边、阴影会和画面连成一片，让开就露出旧字的边。
+    // 实测气泡里不挨着字和线条的像素 93% 以上正好是底色，照片上不到 90%；线条只占框里的一小部分
+    let flat = 0;
+    let rest = 0;
+    let art = 0;
+    let all = 0;
+    for (let i = 0; i < w * h; i += 1) {
+      const x = i % w;
+      const y = (i / w) | 0;
+      if (!near(x0 + x, y0 + y)) continue;
+      all += 1;
+      if (kind[i] === 3) art += 1;
+      if (kind[i] !== 1) continue;
+      if ((x > 0 && kind[i - 1] > 1) || (x < w - 1 && kind[i + 1] > 1) || (y > 0 && kind[i - w] > 1) || (y < h - 1 && kind[i + w] > 1)) continue;
+      rest += 1;
+      if (Math.max(Math.abs(data[i * 4] - bg.r), Math.abs(data[i * 4 + 1] - bg.g), Math.abs(data[i * 4 + 2] - bg.b)) <= 16) flat += 1;
+    }
+    if (flat < rest * 0.92 || art > all * 0.12) return null;
+    return { x0, y0, w, h, kind, parts };
+  }
+
+  /**
+   * 遮盖让开画面线条：检测框在字的四周留了边，气泡小的时候会压到描边。画面经过的格子标成 -2（不盖，也不当凹口填平）。
+   * 字所在的那一条始终要盖（记在 core 里），字和描边粘在一起时也不会露出旧字。
+   */
+  function giveWay(item, final, core, g, gw, gh) {
+    const { art, vertical, glyph: em } = item;
+    const keep = (x0, y0, x1, y1) => {
+      for (let gy = Math.max(0, Math.floor(y0 / g)); gy <= Math.min(gh - 1, Math.floor(y1 / g)); gy += 1) {
+        for (let gx = Math.max(0, Math.floor(x0 / g)); gx <= Math.min(gw - 1, Math.floor(x1 / g)); gx += 1) {
+          if (final[gy * gw + gx] === item.id) core[gy * gw + gx] = 1;
+        }
+      }
+    };
+    for (const line of item.lines) {
+      if (!art || !line.band) { keep(line.x0, line.y0, line.x1, line.y1); continue; }
+      const [lo, hi] = vertical ? [line.y0, line.y1] : [line.x0, line.x1];
+      // 两头到第一个、最后一个字为止
+      let first = Infinity;
+      let last = -Infinity;
+      for (const [x0, y0, x1, y1] of art.parts) {
+        const [a, b, c, d] = vertical ? [x0, x1, y0, y1] : [y0, y1, x0, x1];
+        if ((a + b) / 2 < line.band[0] || (a + b) / 2 > line.band[1] || (c + d) / 2 < lo || (c + d) / 2 > hi) continue;
+        first = Math.min(first, c);
+        last = Math.max(last, d);
+      }
+      // 再往外、到框边以内的那一截：满是画面的笔画，多半是和描边粘成一块的字，也要盖；只是描边掠过就不管
+      const glued = (a, b) => {
+        let ink = 0;
+        let area = 0;
+        for (let along = Math.max(0, Math.ceil(a)); along < b; along += 1) {
+          for (let across = Math.max(0, Math.ceil(line.band[0])); across < line.band[1]; across += 1) {
+            const [x, y] = vertical ? [across - art.x0, along - art.y0] : [along - art.x0, across - art.y0];
+            if (x < 0 || y < 0 || x >= art.w || y >= art.h) continue;
+            area += 1;
+            if (art.kind[y * art.w + x] === 3) ink += 1;
+          }
+        }
+        return ink > area * 0.2;
+      };
+      const [inner, outer] = [lo + em * 0.35, hi - em * 0.35];
+      const from = first === Infinity || glued(inner, first) ? inner : first - em * 0.12;
+      const to = last === -Infinity || glued(last, outer) ? outer : last + em * 0.12;
+      if (vertical) keep(line.band[0], from, line.band[1], to);
+      else keep(from, line.band[0], to, line.band[1]);
+    }
+    if (!art) return;
+    for (let y = 0; y < art.h; y += 1) {
+      for (let x = 0; x < art.w; x += 1) {
+        if (art.kind[y * art.w + x] !== 3) continue;
+        // 线条边缘的过渡色也让开
+        for (let dy = -1; dy <= 1; dy += 1) {
+          for (let dx = -1; dx <= 1; dx += 1) {
+            const gx = Math.floor((art.x0 + x + dx) / g);
+            const gy = Math.floor((art.y0 + y + dy) / g);
+            if (gx < 0 || gy < 0 || gx >= gw || gy >= gh) continue;
+            const gi = gy * gw + gx;
+            if (!core[gi] && (final[gi] === item.id || final[gi] === -1)) final[gi] = -2;
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * 按检测出的行勾形状：每段盖住自己那几行（见 text-lines.js），不再从大模型给的框里猜哪些像素是字。
+   * 没有配上行的段落、音效字仍按 findShapes 的老办法。
+   * @param {Array<Array<{quad: number[][], text: string}>>} rows 与 blocks 等长，每段的行，坐标 0-1
+   * @returns 与 findShapes 相同
+   */
+  function shapesFromLines(ctx, width, height, blocks, rows, natural = { w: width, h: height }) {
+    const { measure } = globalThis.AITrTextLines;
+    const g = Math.max(1, Math.ceil(Math.max(width, height) / GRID));
+    const gw = Math.ceil(width / g);
+    const gh = Math.ceil(height / g);
+    const floor = Math.max(SMALL_TEXT_PX * (width / Math.max(1, natural.w)), SMALL_TEXT * Math.min(width, height));
+    const median = (list) => [...list].sort((a, b) => a - b)[list.length >> 1];
+    const items = [];
+    const rest = new Set();
+    let small = 0;
+    blocks.forEach((block, index) => {
+      const lines = rows[index].map(({ quad, text }) => ({ ...measure(quad.map(([x, y]) => [x * width, y * height])), text }));
+      if (!lines.length || block.sfx === true) { rest.add(index); return; }
+      const vertical = block.vertical === true;
+      // 注音比正文细得多，只跟着盖住，不参与量字号、数行数
+      const thickest = Math.max(...lines.map((line) => line.thick));
+      const main = lines.filter((line) => line.thick >= thickest * 0.6);
+      let looks = main.map((line) => lineLook(ctx, width, height, line, vertical, line.text || block.text));
+      // 先按初步的底色认出画面线条，再排除它们重量一遍
+      const art = strangers(ctx, width, height, lines, median(looks.map((look) => look.em)),
+        globalThis.AITrImageRender.dominantColor(looks.flatMap((look) => look.ring)));
+      if (art?.kind.includes(3)) looks = main.map((line) => lineLook(ctx, width, height, line, vertical, line.text || block.text, art));
+      main.forEach((line, i) => { line.clip = looks[i].clip; line.band = looks[i].band; });
+      const glyph = median(looks.map((look) => look.em));
+      if (glyph < floor) { small += 1; return; }
+      // 同一行可能检测成前后几截（词间空得大时），并成一行再数、再看对齐
+      const bands = [];
+      const [from, to] = vertical ? ['x0', 'x1'] : ['y0', 'y1'];
+      for (const line of [...main].sort((m, n) => m[from] - n[from])) {
+        const row = bands.find((r) => Math.min(r[to], line[to]) - Math.max(r[from], line[from]) > 0.5 * Math.min(r[to] - r[from], line[to] - line[from]));
+        if (!row) { bands.push({ x0: line.x0, y0: line.y0, x1: line.x1, y1: line.y1 }); continue; }
+        row.x0 = Math.min(row.x0, line.x0);
+        row.y0 = Math.min(row.y0, line.y0);
+        row.x1 = Math.max(row.x1, line.x1);
+        row.y1 = Math.max(row.y1, line.y1);
+      }
+      // 横排多行：各行起点对齐、终点参差是左对齐，反之右对齐。
+      // 居中的几行长短相近时起点也差不多对齐，所以还要比中线更齐才算
+      let align = 'center';
+      if (!vertical && bands.length >= 2) {
+        const spread = (of) => Math.max(...bands.map(of)) - Math.min(...bands.map(of));
+        const tol = glyph * 0.6;
+        const left = spread((row) => row.x0);
+        const right = spread((row) => row.x1);
+        const middle = spread((row) => (row.x0 + row.x1) / 2);
+        if (left <= tol && right > tol && left < middle) align = 'left';
+        else if (right <= tol && left > tol && right < middle) align = 'right';
+      }
+      const inked = looks.filter((look) => look.ink).sort((a, b) => (b.mass || 0) - (a.mass || 0));
+      items.push({ id: items.length, index, block, lines, art, vertical, glyph, align, count: bands.length,
+        background: globalThis.AITrImageRender.dominantColor(looks.flatMap((look) => look.ring)),
+        ink: inked[0]?.ink || null });
+    });
+
+    // 各行落到格子上。两行的框略有重叠时，格子归离中线更近的那一行
+    const final = new Int32Array(gw * gh).fill(-1);
+    const near = new Float32Array(gw * gh).fill(Infinity);
+    const bounds = items.map(() => ({ x0: gw, y0: gh, x1: -1, y1: -1 }));
+    for (const item of items) {
+      for (const line of item.lines) {
+        const [a, b, , d] = line.quad;
+        const lu = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+        const lv = Math.hypot(d[0] - a[0], d[1] - a[1]) || 1;
+        const u = [(b[0] - a[0]) / lu, (b[1] - a[1]) / lu];
+        const v = [(d[0] - a[0]) / lv, (d[1] - a[1]) / lv];
+        // 沾到一点的格子也算，再留一点边：轮廓简化、倒圆会往里收一点
+        const pad = line.thick * 0.06 + g / 2;
+        for (let gy = Math.max(0, Math.floor((line.y0 - pad) / g)); gy <= Math.min(gh - 1, Math.floor((line.y1 + pad) / g)); gy += 1) {
+          for (let gx = Math.max(0, Math.floor((line.x0 - pad) / g)); gx <= Math.min(gw - 1, Math.floor((line.x1 + pad) / g)); gx += 1) {
+            const px = (gx + 0.5) * g - a[0];
+            const py = (gy + 0.5) * g - a[1];
+            const s = px * u[0] + py * u[1];
+            const t = px * v[0] + py * v[1];
+            if (s < -pad || s > lu + pad || t < -pad || t > lv + pad) continue;
+            const across = ((item.vertical ? gx : gy) + 0.5) * g;
+            if (line.clip && (across < line.clip[0] - g / 2 || across > line.clip[1] + g / 2)) continue;
+            const off = lu < lv ? Math.abs(s - lu / 2) / lu : Math.abs(t - lv / 2) / lv;
+            const gi = gy * gw + gx;
+            if (off >= near[gi]) continue;
+            near[gi] = off;
+            final[gi] = item.id;
+          }
+        }
+      }
+    }
+    for (let i = 0; i < final.length; i += 1) {
+      if (final[i] < 0) continue;
+      const b = bounds[final[i]];
+      const x = i % gw;
+      const y = (i / gw) | 0;
+      if (x < b.x0) b.x0 = x;
+      if (x > b.x1) b.x1 = x;
+      if (y < b.y0) b.y0 = y;
+      if (y > b.y1) b.y1 = y;
+    }
+    // 让开伸进来的气泡描边、画面线条
+    const core = new Uint8Array(gw * gh);
+    for (const item of items) giveWay(item, final, core, g, gw, gh);
+    separate(final, gw, gh);
+    // 同一段的行与行之间、行尾的凹口填平，连成一片
+    for (const item of items) if (bounds[item.id].x1 >= 0) closeGaps(final, item.id, gw, gh, bounds[item.id], (item.glyph * JOIN) / g);
+
+    const shapes = [];
+    for (const item of items) {
+      if (bounds[item.id].x1 < 0) continue;
+      // 让开描边以后，描边外侧会剩下一小条，里面没有字的都不要
+      const polygons = pieces(final, item.id, gw, gh, bounds[item.id], 0)
+        .filter((cells) => cells.some((x, k) => k % 2 === 0 && core[cells[k + 1] * gw + x]))
+        .map(outline)
+        .filter(Boolean)
+        .map((loop) => simplify(loop, Math.max(SIMPLIFY, (item.glyph * SIMPLIFY_EM) / g)))
+        .map((poly) => roundCorners(poly, (item.glyph * ROUND) / g))
+        .map((poly) => poly.map(([x, y]) => [Math.min(1, Math.max(0, (x * g) / width)), Math.min(1, Math.max(0, (y * g) / height))]));
+      if (!polygons.length) continue;
+      const xs = polygons.flat().map((p) => p[0]);
+      const ys = polygons.flat().map((p) => p[1]);
+      const x0 = Math.min(...xs);
+      const y0 = Math.min(...ys);
+      shapes.push({
+        index: item.index, text: item.block.text, box: item.block.box, polygons,
+        bounds: { x: x0, y: y0, w: Math.max(...xs) - x0, h: Math.max(...ys) - y0 },
+        glyph: item.glyph / height, vertical: item.vertical, align: item.align, lines: item.count,
+        background: item.background, ink: item.ink, sfx: false, fallback: false,
+      });
+    }
+    if (rest.size) {
+      // 老办法要看到全部段落才分得清归属，算完只取没配上行的那几段
+      const old = findShapes(ctx, width, height, blocks, natural).shapes.filter((shape) => rest.has(shape.index));
+      small += rest.size - old.length;
+      shapes.push(...old);
+      shapes.sort((a, b) => a.index - b.index);
+    }
+    harmonize(shapes, width, height);
+    return { shapes, small };
+  }
+
+  /**
+   * 自动识别用的入口：本机检测到了每一行的位置就按行勾，否则、或者中途出任何错，都按 findShapes 的老办法。
+   * @param {{lines, read}|null} located text-lines.js 的 find 结果
+   */
+  function placeShapes(ctx, width, height, blocks, located, natural = { w: width, h: height }) {
+    if (ctx && located) {
+      try {
+        const rows = globalThis.AITrTextLines.match(blocks, located, width, height);
+        const found = rows && shapesFromLines(ctx, width, height, blocks, rows, natural);
+        if (found?.shapes.length) return found;
+      } catch (err) {
+        console.warn('[Huaci] image text lines:', err?.message);
+      }
+    }
+    return findShapes(ctx, width, height, blocks, natural);
   }
 
   /**
@@ -1089,5 +1503,5 @@
     }
   }
 
-  globalThis.AITrTextShapes = { GRID, findShapes, measureGlyph, outline, simplify, roundCorners, priorEm, lineMetrics, coverage, isCjk };
+  globalThis.AITrTextShapes = { GRID, findShapes, shapesFromLines, placeShapes, measureGlyph, outline, simplify, roundCorners, priorEm, lineMetrics, coverage, isCjk };
 })();

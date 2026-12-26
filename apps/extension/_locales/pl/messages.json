@@ -3955,6 +3955,9 @@
   "m_7f455e2ff0be83d7": {
     "message": "Dokładniejsze tłumaczenie obrazów; nowe funkcje: tłumaczenie akapitu po najechaniu kursorem, odczytywanie tłumaczeń na głos."
   },
+  "m_2f899a84de61c489": {
+    "message": "Odczytuj dźwięk z filmów, wykonuj rozpoznawanie mowy i generuj napisy do filmów; lokalizuj tekst na obrazach na tym urządzeniu"
+  },
   "extensionName": {
     "message": "Huaci – tłumacz AI i czytnik dwujęzyczny"
   },

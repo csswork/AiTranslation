@@ -100,6 +100,7 @@ const collect = async (iter) => { let out = ''; for await (const chunk of iter) 
   const image = { image: 'data:image/png;base64,AAAA', imageSize: { width: 10, height: 10 }, settings, purpose: 'regions' };
   await P.readImageText({ ...image, surface: 'screenshot' });
   await P.readImageText({ ...image });
+  await P.readImageText({ ...image, purpose: 'lines' }); // 同一次图片翻译的第二步，不另计
   await idle();
   assert.deepEqual(await counts(), ['image/openai/1/0', 'screenshot/openai/2/0', 'stream/openai/1/0']);
   console.log('✓ 截图翻译与在线视频双语字幕单独计数');

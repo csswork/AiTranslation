@@ -12,7 +12,7 @@
  *                    可带 surface（扩展里的使用场景，见 SURFACES），用于响应速度和功能报表。
  *   POST /alternatives 其他译法（双语阅读里点译文的词）：给出可直接替换选中部分的几种说法，按原文段落字数扣点
  *   POST /usage-share 用户自愿分享的功能使用记录（自带 Key / DeepL / 本机翻译的按天计数，不含内容），见 usage/shared.js
- *   POST /read-image 托管图片识别（purpose: 'regions' 时只找值得翻译的文字范围，'regions-sfx' 时连音效字一起找）；文字随后走 /translate，按实际文字扣点
+ *   POST /read-image 托管图片识别（purpose: 'regions' 时只找值得翻译的文字范围，'regions-sfx' 时连音效字一起找，'lines' 时读扩展在本机裁好、印上编号的各行文字）；文字随后走 /translate，按实际文字扣点
  *
  * 认证用 Authorization: Bearer <扩展会话令牌>，不用 Cookie，所以不受站内表单的同源校验约束；
  * 只接受扩展会话（网页会话不能调用）。跨源请求头只发给允许的扩展来源（chrome-extension://<ID>）。
@@ -25,6 +25,7 @@ import { accountState, activeSubscription } from '../billing/entitlements.js';
 import { creditBalance, refundCredits, reserveCredits } from '../credits/ledger.js';
 import { countCharacters, creditsToUnits, displayCredits } from '../credits/units.js';
 import { transaction } from '../db/index.js';
+import { IMAGE_PURPOSES } from '../translation/hosted.js';
 import { createGuest, ipHash, mergeGuest } from '../guest/index.js';
 import { requestClient } from '../http/client.js';
 import { clientAddress, createRateLimiter, limitBody, requestCountry } from '../http/security.js';
@@ -378,7 +379,7 @@ export function extensionApi({ config, pool, settings, hosted = null, log = cons
         meta?.latencyMs ?? null, error, precheckMs, since(c)]);
     let result;
     try {
-      result = await hosted.readImageText({ image: body.image, purpose: ['regions', 'regions-sfx'].includes(body.purpose) ? body.purpose : 'text' });
+      result = await hosted.readImageText({ image: body.image, purpose: IMAGE_PURPOSES.includes(body.purpose) ? body.purpose : 'text' });
     } catch (err) {
       // 不把模型响应或请求内容写进日志；识别没有扣点，不需要写返还流水。
       const state = await status(user);

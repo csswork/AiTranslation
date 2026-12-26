@@ -736,13 +736,27 @@ async function ensureOffscreen() {
   offscreenTask ??= chrome.offscreen
     .createDocument({
       url: OFFSCREEN_URL,
-      reasons: ['USER_MEDIA'],
-      justification: t("读取视频的声音，做语音识别，生成视频字幕"),
+      reasons: ['USER_MEDIA', 'WORKERS'],
+      justification: t("读取视频的声音，做语音识别，生成视频字幕；在本机找出图片里文字的位置"),
     })
     .finally(() => {
       offscreenTask = null;
     });
   await offscreenTask;
+}
+
+/**
+ * 图片翻译：在本机找出每一行文字的位置（见 src/offscreen/text-detect.js）。图片只交给本机的 offscreen 文档，不联网。
+ * 只收送检用的 data: 图片，不收网址。Firefox 没有 offscreen 文档，直接回错误，页面退回按笔画勾形状。
+ */
+async function detectText({ image, frame }) {
+  if (!chrome.offscreen) throw new Error('detect_unsupported');
+  const share = (v) => typeof v === 'number' && v > 0 && v <= 1;
+  if (!/^data:image\/(jpeg|png|webp);base64,/.test(String(image)) || !share(frame?.w) || !share(frame?.h)) throw new Error('detect_invalid');
+  await ensureOffscreen();
+  const reply = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'text-detect', image, frame: { w: frame.w, h: frame.h } });
+  if (!reply?.ok) throw new Error(reply?.error || 'detect_failed');
+  return reply.lines;
 }
 
 /** 问 offscreen 文档：这个标签页的字幕是不是正开着。 */
@@ -970,6 +984,8 @@ chrome.runtime.onConnect.addListener((port) => {
       if (message.type === 'read-image') {
         const result = await AITrProviders.readImageText({ ...options, image: message.image, imageSize: message.imageSize, purpose: message.purpose, surface: message.surface === 'screenshot' ? 'screenshot' : 'image', model: AITrSettings.visionModel(settings.provider) });
         reply = { ok: true, blocks: result.blocks };
+      } else if (message.type === 'detect-text') {
+        reply = { ok: true, lines: await detectText(message) };
       } else if (message.type === 'translate-batch') {
         // refused：平台拒绝处理（内容审查）、保留了原文的段落序号，整站翻译据此在页面上提示
         let refused = [];

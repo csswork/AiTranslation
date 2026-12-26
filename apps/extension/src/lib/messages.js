@@ -964,7 +964,8 @@ globalThis.AITrMessageIds = {
   "续买": "m_cd5a320e3c08eb5e",
   "一次性年付": "m_eba92516b5ae87d0",
   "一次性月付": "m_bd46b6fa7a35eb7e",
-  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "m_7f455e2ff0be83d7"
+  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "m_7f455e2ff0be83d7",
+  "读取视频的声音，做语音识别，生成视频字幕；在本机找出图片里文字的位置": "m_2f899a84de61c489"
 };
 globalThis.AITrEnglish = {
   "跟随浏览器": "Follow browser",
@@ -1931,5 +1932,6 @@ globalThis.AITrEnglish = {
   "续买": "Renew",
   "一次性年付": "One-time annual payment",
   "一次性月付": "One-time monthly payment",
-  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "More accurate image translation; new features: hover to translate a paragraph, read translations aloud."
+  "图片翻译更准；新功能：悬停翻译一段、朗读译文。": "More accurate image translation; new features: hover to translate a paragraph, read translations aloud.",
+  "读取视频的声音，做语音识别，生成视频字幕；在本机找出图片里文字的位置": "Read audio from videos, perform speech recognition, and generate video subtitles; locate text in images on this device"
 };

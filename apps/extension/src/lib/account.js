@@ -474,7 +474,7 @@
   async function readImageText({ image, purpose, surface, signal }) {
     const data = await hostedRequest('/read-image', {
       image,
-      ...(purpose === 'regions' || purpose === 'regions-sfx' ? { purpose } : {}),
+      ...(['regions', 'regions-sfx', 'lines'].includes(purpose) ? { purpose } : {}),
       ...(surface === 'screenshot' ? { surface } : {}),
     }, signal);
     if (typeof data.raw !== 'string') throw new AccountError(t('识别失败'), 'invalid_response');

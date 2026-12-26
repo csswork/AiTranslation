@@ -986,7 +986,7 @@
   /** 整行只有左引号、左括号。 */
   const OPENERS = /^[“‘「『（【《〈(]+$/;
   /** 中文标点不放在行首：把它挂到上一行末尾。 */
-  const NO_LINE_START = /^[，。、；：？！）】」』》〉…”’,.;:?!)\]}%]/;
+  const NO_LINE_START = /^[，。、；：？！）】」』》〉…”’,.;:?!)\]}%·・‧]/;
 
   function wrap(text, width, size, measure) {
     const lines = [];
@@ -1025,8 +1025,8 @@
     return lines;
   }
 
-  /** 挂在行尾的标点允许超出一点，不算放不下。 */
-  const HANGING = /[，。、；：？！）】」』》〉…”’,.;:?!)\]}%]+$/;
+  /** 挂在行尾的一个标点允许超出一点，不算放不下。省略号、连着的几个标点占地方，要算进长度，否则会伸出气泡。 */
+  const HANGING = /[，。、；：？！）】」』》〉”’,.;:?!)\]}%]$/;
 
   /**
    * 在 width×height 里排下文字：二分找能放下的最大字号。
@@ -1179,9 +1179,13 @@
         let lines = wrapVertical(text, rect.h, size);
         // 各列排匀：最后一列只剩一两个字时，把每列的字数摊平（列数不变）
         if (lines.length > 1) {
-          const total = lines.reduce((sum, l) => sum + graphemes(l).length, 0);
-          const even = wrapVertical(text, (Math.ceil(total / lines.length) + 0.5) * size * VERTICAL_ADVANCE, size);
-          if (even.length <= lines.length) lines = even;
+          const counts = lines.map((l) => graphemes(l).length);
+          const total = counts.reduce((sum, n) => sum + n, 0);
+          // 从最匀的字数试起；词不拆开时可能多出一列，每列再多放一个字
+          for (let n = Math.ceil(total / lines.length); n < Math.max(...counts); n += 1) {
+            const even = wrapVertical(text, (n + 0.5) * size * VERTICAL_ADVANCE, size);
+            if (even.length <= lines.length) { lines = even; break; }
+          }
         }
         const w = lines.length * size * lineHeight;
         const h = Math.max(...lines.map((l) => graphemes(l.replace(HANGING, '')).length)) * size * VERTICAL_ADVANCE;

@@ -61,6 +61,18 @@ test('找文字范围用单独的提示词：整块框住、忽略小字，返�
   assert.doesNotMatch(body.messages[0].content, /Ignore small text/, '未知用途按普通识图处理');
 });
 
+test('读编号拼图：单独的提示词，只回传编号与文字', async () => {
+  let body;
+  const hosted = createHostedTranslator(config, { fetchImpl: async (url, init) => {
+    body = JSON.parse(init.body);
+    return Response.json({ choices: [{ message: { content: '[{"id":1,"text":"Hi","box":[1,2,3,4],"html":"<b>"},{"id":"2","text":""},{"text":"x"}]' } }] });
+  } });
+  const result = JSON.parse((await hosted.readImageText({ image, purpose: 'lines' })).raw);
+  assert.match(body.messages[0].content, /contact sheet/);
+  assert.equal(body.temperature, 0);
+  assert.deepEqual(result, [{ text: 'Hi', id: 1 }, { text: '', id: 2 }, { text: 'x' }]);
+});
+
 test('空图、错误坐标与非 JSON 回复；错误不包含识别内容，不向未验证视觉能力的备用服务商发送图片', async () => {
   let content = '[]', status = 200, calls = 0;
   const hosted = createHostedTranslator(config, { fetchImpl: async () => {
