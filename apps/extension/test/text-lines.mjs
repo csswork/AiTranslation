@@ -293,4 +293,29 @@ const hold = (shape, glyphs, note) => { for (const g of glyphs) for (const [x, y
   console.warn = warn;
   assert.equal(S.placeShapes(null, W, H, blocks, located).shapes[0].fallback, true, '读不到像素时退回模型的矩形');
 }
-console.log('✓ 按文字配对、失败时返回 null、按检测出的行勾形状');
+{
+  // 字号统一：高 1000 的图，数字都是像素
+  const shape = (glyph, lines, x, h, extra = {}) => ({ glyph: glyph / H, lines, vertical: false, align: 'left', bounds: { x: x / W, y: 0, w: 0.2, h: h / H }, ...extra });
+  const sizes = (list) => { S.evenSizes(list, W, H); return list.map((s) => Math.round(s.glyph * H * 10) / 10); };
+  // 上下对齐的卡片：标题 21-23、正文 15-16，起点相同。正文不能被拉到标题的字号，各卡片的正文、标题各自一致
+  const cards = sizes([shape(20.8, 1, 64, 30), shape(15.6, 6, 62, 114), shape(23.3, 2, 66, 52), shape(15.6, 6, 62, 112), shape(22.2, 2, 416, 50), shape(15.3, 6, 414, 112)]);
+  assert.equal(new Set([cards[0], cards[2], cards[4]]).size, 1, `标题一致：${cards}`);
+  assert.equal(new Set([cards[1], cards[3], cards[5]]).size, 1, `正文一致，不管在哪一列：${cards}`);
+  assert.ok(cards[1] < 16 && cards[0] > 20, `标题仍比正文大：${cards}`);
+  // 大小连续变化时按档切开，不会一段拉一段串成同一个字号
+  const steps = sizes([10, 11, 12, 13.2, 14.5, 16, 17.6, 19.4].map((v) => shape(v, 2, 50, 40)));
+  assert.ok(steps[0] < 12 && steps.at(-1) > 17, `不串成一档：${steps}`);
+  // 单行量偏了（13.9，框只矮两成）：跟着同一列里一致的几段；本来就小一号的（框也细同样多）不动
+  assert.equal(sizes([shape(13.9, 1, 1014, 27), shape(19.4, 1, 1011, 33), shape(19.4, 1, 1011, 30), shape(20, 1, 1011, 33)])[0], 19.4);
+  assert.equal(sizes([shape(15.8, 1, 1014, 27), shape(19.4, 1, 1011, 33), shape(19.4, 1, 1011, 33), shape(19.4, 1, 1011, 33)])[0], 15.8);
+  // 横排、竖排不互相影响；没找到位置的矩形不参与
+  assert.deepEqual(sizes([shape(20, 2, 50, 40), shape(21, 2, 50, 40, { vertical: true }), shape(21, 2, 50, 40, { fallback: true })]), [20, 21, 21]);
+
+  // 标题和正文并成一段：字号按正文；竖排混着注音的不按字数算，仍取中位数
+  const line = (em, thick, chars) => ({ em, thick, chars });
+  const merged = [line(23.6, 19.1, 16), line(23.6, 18.1, 8), line(16.7, 14.9, 34), line(11.1, 13.6, 35), line(15.6, 15.4, 27)];
+  assert.equal(S.bodySize(merged, false), 15.6);
+  assert.equal(S.bodySize([line(7.7, 25, 9), line(7.9, 25.4, 10), line(12, 18.1, 5), line(15.8, 17.5, 2)], true), 12);
+  assert.equal(S.bodySize([line(29.2, 19.5, 11), line(25, 17.9, 11), line(30.6, 19.5, 10), line(33.3, 18.8, 8)], false), 30.6, '一样粗的几行照旧取中位数');
+}
+console.log('✓ 按文字配对、失败时返回 null、按检测出的行勾形状、字号统一');

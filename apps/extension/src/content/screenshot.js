@@ -780,14 +780,7 @@
       const items = worth
         .map((shape, i) => ({ ...shape, translation: String(reply.texts[i] || '').trim() }))
         .filter((shape) => shape.translation && shape.translation !== shape.source.trim())
-        .map((shape) => {
-          const rect = { x: shape.bounds.x * width, y: shape.bounds.y * height, w: shape.bounds.w * width, h: shape.bounds.h * height };
-          return {
-            ...shape,
-            sample: Render.sampleAt(ctx, rect, width, height),
-            gradient: shape.sfx ? null : Render.gradientAt(ctx, rect, width, height, shape.background),
-          };
-        });
+        .map((shape) => ({ ...shape, ...Render.backdrop(ctx, width, height, shape) }));
       if (!items.length) { say(t('图中没有需要翻译的文字'), 'note'); return; }
       const laid = Render.layoutShapes(items, natural, targetId);
       const overlay = document.createElement('canvas');

@@ -182,6 +182,28 @@
   const MAX_SQUARE = 2048;
 
   /**
+   * 网页上一张 <img> 的真实像素尺寸，以及按这个尺寸画图、裁图该用的那份。
+   * 网页用 srcset（或图片自带分辨率信息）时，naturalWidth 是按显示宽度折算过的：1024 宽的图会报成 500，
+   * 照它取图等于先把图缩小一半再识别；而 drawImage 裁图按真实像素算，照折算的坐标裁，位置也全是错的。
+   * 所以在本机解码一次看真实尺寸（不经网络），和报的不一样就改用解码出的位图。
+   * 解不了的（没有固有尺寸的 SVG 等）照旧用 naturalWidth。
+   */
+  async function actualPixels(img) {
+    const reported = { source: img, w: img.naturalWidth || img.width, h: img.naturalHeight || img.height };
+    if (!reported.w || !reported.h) return reported;
+    try {
+      const bitmap = await createImageBitmap(img);
+      if (bitmap.width === reported.w && bitmap.height === reported.h) {
+        bitmap.close();
+        return reported;
+      }
+      return { source: bitmap, w: bitmap.width, h: bitmap.height };
+    } catch {
+      return reported;
+    }
+  }
+
+  /**
    * 把画布上的一块补白成正方形送检（原图放在左上角）。
    * 视觉模型对非正方形的图给出的坐标很不稳定：同一张 1220×1602 的漫画连识三次，
    * 有两次下半部分整体下移两成；补成正方形后三次都对得上（IoU 0.66-0.71，
@@ -268,6 +290,7 @@
     mergeBlocks,
     cutTiles,
     MAX_SQUARE,
+    actualPixels,
     squareImage,
     fromSquare,
     squareParts,

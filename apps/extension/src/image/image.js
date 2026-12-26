@@ -14,6 +14,8 @@
   const L = globalThis.AITrLang;
   const R = globalThis.AITrImageRender;
   const Regions = globalThis.AITrRegions;
+  const Shapes = globalThis.AITrTextShapes;
+  const TextLines = globalThis.AITrTextLines;
 
   /**
    * 送检尺寸限制。按「总像素」而不是「最长边」来限——
@@ -47,6 +49,8 @@
   /** 当前图片：displaySrc 用于显示，sendSrc 用于送检，size 是送检时的尺寸 */
   let image = null;
   let blocks = [];
+  /** 按文字形状盖的那几段，已经排好版（原图像素）；预览和导出用同一份。 */
+  let laid = [];
   /** 最近一次识别的原始结果，切换坐标制式时在本地重算，不用重新请求。 */
   let lastResult = null;
 
@@ -183,6 +187,7 @@
     el.target.disabled = el.provider.disabled = el.model.disabled = false;
     image = null;
     blocks = [];
+    laid = [];
     lastResult = null;
     controller?.abort();
     controller = null;
@@ -213,8 +218,10 @@
   function renderBlocks(list) {
     blocks = list;
     el.overlay.className = `overlay mode-${el.mode.value}`;
+    laid = layoutTraced(list);
 
     el.overlay.replaceChildren(
+      ...(laid.length ? [Object.assign(document.createElement('canvas'), { className: 'layer' })] : []),
       ...list.map((item, index) => {
         // 不盖在图上的三种情况：没有坐标、纯数字符号无需翻译、
         // 以及译文和原文一模一样（盖上去等于什么也没做，只是挡住原图）
@@ -224,15 +231,20 @@
         const node = document.createElement('div');
         node.className = 'box';
         node.dataset.index = String(index);
-        // 用百分比定位：图片怎么缩放都不用重算
-        node.style.left = `${item.box.x * 100}%`;
-        node.style.top = `${item.box.y * 100}%`;
-        node.style.width = `${item.box.w * 100}%`;
-        node.style.height = `${item.box.h * 100}%`;
+        // 用百分比定位：图片怎么缩放都不用重算。本机检测到位置的，框就是文字实际所在的范围
+        const frame = item.traced ? item.traced.bounds : item.box;
+        node.style.left = `${frame.x * 100}%`;
+        node.style.top = `${frame.y * 100}%`;
+        node.style.width = `${frame.w * 100}%`;
+        node.style.height = `${frame.h * 100}%`;
+        node.title = item.translation || item.text;
+        node.addEventListener('mouseenter', () => highlight(index, true));
+        node.addEventListener('mouseleave', () => highlight(index, false));
+        if (item.traced) return node; // 译文画在 .layer 那一层
         // 方框按识别坐标画（「只看方框」要如实反映坐标准不准）；译文的遮盖范围
         // 和导出图片一样按笔画校正，读不到像素或找不到笔画时退回按框放宽
         if (item.cover === undefined) {
-          const others = list.filter((o) => o !== item && o.box && !o.skipped && !o.sameAsSource);
+          const others = list.filter((o) => o !== item && o.box && !o.traced && !o.skipped && !o.sameAsSource);
           const refined = image?.ctx ? R.refineCover(image.ctx, image.size.width, image.size.height, item, others) : null;
           item.cover = refined?.cover || R.coverBox(item, image?.natural);
           if (refined) item.fontMax = refined.fontMax;
@@ -262,11 +274,8 @@
         }
         fill.textContent = item.translation || item.text;
         fill.dir = 'auto';
-        // 小框放不下时会裁切，鼠标悬停能看到完整内容
-        node.title = item.translation || item.text;
+        // 小框放不下时会裁切，鼠标悬停能看到完整内容（上面的 title）
         node.appendChild(fill);
-        node.addEventListener('mouseenter', () => highlight(index, true));
-        node.addEventListener('mouseleave', () => highlight(index, false));
         return node;
       })
     );
@@ -314,12 +323,48 @@
   const exportable = () =>
     blocks.filter((b) => b.box && b.translation && !b.skipped && !b.sameAsSource);
 
+  /**
+   * 本机检测到了每一行的位置时，给各段配上按文字勾的形状（traced），画法和右键翻译一样。
+   * 没检测到、配不上的段落是 null，仍按模型的框盖矩形。
+   */
+  function trace(list, located) {
+    const plain = list.map((b) => ({ ...b, traced: null }));
+    if (!located || !image?.ctx) return plain;
+    const words = plain.filter((b) => b.box && L.shouldOffer(b.text));
+    const { width, height } = image.size;
+    const found = Shapes.locatedShapes(image.ctx, width, height, words, located, image.natural);
+    for (const shape of found?.shapes || []) words[shape.index].traced = shape;
+    return plain;
+  }
+
+  function layoutTraced(list) {
+    const items = list
+      .filter((b) => b.traced && b.translation && !b.skipped && !b.sameAsSource)
+      .map((b) => ({ ...b.traced, source: b.text, translation: b.translation.trim(),
+        ...R.backdrop(image.ctx, image.size.width, image.size.height, b.traced) }));
+    return items.length ? R.layoutShapes(items, image.natural, el.target.value) : [];
+  }
+
+  const fillOptions = () => ({ fill: el.fill.value, custom: el.fillColor.value });
+
+  function drawLayer() {
+    const layer = el.overlay.querySelector('.layer');
+    if (!layer || !image) return;
+    const { w, h } = image.natural;
+    const scale = Math.min(1, 2400 / Math.max(w, h));
+    layer.width = Math.max(1, Math.round(w * scale));
+    layer.height = Math.max(1, Math.round(h * scale));
+    R.drawShapes(layer.getContext('2d'), laid, scale, fillOptions());
+  }
+
   /** 按背景选项给覆盖层上色。相近色在渲染时已采样，切换选项不用重新取像素。 */
   function applyFill() {
+    drawLayer();
     for (const node of el.overlay.querySelectorAll('.box')) {
       const item = blocks[Number(node.dataset.index)];
       const color = R.paint(el.fill.value, el.fillColor.value, item?.sample);
       const fill = node.querySelector('.fill');
+      if (!fill) continue;
       fill.style.background = color.bg;
       fill.style.color = color.fg;
     }
@@ -411,7 +456,7 @@
       });
       const result = reuse && same ? lastResult
         : regions.length ? await readRegionText(regions, read)
-        : await readWhole(read);
+        : await readWhole(read, { settings: requestSettings, signal });
       if (signal.aborted) return;
 
       lastResult = result;
@@ -486,8 +531,9 @@
   /**
    * 识别整张图：和右键翻译一样补白成正方形送检，长图先切块再合并；
    * 读不到像素（跨域）时只能按网址整张送检。
+   * 每行文字的位置由本机检测给出（lib/text-lines.js），与识图同时进行；检测不了时按模型的框盖。
    */
-  async function readWhole(read) {
+  async function readWhole(read, { settings: requestSettings, signal }) {
     if (!image.ctx) {
       const result = await read(image.sendSrc, image.size);
       return { ...result, blocks: result.blocks.map((b) => ({ ...b, text: Regions.flatten(b.text) })) };
@@ -495,6 +541,18 @@
     const T = globalThis.AITrTiles;
     const { canvas } = image.ctx;
     const { parts, plan } = T.squareParts(canvas, canvas.width, canvas.height);
+    const locating = TextLines.find({
+      grabbed: { parts, plan, fullHeight: canvas.height, width: canvas.width, height: canvas.height, natural: image.natural, source: image.el },
+      // 检测在 offscreen 文档里做，要经 service worker；读字和其他识图一样由本页直接请求，用页面上选的模型
+      request: async (message) => {
+        if (message.type === 'detect-text') return globalThis.AITrRequests.request(message, { signal });
+        const { blocks: rows } = await P.readImageText({
+          image: message.image, imageSize: message.imageSize, purpose: message.purpose,
+          settings: requestSettings, model: el.model.value.trim() || undefined, signal,
+        });
+        return { ok: true, blocks: rows };
+      },
+    });
     const results = [];
     for (let i = 0; i < parts.length; i += 1) {
       if (parts.length > 1) setStatus(t("正在识别 $1/$2…", [i + 1, parts.length]), true);
@@ -502,9 +560,12 @@
     }
     const perTile = results.map((r, i) => T.fromSquare(r.blocks, parts[i].frame));
     const blocks = parts.length > 1 ? T.mergeBlocks(perTile, plan, canvas.height) : perTile[0];
+    const located = blocks.length ? await TextLines.late(locating) : null;
+    if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
     return {
-      // 按块识别出的每一块都是一段，块内换行合成整段再翻译
-      blocks: blocks.map((b) => ({ ...b, text: Regions.flatten(b.text) })),
+      // 按块识别出的每一块都是一段，块内换行合成整段再翻译（先配位置：换行处的空格不影响，但要用原文的字）
+      blocks: trace(blocks, located).map((b) => ({ ...b, text: Regions.flatten(b.text) })),
+      located,
       raw: results.map((r) => r.raw).join('\n\n'),
       scale: results[0].scale,
       // 切换坐标制式时在本地重算，要知道送检的是哪个正方形
@@ -600,8 +661,8 @@
     button.disabled = true;
     let text;
     try {
-      const canvas = R.renderImage(image.el, image.natural, list,
-        { fill: el.fill.value, custom: el.fillColor.value });
+      const canvas = R.renderImage(image.el, image.natural, list.filter((b) => !b.traced), fillOptions());
+      if (laid.length) R.drawShapes(canvas.getContext('2d'), laid, canvas.width / image.natural.w, fillOptions());
       const blob = await R.toBlob(canvas, { forClipboard: toClipboard });
       if (toClipboard) await R.copy(blob);
       else R.download(blob, R.fileName(image.displaySrc, el.target.value, blob));
@@ -709,7 +770,8 @@
       return { ...b, cover: undefined, sample: undefined,
         box: box && frame ? globalThis.AITrTiles.fromSquare([{ box }], frame)[0]?.box || null : box };
     });
-    renderBlocks(blocks);
+    // 框变了，重新给各段配位置（也在本地算）
+    renderBlocks(trace(blocks, lastResult.located));
     el.meta.textContent = t("$1 段 · 制式 $2×$3 · 顺序 $4", [blocks.length, scale.x, scale.y, order]);
   }
 

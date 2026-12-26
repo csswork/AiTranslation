@@ -113,21 +113,22 @@
    * 直接读像素 → 带 CORS 重新加载后读 → 由扩展取回图片字节在本机解码 → 都不行就把网址交给接口自己取。
    */
   async function grabImage(img) {
-    const w = img.naturalWidth || img.width;
-    const h = img.naturalHeight || img.height;
+    // 坐标是相对值，显示一律用原图——送检那份缩过，清晰度不如原图
+    const url = img.currentSrc || img.src;
+    // 不能直接用 naturalWidth：网页用 srcset 时它是折算过的显示宽度，比真实像素小
+    const actual = await Tiles.actualPixels(img);
+    const { w, h } = actual;
     if (!w || !h) return null;
 
     const scale = sendScale(w, h);
     const sw = Math.round(w * scale);
     const sh = Math.round(h * scale);
-    // 坐标是相对值，显示一律用原图——送检那份缩过，清晰度不如原图
-    const url = img.currentSrc || img.src;
     const natural = { w, h };
 
     // 先把图画进画布：既是缩放，也是后面切块和扫描墨水的基础
     // source：能画进画布、又没被跨域污染的那份原图：框选裁图和导出新图都要用原始分辨率
-    let source = img;
-    let canvas = drawReadable(img, sw, sh);
+    let { source } = actual;
+    let canvas = drawReadable(source, sw, sh);
     if (!canvas) {
       source = await reloadWithCors(url);
       canvas = source && drawReadable(source, sw, sh);
@@ -1407,12 +1408,7 @@
         items = worth
           .map((shape, i) => ({ ...shape, translation: String(reply.texts[i] || '').trim() }))
           .filter((shape) => shape.translation && shape.translation !== shape.source.trim())
-          .map((shape) => ({ ...shape, sample: sampleShape(grabbed, shape.bounds),
-            // 底色是渐变时记下两头的颜色，铺底色时照着过渡
-            gradient: grabbed.ctx && !shape.sfx ? Render.gradientAt(grabbed.ctx, {
-              x: shape.bounds.x * grabbed.width, y: shape.bounds.y * grabbed.height,
-              w: shape.bounds.w * grabbed.width, h: shape.bounds.h * grabbed.height,
-            }, grabbed.width, grabbed.height, shape.background) : null }));
+          .map((shape) => ({ ...shape, ...Render.backdrop(grabbed.ctx, grabbed.width, grabbed.height, shape) }));
         if (entry?.shapes === shapes) entry.translations.set(targetId, items);
       }
       hideMask();
@@ -1609,15 +1605,6 @@
     panel.bubbleEditor = { node, index };
     hot.classList.add('active');
     input.focus({ preventScroll: true });
-  }
-
-  /** 形状周围的相近色（读不到像素时为 null，按深色半透明铺）。 */
-  function sampleShape(grabbed, bounds) {
-    if (!grabbed.ctx || !bounds) return null;
-    const { width, height } = grabbed;
-    return Render.sampleAt(grabbed.ctx, {
-      x: bounds.x * width, y: bounds.y * height, w: bounds.w * width, h: bounds.h * height,
-    }, width, height);
   }
 
   /** 把按形状排好的译文画到图片上方的画布里；换背景色时重画。 */

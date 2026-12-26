@@ -111,3 +111,30 @@ assert.equal(back[0].box.y, 0.2, '高度方向占满，不用换算');
 assert.deepEqual(T.fromSquare([{ text: 'a', box: { x: 0.1, y: 0.1, w: 0.1, h: 0.1 } }], null)[0].box,
   { x: 0.1, y: 0.1, w: 0.1, h: 0.1 }, '按网址送检（没有补白）时原样');
 console.log('✓ 补白成正方形后坐标换算回原图，补白里的毛刺丢掉');
+
+/* ---- 按真实像素取图：网页用 srcset 时 naturalWidth 是折算过的 ---- */
+{
+  let closed = 0;
+  const bitmap = (width, height) => ({ width, height, close: () => { closed += 1; } });
+  const decode = (result) => { globalThis.createImageBitmap = async () => { if (result instanceof Error) throw result; return result; }; };
+  // 1024 的图配 sizes="500px"，浏览器报 499：要用位图和它的尺寸
+  const real = bitmap(1024, 1024);
+  decode(real);
+  const shrunk = await T.actualPixels({ naturalWidth: 499, naturalHeight: 499 });
+  assert.deepEqual([shrunk.w, shrunk.h], [1024, 1024], '尺寸按真实像素，不按折算过的 naturalWidth');
+  assert.equal(shrunk.source, real, '裁图也要用位图：drawImage 的裁剪坐标按真实像素算');
+  assert.equal(closed, 0, '还要用的位图不能关');
+  // 普通图片：照旧用 <img>，位图用完就关
+  const plainImg = { naturalWidth: 800, naturalHeight: 600 };
+  decode(bitmap(800, 600));
+  const same = await T.actualPixels(plainImg);
+  assert.equal(same.source, plainImg);
+  assert.equal(closed, 1);
+  // 解不了（没有固有尺寸的 SVG）：退回 naturalWidth
+  decode(new Error('InvalidStateError'));
+  assert.deepEqual(await T.actualPixels(plainImg), { source: plainImg, w: 800, h: 600 });
+  // 没加载完：不去解码
+  decode(new Error('不该解码'));
+  assert.equal((await T.actualPixels({ naturalWidth: 0, naturalHeight: 0, width: 0, height: 0 })).w, 0);
+  console.log('✓ srcset 图片按真实像素取图和裁图');
+}

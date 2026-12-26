@@ -1271,6 +1271,13 @@
     return 1;
   }
 
+  /** 按形状铺底要用的颜色：形状外沿的相近色；底色是渐变时，两头各是什么颜色。width、height 是 ctx 那份画布的尺寸。 */
+  function backdrop(ctx, width, height, shape) {
+    if (!ctx) return { sample: null, gradient: null };
+    const rect = toPixels(shape.bounds, width, height);
+    return { sample: sampleAt(ctx, rect, width, height), gradient: shape.sfx ? null : gradientAt(ctx, rect, width, height, shape.background) };
+  }
+
   /** 按形状排好每段译文（原图像素）。items 里要有 polygons、bounds、translation、glyph、vertical。 */
   function layoutShapes(items, natural, targetId) {
     const canvas = document.createElement('canvas');
@@ -1456,6 +1463,7 @@
     textColorFor,
     paint,
     dominantColor,
+    backdrop,
     ringStrips,
     sampleAt,
     gradientAt,

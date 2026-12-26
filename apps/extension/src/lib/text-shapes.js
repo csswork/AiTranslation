@@ -698,10 +698,11 @@
     for (const i of touching) final[i] = -1;
   }
 
-  /** 单看一段定不下来的，参照旁边的几段：单行文字的对齐方式、同一列表里各项的字号。 */
-  function harmonize(shapes, width, height) {
-    // 只有一行的横排文字看不出对齐方式：和旁边左对齐（右对齐）的多行文字起点对齐的，跟着它
-    // （标题和正文、列表的各项）；找不到就居中（气泡）
+  /**
+   * 只有一行的横排文字看不出对齐方式：和旁边左对齐（右对齐）的多行文字起点对齐的，跟着它
+   * （标题和正文、列表的各项）；找不到就居中（气泡）。
+   */
+  function alignSingles(shapes, width, height) {
     for (const shape of shapes) {
       if (shape.vertical || shape.lines > 1 || shape.fallback) continue;
       const tol = shape.glyph * height * 0.6;
@@ -713,8 +714,15 @@
         if (other.align === 'right' && Math.abs((other.bounds.x + other.bounds.w) * width - x1) <= tol) { shape.align = 'right'; break; }
       }
     }
-    // 同一列表里同一种样式的几项（起点对齐、量出的字号或单行形状的高矮相差不到四成）用同一个字号：每项单独量时，
-    // 带下伸笔画的词（Japan、Mongolia）、框画得松紧不同的项量出来有大有小，译文跟着忽大忽小
+  }
+
+  /**
+   * 老办法（findShapes）用：单看一段定不下来的，参照旁边的几段。
+   * 同一列表里同一种样式的几项（起点对齐、量出的字号或单行形状的高矮相差不到四成）用同一个字号：每项单独量时，
+   * 带下伸笔画的词（Japan、Mongolia）、框画得松紧不同的项量出来有大有小，译文跟着忽大忽小。
+   */
+  function harmonize(shapes, width, height) {
+    alignSingles(shapes, width, height);
     const listed = shapes.filter((shape) => !shape.fallback && !shape.sfx);
     const root = listed.map((_, i) => i);
     const find = (i) => (root[i] === i ? i : (root[i] = find(root[i])));
@@ -746,6 +754,55 @@
       const median = sizes[sizes.length >> 1];
       for (const shape of group) shape.glyph = median;
     }
+  }
+
+  /** 同一档字号里，最大的不超过最小的这么多倍。标题一般比正文大两成以上，量的误差多在一成以内。 */
+  const SAME_SIZE = 1.14;
+
+  /**
+   * 按检测出的行量字号时用：每段量得已经够准，只消掉小误差，不能像 harmonize 那样按「起点对齐、差不到四成」合并：
+   * 卡片上下对齐时，标题 21、正文 15.6 会被并成一组，正文放得和标题一样大。
+   * 1. 单行的偶尔量偏很多（描边、底色干扰）：同一列里至少有两段单行和它的框差不多粗、字号又彼此一致，就跟它们一样。
+   * 2. 全图字号差不多的归成一档，用同一个字号，不论在哪一列：从差距最大的地方切开，直到每一档都够窄，不会一段拉一段地串起来。
+   */
+  function evenSizes(shapes, width, height) {
+    const sized = shapes.filter((shape) => !shape.fallback && !shape.sfx && shape.glyph > 0);
+    const close = (a, b, times) => Math.max(a, b) / Math.min(a, b) <= times;
+    const thick = (shape) => (shape.vertical ? shape.bounds.w * width : shape.bounds.h * height);
+    const start = (shape) => (shape.vertical ? shape.bounds.y * height : shape.bounds.x * width);
+    const measured = sized.map((shape) => shape.glyph);
+    const middle = (list) => [...list].sort((a, b) => a - b)[list.length >> 1];
+    sized.forEach((shape, i) => {
+      if (shape.lines > 1) return;
+      const peers = sized.flatMap((other, j) => (j !== i && other.lines <= 1 && other.vertical === shape.vertical &&
+        close(thick(other), thick(shape), 1.25) &&
+        Math.abs(start(other) - start(shape)) <= Math.min(thick(other), thick(shape)) * 0.5 ? [j] : []));
+      if (peers.length < 2) return;
+      const sizes = peers.map((j) => measured[j]);
+      if (!close(Math.min(...sizes), Math.max(...sizes), SAME_SIZE)) return;
+      const usual = middle(sizes);
+      // 本来就小一号的字，框也细同样多；只有字号偏得比框还多，才是量偏了
+      const frame = middle(peers.map((j) => thick(sized[j])));
+      const off = Math.max(usual, measured[i]) / Math.min(usual, measured[i]);
+      if (off > SAME_SIZE && off > 1.12 * (Math.max(frame, thick(shape)) / Math.min(frame, thick(shape)))) shape.glyph = usual;
+    });
+
+    const even = (group) => {
+      if (group.length < 2) return;
+      if (!close(group[0].glyph, group.at(-1).glyph, SAME_SIZE)) {
+        let cut = 1;
+        for (let i = 2; i < group.length; i += 1) if (group[i].glyph / group[i - 1].glyph > group[cut].glyph / group[cut - 1].glyph) cut = i;
+        even(group.slice(0, cut));
+        even(group.slice(cut));
+        return;
+      }
+      // 行数多的段落量得更准，按行数加权取中位数
+      const total = group.reduce((sum, shape) => sum + Math.max(1, shape.lines), 0);
+      let seen = 0;
+      const { glyph } = group.find((shape) => (seen += Math.max(1, shape.lines)) >= total / 2);
+      for (const shape of group) shape.glyph = glyph;
+    };
+    for (const vertical of [true, false]) even(sized.filter((shape) => Boolean(shape.vertical) === vertical).sort((a, b) => a.glyph - b.glyph));
   }
 
   /**
@@ -1082,6 +1139,24 @@
   }
 
   /**
+   * 一段的字号：各行的中位数。模型有时把标题和正文并成一段，标题字大、字少，按行数取会把正文放大，
+   * 这时按字数取。只认横排、量得大的那几行框也确实更粗的：竖排读出的字里混着注音，字数不可靠。
+   * @param {Array<{em: number, thick: number, chars: number}>} lines
+   */
+  function bodySize(lines, vertical) {
+    const middle = (list) => [...list].sort((a, b) => a - b)[list.length >> 1];
+    const usual = middle(lines.map((line) => line.em));
+    if (vertical || lines.length < 3) return usual;
+    const half = lines.reduce((sum, line) => sum + line.chars, 0) / 2;
+    let seen = 0;
+    const body = [...lines].sort((a, b) => a.em - b.em).find((line) => (seen += line.chars) > half)?.em;
+    if (!body || body >= usual) return usual;
+    const title = lines.filter((line) => line.em > body * 1.2);
+    const rest = lines.filter((line) => line.em <= body * 1.2);
+    return title.length && Math.min(...title.map((line) => line.thick)) > middle(rest.map((line) => line.thick)) * 1.15 ? body : usual;
+  }
+
+  /**
    * 按检测出的一行，量字号、底色和字的颜色。位置已经准了，这里只看像素。
    * 底色：先取框外一圈最常见的颜色，量出字的上下边以后改取紧挨着字的那一条（框比气泡大时，框外是气泡外面的颜色）；
    * 字的颜色：偏离底色的像素里最常见的一种；它要是正好夹在底色和离底色最远的那种颜色中间，
@@ -1356,7 +1431,7 @@
         globalThis.AITrImageRender.dominantColor(looks.flatMap((look) => look.ring)));
       if (art?.kind.includes(3)) looks = main.map((line) => lineLook(ctx, width, height, line, vertical, line.text || block.text, art));
       main.forEach((line, i) => { line.clip = looks[i].clip; line.band = looks[i].band; });
-      const glyph = median(looks.map((look) => look.em));
+      const glyph = bodySize(main.map((line, i) => ({ em: looks[i].em, thick: line.thick, chars: String(line.text || '').length })), vertical);
       if (glyph < floor) { small += 1; return; }
       // 同一行可能检测成前后几截（词间空得大时），并成一行再数、再看对齐
       const bands = [];
@@ -1477,25 +1552,31 @@
       shapes.push(...old);
       shapes.sort((a, b) => a.index - b.index);
     }
-    harmonize(shapes, width, height);
+    alignSingles(shapes, width, height);
+    evenSizes(shapes, width, height);
     return { shapes, small };
   }
 
   /**
-   * 自动识别用的入口：本机检测到了每一行的位置就按行勾，否则、或者中途出任何错，都按 findShapes 的老办法。
+   * 本机检测到了每一行的位置时，按行给各段勾形状。
    * @param {{lines, read}|null} located text-lines.js 的 find 结果
+   * @returns 同 findShapes；没有位置、配不上、中途出任何错都是 null，由调用方用原来的办法
    */
-  function placeShapes(ctx, width, height, blocks, located, natural = { w: width, h: height }) {
-    if (ctx && located) {
-      try {
-        const matched = globalThis.AITrTextLines.match(blocks, located, width, height, ctx);
-        const found = matched && shapesFromLines(ctx, width, height, blocks, matched.rows, natural, matched.others);
-        if (found?.shapes.length) return found;
-      } catch (err) {
-        console.warn('[Huaci] image text lines:', err?.message);
-      }
+  function locatedShapes(ctx, width, height, blocks, located, natural = { w: width, h: height }) {
+    if (!ctx || !located) return null;
+    try {
+      const matched = globalThis.AITrTextLines.match(blocks, located, width, height, ctx);
+      const found = matched && shapesFromLines(ctx, width, height, blocks, matched.rows, natural, matched.others);
+      return found?.shapes.length ? found : null;
+    } catch (err) {
+      console.warn('[Huaci] image text lines:', err?.message);
+      return null;
     }
-    return findShapes(ctx, width, height, blocks, natural);
+  }
+
+  /** 自动识别用的入口（右键翻译图片、截图翻译）：有本机检测的位置就按行勾，否则按 findShapes 的老办法。 */
+  function placeShapes(ctx, width, height, blocks, located, natural = { w: width, h: height }) {
+    return locatedShapes(ctx, width, height, blocks, located, natural) || findShapes(ctx, width, height, blocks, natural);
   }
 
   /**
@@ -1518,5 +1599,5 @@
     }
   }
 
-  globalThis.AITrTextShapes = { GRID, findShapes, shapesFromLines, placeShapes, measureGlyph, outline, simplify, roundCorners, priorEm, lineMetrics, coverage, isCjk };
+  globalThis.AITrTextShapes = { GRID, findShapes, shapesFromLines, evenSizes, bodySize, locatedShapes, placeShapes, measureGlyph, outline, simplify, roundCorners, priorEm, lineMetrics, coverage, isCjk };
 })();
