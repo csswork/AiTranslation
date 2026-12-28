@@ -15,7 +15,7 @@
 - **演示视频**：`.frame` 上的 `data-video` 指向 `assets/demo-*-zh.mp4`，同名 `assets/poster-*-zh.jpg` 是封面（没有脚本时显示，也是 og:image 与 VideoObject 的缩略图），`data-video-date`、`data-video-duration` 给结构化数据用。视频里只有画面：片头标题（`.demo-title`）和说明（`.demo-caps`）是页面文字，按 `data-cues` 的时间点叠在画面上，随页面语言翻译。中文页用 `-zh` 画面，其他语言构建时换成 `-en`（连同带 `-en` 的属性），地址自动加内容版本号。录制与发布步骤见 `public/assets/README.md`。
 - **结构化数据**由 `i18n/build.mjs` 生成：首页是 SoftwareApplication；功能页是 WebPage、三级 BreadcrumbList（划词 › 功能 › 这一页，末项取 `data-crumb`）、有视频时加 VideoObject；页面里有 `details.faq-item` 时加 FAQPage。全部取自各语言页面上已经译好的文字，不另外维护。
 - 页头的「隐私」「价格」「安装」是单独页：`privacy.html`（顶部是一屏看懂的数据去向，下面是完整隐私政策）、`pricing.html`、`install.html`；首页的同名区块保留，末尾链接到这些页。用户端页头指向同样的地址。
-- 站点地图与 hreflang 由构建按 `public/*.html` 自动生成。`test/seo.mjs` 检查每种语言每个功能页的子菜单、标题、描述、canonical、hreflang、结构化数据、视频素材、互链与站点地图。
+- 站点地图与 hreflang 由构建按 `public/*.html` 自动生成：每个地址有 `lastmod`、各语言与 `x-default` 的对应页，有演示视频的页带视频信息（取自该页的 VideoObject）。`lastmod` 是内容最后一次真正变化的日期，存在 `i18n/lastmod.json`，由构建维护、随页面一起提交；只看标题、描述、正文与演示视频，页头、样式与版本号变化不算，规则见 `i18n/lastmod.mjs`。`test/seo.mjs` 检查每种语言每个功能页的子菜单、标题、描述、canonical、hreflang、结构化数据、视频素材、互链与站点地图。
 - 改功能页内容：直接改中文源页，跑 `node i18n/build.mjs --translate <语言>` 补译文，再跑 `node i18n/build.mjs`。新增功能页时同时更新 `test/feature-pages.json`、所有页面的页头子菜单、用户端 `FEATURE_PAGES`，以及首页对应功能区块的「详细了解」链接。`i18n/` 是网站专用的语言目录与页面生成工具，独立于扩展的 24 语言目录。当前网站启用 11 种语言。
 
 ## 开发

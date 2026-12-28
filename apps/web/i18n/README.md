@@ -24,6 +24,8 @@ i18n/
   lang.template.js    public/lang.js 的模板（含语言数据后生成）
   zh-Hans.json        中文段 = 源文，由 --extract 维护，不要手改
   _index.json         每条中文段出现在哪些页 / 什么标签里（翻译时的上下文）
+  lastmod.json        每个地址的内容指纹与最后变化日期（站点地图的 lastmod），由构建维护，不要手改
+  lastmod.mjs         指纹规则：哪些变化算内容更新
   en.json             英文译文：键 = 中文原文，值 = 同结构的目标语言 HTML
 ```
 
@@ -77,6 +79,5 @@ i18n/
 ## 还没做的
 
 - 扩展本体使用独立的 `../../extension/i18n/` 与 `../../extension/_locales/`，不与本站的语言目录混用。
-- 站点地图只有 `loc` + hreflang，没有 `lastmod`；需要时再加。
 - 结构化数据（JSON-LD）只写进带 `i18n:jsonld` 占位的页面：首页与功能介绍页，规则见 `../README.md` 的「功能介绍页与 SEO」。
 - 翻译提示词里另有一条：「划词翻译」是功能名（选中文字翻译），不能译成产品名 Huaci。

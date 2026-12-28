@@ -5,6 +5,7 @@
  */
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import { fingerprint } from '../i18n/lastmod.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const CONFIG = JSON.parse(fs.readFileSync(ROOT + 'i18n/locales.json', 'utf8'));
@@ -68,7 +69,9 @@ for (const loc of enabled) {
       for (const asset of [node.contentUrl, node.thumbnailUrl]) {
         assert.ok(fs.existsSync(ROOT + 'public/' + asset.replace(CONFIG.site + '/', '')), file + ' 视频素材不存在：' + asset);
       }
-      assert.match(node.uploadDate, /^\d{4}-\d{2}-\d{2}$/, file + ' uploadDate 格式不对');
+      assert.match(node.uploadDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/, file + ' uploadDate 要有时间和时区');
+      assert.ok(!Number.isNaN(Date.parse(node.uploadDate)), file + ' uploadDate 不是有效时间');
+      assert.ok(sitemap.includes('<video:publication_date>' + node.uploadDate + '</video:publication_date>'), file + ' 站点地图的视频发布时间不一致');
       assert.match(node.duration, /^PT\d+S$/, file + ' duration 格式不对');
     }
     // 每个功能页都链到其他全部功能页，不留孤页
@@ -124,6 +127,29 @@ for (const loc of enabled) {
       assert.match(frame, /<div class="demo-title" aria-hidden="true"><p>[^<]+<\/p><\/div>/, where + ' 缺片头标题');
     }
   }
+}
+
+// 站点地图：与已发布的页面一一对应（404 不收），每条都有真实的 lastmod、与页面一致的 x-default，有演示视频的页带视频信息
+const entries = new Map(sitemap.split('<url>').slice(1).map((block) => [/<loc>([^<]+)<\/loc>/.exec(block)[1], block]));
+const published = enabled.flatMap((loc) => fs.readdirSync(ROOT + 'public/' + loc.path).filter((file) => file.endsWith('.html') && file !== '404.html')
+  .map((file) => ({ file: ROOT + 'public/' + (loc.path ? loc.path + '/' : '') + file, url: CONFIG.site + (loc.path ? '/' + loc.path + '/' : '/') + (file === 'index.html' ? '' : file) })));
+assert.deepEqual([...entries.keys()].sort(), published.map(({ url }) => url).sort(), '站点地图与已发布的页面不一致');
+const today = new Date().toISOString().slice(0, 10);
+for (const { file, url } of published) {
+  const block = entries.get(url);
+  const html = fs.readFileSync(file, 'utf8');
+  const lastmod = /<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/.exec(block)?.[1];
+  assert.ok(lastmod && lastmod <= today, url + ' 的 lastmod 缺失或晚于今天');
+  const fallback = /hreflang="x-default" href="([^"]+)"/;
+  assert.equal(fallback.exec(block)?.[1], fallback.exec(html)[1], url + ' 的 x-default 与页面不一致');
+  assert.equal(block.includes('<video:video>'), html.includes('"@type":"VideoObject"'), url + ' 的视频信息与结构化数据不一致');
+}
+// lastmod 的指纹：改正文算更新，只升版本号、改页头或样式类名不算
+{
+  const page = (main, head = '') => '<title>标题</title><meta name="description" content="描述" />' + head + '<main>' + main + '</main>';
+  const base = fingerprint(page('<p class="a">正文 <b data-extension-version>v1.0.0</b></p>'));
+  assert.equal(fingerprint(page('<p class="b">正文 <b data-extension-version>v1.1.0</b></p>', '<nav>新菜单</nav>')), base, '版本号、页头、类名变化不该算更新');
+  assert.notEqual(fingerprint(page('<p class="a">新正文 <b data-extension-version>v1.0.0</b></p>')), base, '正文变化应当算更新');
 }
 
 // 最低浏览器版本以扩展为准（Chrome、Edge 在 manifest，Firefox 在打包脚本）：首页与安装页的正文、结构化数据都要写对

@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fingerprint } from './lastmod.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -333,7 +334,8 @@ function withJsonLd(html, loc, page) {
       graph.push({
         '@type': 'VideoObject', '@id': url + '#video', name: h1, description,
         thumbnailUrl: SITE + '/' + file.replace(/demo-([\w-]+)\.mp4$/, 'poster-$1.jpg'),
-        contentUrl: SITE + '/' + file, uploadDate: video[2], duration: video[3], inLanguage: loc.htmlLang,
+        // 页面上只写日期；Google 要求带时间和时区，统一按北京时间零点
+        contentUrl: SITE + '/' + file, uploadDate: video[2] + 'T00:00:00+08:00', duration: video[3], inLanguage: loc.htmlLang,
       });
     }
     return html.replace(new RegExp(LD_START + '[\\s\\S]*?' + LD_END), block({ '@context': 'https://schema.org', '@graph': [...graph, ...faqPage] }));
@@ -435,28 +437,81 @@ function buildLocale(loc) {
 
 /* --------------------------------------------------------- sitemap/lang.js */
 
-function writeSitemap() {
-  const urls = [];
-  for (const page of GEN_PAGES) {
-    for (const loc of enabled()) {
-      const alts = enabled().map((l) => '    <xhtml:link rel="alternate" hreflang="' + l.htmlLang + '" href="' + urlFor(l, page) + '" />');
-      urls.push('  <url>\n    <loc>' + urlFor(loc, page) + '</loc>\n' + alts.join('\n') + '\n  </url>');
-    }
-  }
-  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls.join('\n') + '\n</urlset>\n';
-  fs.writeFileSync(path.join(PUBLIC, 'sitemap.xml'), xml);
-  fs.writeFileSync(path.join(PUBLIC, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
+const LASTMOD_FILE = path.join(CATALOG_DIR, 'lastmod.json');
+const sitemapEntries = () => GEN_PAGES.flatMap((page) => enabled().map((loc) => {
+  const file = path.join(PUBLIC, loc.path, page);
+  return { page, url: urlFor(loc, page), html: fs.existsSync(file) ? read(file) : '' }; // 还没生成的页由 --check 另外点名
+}));
+const loadLastmod = () => (fs.existsSync(LASTMOD_FILE) ? JSON.parse(read(LASTMOD_FILE)) : {});
+
+/** 内容指纹没变的地址沿用原来的日期，变了或新增的记为当天；已不存在的地址不再保留（规则见 lastmod.mjs） */
+function nextLastmod(entries) {
+  const before = loadLastmod();
+  const today = new Date().toISOString().slice(0, 10);
+  return Object.fromEntries(entries.map(({ url, html }) => {
+    const key = url.slice(SITE.length);
+    const hash = fingerprint(html);
+    return [key, before[key]?.hash === hash ? before[key] : { date: today, hash }];
+  }));
 }
 
-function writeLangJs() {
+/** 功能页的演示视频：直接取这一页结构化数据里的 VideoObject，站点地图与页面不会各说各的 */
+function videoEntry(html) {
+  const data = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
+  const video = data && JSON.parse(data[1])['@graph'].find((node) => node['@type'] === 'VideoObject');
+  if (!video) return [];
+  const xml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return [
+    '    <video:video>',
+    '      <video:thumbnail_loc>' + xml(video.thumbnailUrl) + '</video:thumbnail_loc>',
+    '      <video:title>' + xml(video.name) + '</video:title>',
+    '      <video:description>' + xml(video.description) + '</video:description>',
+    '      <video:content_loc>' + xml(video.contentUrl) + '</video:content_loc>',
+    '      <video:duration>' + /^PT(\d+)S$/.exec(video.duration)[1] + '</video:duration>',
+    '      <video:publication_date>' + video.uploadDate + '</video:publication_date>',
+    '    </video:video>',
+  ];
+}
+
+function sitemapXml(entries, lastmod) {
+  const urls = entries.map(({ page, url, html }) => {
+    const alternate = (hreflang, loc) => '    <xhtml:link rel="alternate" hreflang="' + hreflang + '" href="' + urlFor(loc, page) + '" />';
+    return [
+      '  <url>',
+      '    <loc>' + url + '</loc>',
+      '    <lastmod>' + lastmod[url.slice(SITE.length)].date + '</lastmod>',
+      ...enabled().map((l) => alternate(l.htmlLang, l)),
+      alternate('x-default', byCode(BASE)), // 与页面 head 里的 hreflang 一致
+      ...videoEntry(html),
+      '  </url>',
+    ].join('\n');
+  });
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + urls.join('\n') + '\n</urlset>\n';
+}
+
+const robotsTxt = () => 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n';
+/** 一行一个地址，改动时差异好读 */
+const lastmodJson = (lastmod) => '{\n' + Object.entries(lastmod).map(([key, value]) => '  ' + JSON.stringify(key) + ': ' + JSON.stringify(value)).join(',\n') + '\n}\n';
+
+/** 要在各语言页面都生成之后调用：指纹与视频信息取自生成好的页面 */
+function writeSitemap() {
+  const entries = sitemapEntries();
+  const lastmod = nextLastmod(entries);
+  fs.writeFileSync(LASTMOD_FILE, lastmodJson(lastmod));
+  fs.writeFileSync(path.join(PUBLIC, 'sitemap.xml'), sitemapXml(entries, lastmod));
+  fs.writeFileSync(path.join(PUBLIC, 'robots.txt'), robotsTxt());
+}
+
+function langJs() {
   const data = {
     defaultLocale: BASE,
     fallback: CONFIG.fallback,
     locales: enabled().map((l) => ({ code: l.code, path: l.path, label: l.label, htmlLang: l.htmlLang, match: l.match, auto: l.auto, switchLabel: l.switchLabel })),
   };
   const tpl = read(path.join(HERE, 'lang.template.js'));
-  fs.writeFileSync(path.join(PUBLIC, 'lang.js'), tpl.replace('__DATA__', JSON.stringify(data)));
+  return tpl.replace('__DATA__', JSON.stringify(data));
 }
+const writeLangJs = () => fs.writeFileSync(path.join(PUBLIC, 'lang.js'), langJs());
 
 /* ----------------------------------------------------------------- 检查 */
 
@@ -514,17 +569,15 @@ function check() {
       if (!fs.existsSync(file) || read(file) !== want) stale.push(path.relative(ROOT, file));
     }
   }
-  for (const f of ['sitemap.xml', 'robots.txt', 'lang.js']) {
-    if (!fs.existsSync(path.join(PUBLIC, f))) { stale.push('public/' + f); continue; }
-    const before = read(path.join(PUBLIC, f));
-    if (f === 'sitemap.xml') writeSitemap(); else if (f === 'robots.txt') writeSitemap(); else writeLangJs();
-    if (read(path.join(PUBLIC, f)) !== before) stale.push('public/' + f);
+  // 只比对、不写文件：--check 不能顺手把 lastmod 改成当天
+  const entries = sitemapEntries();
+  const lastmod = nextLastmod(entries);
+  const generated = { 'public/sitemap.xml': sitemapXml(entries, lastmod), 'public/robots.txt': robotsTxt(), 'public/lang.js': langJs(), 'i18n/lastmod.json': lastmodJson(lastmod) };
+  for (const [file, want] of Object.entries(generated)) {
+    const at = path.join(ROOT, file);
+    if (!fs.existsSync(at) || read(at) !== want) stale.push(file);
   }
-  if (stale.length) {
-    problems.push('这些产物和中文源不一致，跑一次 node tools/i18n/build.mjs：' + stale.join(', '));
-  } else if (fs.existsSync(path.join(PUBLIC, 'sitemap.xml'))) {
-    writeSitemap(); writeLangJs();
-  }
+  if (stale.length) problems.push('这些产物和中文源不一致，跑一次 npm run build:web：' + stale.join(', '));
   for (const p of PAGES) {
     const html = read(pagePath(p));
     if (!html.includes('data-locale=')) problems.push('public/' + p + '：<html> 上缺 data-locale');
