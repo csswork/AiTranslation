@@ -60,10 +60,11 @@ export async function listInstalls(db, range, params = {}, { perPage } = {}) {
   return { ...list, filters, countries: countries.map((c) => c.country) };
 }
 
-/* ---------- 首页「最近安装」 ---------- */
+/* ---------- 首页「最近安装」与「最近使用」 ---------- */
 
-export const RECENT_INSTALLS = 12;
-/** 首页的快捷筛选 → 安装列表的筛选参数；「查看全部」带着同样的参数进入安装页。 */
+/** 首页把所选范围内的记录全部列出；这个上限只防止「全部时间」把页面撑到打不开，超过时页面会写明。 */
+export const RECENT_LIMIT = 500;
+/** 「最近安装」的快捷筛选 → 安装列表的筛选参数；「在安装页查看」带着同样的参数。 */
 export const RECENT_FILTERS = {
   all: { label: '全部', params: {} },
   used: { label: '已使用', params: { used: 'yes' } },
@@ -72,63 +73,117 @@ export const RECENT_FILTERS = {
   subscribed: { label: '订阅中', params: { status: 'subscribed' } },
   issue: { label: '有异常', params: { issue: 'yes' } },
 };
+/** 「最近使用」的快捷筛选 → SQL 条件。 */
+export const USED_FILTERS = {
+  all: { label: '全部', where: 'TRUE' },
+  guest: { label: '访客', where: "kind = 'guest'" },
+  member: { label: '已注册', where: "kind = 'member'" },
+  subscribed: { label: '订阅中', where: 'subscribed' },
+  issue: { label: '有异常', where: 'rejected > 0' },
+};
 
-/** 几次安装的使用情况：安装之后的字数、首次与最近使用、最常用的三个功能、主要被拒原因，账户的点数，以及这是同一网络的第几次安装。 */
-async function installDetails(db, installs) {
+/** 各账户在自己的时段（since 含、until 不含）里的用量、最常用的三个功能与主要被拒原因，以及现在的点数。与 items 同序返回。 */
+async function accountDetails(db, items) {
   const { rows } = await db.query(
-    `SELECT g.id, us.chars, us.first_used, us.last_used, fe.features, rj.reject_reason, cr.balance_units, cr.credit_units,
-       (SELECT COUNT(*) FROM guest_claims n WHERE n.ip_hash = g.ip_hash AND n.created_at <= g.created_at)::int AS network_position
-     FROM unnest($1::uuid[], $2::uuid[]) AS t(id, account_id) JOIN guest_claims g ON g.id = t.id
+    `SELECT us.requests, us.chars, us.first_used, us.last_used, fe.features, rj.reject_reason, cr.balance_units, cr.credit_units
+     FROM unnest($1::uuid[], $2::timestamptz[], $3::timestamptz[]) WITH ORDINALITY AS t(account_id, since, until, position)
      CROSS JOIN LATERAL (
-       SELECT COALESCE(SUM(e.chars), 0)::bigint AS chars, MIN(e.created_at) AS first_used, MAX(e.created_at) AS last_used
-       FROM usage_events e WHERE e.user_id = t.account_id AND e.status = 'ok' AND e.created_at >= g.created_at
+       SELECT COUNT(*)::int AS requests, COALESCE(SUM(e.chars), 0)::bigint AS chars, MIN(e.created_at) AS first_used, MAX(e.created_at) AS last_used
+       FROM usage_events e WHERE e.user_id = t.account_id AND e.status = 'ok' AND e.created_at >= t.since AND e.created_at < t.until
      ) us
      CROSS JOIN LATERAL (
        SELECT COALESCE(json_agg(f ORDER BY f.n DESC, f.key), '[]') AS features FROM (
          SELECT ${FEATURE} AS key, COUNT(*)::int AS n FROM usage_events e
-         WHERE e.user_id = t.account_id AND e.status = 'ok' AND e.created_at >= g.created_at GROUP BY 1 ORDER BY n DESC, key LIMIT 3
+         WHERE e.user_id = t.account_id AND e.status = 'ok' AND e.created_at >= t.since AND e.created_at < t.until GROUP BY 1 ORDER BY n DESC, key LIMIT 3
        ) f
      ) fe
      CROSS JOIN LATERAL (
-       SELECT mode() WITHIN GROUP (ORDER BY r.reason) AS reject_reason FROM usage_rejections r WHERE r.user_id = t.account_id AND r.created_at >= g.created_at
+       SELECT mode() WITHIN GROUP (ORDER BY r.reason) AS reject_reason FROM usage_rejections r
+       WHERE r.user_id = t.account_id AND r.created_at >= t.since AND r.created_at < t.until
      ) rj
      CROSS JOIN LATERAL (
        SELECT COALESCE(SUM(l.amount_units + COALESCE((SELECT SUM(x.amount_units) FROM credit_ledger x WHERE x.grant_id = l.id), 0)), 0)::text AS balance_units,
               COALESCE(SUM(l.amount_units), 0)::text AS credit_units
        FROM credit_ledger l WHERE l.user_id = t.account_id AND l.grant_id IS NULL AND l.amount_units > 0 AND (l.expires_at IS NULL OR l.expires_at > now())
-     ) cr`,
-    [installs.map((r) => r.id), installs.map((r) => r.account_id)],
+     ) cr ORDER BY t.position`,
+    [items.map((r) => r.account_id), items.map((r) => r.since), items.map((r) => r.until)],
   );
-  return new Map(rows.map((r) => [r.id, r]));
+  return rows;
 }
+const dayFormat = (timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+const FAR_FUTURE = new Date('9999-01-01T00:00:00Z');
 
 /**
- * 首页「最近安装」：range 内最近的几次安装（按 show 筛选）与使用情况。
- * days 是列出的每一天的安装次数与已使用人数，stores 与 firstUseSeconds（从安装到首次使用的中位数）覆盖整个 range；
+ * 首页「最近安装」：range 内的全部安装（按 show 筛选），最近的在前，带每次安装之后的使用情况。
+ * days 是每一天的安装次数与已使用人数，stores 与 firstUseSeconds（从安装到首次使用的中位数）覆盖整个 range；
  * 这些汇总都不受 show 影响。
  */
 export async function recentInstalls(db, range, show) {
   const filter = pick(show, RECENT_FILTERS) || 'all';
-  const list = await listInstalls(db, range, RECENT_FILTERS[filter].params, { perPage: RECENT_INSTALLS });
-  const dayOf = new Intl.DateTimeFormat('en-CA', { timeZone: range.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
-  const rows = list.rows.map((r) => ({ ...r, day: dayOf.format(r.created_at) }));
+  const list = await listInstalls(db, range, RECENT_FILTERS[filter].params, { perPage: RECENT_LIMIT });
   const used = "EXISTS (SELECT 1 FROM usage_events e WHERE e.user_id = c.account_id AND e.status = 'ok' AND e.created_at >= c.created_at)";
   const claims = `(SELECT g.created_at, g.extension_id, ${ACCOUNT} AS account_id FROM guest_claims g WHERE g.created_at >= $1 AND g.created_at < $2) c`;
-  const [details, days, stores, { rows: [firstUse] }] = await Promise.all([
-    installDetails(db, rows),
+  const [details, { rows: positions }, days, stores, { rows: [firstUse] }] = await Promise.all([
+    accountDetails(db, list.rows.map((r) => ({ account_id: r.account_id, since: r.created_at, until: FAR_FUTURE }))),
+    // 同一网络的第几次安装，只有超出领取次数的卡片会用到。
+    db.query(`SELECT g.id, (SELECT COUNT(*) FROM guest_claims n WHERE n.ip_hash = g.ip_hash AND n.created_at <= g.created_at)::int AS n
+       FROM guest_claims g WHERE g.id = ANY($1::uuid[])`, [list.rows.filter((r) => r.outcome === 'ip_limited').map((r) => r.id)]),
     db.query(
-      `SELECT to_char(c.created_at AT TIME ZONE $3, 'YYYY-MM-DD') AS day, COUNT(*)::int AS installs, COUNT(DISTINCT c.account_id) FILTER (WHERE ${used})::int AS used
-       FROM ${claims} WHERE to_char(c.created_at AT TIME ZONE $3, 'YYYY-MM-DD') = ANY($4) GROUP BY 1`,
-      [range.from, range.to, range.timeZone, [...new Set(rows.map((r) => r.day))]]),
+      `SELECT to_char(c.created_at AT TIME ZONE $3, 'YYYY-MM-DD') AS day, COUNT(*)::int AS total, COUNT(DISTINCT c.account_id) FILTER (WHERE ${used})::int AS used
+       FROM ${claims} GROUP BY 1`, [range.from, range.to, range.timeZone]),
     db.query(`SELECT c.extension_id, COUNT(*)::int AS installs FROM ${claims} GROUP BY 1 ORDER BY installs DESC`, [range.from, range.to]),
     db.query(
       `SELECT (PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY EXTRACT(EPOCH FROM first_used - created_at)))::int AS seconds FROM (
          SELECT c.created_at, (SELECT MIN(e.created_at) FROM usage_events e WHERE e.user_id = c.account_id AND e.status = 'ok' AND e.created_at >= c.created_at) AS first_used
          FROM ${claims}) t WHERE first_used IS NOT NULL`, [range.from, range.to]),
   ]);
+  const day = dayFormat(range.timeZone);
+  const position = new Map(positions.map((r) => [r.id, r.n]));
   return {
-    show: filter, total: list.total, rows: rows.map((r) => ({ ...r, ...details.get(r.id) })),
+    view: 'installs', show: filter, total: list.total,
+    rows: list.rows.map((r, i) => ({ ...r, ...details[i], network_position: position.get(r.id), day: day.format(r.created_at) })),
     days: new Map(days.rows.map((r) => [r.day, r])), stores: stores.rows, firstUseSeconds: firstUse.seconds,
+  };
+}
+
+/**
+ * 首页「最近使用」：range 内用过托管翻译的全部账户，按最近一次使用排列；用量只算 range 内的。
+ * 客户端、国家与扩展版本取最近一次请求的，安装信息取这个账户最近的一次安装（只在网页注册的没有）。
+ * totals 与 days 不受 show 影响；人数与「活跃用户」指标同一口径。
+ */
+export async function recentUsers(db, range, show) {
+  const filter = pick(show, USED_FILTERS) || 'all';
+  const params = [range.from, range.to];
+  const source = `(
+    SELECT a.*, u.username, u.email, u.kind, ${entitledSql('u.id')} AS subscribed,
+      (SELECT COUNT(*) FROM usage_rejections rj WHERE rj.user_id = u.id AND rj.created_at >= $1 AND rj.created_at < $2)::int AS rejected
+    FROM (
+      SELECT user_id AS account_id, COUNT(*)::int AS requests, SUM(chars)::bigint AS chars, MAX(created_at) AS last_used
+      FROM usage_events WHERE status = 'ok' AND created_at >= $1 AND created_at < $2 GROUP BY 1
+    ) a JOIN users u ON u.id = a.account_id
+  ) t`;
+  const [{ rows: [totals] }, days, { rows }, { rows: [{ total }] }] = await Promise.all([
+    db.query(`SELECT COUNT(*)::int AS users, COALESCE(SUM(requests), 0)::int AS requests, COALESCE(SUM(chars), 0)::bigint AS chars,
+        COUNT(*) FILTER (WHERE kind = 'member')::int AS members, COUNT(*) FILTER (WHERE subscribed)::int AS subscribed FROM ${source}`, params),
+    db.query(`SELECT to_char(last_used AT TIME ZONE $3, 'YYYY-MM-DD') AS day, COUNT(*)::int AS total FROM ${source} GROUP BY 1`, [...params, range.timeZone]),
+    db.query(
+      `SELECT t.account_id, t.username, t.email, t.kind, t.subscribed, t.rejected, ev.browser, ev.browser_major, ev.os, ev.ext_version,
+         COALESCE(ev.country, g.country) AS country, g.ui_lang, g.outcome, g.created_at, COALESCE(x.extension_id, g.extension_id) AS extension_id, x.version AS current_version
+       FROM (SELECT * FROM ${source} WHERE ${USED_FILTERS[filter].where} ORDER BY last_used DESC, account_id LIMIT ${RECENT_LIMIT}) t
+       LEFT JOIN LATERAL (SELECT e.browser, e.browser_major, e.os, e.country, e.ext_version FROM usage_events e
+         WHERE e.user_id = t.account_id AND e.status = 'ok' AND e.created_at >= $1 AND e.created_at < $2 ORDER BY e.created_at DESC LIMIT 1) ev ON true
+       LEFT JOIN LATERAL (SELECT c.* FROM guest_claims c WHERE c.guest_id = t.account_id OR c.merged_user_id = t.account_id OR c.linked_user_id = t.account_id
+         ORDER BY c.created_at DESC LIMIT 1) g ON true
+       LEFT JOIN LATERAL (SELECT n.extension_id, n.version FROM user_extensions n WHERE n.user_id = t.account_id ORDER BY n.last_seen_at DESC NULLS LAST LIMIT 1) x ON true
+       ORDER BY t.last_used DESC, t.account_id`, params),
+    db.query(`SELECT COUNT(*)::int AS total FROM ${source} WHERE ${USED_FILTERS[filter].where}`, params),
+  ]);
+  const details = await accountDetails(db, rows.map((r) => ({ account_id: r.account_id, since: range.from, until: range.to })));
+  const day = dayFormat(range.timeZone);
+  return {
+    view: 'used', show: filter, total, totals,
+    rows: rows.map((r, i) => ({ ...r, ...details[i], day: day.format(details[i].last_used) })),
+    days: new Map(days.rows.map((r) => [r.day, r])),
   };
 }
 

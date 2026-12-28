@@ -145,8 +145,7 @@ th[aria-sort] a { color: var(--text); font-weight: 600; }
 .pager { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); margin-top: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--line); font-size: .85rem; }
 .pager > span { color: var(--text-3); font-variant-numeric: tabular-nums; }
 .admin .card > .table-wrap + .fine, .admin .card > .pager + .fine { margin-top: var(--s2); }
-td.detail { white-space: normal; max-width: 420px; }
-td.detail code { font-size: .78rem; white-space: pre-wrap; word-break: break-all; }
+td.wrap { white-space: normal; max-width: 420px; overflow-wrap: anywhere; }
 .status { display: inline-flex; align-items: center; gap: .4rem; }
 .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
 .status.member::before { background: var(--c2); }
@@ -205,50 +204,48 @@ a.kpi-label:focus-visible { outline: none; }
 .explain > summary { cursor: pointer; }
 .explain p { margin: .5rem 0 0; max-width: 90ch; }
 
-/* ------------------------------------------------ 首页「最近安装」 */
+/* ------------------------------------------------ 首页「最近安装 / 最近使用」
+   模块限高，头部与汇总固定，只有列表滚动 */
 
-.recent-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 var(--s3); border-block: 1px solid var(--line); }
-.recent-summary div { padding: var(--s2) var(--s3); border-inline-start: 1px solid var(--line); }
-.recent-summary div:first-child { padding-inline-start: 0; border: 0; }
+.recent { display: flex; flex-direction: column; max-height: min(620px, 85vh); }
+.recent-head { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem var(--s2); margin-bottom: var(--s2); }
+.recent-head .chips { margin: 0; gap: .3rem; }
+.recent-head .chips a { padding: .15rem .55rem; }
+.recent-total { margin-inline-start: auto; color: var(--text-3); font-size: .8rem; font-variant-numeric: tabular-nums; }
+/* 汇总排成一行：名称、数值、说明 */
+.recent-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem var(--s4); margin: 0 0 var(--s1); padding: .4rem 0; border-block: 1px solid var(--line); }
+.recent-summary div { display: flex; align-items: baseline; gap: .4rem; }
 .recent-summary dt, .recent-summary small { color: var(--text-3); font-size: .8rem; }
-.recent-summary dd { margin: .1rem 0; font-size: 1.45rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.recent-day { display: flex; align-items: center; gap: .6rem; }
+.recent-summary dd { margin: 0; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* 右侧让出滚动条，卡片不贴边 */
+.recent-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin-inline-end: calc(var(--s2) * -1); padding-inline-end: var(--s2); scrollbar-width: thin; }
+.admin .recent-day { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .6rem; margin: 0; padding: .4rem 0; background: var(--surface); }
 .recent-day span { color: var(--text-3); font-size: .8rem; font-weight: 400; }
 .recent-day::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.recent-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--s2); margin: 0 0 var(--s3); padding: 0; list-style: none; }
-.card > .recent-list:last-child { margin-bottom: 0; }
-.recent-card { display: flex; flex-direction: column; gap: .6rem; min-width: 0; padding: var(--s2); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.recent-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: .5rem; margin: 0 0 .5rem; padding: 0; list-style: none; }
+.recent-card { position: relative; display: flex; flex-direction: column; gap: .1rem; min-width: 0; overflow: hidden; padding: .45rem .6rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text-2); font-size: .78rem; line-height: 1.45; }
 .recent-card:hover { border-color: var(--line-strong); }
 .recent-card p { margin: 0; }
-.recent-top { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: .65rem; align-items: center; }
-.recent-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; font-weight: 650; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
-.recent-who { display: grid; min-width: 0; }
-.recent-who > span { display: flex; align-items: center; gap: .4rem; min-width: 0; }
-.recent-who a, .recent-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: 600; text-decoration: none; }
-.recent-who a:hover { color: var(--accent-ink); }
-.recent-who b { color: var(--text-3); }
-.recent-who em { flex: none; padding: 0 .4rem; border-radius: 4px; background: var(--surface-2); color: var(--text-2); font-size: .74rem; font-style: normal; }
-.recent-who em.member { color: var(--ok); background: var(--ok-bg); }
-.recent-who em.sub { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.recent-who small, .recent-client, .recent-foot { color: var(--text-2); font-size: .8rem; }
-.recent-top time { align-self: start; padding-top: .1rem; color: var(--text-3); font-size: .8rem; white-space: nowrap; }
-.recent-client { display: flex; justify-content: space-between; gap: .5rem; }
-.recent-client code { font-size: .95em; white-space: nowrap; }
-.recent-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; color: var(--text-3); font-size: .74rem; }
-.recent-steps li { padding-top: .3rem; border-top: 3px solid var(--surface-2); }
-.recent-steps li.on { color: var(--text); border-color: var(--accent); }
-.recent-usage p { display: flex; align-items: baseline; gap: .3rem; font-size: .84rem; }
-.recent-usage strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-.recent-usage p span { margin-inline-start: auto; color: var(--text-3); font-size: .8rem; }
-.recent-usage ul { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 0; padding: 0; list-style: none; color: var(--text-2); font-size: .78rem; }
-.recent-usage ul li { padding: .05rem .45rem; border-radius: 5px; background: var(--surface-2); }
-.recent-usage ul b { margin-inline-start: .3rem; color: var(--text-3); font-weight: 500; }
-.recent-idle { color: var(--text-3); }
-/* 页脚贴到卡片底部，同一行的卡片高度不同时也对齐 */
-.recent-card .recent-foot { display: flex; justify-content: space-between; gap: .5rem; margin-top: auto; padding-top: .5rem; border-top: 1px solid var(--line); }
-.recent-foot b { color: var(--text); font-variant-numeric: tabular-nums; }
-.recent-note { padding: .3rem .5rem; border-radius: 6px; background: var(--surface-2); color: var(--text-2); font-size: .8rem; }
-.recent-note.warn { background: var(--error-bg); color: var(--error); }
+.recent-card b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.recent-card code { font-size: .95em; }
+.recent-top { display: flex; align-items: center; gap: .4rem; min-width: 0; font-size: .84rem; }
+.recent-avatar { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; font-size: .68rem; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.recent-top a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: 600; text-decoration: none; }
+.recent-top a:hover { color: var(--accent-ink); }
+.recent-top em { flex: none; padding: 0 .3rem; border-radius: 4px; background: var(--surface-2); font-size: .7rem; font-style: normal; }
+.recent-top em.member { color: var(--ok); background: var(--ok-bg); }
+.recent-top em.sub { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.recent-top time { flex: none; margin-inline-start: auto; color: var(--text-3); font-size: .76rem; }
+/* 左右两段放不下时换行，不截断 */
+.recent-line { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .6rem; }
+.recent-line > span:last-child { color: var(--text-3); }
+.recent-line.idle > span:first-child { color: var(--text-3); }
+.recent-note { color: var(--text-3); }
+.recent-note.warn { color: var(--error); }
+/* 安装 → 使用 → 注册 → 订阅：卡片底边的四段进度 */
+.recent-steps { position: absolute; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.recent-steps i { height: 3px; background: var(--surface-2); }
+.recent-steps i.on { background: var(--accent); }
 
 /* ------------------------------------------------ 图表 */
 
@@ -410,8 +407,7 @@ td form.inline input { flex: 0 1 9rem; }
   .filters select { flex: 1 1 8rem; max-width: none; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .columns, .setting { grid-template-columns: 1fr; }
-  .recent-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .recent-summary div:nth-child(odd) { padding-inline-start: 0; border: 0; }
+  .recent-summary { flex-direction: column; }
   .funnel-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chart:not(.hist):not(.heat) .tick { font-size: 17px; }
   .chart-interactive:has(.heat), .world-map { overflow-x: auto; }

@@ -40,7 +40,7 @@ const firstCells = (page, name, index) => [...(page.match(new RegExp(`<table dat
   .map(([, row]) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)][index][1].replace(/<[^>]+>/g, '').trim());
 
 /** 首页「最近安装」：按顺序取出每张卡片的名字，或某个人的整张卡片（纯文字）。 */
-const recentCards = (page) => [...page.matchAll(/<li class="recent-card" data-install>([\s\S]*?)<\/li>\s*(?=<li class="recent-card"|<\/ul>\s*(?:<h3|<\/section>))/g)].map(([, card]) => card);
+const recentCards = (page) => [...page.matchAll(/<li class="recent-card">([\s\S]*?)<\/li>/g)].map(([, card]) => card);
 const recentNames = (page) => recentCards(page).map((card) => card.match(/<a href="\/users\/[^"]+">([^<]+)<\/a>/)?.[1]);
 const cardOf = (page, name) => recentCards(page).find((card) => card.includes(`>${name}</a>`)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -155,16 +155,17 @@ test('首页最近安装：卡片显示安装后的使用、点数与异常，�
   const page = await a.text('/?range=30d');
   assert.deepEqual(recentNames(page).slice(2), ['active', 'payer@example.com']);
   const card = cardOf(page, 'active');
-  assert.match(card, /访客 日本 · 英语/);
-  assert.match(card, /Chrome 142 · macOS 2\.7\.0/);
-  assert.match(card, /4 次翻译 · 1\.6 万字 .*用过 划词 75% PDF 25%/, '字数与常用功能只算安装之后');
-  assert.match(card, /装完 10 分钟开始用 剩 49\.20 \/ 50 点/);
+  assert.match(card, /^C active 访客 \d\d:\d\d Chrome 142 · macOS · 2\.7\.0 · 日本 · 英语 /);
+  assert.match(card, /4 次 · 1\.6 万字 · 装完 10 分钟开始用 最近使用 \S+/, '用量只算安装之后，写明最近使用');
+  assert.match(card, /划词 75% · PDF 25% 剩 49\.20 \/ 50 点/);
+  assert.match(page, /aria-label="已完成：安装、使用"/);
   assert.match(cardOf(page, 'idle'), /还没用过 剩 50 \/ 50 点$/);
   assert.match(cardOf(page, 'empty'), /剩 0 \/ 1 点 点数用完，之后被拒 2 次$/);
   const paid = cardOf(page, 'payer@example.com');
-  assert.match(paid, /订阅 英语/);
+  assert.match(paid, /订阅 .*地区未记录 · 英语/);
   assert.match(paid, /无限使用 同一网络第 1 次安装，超出领取次数$/);
   assert.match(page, /安装<\/dt><dd>4<\/dd><small>Chrome 4<\/small>/);
+  assert.match(page, /<div class="recent-scroll" tabindex="0"/, '列表在模块里滚动');
   assert.match(page, /已开始使用<\/dt><dd>50\.0%<\/dd><small>2 次，一半在 2 小时内开始/);
 
   const filtered = async (show) => recentNames(await a.text(`/?show=${show}`)).sort();
@@ -177,9 +178,68 @@ test('首页最近安装：卡片显示安装后的使用、点数与异常，�
   assert.deepEqual(recentNames(issues).sort(), ['empty', 'payer@example.com']);
   assert.match(issues, /安装<\/dt><dd>4<\/dd>/, '汇总不受筛选影响');
   assert.match(issues, /2 次安装 · 1 人已使用/, '每天的次数也不受筛选影响');
-  assert.match(issues, /<a class="panel-action" href="\/installs\?issue=yes">查看全部 2 次/);
+  assert.match(issues, /<a class="panel-action" href="\/installs\?issue=yes">在安装页查看/);
   assert.match(issues, /<a href="\/\?show=issue&amp;range=7d">7 天<\/a>/, '换时间范围保留筛选');
   assert.deepEqual(firstCells(await a.text('/installs?issue=yes'), 'installs', 1).sort(), ['empty', 'payer'], '安装页同样可以筛选');
+});
+
+test('首页最近安装全部列出；最近使用按最后一次使用排列，包含更早安装和只在网页注册的用户', async () => {
+  const a = await adminBrowser();
+  for (let i = 0; i < 30; i += 1) await install(`bulk${i}`, `${i + 1} hours`);
+  const old = await install('oldtimer', '200 days', { country: 'JP', version: '2.6.0' });
+  await usage(old, '199 days', 5000); // 范围外的用量不算
+  await usage(old, '2 hours', 300);
+  await pool.query(`INSERT INTO user_extensions (user_id, extension_id, version, version_seen_at, last_seen_at) VALUES ($1, $2, '2.7.0', now(), now())`, [old, CHROME]);
+  const web = await member('webonly');
+  await usage(web, '1 hour', 20_000);
+  await pool.query(`INSERT INTO usage_rejections (user_id, reason, chars) VALUES ($1, 'too_long', 9000)`, [web]);
+
+  const installs = await a.text('/?range=30d');
+  assert.equal(recentNames(installs).length, 30, '范围内全部列出，不只最近几次');
+  assert.match(installs, /data-total="30">共 30 次</);
+  assert.ok(!recentNames(installs).includes('oldtimer'));
+
+  const page = await a.text('/?view=used');
+  assert.deepEqual(recentNames(page), ['webonly@example.com', 'oldtimer'], '最近用过的在前');
+  assert.match(cardOf(page, 'oldtimer'), /访客 (?:2 小时前|昨天 \d\d:\d\d) .*2\.7\.0 · 日本 · 英语 1 次 · 300 字 安装于 \d{4}\/\d+\/\d+/, '用量只算所选范围；版本是现在用的');
+  assert.match(cardOf(page, 'webonly@example.com'), /已注册 (?:1 小时前|昨天 \d\d:\d\d) .*1 次 · 2\.0 万字 没有安装记录 .*超过单次字数上限，被拒 1 次$/);
+  assert.match(page, /使用人数<\/dt><dd>2<\/dd>[\s\S]*翻译<\/dt><dd>2 次<\/dd><small>2\.0 万字[\s\S]*注册用户<\/dt><dd>1<\/dd><small>占 50\.0%/);
+  assert.match(page, /活跃用户<\/a>[\s\S]*?<strong>2<\/strong>/, '人数与活跃用户指标一致');
+  assert.match(page, /<a class="panel-action" href="\/api-usage\/users\?sort=-last">按用户查看/);
+  assert.deepEqual(recentNames(await a.text('/?view=used&show=guest')), ['oldtimer']);
+  const issue = await a.text('/?view=used&show=issue');
+  assert.deepEqual(recentNames(issue), ['webonly@example.com']);
+  assert.match(issue, /使用人数<\/dt><dd>2</, '汇总不受筛选影响');
+  assert.match(issue, /<a href="\/">最近安装<\/a>/, '切回最近安装时去掉筛选');
+  assert.equal(recentNames(await a.text('/?view=used&range=all')).length, 2);
+});
+
+test('操作审计：操作、对象与详情写成可读文字，不显示 JSON', async () => {
+  const a = await adminBrowser();
+  const user = await member('audited');
+  await a.post('/expenses', { category: 'server', amount: '160', recurring: 'none', start_date: '2026-11-09', note: 'vps费用' });
+  await a.post('/expenses', { category: 'domain', amount: '12', recurring: 'yearly', start_date: '2026-01-01' });
+  await a.post(`/users/${user}/credits`, { amount: '30.5', reason: '补偿' });
+  await a.post('/settings', { guest_credits: '66', hosted_enabled: 'false', api_cost_source: 'bills', price_monthly_original: '3.99', reason: '调整' });
+  await a.post(`/users/${user}/delete`, { confirm: 'audited@example.com', reason: '本人要求' });
+  await pool.query(`INSERT INTO admin_audit (action, target_type, target_id, reason, detail) VALUES ('future.action', 'thing', 'abcdefghij', 'cli', '{"a": {"b": true}, "c": null}')`);
+
+  const page = await a.text('/audit');
+  const rows = [...page.match(/<table data-table="audit">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+    .map(([, row]) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].slice(2).map(([, cell]) => cell.replace(/<\/div>/g, '|').replace(/<[^>]+>/g, '').trim()));
+  const find = (action) => rows.filter((row) => row[0] === action);
+  const expenses = find('录入支出');
+  assert.deepEqual(expenses[1], ['录入支出', '服务器 US$160.00 · vps费用', '', '服务器 · US$160.00 · 一次性|2026/11/09|备注：vps费用|']);
+  assert.equal(expenses[0][3], '域名 · US$12.00 · 每年|2026/01/01 起，持续|');
+  assert.deepEqual([find('补发点数')[0][2], find('补发点数')[0][3]], ['补偿', '补发 30.50 点|']);
+  const settings = find('修改规则配置')[0];
+  assert.equal(settings[1], '规则与服务配置');
+  for (const line of [/访客赠送点数：[\d.]+ → 66\.00/, /启用托管翻译：启用 → 停用/, /利润表的模型成本：按用量估算 → 按录入的模型 API 账单/, /月付原价（划线价）：未填 → 3\.99/]) assert.match(settings[3], line);
+  assert.match(find('删除用户')[0][1], /^已删除的用户 [0-9a-f]{8}$/);
+  assert.match(find('删除用户')[0][3], /^注册用户\|已删除：.*点数流水 1.*\|保留：无\|$/);
+  assert.equal(find('future.action')[0][3], 'a.b：是|c：无|', '没有专门写法的内容也不显示 JSON');
+  assert.doesNotMatch(page, /&quot;|amountCents|startDate|\{/);
+  assert.match(page, /<option value="expense\.create">录入支出<\/option>/);
 });
 
 test('SQL 判断有效权益与逐个用户计算一致：一次性方案按付款先后接续', async () => {

@@ -11,7 +11,7 @@ import {
   audit, createAdminSession, findAdminByEmail, markVerified, revokeAdminSession, validateAdminSession,
 } from '../../src/admin/auth.js';
 import { EXPENSE_CATEGORIES, dayLabels, listExpenses, parseExpense } from '../../src/admin/finance.js';
-import { installHistory, listInstalls, recentInstalls } from '../../src/admin/installs.js';
+import { installHistory, listInstalls, recentInstalls, recentUsers } from '../../src/admin/installs.js';
 import { pick } from '../../src/admin/listing.js';
 import { listAudit, listFailures, listLedger, listOrders, listPaymentEvents, listRejections, listRequests, listSubscriptions } from '../../src/admin/lists.js';
 import { DEFAULT_RANGE, parseRangeToken, rangeToken, readRange, resolveRange } from '../../src/admin/range.js';
@@ -238,7 +238,7 @@ export function adminRoutes({ config, pool, mailer, settings, creem = null, log 
   app.get('/', requireAdmin, async (c) => {
     const range = await sharedRange(c);
     const [report, installs] = await Promise.all([
-      overviewReport(pool, range), recentInstalls(pool, range, c.req.query('show')),
+      overviewReport(pool, range), (c.req.query('view') === 'used' ? recentUsers : recentInstalls)(pool, range, c.req.query('show')),
     ]);
     return page(c, () => overviewPage({ admin: admin(c), range, report, installs }));
   });

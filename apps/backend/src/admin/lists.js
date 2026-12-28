@@ -154,12 +154,19 @@ export async function listAudit(db, range, params = {}) {
   if (filters.action) where.push(`a.action = ${bind(filters.action)}`);
   if (filters.q) {
     const like = bind(likeTerm(filters.q));
-    where.push(`(a.target_id = ${bind(filters.q)} OR a.reason ILIKE ${like} OR u.email LIKE ${like})`);
+    where.push(`(a.target_id = ${bind(filters.q)} OR a.reason ILIKE ${like} OR u.email LIKE ${like} OR t.email LIKE ${like} OR t.username LIKE ${like})`);
   }
   const list = await pagedList(db, {
-    select: 'a.*, u.email AS admin_email', source: `admin_audit a LEFT JOIN users u ON u.id = a.admin_id WHERE ${where.join(' AND ')}`,
+    // 对象在库里还存在时带上名称，页面不必显示内部 ID；target_id 是文本，按文本比较。
+    select: `a.*, u.email AS admin_email, COALESCE(t.email, t.username) AS user_name,
+      x.category AS expense_category, x.amount_cents AS expense_cents, x.note AS expense_note, r.title AS radar_title`,
+    source: `admin_audit a LEFT JOIN users u ON u.id = a.admin_id
+      LEFT JOIN users t ON a.target_type = 'user' AND t.id::text = a.target_id
+      LEFT JOIN expenses x ON a.target_type = 'expense' AND x.id::text = a.target_id
+      LEFT JOIN radar_items r ON a.target_type = 'radar_item' AND r.id::text = a.target_id
+      WHERE ${where.join(' AND ')}`,
     params: values, query: params, tie: 'a.id', fallback: '-time',
-    columns: { time: 'a.created_at', admin: 'u.email', action: 'a.action', target: "a.target_type || ' ' || COALESCE(a.target_id, '')", reason: 'a.reason' },
+    columns: { time: 'a.created_at', admin: 'u.email', action: 'a.action', target: "a.target_type || ' ' || COALESCE(t.email, t.username, x.category, r.title, a.target_id, '')", reason: 'a.reason' },
   });
   return { ...list, filters, options };
 }

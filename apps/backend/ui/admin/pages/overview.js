@@ -1,4 +1,4 @@
-/** 概览（A2）：最近安装放在第一位，然后是六个指标、两张趋势图和转化漏斗；其余内容在各专题页。 */
+/** 概览（A2）：「最近安装 / 最近使用」放在第一位，然后是六个指标、两张趋势图和转化漏斗；其余内容在各专题页。 */
 import { html } from 'hono/html';
 import { funnel } from '../charts.js';
 import { emptyChart, kpiCard, kpis, pageHead, panel, panels, rangeChart, UNIT_NAMES } from '../components.js';
