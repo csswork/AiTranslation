@@ -116,7 +116,7 @@ test('首页的安装列表与指标跟随同一个时间范围；选过的范�
   const day = (n) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
   page = await a.text(`/installs?from=${day(25)}&to=${day(15)}`);
   assert.deepEqual(names(page), ['older'], '自定义起止日期');
-  assert.match(page, /<details class="range-custom" data-active>/);
+  assert.match(page, /<details class="range-custom" data-active data-range-picker/);
   assert.deepEqual(names(await a.text('/')), ['older'], '自定义范围同样沿用');
   assert.match(await a.text('/users'), /data-range="all"/, '用户名单不受报表范围影响');
 });

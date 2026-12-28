@@ -18,24 +18,28 @@ import { pagePath, pageQuery, urlWith } from './layout.js';
 const keepFields = (omit) => Object.entries(pageQuery()).filter(([key, value]) => value !== '' && !omit.includes(key))
   .map(([key, value]) => html`<input type="hidden" name="${key}" value="${value}">`);
 
+const calendarIcon = html`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
+
 /**
- * 时间范围：预设、全部时间与自定义起止日期。label 说明按哪个时间筛选（例如「注册时间」）；
- * 换范围后回到第一页，其余筛选与排序保留。
+ * 时间范围：预设、全部时间，以及显示当前起止日期的日历按钮（admin.js 的日历；没有脚本时是两个日期框）。
+ * label 说明按哪个时间筛选（例如「注册时间」）；换范围后回到第一页，其余筛选与排序保留。
  */
 export function rangeBar(range, { label = '' } = {}) {
   const custom = range.key === 'custom';
-  const days = range.labels.length;
+  const slash = (day) => day.replaceAll('-', '/');
   return html`<div class="range" data-range="${range.key}">
   ${label ? html`<span class="range-label">${label}</span>` : ''}
   <nav class="seg" aria-label="${label || '时间范围'}">${Object.entries(RANGE_PRESETS).map(([key, text]) => html`<a href="${urlWith({ range: key, from: null, to: null, page: null })}"${key === range.key ? html` aria-current="true"` : ''}>${text}</a>`)}</nav>
-  <details class="range-custom"${custom ? html` data-active` : ''}><summary>自定义</summary>
+  <details class="range-custom"${custom ? html` data-active` : ''} data-range-picker data-from="${range.fromDay}" data-to="${range.toDay}" data-today="${range.today}">
+    <summary title="选择起止日期">${calendarIcon}<span>${range.fromDay === range.toDay ? slash(range.fromDay) : `${slash(range.fromDay)} – ${slash(range.toDay)}`}</span></summary>
     <form method="get" action="${pagePath()}">${keepFields(['range', 'from', 'to', 'page'])}
-      <label>开始<input type="date" name="from" max="${range.today}" value="${custom || range.key !== 'all' ? range.fromDay : ''}"></label>
-      <label>结束<input type="date" name="to" max="${range.today}" value="${range.toDay}"></label>
-      <button class="button primary" type="submit">应用</button>
+      <div class="range-fields" data-range-fields>
+        <label>开始<input type="date" name="from" max="${range.today}" value="${range.fromDay}"></label>
+        <label>结束<input type="date" name="to" max="${range.today}" value="${range.toDay}"></label>
+        <button class="button primary" type="submit">应用</button>
+      </div>
     </form>
   </details>
-  <span class="range-days">${range.fromDay === range.toDay ? range.fromDay : `${range.fromDay} — ${range.toDay}`}${days > 1 ? ` · ${num(days)} 天` : ''}</span>
 </div>`;
 }
 
