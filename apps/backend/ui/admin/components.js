@@ -95,11 +95,11 @@ function table({ name, columns, rows, sort, suffix, empty, rowAttrs }) {
 }
 
 /** 排在数据库里的列表：list 是 pagedList 的结果，表格下方带分页。 */
-export function listTable({ name, columns, list, empty = '所选范围内没有记录。', rowAttrs = null, pager = true }) {
+export function listTable({ name, columns, list, empty = '所选范围内没有记录。', rowAttrs = null }) {
   const { rows, sort, suffix, page, pages } = list;
   const link = (n) => urlWith({ [`page${suffix}`]: n > 1 ? n : null }, `#table-${name}`);
   return html`${table({ name, columns, rows, sort, suffix, empty, rowAttrs })}
-${pager && pages > 1 ? html`<nav class="pager" aria-label="分页">${page > 1 ? html`<a href="${link(page - 1)}">← 上一页</a>` : html`<span></span>`}<span>第 ${num(page)} / ${num(pages)} 页</span>${page < pages ? html`<a href="${link(page + 1)}">下一页 →</a>` : html`<span></span>`}</nav>` : ''}`;
+${pages > 1 ? html`<nav class="pager" aria-label="分页">${page > 1 ? html`<a href="${link(page - 1)}">← 上一页</a>` : html`<span></span>`}<span>第 ${num(page)} / ${num(pages)} 页</span>${page < pages ? html`<a href="${link(page + 1)}">下一页 →</a>` : html`<span></span>`}</nav>` : ''}`;
 }
 
 const collator = new Intl.Collator('zh-CN', { numeric: true });

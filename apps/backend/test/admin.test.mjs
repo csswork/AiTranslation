@@ -316,9 +316,10 @@ test('运营报表：概览、安装、地区与语言、性能各自成页，�
   assert.match(page, /data-chart-date="[^"]+ Asia\/Shanghai"/);
   assert.match(page, /data-theme-form/, '页头有配色切换');
   // 首页的安装列表跟随所选时间范围
-  const recent = tableRows(page, 'installs');
+  const recent = [...page.matchAll(/<li class="recent-card"[\s\S]*?<\/time>[\s\S]*?class="recent-foot"/g)].map(([card]) => card.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
   assert.equal(recent.length, 4);
-  assert.ok(recent.some((row) => row[2] === '访客' && row[4] === '2.3.0' && row[5] === '日本' && row[6] === '日语' && Number(row[8]) > 0), '状态、安装版本、国家、界面语言与安装后的请求数');
+  assert.ok(recent.some((card) => /访客 日本 · 日语 .*2\.3\.0 安装 使用 注册 订阅 \d+ 次翻译/.test(card)), '状态、国家、界面语言、安装版本与安装后的用量');
+  assert.ok(page.indexOf('id="recent-installs"') < page.indexOf('class="kpis"'), '最近安装在首页第一位');
 
   const installs = await a.text('/installs');
   assert.match(installs, /已开始使用[\s\S]*占安装 100\.0%/);

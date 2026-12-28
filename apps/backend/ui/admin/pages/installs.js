@@ -4,10 +4,8 @@ import { displayCredits } from '../../../src/credits/units.js';
 import { INSTALL_FILTERS, STORE_OPTIONS } from '../../../src/admin/installs.js';
 import { barList } from '../charts.js';
 import { emptyChart, filterBar, kpiCard, kpis, listTable, more, pageHead, panel, panels, rangeChart, sortedTable, UNIT_NAMES } from '../components.js';
-import { browserLabel, country, dash, dt, language, num, OUTCOME, pct, regionName, shortId, STORES } from '../format.js';
+import { browserLabel, country, dash, dt, language, num, OUTCOME, pct, regionName, shortId, STORES, STORE_TONES } from '../format.js';
 import { layout } from '../layout.js';
-
-const STORE_TONES = { Chrome: 'c1', Edge: 'c4', Firefox: 'c3', 其他: 'c2', 未记录: 'c6' };
 
 /** 现在的状态：访客、已注册、订阅，或账户已删除。 */
 const installStatus = (r) => (!r.kind ? ['已移除', 'muted'] : r.subscribed ? ['订阅', 'sub'] : r.kind === 'member' ? ['已注册', 'member'] : ['访客', 'guest']);
@@ -19,9 +17,8 @@ function installVersion(r) {
   return html`<span title="安装时的扩展版本">${r.ext_version}</span>${r.current_version && r.current_version !== r.ext_version ? html` → ${r.current_version}` : ''}`;
 }
 
-/** 安装记录表；首页与安装页共用。 */
-export const installTable = (list, options = {}) => listTable({
-  name: 'installs', list, empty: '所选范围内没有安装记录。', ...options,
+const installTable = (list) => listTable({
+  name: 'installs', list, empty: '所选范围内没有安装记录。',
   columns: [
     { key: 'time', label: '安装时间', desc: true, cell: (r) => dt(r.created_at) },
     { key: 'user', label: '用户', cell: (r) => (r.kind ? html`<a href="/users/${r.account_id}">${r.username || shortId(r.account_id)}</a>` : '—') },
@@ -32,6 +29,7 @@ export const installTable = (list, options = {}) => listTable({
     { key: 'lang', label: '界面语言', cell: (r) => language(r.ui_lang) },
     { key: 'outcome', label: '领取结果', cell: (r) => OUTCOME[r.outcome] || r.outcome },
     { key: 'requests', label: '安装后请求', num: true, title: '安装之后成功的托管请求数', cell: (r) => dash(r.requests) },
+    { key: 'rejected', label: '被拒', num: true, title: '安装之后被拒绝的请求数（点数不足、过频等）', cell: (r) => dash(r.rejected) },
   ],
 });
 
@@ -76,6 +74,7 @@ ${panels([
     selects: [
       { name: 'status', label: '状态', options: INSTALL_FILTERS.status, value: f.status },
       { name: 'used', label: '使用', options: INSTALL_FILTERS.used, value: f.used },
+      { name: 'issue', label: '异常', options: INSTALL_FILTERS.issue, value: f.issue },
       { name: 'browser', label: '浏览器', options: STORE_OPTIONS, value: f.browser },
       { name: 'country', label: '国家', options: Object.fromEntries(list.countries.map((code) => [code, country(code)])), value: f.country },
     ],

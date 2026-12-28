@@ -22,7 +22,7 @@ const FROM_CLASSIFIED = `COALESCE(string_to_array(ext_version, '.')::int[] >= '{
  * - 访客合并进正式账户时，请求和被拒记录一起迁移，不会把同一个人算成两个账户。
  * 识图请求（kind = 'image'）按上报的 surface 归到图片翻译或截图翻译；更早的识图记录没有 surface，归图片翻译。
  */
-const FEATURE = `CASE WHEN kind = 'image' THEN COALESCE(surface, 'image') ELSE COALESCE(surface, '${UNCLASSIFIED_FEATURE}') END`;
+export const FEATURE = `CASE WHEN kind = 'image' THEN COALESCE(surface, 'image') ELSE COALESCE(surface, '${UNCLASSIFIED_FEATURE}') END`;
 const REJECTED_FEATURE = `COALESCE(surface, '${UNCLASSIFIED_FEATURE}')`;
 
 /**

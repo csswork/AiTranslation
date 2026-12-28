@@ -1,10 +1,10 @@
-/** 概览（A2）：只放每天要看的数字、两张趋势图、转化漏斗和最近的安装；其余内容在各专题页。 */
+/** 概览（A2）：最近安装放在第一位，然后是六个指标、两张趋势图和转化漏斗；其余内容在各专题页。 */
 import { html } from 'hono/html';
 import { funnel } from '../charts.js';
 import { emptyChart, kpiCard, kpis, pageHead, panel, panels, rangeChart, UNIT_NAMES } from '../components.js';
 import { minor, num, pct, usd } from '../format.js';
 import { layout } from '../layout.js';
-import { installTable } from './installs.js';
+import { recentInstallsSection } from './recent-installs.js';
 
 export function overviewPage({ admin, range, report, installs }) {
   const { current: cur, series } = report;
@@ -23,6 +23,7 @@ export function overviewPage({ admin, range, report, installs }) {
     active: 'overview',
     charts: true,
     body: html`${pageHead({ title: '概览', range })}
+${recentInstallsSection(installs, report.funnel)}
 ${kpis([
     kpiCard({ label: '安装', href: '/installs', value: num(cur.installs), cur: cur.installs, prev: prev.installs, spark: col('installs'), cls: 'c3' }),
     kpiCard({ label: '新注册', href: '/users', value: num(cur.members), cur: cur.members, prev: prev.members, spark: col('members'), cls: 'c1' }),
@@ -44,10 +45,6 @@ ${panels([
       { name: '失败', values: col('failed'), cls: 'c5', kind: 'bar' },
     ] }), { note: unit }),
     panel('转化漏斗', report.funnel.installs ? funnel(steps) : emptyChart('所选范围内没有安装'), { span: 'wide', note: '这段时间安装的用户后来做了什么' }),
-    panel('最近安装', installTable(installs, { pager: false }), {
-      span: 'wide', note: installs.total > installs.rows.length ? `所选范围内共 ${num(installs.total)} 次，列出前 ${num(installs.rows.length)} 次` : `所选范围内共 ${num(installs.total)} 次`,
-      action: html`<a class="panel-action" href="/installs">查看全部 →</a>`,
-    }),
   ])}
 <p class="fine">环比为上一个等长周期；选「全部」时没有环比。</p>`,
   });

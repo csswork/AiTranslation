@@ -53,6 +53,24 @@ export async function activePassCounts(db, now = new Date()) {
   return counts;
 }
 
+const sqlList = (values) => values.map((value) => `'${value}'`).join(', ');
+
+/**
+ * SQL 条件：account（用户 ID 列）现在有有效权益，与 activeSubscription 同一口径，供列表一次判断很多用户。
+ * 一次性方案接续后的到期时间等于「每笔付款时间 + 它和之后各笔的天数」中最晚的那个。
+ */
+export const entitledSql = (account) => `(
+  EXISTS (SELECT 1 FROM subscriptions es WHERE es.user_id = ${account} AND es.status IN (${sqlList(ENTITLED)}) AND (es.current_period_end IS NULL OR es.current_period_end > now()))
+  OR EXISTS (SELECT 1 FROM (
+    SELECT eo.created_at + SUM(CASE eo.plan ${PASS_PLANS.map((plan) => `WHEN '${plan}' THEN ${PASS_DAYS[plan]}`).join(' ')} END) OVER (ORDER BY eo.created_at DESC, eo.id DESC) * interval '1 day' AS ends
+    FROM orders eo WHERE eo.user_id = ${account} AND eo.plan IN (${sqlList(PASS_PLANS)}) AND eo.status IN ('paid', 'partially_refunded')
+  ) passes WHERE ends > now()))`;
+
+/** SQL 条件：account 买过订阅或一次性方案（不论现在是否有效，不含全额退款与争议的一次性订单）。 */
+export const everPaidSql = (account) => `(
+  EXISTS (SELECT 1 FROM subscriptions ps WHERE ps.user_id = ${account})
+  OR EXISTS (SELECT 1 FROM orders po WHERE po.user_id = ${account} AND po.plan IN (${sqlList(PASS_PLANS)}) AND po.status IN ('paid', 'partially_refunded')))`;
+
 /** 当前有效的权益：自动续订的订阅优先，其次是一次性方案（都没有则 null）。 */
 export async function activeSubscription(db, userId) {
   return (await activeRecurring(db, userId)) || activePass(db, userId);

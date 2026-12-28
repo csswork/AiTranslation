@@ -10,6 +10,33 @@ export const currentTimeZone = () => timeZone;
 
 export const dt = (value) => (value ? new Date(value).toLocaleString('zh-CN', { hour12: false, timeZone }) : '—');
 export const d = (value) => (value ? new Date(value).toLocaleDateString('zh-CN', { timeZone }) : '—');
+/** 报表时区里的日期（YYYY-MM-DD）与时刻（HH:MM）。 */
+const dayKey = (value) => new Date(value).toLocaleDateString('en-CA', { timeZone });
+export const clock = (value) => new Date(value).toLocaleTimeString('zh-CN', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const isYesterday = (day, now) => day === dayKey(now - 86_400_000);
+/** 相对时间：刚刚、N 分钟前、N 小时前、昨天 21:40、12月3日。 */
+export function ago(value, now = Date.now()) {
+  const minutes = Math.max(0, Math.floor((now - new Date(value).getTime()) / 60_000));
+  if (minutes < 1) return '刚刚';
+  if (minutes < 60) return `${minutes} 分钟前`;
+  if (dayKey(value) === dayKey(now)) return `${Math.floor(minutes / 60)} 小时前`;
+  if (isYesterday(dayKey(value), now)) return `昨天 ${clock(value)}`;
+  return new Date(value).toLocaleDateString('zh-CN', { timeZone, month: 'long', day: 'numeric' });
+}
+/** 日期分组标题：今天、昨天、12月20日 周日。day 是报表时区的 YYYY-MM-DD。 */
+export function dayLabel(day, now = Date.now()) {
+  if (day === dayKey(now)) return '今天';
+  if (isYesterday(day, now)) return '昨天';
+  const text = (options) => new Date(`${day}T00:00:00Z`).toLocaleDateString('zh-CN', { timeZone: 'UTC', ...options });
+  return `${text({ month: 'long', day: 'numeric' })} ${text({ weekday: 'short' })}`;
+}
+/** 时长：40 秒、3 分钟、5 小时、2 天。 */
+export function duration(seconds) {
+  if (seconds < 60) return `${Math.max(1, Math.round(seconds))} 秒`;
+  if (seconds < 3600) return `${Math.round(seconds / 60)} 分钟`;
+  if (seconds < 86_400) return `${Math.round(seconds / 3600)} 小时`;
+  return `${Math.round(seconds / 86_400)} 天`;
+}
 export const num = (value) => Number(value || 0).toLocaleString('zh-CN');
 export const minor = (amount, currency) => new Intl.NumberFormat('zh-CN', { style: 'currency', currency: currency || 'USD' }).format(Number(amount || 0) / 100);
 export const cents = (value) => minor(Math.round(value), 'USD');
@@ -69,6 +96,7 @@ export const errorLabel = (code) => {
 
 // 扩展来源：按正式扩展 ID 区分商店；迁移 012 之前的记录没有来源。
 export const STORES = [...Object.values(EXTENSION_STORES), '其他', '未记录'];
+export const STORE_TONES = { Chrome: 'c1', Edge: 'c4', Firefox: 'c3', 其他: 'c2', 未记录: 'c6' };
 export const browserLabel = (id) => extensionStore(id) || '未记录';
 export const browsersOf = (ids) => (ids?.length ? [...new Set(ids.map(browserLabel))].join(' · ') : '—');
 

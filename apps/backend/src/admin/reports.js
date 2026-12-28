@@ -9,7 +9,7 @@
  * - 国家只有两位代码（反向代理地理请求头或账单国家），语言是语言代码；不涉及原文译文。
  */
 
-import { activePassCounts, ENTITLED } from '../billing/entitlements.js';
+import { activePassCounts, ENTITLED, everPaidSql } from '../billing/entitlements.js';
 import { financeReport } from './finance.js';
 import { likeTerm, pagedList, searchTerm } from './listing.js';
 
@@ -67,14 +67,14 @@ async function series(db, range) {
   return [...byKey].map(([key, values]) => ({ key, ...values }));
 }
 
-/** 转化漏斗：这段时间安装的访客里，有多少用过托管翻译、注册、订阅（访客合并后按转成的正式账户算）。 */
+/** 转化漏斗：这段时间安装的访客里，有多少用过托管翻译、注册、付费（订阅或一次性方案；访客合并后按转成的正式账户算）。 */
 async function installFunnel(db, range) {
   const [row] = await query(db,
     `WITH c AS (SELECT COALESCE(merged_user_id, user_id) AS uid, merged_user_id FROM guest_claims WHERE ${IN_RANGE})
      SELECT COUNT(*)::int AS installs,
        COUNT(*) FILTER (WHERE uid IS NOT NULL AND EXISTS (SELECT 1 FROM usage_events e WHERE e.user_id = c.uid AND e.status = 'ok'))::int AS used,
        COUNT(*) FILTER (WHERE merged_user_id IS NOT NULL)::int AS registered,
-       COUNT(*) FILTER (WHERE merged_user_id IS NOT NULL AND EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = c.merged_user_id))::int AS subscribed
+       COUNT(*) FILTER (WHERE merged_user_id IS NOT NULL AND ${everPaidSql('c.merged_user_id')})::int AS subscribed
      FROM c`, bounds(range));
   return row;
 }
