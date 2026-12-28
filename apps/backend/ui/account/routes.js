@@ -26,7 +26,7 @@ import { clientAddress, createRateLimiter } from '../../src/http/security.js';
 import { isLocale, k } from '../../src/i18n/index.js';
 import { usageOverview } from '../../src/usage/overview.js';
 import { creditActivity } from '../../src/usage/activity.js';
-import { recentFeatureUsagePeriod } from '../../src/usage/features.js';
+import { usagePeriod } from '../../src/usage/period.js';
 import { deleteSharedUsage, SHARED_RETENTION_DAYS, sharedUsageForAccount } from '../../src/usage/shared.js';
 import { THEMES, safePath, uiContext } from './context.js';
 import * as views from './views.js';
@@ -529,10 +529,11 @@ export function accountRoutes({ config, pool, mailer, google, googleIdToken = nu
     });
   });
   app.get('/usage', requireUser, async (c) => {
-    const period = recentFeatureUsagePeriod('UTC');
+    const { from, today } = usagePeriod('30d');
+    const day = (date) => date.toISOString().slice(0, 10);
     const [activity, sharedRows] = await Promise.all([
       creditActivity(pool, user(c).id, { period: c.req.query('period') }),
-      sharedUsageForAccount(pool, user(c).id, period),
+      sharedUsageForAccount(pool, user(c).id, { fromDay: day(from), lastDay: day(today) }),
     ]);
     return render(c, views.usagePage, {
       user: user(c), activity, shared: { rows: sharedRows, retentionDays: SHARED_RETENTION_DAYS }, notice: takeFlash(c),

@@ -117,8 +117,8 @@ test('管理端分开显示自愿分享的功能使用：账户 × 日去重，�
   await a.post('/login', { email: 'boss@example.com' });
   await a.post('/login/verify', { code: mailbox.last('boss@example.com') });
 
-  const empty = await a.text('/features?days=7');
-  assert.match(empty, /<h1>功能使用统计<\/h1>/);
+  const empty = await a.text('/features?tab=shared&range=7d');
+  assert.match(empty, /<h1>功能统计<\/h1>/);
   assert.match(empty, /自带 Key \/ 本机翻译（自愿分享）[\s\S]*这段时间没有收到分享的记录/);
 
   const tokenA = await guestToken(app, config);
@@ -135,8 +135,8 @@ test('管理端分开显示自愿分享的功能使用：账户 × 日去重，�
     row({ day: daysAgo(20), feature: 'site', provider: 'openai', requests: 9, failures: 0 }),
   ])).status, 204);
 
-  const page = await a.text('/features?days=7');
-  const table = page.match(/<table data-shared-usage>[\s\S]*?<\/table>/)?.[0];
+  const page = await a.text('/features?tab=shared');
+  const table = page.match(/<table data-table="shared">[\s\S]*?<\/table>/)?.[0];
   assert.ok(table);
   assert.match(page, /样本只含开启分享的 2 个账户/);
   // 列：功能、使用天次、使用人数、覆盖率、请求数、失败率、ChatGPT、DeepSeek、DeepL、本机
@@ -145,12 +145,12 @@ test('管理端分开显示自愿分享的功能使用：账户 × 日去重，�
   assert.deepEqual(cells('双语阅读'), ['1', '1', '50.0%', '5', '100.0%', '1', '0', '0', '0']);
   assert.deepEqual(cells('整站翻译'), ['0', '0', '0.0%', '0', '—', '0', '0', '0', '0'], '20 天前不在近 7 天内');
   assert.ok(table.indexOf('整份 PDF 翻译') < table.indexOf('双语阅读'), '按使用天次排序');
-  const hosted = page.match(/<table data-feature-usage>[\s\S]*?<\/table>/)[0];
+  const hosted = (await a.text('/features')).match(/<table data-table="features">[\s\S]*?<\/table>/)[0];
   assert.match(hosted, /整份 PDF 翻译<\/td>\s*<td class="num">0<\/td>/, '托管表不混入分享数据');
 
   const { rows: [{ user_id: userB }] } = await pool.query("SELECT user_id FROM shared_feature_usage WHERE feature = 'reader'");
-  const detail = await a.text(`/users/${userB}`);
-  const own = detail.match(/<table data-user-shared-usage>[\s\S]*?<\/table>/)?.[0];
+  const detail = await a.text(`/users/${userB}?tab=usage&range=30d`);
+  const own = detail.match(/<table data-table="user-shared">[\s\S]*?<\/table>/)?.[0];
   assert.ok(own);
   assert.match(own, /整站翻译<\/td><td>ChatGPT<\/td><td class="num">1<\/td><td class="num">9<\/td><td class="num">0<\/td>/);
   assert.match(own, /双语阅读<\/td><td>ChatGPT<\/td><td class="num">1<\/td><td class="num">5<\/td><td class="num">5<\/td>/);

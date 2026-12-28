@@ -3,6 +3,7 @@ import { MIN_RELEVANCE } from './score.js';
 import { SOURCES } from './run.js';
 
 export const STATUSES = { new: '待处理', replied: '已回复', ignored: '已忽略' };
+export const RADAR_SORTS = { relevance: '相关度最高', posted: '最新发布', created: '最近抓取' };
 export const RADAR_PAGE_SIZE = 50;
 
 export function readRadarFilters(query) {
@@ -10,17 +11,19 @@ export function readRadarFilters(query) {
     status: Object.hasOwn(STATUSES, query.status) ? query.status : 'new',
     source: Object.hasOwn(SOURCES, query.source) ? query.source : '',
     low: query.low === '1',
+    sort: Object.hasOwn(RADAR_SORTS, query.sort) ? query.sort : 'relevance',
   };
 }
 
-export async function listRadarItems(pool, { status, source, low }) {
+export async function listRadarItems(pool, { status, source, low, sort = 'relevance' }) {
+  const order = { relevance: 'relevance DESC NULLS LAST, posted_at DESC NULLS LAST', posted: 'posted_at DESC NULLS LAST', created: 'created_at DESC' }[sort];
   const { rows } = await pool.query(
     `SELECT id, source, url, title, excerpt, lang, topic, posted_at, relevance, intent, mention_ok, angle, draft,
             scored_at, status, sent_text, acted_at, created_at
      FROM radar_items
      WHERE status = $1 AND ($2 = '' OR source = $2)
        AND ($3 OR (scored_at IS NOT NULL AND relevance >= $4))
-     ORDER BY relevance DESC NULLS LAST, posted_at DESC NULLS LAST
+     ORDER BY ${order}, id
      LIMIT $5`,
     [status, source, low, MIN_RELEVANCE, RADAR_PAGE_SIZE],
   );

@@ -1,5 +1,5 @@
 /**
- * 收支与 API 消耗（A2）。
+ * 收支（A2）。
  *
  * 收入：订单税前金额（USD）减退款；首期与续费按同一订阅是否已有更早订单区分。
  * 支出：
@@ -81,17 +81,17 @@ export function allocateExpenses(expenses, labels) {
 }
 
 /**
- * 收支、利润与 API 消耗。labels / prevLabels 是本期与上期的日期列表（报表时区）。
+ * 收支与利润。labels / prevLabels 是本期与上期的日期列表（报表时区）；没有上期时 prevLabels 为空，previous 为 null。
  * 返回的金额都是美元分（可能带小数）。
  */
 export async function financeReport(db, { labels, prevLabels, timeZone, settings }) {
-  const first = prevLabels[0];
+  const first = prevLabels[0] || labels[0];
   const last = labels[labels.length - 1];
   const q = async (sql, params) => (await db.query(sql, params)).rows;
   const range = [first, last, timeZone];
   const inRange = `(created_at AT TIME ZONE $3)::date BETWEEN $1::date AND $2::date`;
 
-  const [orders, usageDaily, models, tokensDaily, expenses] = await Promise.all([
+  const [orders, usageDaily, expenses] = await Promise.all([
     // 订单：区分首期与续费（同一订阅已有更早的订单即为续费）。
     q(`SELECT to_char(o.created_at AT TIME ZONE $3, 'YYYY-MM-DD') AS day, o.plan, o.amount, o.refunded_amount, o.user_id,
               EXISTS (SELECT 1 FROM orders p WHERE p.provider_subscription_id = o.provider_subscription_id
@@ -99,17 +99,6 @@ export async function financeReport(db, { labels, prevLabels, timeZone, settings
        FROM orders o WHERE o.currency = 'USD' AND (o.created_at AT TIME ZONE $3)::date BETWEEN $1::date AND $2::date`, range),
     q(`SELECT to_char(created_at AT TIME ZONE $3, 'YYYY-MM-DD') AS day, COALESCE(SUM(cost_micros), 0)::bigint AS cost_micros
        FROM usage_events WHERE ${inRange} GROUP BY 1`, range),
-    // 按服务商与模型的 API 消耗（只统计本期）。
-    q(`SELECT provider, model, COUNT(*)::int AS requests, COUNT(*) FILTER (WHERE status = 'failed')::int AS failed,
-              COALESCE(SUM(input_tokens), 0)::bigint AS input_tokens, COALESCE(SUM(cached_tokens), 0)::bigint AS cached_tokens,
-              COALESCE(SUM(output_tokens), 0)::bigint AS output_tokens, COALESCE(SUM(cost_micros), 0)::bigint AS cost_micros,
-              COALESCE(SUM(chars) FILTER (WHERE status = 'ok'), 0)::bigint AS chars, ROUND(AVG(latency_ms))::int AS latency
-       FROM usage_events WHERE provider IS NOT NULL AND (created_at AT TIME ZONE $3)::date BETWEEN $1::date AND $2::date
-       GROUP BY provider, model ORDER BY cost_micros DESC`, [labels[0], last, timeZone]),
-    q(`SELECT to_char(created_at AT TIME ZONE $3, 'YYYY-MM-DD') AS day,
-              COALESCE(SUM(input_tokens - COALESCE(cached_tokens, 0)), 0)::bigint AS input_tokens,
-              COALESCE(SUM(cached_tokens), 0)::bigint AS cached_tokens, COALESCE(SUM(output_tokens), 0)::bigint AS output_tokens
-       FROM usage_events WHERE (created_at AT TIME ZONE $3)::date BETWEEN $1::date AND $2::date GROUP BY 1`, [labels[0], last, timeZone]),
     q(`SELECT category, amount_cents, recurring, to_char(start_date, 'YYYY-MM-DD') AS start_date, to_char(end_date, 'YYYY-MM-DD') AS end_date
        FROM expenses
        WHERE deleted_at IS NULL AND start_date <= $2::date AND (recurring <> 'none' OR start_date >= $1::date)
@@ -121,10 +110,11 @@ export async function financeReport(db, { labels, prevLabels, timeZone, settings
   const useBills = settings.api_cost_source === 'bills';
   const allocated = allocateExpenses(expenses, [...prevLabels, ...labels]);
   const usageByDay = new Map(usageDaily.map((r) => [r.day, Number(r.cost_micros) / 10_000]));
+  const ordersByDay = Map.groupBy(orders, (o) => o.day);
 
   /** 某一天的收入与各项支出（美元分）。 */
   const dayFigures = (day) => {
-    const dayOrders = orders.filter((o) => o.day === day);
+    const dayOrders = ordersByDay.get(day) || [];
     const gross = dayOrders.reduce((n, o) => n + o.amount, 0);
     const refunded = dayOrders.reduce((n, o) => n + o.refunded_amount, 0);
     const manual = allocated[day] || {};
@@ -173,23 +163,13 @@ export async function financeReport(db, { labels, prevLabels, timeZone, settings
     return { plan, orders: rows.length, net: rows.reduce((n, o) => n + o.amount - o.refunded_amount, 0) };
   }).filter((p) => p.orders);
 
-  const tokensByDay = new Map(tokensDaily.map((r) => [r.day, r]));
   return {
     useBills,
     current: totals(current),
-    previous: totals(previous),
+    previous: prevLabels.length ? totals(previous) : null,
     daily: current,
     byCategory,
     byPlan,
     payers,
-    api: {
-      models: models.map((m) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k, typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : v]))),
-      tokens: labels.map((day) => ({
-        day,
-        input: Number(tokensByDay.get(day)?.input_tokens || 0),
-        cached: Number(tokensByDay.get(day)?.cached_tokens || 0),
-        output: Number(tokensByDay.get(day)?.output_tokens || 0),
-      })),
-    },
   };
 }

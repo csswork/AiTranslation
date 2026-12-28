@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, beforeEach, test } from 'node:test';
 import { createAdminSession, markVerified, validateAdminSession } from '../src/admin/auth.js';
-import { creditActivity } from '../src/usage/activity.js';
+import { listLedger } from '../src/admin/lists.js';
+import { resolveRange } from '../src/admin/range.js';
+import { activityDays, creditActivity } from '../src/usage/activity.js';
 import { displayCredits } from '../src/credits/units.js';
 import { browser, buildApp, createTestPool, resetData, signInWithEmail } from './helpers.mjs';
 
@@ -23,7 +25,8 @@ const request = async (userId, at, { status = 'ok', units = 1, chars = 1, kind =
   `INSERT INTO usage_events (user_id, created_at, kind, status, cost_units, chars, audience)
    VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`, [userId, at, kind, status, String(units), chars, audience],
 )).rows[0].id;
-const table = (page, direction) => page.match(new RegExp(`<table data-ledger="${direction}">([\\s\\S]*?)</table>`))?.[1] || '';
+/** 用户端的表用 data-ledger，管理端用 data-table。 */
+const table = (page, direction) => page.match(new RegExp(`<table data-(?:ledger|table)="${direction}">([\\s\\S]*?)</table>`))?.[1] || '';
 
 test('点数收支：UTC 跨年补零，收入支出分别统计；预扣拆分不重复计算请求，返还不冲减支出', async () => {
   const owner = await member('owner'), other = await member('other');
@@ -57,12 +60,14 @@ test('点数收支：UTC 跨年补零，收入支出分别统计；预扣拆分�
   assert.equal(report.income.find((e) => e.entry_type === 'refund').amount_units, '1');
   assert.equal(report.income.length, 3, '旧赠送仍在收入记录中，不受图表时间范围限制');
   assert.equal(report.events.length, 4);
-  const global = await creditActivity(pool, null, options);
-  assert.equal(global.totals.requests, 5n);
-  assert.equal(global.totals.spent_units, 1507n);
-  const filtered = await creditActivity(pool, null, { ...options, incomeType: 'refund' });
-  assert.deepEqual(filtered.totals, global.totals, '收入类型筛选不改变支出与请求图表');
-  assert.equal(filtered.income.length, 1);
+  // 管理端：同一段日期的全部用户；收入类型筛选只作用于明细
+  const range = await resolveRange(pool, { key: '7d' }, { timeZone: 'UTC', now: options.now });
+  const global = await activityDays(pool, null, range);
+  assert.equal(global.totals.requests, 6n, '管理端的「今天」算到当天结束，含 13:00 那条');
+  assert.equal(global.totals.spent_units, 2506n);
+  const refunds = await listLedger(pool, range, { type: 'refund' }, { direction: 'income' });
+  assert.equal(refunds.total, 1);
+  await assert.rejects(activityDays(pool, undefined, range), /missing_activity_user/);
   await assert.rejects(creditActivity(pool, undefined), /missing_activity_user/);
 });
 
@@ -84,9 +89,8 @@ test('点数收支：完整聚合超过明细上限的请求，支出不会挤�
   assert.equal(events.length, 120);
   const huge = 9007199254740995n;
   await entry(userId, 'void', -huge, at, grant);
-  report = await creditActivity(pool, userId, { period: 'invalid', incomeType: "refund' OR true", now: at });
+  report = await creditActivity(pool, userId, { period: 'invalid', now: at });
   assert.equal(report.period, 'month');
-  assert.equal(report.incomeType, '');
   assert.equal(report.totals.spent_units, huge + 120n);
   assert.equal(report.totals.void_units, huge);
 });
@@ -124,18 +128,19 @@ test('用户与管理端：收入保持表格、支出和请求有日期图表�
   await markVerified(pool, (await validateAdminSession(pool, token)).session.id);
   const admin = browser(app, config, config.adminOrigin);
   admin.jar.set('huaci_admin', token);
-  const detail = await admin.text(`/users/${userId}?period=7d`);
+  const detail = await admin.text(`/users/${userId}?tab=credits&range=7d`);
   assert.match(detail, /data-spent>0\.01 点/);
   assert.match(detail, /data-requests>1</);
+  assert.match(table(detail, 'income'), /注册赠送/);
   assert.doesNotMatch(table(detail, 'income'), /托管扣点|作废/);
-  assert.match(table(detail, 'expense'), /托管扣点/);
-  const global = await admin.text('/ledger?period=7d&type=adjust');
+  assert.match(table(await admin.text(`/users/${userId}?tab=credits&dir=expense`), 'expense'), /托管扣点/);
+  const global = await admin.text('/ledger?type=adjust');
   assert.match(global, /data-spent>1\.01 点/);
   assert.match(global, /data-requests>2</);
-  assert.match(global, /name="type" value="adjust"/);
-  assert.match(global, /href="\/ledger\?type=refund&amp;period=7d"/);
+  assert.match(global, /<option value="adjust" selected>/);
   assert.match(table(global, 'income'), /管理员补发/);
   assert.doesNotMatch(table(global, 'income'), /注册赠送|托管扣点|作废/);
+  assert.equal((table(await admin.text('/ledger?tab=requests'), 'requests').match(/data-status=/g) || []).length, 2);
   assert.match(global, /&lt;img src=x onerror=alert\(1\)&gt;/);
   assert.doesNotMatch(global, /<img src=x onerror/);
 });
@@ -149,16 +154,15 @@ test('管理端按 REPORT_TIMEZONE 切分日期和显示时间，用户端保持
   await entry(owner, 'usage', -500, at, grant, usage);
   const now = new Date('2026-10-23T03:00:00Z');
   const dayOf = (activity) => activity.days.filter((d) => d.requests).map((d) => d.day);
-  const utc = await creditActivity(pool, owner, { period: '7d', now });
-  assert.deepEqual(dayOf(utc), ['2026-10-22']);
-  assert.equal(utc.timeZone, 'UTC');
-  const cn = await creditActivity(pool, owner, { period: '7d', now, timeZone: 'Asia/Shanghai' });
-  assert.deepEqual(dayOf(cn), ['2026-10-23']);
-  assert.equal(cn.days.at(-1).day, '2026-10-23', '北京时间的今天');
+  assert.deepEqual(dayOf(await creditActivity(pool, owner, { period: '7d', now })), ['2026-10-22'], '用户端按 UTC');
+  const inShanghai = async (key) => activityDays(pool, owner, await resolveRange(pool, { key }, { timeZone: 'Asia/Shanghai', now }));
+  const week = await inShanghai('7d');
+  assert.deepEqual(dayOf(week), ['2026-10-23']);
+  assert.equal(week.days.at(-1).day, '2026-10-23', '北京时间的今天');
   // 「本月」起点按北京时间 10/01 零点（UTC 9/30 16:00）：UTC 9/30 17:00 的记录算本月
   const early = await request(owner, '2026-09-30T17:00:00Z');
   await entry(owner, 'usage', -1, '2026-09-30T17:00:00Z', grant, early);
-  assert.equal((await creditActivity(pool, owner, { period: 'month', now, timeZone: 'Asia/Shanghai' })).totals.requests, 2n);
+  assert.equal((await inShanghai('month')).totals.requests, 2n);
   assert.equal((await creditActivity(pool, owner, { period: 'month', now })).totals.requests, 1n, 'UTC 的本月不含它');
 
   const { app, config } = buildApp({ pool });
@@ -171,7 +175,6 @@ test('管理端按 REPORT_TIMEZONE 切分日期和显示时间，用户端保持
   admin.jar.set('huaci_admin', token);
   const detail = await admin.text(`/users/${owner}`);
   assert.match(detail, /注册时间<\/dt><dd>2026\/10\/23 01:30:00</);
-  assert.match(detail, /<span class="overview-timezone">Asia\/Shanghai<\/span>/);
   assert.match(detail, /页面时间均按 Asia\/Shanghai 显示/);
   assert.match(await admin.text('/users'), /<td>2026\/10\/23<\/td>/);
 });

@@ -1,7 +1,3 @@
-import { dayLabels } from '../admin/finance.js';
-
-const FEATURE_USAGE_DAYS = 30;
-
 export const FEATURE_LABELS = {
   selection: '划词翻译', panel: '翻译面板', page: '网页区域', site: '整站翻译',
   image: '图片翻译', screenshot: '截图翻译', pdf: '整份 PDF 翻译', reader: '双语阅读',
@@ -82,26 +78,13 @@ export async function featureUsageRanking(db, { from, to, timeZone }) {
   };
 }
 
-/** 查询范围为最近 30 个自然日（含今天），endDay 是今天的日期。 */
-function featureUsagePeriod(endDay, timeZone) {
-  const day = new Date(`${endDay}T00:00:00Z`);
-  const labels = dayLabels(FEATURE_USAGE_DAYS, 'UTC', 0, day);
-  return { fromDay: labels[0], lastDay: labels.at(-1), endDay, timeZone };
-}
-
-export function recentFeatureUsagePeriod(timeZone) {
-  return featureUsagePeriod(dayLabels(1, timeZone)[0], timeZone);
-}
-
 /** 单个账户各功能的使用天数与请求数，口径同上。 */
-export async function featureUsageForAccount(db, userId, period) {
+export async function featureUsageForAccount(db, userId, { from, to, timeZone }) {
   const { rows } = await db.query(
     `SELECT ${FEATURE} AS key, COUNT(DISTINCT (created_at AT TIME ZONE $4)::date)::int AS days, COUNT(*)::int AS requests
-     FROM usage_events WHERE user_id = $1
-       AND created_at >= ($2::date::timestamp AT TIME ZONE $4)
-       AND created_at < (($3::date::timestamp AT TIME ZONE $4) + interval '1 day')
+     FROM usage_events WHERE user_id = $1 AND created_at >= $2 AND created_at < $3
      GROUP BY 1 ORDER BY days DESC, requests DESC, key`,
-    [userId, period.fromDay, period.endDay, period.timeZone],
+    [userId, from, to, timeZone],
   );
   return rows;
 }

@@ -10,7 +10,7 @@ import { creditSummary } from '../credits/ledger.js';
 import { creditView } from '../credits/units.js';
 
 // 可以使用的订阅状态。scheduled_cancel 在本期结束前仍有效；past_due 在扣款重试期间、本期结束前保留权益。
-const ENTITLED = ['active', 'trialing', 'paid', 'scheduled_cancel', 'past_due'];
+export const ENTITLED = ['active', 'trialing', 'paid', 'scheduled_cancel', 'past_due'];
 
 export const PASS_DAYS = { month_pass: 30, year_pass: 365 };
 export const PASS_PLANS = Object.keys(PASS_DAYS);

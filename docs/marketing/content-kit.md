@@ -1,29 +1,58 @@
 # 内容素材工具（设计稿）
 
-> 状态：**P0 已在本机跑通**（「看漫画、图片生肉」中文版：脚本 → 配音 → 真实网站录制 → 竖屏视频 → 小红书图文 → 文案）。配音暂用 macOS「婷婷」占位，配好 `MINIMAX_API_KEY` 后自动换成 MiniMax。代码在 `tools/content/`，与 `tools/capture/` 一样被 `.gitignore` 忽略、不在仓库里。
+> 状态：**P0 已在本机跑通，2026-12-27 重做了竖屏版式**（文字移出画面、补画右键菜单、先给结果），以「看漫画、图片生肉」中文版为样片：脚本 → 配音 → 真实网站录制 → 竖屏视频 → 小红书图文 → 文案。代码在 `tools/content/`，与 `tools/capture/` 一样被 `.gitignore` 忽略、不在仓库里。
 
 ## P0 用法
 
 ```sh
-node tools/content/make.mjs manga-zh                 # 从头生成（约 1–2 分钟）
-node tools/content/make.mjs manga-zh --from=voice    # 改了 out/manga-zh/script.json 后，从配音开始重做
-node tools/content/make.mjs manga-zh --only=compose  # 只重做某一步：script / voice / record / compose / notes / copy
+node tools/content/make.mjs manga-zh                          # 从头生成（约 1 分钟）
+node tools/content/make.mjs manga-zh --from=voice             # 改了 out/manga-zh/script.json 后，从配音开始重做
+node tools/content/make.mjs manga-zh --only=compose           # 只重做某一步：script / voice / record / compose（画面）/ sound（旁白、配乐）/ notes / copy
+node tools/content/make.mjs manga-zh --only=compose --draft   # 只出一张总览图 draft.jpg（约 3 秒），看版式和节奏
+node tools/content/make.mjs manga-zh --only=sound --music=all # 三种配乐各出一条小样，放进 music/ 试听（几秒）
+node tools/content/make.mjs manga-zh --only=sound --music=uke # 把选中的配乐换进成片
+node tools/content/make.mjs manga-zh --only=record --takes=3  # 同时录 3 条，译文并排放进 takes.jpg
+node tools/content/make.mjs manga-zh --from=record --pick=2   # 选第 2 条，接着合成
 ```
 
-已有选题：`manga-zh`（看漫画：截图翻译）、`web-zh`（刷外网：9GAG 上的整站翻译、图片翻译与评论区）。
+已有选题：`manga-zh`（看漫画：右键翻译图片）、`web-zh`（刷外网：9GAG 上的整站翻译、图片翻译与评论区；还是 12 月 12 日的旧版式成片，重跑才会换成新版式）。
 
 产物在 `tools/content/out/<选题>/`：`video-9x16.mp4`、`cover-9x16.png`、`cover-3x4.png`、`note-01…06.png`、`copy.md`（小红书、抖音两份和发布前检查）、`sources.md`、`script.json`、`voice/`。
 
-实现要点：
+**版式**（`render/video.html`）
 
-- 录制窗口 720×1080、1.5 倍像素（`--force-device-scale-factor=1.5`，否则 headless 录屏帧只有 720 宽），帧是 1080×1620，正好放进 9:16 画面中部，不必再跟随裁切；关键镜头按分镜里的 `focus` 推近。
-- 直接加载仓库里的扩展源码（manifest 本来就有 `<all_urls>`），用与 `background.js` 的 `startScreenshot` 相同的注入方式打开截图编辑器；翻译用本机 `.env.local` 的 DeepSeek Key，真实请求。
-- 等模型的那段按状态条判断（显示后收起且清空才算完成，出错时直接报错、不录坏片），成片里压缩到 1.2 秒；每个镜头按旁白实际时长补足。
-- 录制用的 Chrome 配置每次清空，识图结果每次可能不同：发布前看 `note-04` / `note-05`，有漏字就 `--from=record` 重录。
-- 配音时网址读作「huaci 点 app」；文案里的网址一律替换成「huaci 官网」，也不引导去商店搜「划词」（商店里有别家同名插件）。
-- `web-zh` 用 9GAG 帖子 <https://9gag.com/gag/aj7rDOQ>（图文语录、无真人，图内署名 Infinite Mentalities）。9GAG 认出 `HeadlessChrome` 就不加载正文，录制时换成普通 Chrome UA；Cookie 提示框用样式隐藏、不点击；用户名与头像模糊，带图或标为敏感的评论在录制前移除。9GAG 正文栏固定 640 宽，窗口不能再窄，所以只推近到语录、标题、评论文字栏这些局部。**版权**：9GAG 内容是用户投稿、版权不明，比 CC BY 的漫画风险高；发布时在正文注明来源与原作者署名，收到投诉就下架。
-- 每个选题自己定义 `prepare` / `record` / `notes`（图文版式），可设 `view`（窗口尺寸）、`endUses`（结尾卡用途）、`coverShot`（视频封面取哪个镜头）。
-- 产品事实复用 `apps/backend/src/radar/catalog.js` 的 `FACTS`；配乐复用 `tools/capture` 之前合成的曲子（不是采样）。
+- 上方一次只出一句大字，就是旁白；中间是浏览器画面；下方一行素材署名。字不压在画面上。顶部约 150px、底部约 400px 会被平台界面盖住，不放要紧的内容。
+- 先给结果：开头三秒内从左到右擦出译文，再讲怎么操作。结尾卡不超过全片两成。
+- 旁白按标点切成短句，对到配音里的停顿上。要强调的词在脚本里写成 `*词*`。
+- 右键菜单是系统界面，录不到：按扩展真实的菜单文字（`tools/capture/lib/menu.mjs`）画出来，页面收到的是真实右键事件。
+- 等模型的那段压到 1 秒左右，画面上标「等待已加速」；浏览器栏右端固定标「AI 配音配乐」。
+
+**录制**
+
+- 窗口 720×742、3 倍像素，和成片里的画面同一比例。直接加载仓库里的扩展源码，翻译用本机 `.env.local` 的 DeepSeek Key，是真实请求。所以录到的是**当前源码**的效果，可能比商店里的版本新：选题里写 `hold`，发布前检查会提醒先别发。
+- 等模型时按状态条判断（显示后收起且清空才算完成，出错直接报错、不录坏片）；每个镜头按旁白实际时长补足。
+- 推得很近的镜头用静帧：录完后把同一页面按 5 倍像素再截几张，字才清楚。
+- 取景（`scenes`）在合成时计算，改镜头不用重录。
+- 识图和译文每次略有不同，用 `--takes` 一次录几条，挑通顺、没有漏字的一条。
+- 选题里可以直接放写好的脚本（`draft`），有它就不调用模型；`--rewrite` 让模型重写。
+
+**配乐**（`lib/music/`、`lib/beat.mjs`、`lib/mix.mjs`）
+
+- 每条片子按自己的剪辑点现写现算，不用采样、不下载曲子，没有版权授权的问题。三种风格：`pizz` 俏皮拨弦（默认，`manga-zh` 定用这首）、`uke` 尤克里里口哨、`city` City pop。`--only=sound --music=all` 几秒出三条小样放进 `music/`，`--only=sound --music=uke` 换进成片，`none` 不要配乐；都不用重新渲染画面。
+- 先对拍再渲染：镜头长度取整数拍，点击和译文出现落在拍子上。选题里用 `score` 配合剧情：`soft` 是要安静的分镜，`stop` 是音乐骤停的分镜（旁白说完再接一串滑稽的下行音）。
+- 旁白是主角：说话时配乐低约 15 LU，句子之间抬起来；差不到 12 LU 就报错。只量总响度看不出配乐压住了人声，第一版样片就是这样出的错。
+- 音色是拿 macOS 自带的声音识别比着调的（像不像真的拨弦、口哨、响指）。好不好听量不出来，发布前要有人听一遍。
+
+**文案**
+
+- 以开发者本人的口吻写，不装成普通用户，不写「最近发现」「亲测」（见「不做什么」）。
+- 配音时网址读作「划词点 app」，画面上仍是 `huaci.app`；正文里的网址一律换成「huaci 官网」，也不引导去商店搜「划词」（商店里有别家同名插件）。
+
+**选题说明**
+
+- `manga-zh` 用《Pepper&Carrot》第 4 话第 3 页的日文高清版（作者 David Revoy，日文翻译 guruguru，CC BY 4.0）：6 个气泡、字干净，前后有笑点（夸猫可爱 → 拿它试药），看懂译文才看得懂。署名放在画面下方，也写进正文。
+- `web-zh` 用 9GAG 帖子 <https://9gag.com/gag/aj7rDOQ>（图文语录、无真人，图内署名 Infinite Mentalities）。9GAG 认出 `HeadlessChrome` 就不加载正文，录制时换成普通 Chrome UA；Cookie 提示框用样式隐藏、不点击；用户名与头像模糊，带图或标为敏感的评论在录制前移除。**版权**：9GAG 内容是用户投稿、版权不明，比 CC BY 的漫画风险高；发布时在正文注明来源与原作者署名，收到投诉就下架。
+- 产品事实复用 `apps/backend/src/radar/catalog.js` 的 `FACTS`。
 
 ## 为什么做这个
 
@@ -55,11 +84,11 @@ node tools/content/make.mjs manga-zh --only=compose  # 只重做某一步：scri
 
 ### 视频结构（录屏 + AI 配音）
 
-- **0–3 秒，钩子**：一句话讲痛点，配上原文的画面。例如「日本官网全是图片字，复制不了，怎么看懂？」
-- **3–25 秒，操作**：真实扩展的录屏，镜头跟着操作区域放大，每一步配一句旁白和大字幕。
-- **最后 5 秒，前后对比和行动引导**：原图和译文左右对比，配上「电脑浏览器搜 ××× 安装」。
+- **0–3 秒，钩子**：一句话讲痛点，同时直接给出翻译前后的变化，不等操作演完。
+- **3–20 秒，操作和看点**：真实扩展的录屏，镜头跟着操作推近，每一步一句旁白；翻好之后留几秒看懂内容（笑点、关键信息），让人觉得「翻译出来有用」。
+- **最后 4 秒，行动引导**：原图和译文并排，配上「电脑浏览器打开 huaci.app」。
 
-画面版式：上方是标题条，中间是放大后的屏幕区域（从 2 倍分辨率的桌面录屏里按操作位置裁切，平滑推拉），下方是烧录字幕，右上角标「AI 配音」。背景音乐压低，旁白响起时自动减弱。
+画面版式见上文「版式」，配乐见「配乐」。响度统一到 −16 LUFS。
 
 **手机用户怎么装？**这个扩展只支持电脑，而看视频的人大多在手机上。所以行动引导要给一个**好记的电脑端入口**：搜索词或 `huaci.app`。实现前先确认在 Chrome 商店里搜「划词」「图片翻译插件」时排在第几位；排不进前列，就统一引导到 `huaci.app`。
 
@@ -114,7 +143,7 @@ node tools/content/make.mjs manga-zh --only=compose  # 只重做某一步：scri
 
 ## 合规
 
-- **AI 生成内容标识**：按《人工智能生成合成内容标识办法》（2025 年 9 月 1 日起施行），AI 合成的声音要显著标识。视频右上角固定显示「AI 配音」，发布时打开平台的「AI 生成内容」声明。TikTok、YouTube 也按各自规则勾选。
+- **AI 生成内容标识**：按《人工智能生成合成内容标识办法》（2025 年 9 月 1 日起施行），AI 合成的声音要显著标识。视频右上角固定显示「AI 配音配乐」，发布时打开平台的「AI 生成内容」声明。TikTok、YouTube 也按各自规则勾选。
 - **版权**：每个选题生成 `sources.md`，记录素材网址、作者和许可证。发布前核对，需要署名的写进正文。
 - **商标**：不把别人的品牌名放进标题和封面，例如「比 ×× 好用」。
 

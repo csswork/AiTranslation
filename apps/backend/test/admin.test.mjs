@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { createAdminSession, markVerified, validateAdminSession } from '../src/admin/auth.js';
 import { base32Decode, base32Encode, currentStep, totpCode, verifyTotp } from '../src/admin/totp.js';
-import { recentFeatureUsagePeriod } from '../src/usage/features.js';
+import { dayLabels } from '../src/admin/finance.js';
+import { resolveRange } from '../src/admin/range.js';
+import { apiReport, audienceReport, businessReport } from '../src/admin/reports.js';
 import { browser, buildApp, createTestPool, resetData, signInWithEmail, testConfig } from './helpers.mjs';
 
 let pool;
@@ -11,6 +13,13 @@ after(async () => { await pool?.end(); });
 beforeEach(async () => { await resetData(pool); });
 
 const ADMIN = 'http://admin.localhost:8787';
+/** 取出一张表的正文行，每行是各单元格的纯文字。 */
+const tableRows = (page, name) => {
+  const body = page.match(new RegExp(`<table data-table="${name}">[\\s\\S]*?<tbody>([\\s\\S]*?)</tbody>`))?.[1];
+  assert.ok(body !== undefined, `页面里有 ${name} 表`);
+  return [...body.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)]
+    .map(([, row]) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(([, cell]) => cell.replace(/<[^>]+>/g, '').trim()));
+};
 
 test('TOTP：与 RFC 6238 测试向量一致，同一时间步只能用一次', () => {
   // RFC 6238 附录 B：密钥 "12345678901234567890"，T = 59 秒 → 94287082（取后 6 位 287082）
@@ -112,12 +121,11 @@ test('管理端：独立入口，只有指定的管理员能登录，必须二�
 
   const { a } = await adminLogin(app, config, mailbox);
   const overview = await a.text('/');
-  // 核心指标保留零值，主要图表显示空状态，不伪造曲线、构成或排行。
-  assert.match(overview, /API 消耗[\s\S]*输入 token[\s\S]*经营[\s\S]*净收入[\s\S]*US\$0\.00[\s\S]*收入[\s\S]*支出[\s\S]*用户与使用[\s\S]*托管请求[\s\S]*有效订阅[\s\S]*增长趋势/);
-  assert.match(overview, /暂无托管请求[\s\S]*暂无模型成本数据/);
-  assert.doesNotMatch(overview, /托管功能使用排行/);
-  assert.match(overview, /href="\/features">功能统计/);
-  assert.doesNotMatch(overview, /转化漏斗|每日收入|每日支出|按服务商与模型|class="arc |class="chart heat"/);
+  // 核心指标保留零值，图表显示空状态，不伪造曲线、构成或排行。
+  assert.match(overview, /安装[\s\S]*新注册[\s\S]*托管请求[\s\S]*模型成本（估算）[\s\S]*净收入[\s\S]*US\$0\.00/);
+  assert.match(overview, /暂无托管请求[\s\S]*所选范围内没有安装/);
+  assert.match(await a.text('/api-usage'), /暂无模型调用[\s\S]*暂无模型成本数据/);
+  assert.doesNotMatch(overview, /class="funnel-steps"|class="arc |class="chart heat"/);
   assert.match(overview, /<script src="\/assets\/chart-tooltip\.js\?v=[a-f0-9]+" defer/);
   const headers = (await a.get('/')).headers;
   assert.match(headers.get('content-security-policy'), /script-src 'self';/);
@@ -164,13 +172,15 @@ test('管理端：修改规则写审计并立即生效；补发点数、冻结�
   await a.post(`/users/${newUser.id}/revoke-sessions`, { reason: '排查' });
   const { rows: [u] } = await pool.query('SELECT hosted_frozen_at FROM users WHERE id = $1', [newUser.id]);
   assert.ok(u.hosted_frozen_at);
-  assert.match(await a.text(`/users/${newUser.id}`), /管理员补发[\s\S]*\+30\.29[\s\S]*补偿故障/);
+  assert.match(await a.text(`/users/${newUser.id}?tab=credits`), /管理员补发[\s\S]*\+30\.29[\s\S]*补偿故障/);
 
   const audit = await a.text('/audit');
   for (const action of ['settings.update', 'credits.adjust', 'user.freeze_hosted', 'user.revoke_sessions', 'admin.totp_enabled']) {
     assert.match(audit, new RegExp(action.replace('.', '\\.')), action);
   }
-  for (const path of ['/subscriptions', '/ledger', '/events', '/settings', '/?days=7', '/?days=90']) {
+  for (const path of ['/', '/installs', '/audience', '/features', '/features?tab=shared', '/api-usage', '/api-usage/users', '/performance', '/events', '/events?tab=payments',
+    '/business', '/expenses', '/subscriptions', '/subscriptions?tab=orders', '/ledger', '/ledger?tab=expense', '/ledger?tab=requests', '/radar', '/settings', '/audit',
+    `/users/${newUser.id}?tab=usage`, `/users/${newUser.id}?tab=credits`, `/users/${newUser.id}?tab=installs`, '/?range=all', '/business?range=all', '/api-usage?range=last_month']) {
     assert.equal((await a.get(path)).status, 200, path);
   }
 
@@ -254,7 +264,7 @@ test('本地开发默认跳过二步验证：邮箱验证码通过后直接进�
   const res = await a.post('/login/verify', { code: mailbox.last('dev@example.com') });
   assert.equal(res.headers.get('location'), '/');
   assert.match(res.headers.getSetCookie().find((cookie) => cookie.startsWith('huaci_admin=')), /Max-Age=2592000(?:;|$)/);
-  assert.match(await a.text('/'), /运营概览/);
+  assert.match(await a.text('/'), /<h1>概览<\/h1>/);
   const { rows: [adminRow] } = await pool.query('SELECT totp_enabled_at FROM admins');
   assert.equal(adminRow.totp_enabled_at, null, '没有绑定 TOTP');
 
@@ -268,7 +278,7 @@ test('本地开发默认跳过二步验证：邮箱验证码通过后直接进�
   assert.equal((await a.get('/2fa')).headers.get('location'), '/');
 });
 
-test('运营概览：有数据的指标与图表才显示；按国家、语言、时段统计', async () => {
+test('运营报表：概览、安装、地区与语言、性能各自成页，按国家、语言、时段统计', async () => {
   const config = testConfig({ GEO_COUNTRY_HEADER: 'cf-ipcountry', TRUST_PROXY: '1', ADMIN_REQUIRE_2FA: '1' });
   const hosted = async ({ texts, target }) => ({
     translations: texts.map((t) => `[${target}] ${t}`),
@@ -298,42 +308,43 @@ test('运营概览：有数据的指标与图表才显示；按国家、语言�
     SELECT $1, 'text', 10, 10, 'ok', 'member', 'SG', 'selection', false, 'cache', 0, 10, 5 FROM generate_series(1, 2)`, [speedUser]);
 
   const { a } = await adminLogin(app, config, mailbox);
-  const page = await a.text('/?days=7');
-  assert.match(page, /class="kpi"[\s\S]*扩展安装[\s\S]*托管请求/);
-  assert.doesNotMatch(page, /每日收入|收入按方案/, '没有收入时不显示收入图表');
-  assert.match(page, /毛收入[\s\S]*US\$0\.00/, '收入指标显示为 0');
+  const page = await a.text('/?range=7d');
+  assert.match(page, /class="kpi"[\s\S]*安装[\s\S]*托管请求/);
   assert.match(page, /增长趋势[\s\S]*<svg class="chart"/);
-  assert.match(page, /转化漏斗/);
-  assert.match(page, /目标语言[\s\S]*简体中文[\s\S]*日语/);
-  assert.match(page, /aria-label="世界地图 · 使用分布"/);
-  assert.match(page, /data-country="US"[^>]*data-chart-values="[^>]*扩展安装[^>]*2/);
-  assert.match(page, /data-country="JP"[^>]*data-chart-values="[^>]*托管请求[^>]*1/);
-  assert.match(await a.text('/?days=7&map=installs'), /按扩展安装数量着色/);
-  assert.match(await a.text('/?days=7&map=revenue'), /所选范围内暂无收入分布数据/);
-  assert.match(await a.text('/?days=7&map=constructor'), /aria-label="世界地图 · 使用分布"/);
-  assert.match(page, /使用时段[\s\S]*class="chart heat"/);
-  assert.match(page, /响应耗时[\s\S]*P50/);
-  assert.match(page, /扩展升级记录[\s\S]*data-extension-upgrades[\s\S]*Chrome<\/td><td dir="ltr">2\.2\.0<\/td><td dir="ltr">2\.3\.0<\/td><td class="num">2<\/td>/);
-  const installs = page.match(/<ul class="install-list" data-recent-installs>[\s\S]*?<\/ul>/)?.[0] || '';
-  assert.equal((installs.match(/class="install-row"/g) || []).length, 4, '最近 7 天安装逐条列出');
-  assert.match(installs, /<li class="install-day">今天<\/li>/);
-  assert.match(installs, /日本 · 日语[\s\S]*?用了 \d+ 次/, '国家、界面语言与安装后的使用次数');
-  assert.match(installs, /guest_[a-z0-9]+<\/a><span class="install-tag guest">访客<\/span>/, '访客显示用户 ID，状态标签说明是访客');
-  assert.match(installs, /<span class="install-ver" title="安装时的扩展版本">其他 2\.3\.0<\/span>/, '显示安装时的扩展版本');
-  assert.ok(page.indexOf('id="installs"') < page.indexOf('id="api"'), '最近安装放在首页最上面');
-  assert.match(page, /<a href="#installs">最近安装<\/a><a href="\/features">功能统计<\/a><a href="#api">/);
-  assert.match(page, /<div class="install-summary">\s*<span><strong>4<\/strong>次安装<\/span>\s*<span><strong>0\.0%<\/strong>已注册<\/span>\s*<span><strong>100\.0%<\/strong>已开始使用/);
-  assert.match(page, /<summary>响应速度[\s\S]*按国家[\s\S]*按人群[\s\S]*按场景/);
-  const sg = page.match(/SG<\/td>([\s\S]*?)<\/tr>/)?.[1].match(/<td class="num">[^<]*<\/td>/g).map((td) => td.replace(/<[^>]+>/g, ''));
-  assert.deepEqual(sg, ['22', '800 ms', '800 ms', '300 ms', '300 ms', '12 ms', '700 ms', '700 ms', '—', '9.1%', '—'],
-    '总耗时含缓存命中；首字只算流式；模型耗时不含缓存命中');
-  assert.match(page, /<td>划词弹窗<\/td><td class="num">22<\/td>/);
-  assert.match(page, /<td>未标记（旧版扩展）<\/td><td class="num">4<\/td>\s*<td class="num">—/, '样本不足 20 条时不显示百分位');
+  assert.match(page, /转化漏斗[\s\S]*class="funnel-steps"/);
+  assert.doesNotMatch(page, /响应速度|目标语言|按服务商与模型|使用时段|扩展升级记录/, '专题内容不堆在首页');
   assert.match(page, /data-chart-date="[^"]+ Asia\/Shanghai"/);
-  assert.match(page, /data-chart-values="[^<]*合计[^<]*7,200/);
-  assert.match(page, /<details class="dashboard-details"><summary>消耗与异常明细/);
-  assert.match(page, /class="funnel-steps"/);
   assert.match(page, /data-theme-form/, '页头有配色切换');
+  // 首页的安装列表跟随所选时间范围
+  const recent = tableRows(page, 'installs');
+  assert.equal(recent.length, 4);
+  assert.ok(recent.some((row) => row[2] === '访客' && row[4] === '2.3.0' && row[5] === '日本' && row[6] === '日语' && Number(row[8]) > 0), '状态、安装版本、国家、界面语言与安装后的请求数');
+
+  const installs = await a.text('/installs');
+  assert.match(installs, /已开始使用[\s\S]*占安装 100\.0%/);
+  assert.match(installs, /已注册[\s\S]*占安装 0\.0%/);
+  assert.deepEqual(tableRows(installs, 'upgrades').map((row) => row.slice(1)), [['Chrome', '2.2.0', '2.3.0', '2']]);
+
+  const audience = await a.text('/audience');
+  assert.match(audience, /目标语言[\s\S]*简体中文[\s\S]*日语/);
+  assert.match(audience, /aria-label="世界地图 · 使用分布"/);
+  assert.match(audience, /data-country="US"[^>]*data-chart-values="[^>]*扩展安装[^>]*2/);
+  assert.match(audience, /data-country="JP"[^>]*data-chart-values="[^>]*托管请求[^>]*1/);
+  assert.match(await a.text('/audience?map=installs'), /按扩展安装数量着色/);
+  assert.match(await a.text('/audience?map=revenue'), /所选范围内暂无收入分布数据/);
+  assert.match(await a.text('/audience?map=constructor'), /aria-label="世界地图 · 使用分布"/);
+  assert.deepEqual(tableRows(audience, 'countries').map((row) => [row[0], row[1], row[4]]),
+    [['新加坡 · SG', '—', '22'], ['美国 · US', '2', '2'], ['日本 · JP', '1', '1']], '默认按请求数从多到少');
+
+  const performance = await a.text('/performance');
+  assert.match(performance, /使用时段[\s\S]*class="chart heat"/);
+  assert.match(performance, /响应耗时[\s\S]*P50/);
+  assert.deepEqual(tableRows(performance, 'speed').find((row) => row[0].endsWith('SG')).slice(1), ['22', '800 ms', '800 ms', '300 ms', '300 ms', '12 ms', '700 ms', '700 ms', '—', '9.1%', '—'],
+    '总耗时含缓存命中；首字只算流式；模型耗时不含缓存命中');
+  const surfaces = tableRows(await a.text('/performance?by=surface'), 'speed');
+  assert.deepEqual(surfaces.map((row) => row.slice(0, 2)), [['划词弹窗', '22'], ['未标记（旧版扩展）', '4']]);
+  assert.equal(surfaces[1][2], '—', '样本不足 20 条时不显示百分位');
+  assert.match(await a.text('/api-usage'), /data-chart-values="[^<]*合计[^<]*7,200/);
 
   // 配色与用户端共用 theme Cookie
   await a.post('/preferences/theme', { theme: 'dark', next: '/' });
@@ -377,12 +388,10 @@ test('功能统计：同一账户同一功能同一天只算 1 次；失败也�
     ($1, 'insufficient_credits', 'site', $2::timestamptz - interval '1 day'),
     ($1, 'insufficient_credits', 'pdf', $2::timestamptz - interval '1 day')`, [accounts[0], reference]);
 
-  const page = await a.text('/features?days=7');
-  const ranking = page.match(/<table data-feature-usage>[\s\S]*?<\/table>/)?.[0];
+  const page = await a.text('/features?range=7d');
+  const ranking = page.match(/<table data-table="features">[\s\S]*?<\/table>/)?.[0];
   assert.ok(ranking);
-  const entries = [...ranking.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)]
-    .map(([, row]) => [...row.matchAll(/<td[^>]*>([^<]*)<\/td>/g)].map((cell) => cell[1]))
-    .filter((cells) => cells.length === 9);
+  const entries = tableRows(page, 'features');
   // 列：功能、使用天次、使用人数、2.4.0+ 天次、2.4.0+ 人数、人均天数、覆盖率、仅被拒天次、请求数。范围外（8 天前）的请求不计。
   // 图片翻译：用户 1–3 当天有新版识图，同一天的旧版图片文字翻译不影响这天算作新版。
   assert.deepEqual(entries, [
@@ -398,7 +407,10 @@ test('功能统计：同一账户同一功能同一天只算 1 次；失败也�
     ['未区分（旧版扩展）', '6', '6', '0', '0', '1.0', '100.0%', '0', '6'],
   ]);
   assert.match(page, /有托管请求被受理 · 其中 2\.4\.0\+ 4/);
-  assert.match(ranking, /<tr class="muted">\s*<td>划词翻译<\/td>/, '没用过也没被拒的功能淡化显示');
+  assert.match(ranking, /<tr class="muted"><td>划词翻译<\/td>/, '没用过也没被拒的功能淡化显示');
+  // 换一列排序：未区分的旧版请求始终放在最后
+  const byRequests = tableRows(await a.text('/features?range=7d&sort_features=-requests'), 'features').map((row) => row[0]);
+  assert.deepEqual([byRequests[0], byRequests.at(-1)], ['整份 PDF 翻译', '未区分（旧版扩展）']);
   assert.doesNotMatch(ranking, /report-/);
   assert.match(page, /使用天次[\s\S]*?26[\s\S]*?已使用功能 5 \/ 11/);
   assert.match(page, /仅被拒天次[\s\S]*?>2</);
@@ -411,7 +423,7 @@ test('托管功能统计在管理端展示，用户端只保留常规用量页�
   const { a } = await adminLogin(app, config, mailbox);
   const customer = await signInWithEmail(app, config, mailbox, 'feature-user@example.com');
   const { rows: [{ id }] } = await pool.query("SELECT id FROM users WHERE email = 'feature-user@example.com'");
-  const period = recentFeatureUsagePeriod(timeZone);
+  const today = dayLabels(1, timeZone)[0];
   await pool.query(`INSERT INTO usage_events (user_id, kind, surface, status, chars, cost_units, created_at, browser, browser_major, os)
     SELECT $1, kind, surface, status, 0, 0, ($2::date::timestamp + age) AT TIME ZONE $3, $4, $5, $6 FROM (VALUES
       ('text', 'pdf', 'ok', interval '-3 days 16 hours'),
@@ -421,7 +433,7 @@ test('托管功能统计在管理端展示，用户端只保留常规用量页�
       ('text', 'image', 'ok', interval '-2 days 2 hours'),
       ('text', 'site', 'failed', interval '-1 day 1 hour'),
       ('text', 'panel', 'ok', interval '0 hours')
-    ) AS e(kind, surface, status, age)`, [id, period.endDay, timeZone, 'chrome', 142, 'windows']);
+    ) AS e(kind, surface, status, age)`, [id, today, timeZone, 'chrome', 142, 'windows']);
 
   const detail = `/users/${id}`;
   // 列：功能、使用天数、请求数。PDF 三条请求落在两天；识图与图片文字翻译同一天算 1 天；失败的整站翻译也算使用。
@@ -434,23 +446,22 @@ test('托管功能统计在管理端展示，用户端只保留常规用量页�
   assert.doesNotMatch(personalMain, /data-feature|整份 PDF 翻译|翻译面板|识图|未区分/, '用户端请求明细不显示功能类别');
   assert.equal((await customer.get('/usage/features')).status, 404);
 
-  const adminDetail = await a.text(detail);
-  const featureTable = adminDetail.match(/<table data-user-feature-usage>[\s\S]*?<\/table>/)?.[0];
+  const adminDetail = await a.text(`${detail}?tab=usage`);
+  const featureTable = adminDetail.match(/<table data-table="user-features">[\s\S]*?<\/table>/)?.[0];
   assert.ok(featureTable);
   assert.match(featureTable, counts);
   assert.match(featureTable, /翻译面板<\/td><td class="num">1<\/td><td class="num">1<\/td>/);
   assert.match(featureTable, /整站翻译<\/td><td class="num">1<\/td><td class="num">1<\/td>/);
   assert.doesNotMatch(adminDetail, /查看用户已授权的功能统计|授权范围内|向技术支持分享统计/);
-  assert.match(adminDetail, /<dt>最近客户端<\/dt><dd>Chrome 142 · Windows<\/dd>/);
+  assert.match(await a.text(detail), /<dt>最近客户端<\/dt><dd>Chrome 142 · Windows<\/dd>/);
   assert.equal((await a.post(detail + '/feature-usage', {})).status, 404, '旧的授权查看入口已移除');
 
   // 访客也显示托管功能使用（访客合并进正式账户前就可能用过点数翻译）
-  // 写在一分钟前：报表上界是 Node 的毫秒级时间，与 now() 落在同一毫秒时会被排除，测试偶发失败。
   const { rows: [{ id: guest }] } = await pool.query("INSERT INTO users (kind, username) VALUES ('guest', 'feature-guest') RETURNING id");
   await pool.query(`INSERT INTO usage_events (user_id, kind, surface, status, chars, cost_units, created_at, ext_version)
     VALUES ($1, 'image', NULL, 'ok', 0, 0, now() - interval '1 minute', '2.4.0'), ($1, 'text', 'image', 'ok', 0, 0, now() - interval '1 minute', '2.4.0')`, [guest]);
-  const guestPage = await a.text(`/users/${guest}`);
-  const guestTable = guestPage.match(/<table data-user-feature-usage>[\s\S]*?<\/table>/)?.[0];
+  const guestPage = await a.text(`/users/${guest}?tab=usage`);
+  const guestTable = guestPage.match(/<table data-table="user-features">[\s\S]*?<\/table>/)?.[0];
   // 请求明细逐条列出功能与扩展版本
   const features = [...guestPage.matchAll(/<td data-feature>([\s\S]*?)<\/td><td dir="ltr">([^<]*)<\/td>/g)].map(([, f, v]) => [f.replace(/<[^>]+>/g, '').trim(), v]);
   assert.deepEqual(features.sort(), [['图片翻译 识图', '2.4.0'], ['图片翻译', '2.4.0']]);
@@ -460,33 +471,29 @@ test('托管功能统计在管理端展示，用户端只保留常规用量页�
   assert.equal((await customer.post('/usage/features/revoke', {})).status, 404, '撤回入口已移除');
 });
 
-test('运营概览：浏览器与系统按托管请求汇总', async () => {
-  const { overview } = await import('../src/admin/reports.js');
-  const { overviewPage } = await import('../ui/admin/views.js');
+test('地区与语言：浏览器与系统按托管请求汇总', async () => {
+  const { audiencePage } = await import('../ui/admin/pages/audience.js');
   const { rows: [user] } = await pool.query(
     "INSERT INTO users (email, username) VALUES ('client@example.com', 'client') RETURNING id",
   );
-  // 报表上界是 Node 的毫秒级 new Date()，PostgreSQL 的 now() 精确到微秒；
-  // 两者落在同一毫秒时刚写入的行会被 created_at < 上界排除，所以写在一分钟前。
   await pool.query(`INSERT INTO usage_events (user_id, kind, surface, status, chars, cost_units, browser, browser_major, os, created_at)
     VALUES ($1, 'text', 'pdf', 'ok', 10, 10, 'chrome', 142, 'windows', now() - interval '1 minute'),
            ($1, 'text', 'pdf', 'ok', 10, 10, 'edge', 142, 'windows', now() - interval '1 minute'),
            ($1, 'text', 'reader', 'ok', 10, 10, 'firefox', 141, 'macos', now() - interval '1 minute')`, [user.id]);
-  const report = await overview(pool, 7, { timeZone: 'Asia/Shanghai' });
-  assert.deepEqual(Object.fromEntries(report.requestClients.map((row) => [
+  const range = await resolveRange(pool, { key: '7d' }, { timeZone: 'Asia/Shanghai' });
+  const report = await audienceReport(pool, range);
+  assert.deepEqual(Object.fromEntries(report.clients.map((row) => [
     `${row.browser}:${row.browser_major}:${row.os}`, row.requests,
   ])), { 'chrome:142:windows': 1, 'edge:142:windows': 1, 'firefox:141:macos': 1 });
-  const page = String(await overviewPage({ admin: { email: 'client@example.com' }, r: report, geoConfigured: false }));
+  const page = String(await audiencePage({ admin: { email: 'client@example.com' }, range, report, geoConfigured: false }));
   assert.match(page, /浏览器与系统/);
   assert.match(page, /Chrome 142/);
   assert.match(page, /Windows/);
   assert.match(page, /macOS/);
 });
 
-test('运营首页：同一时区的自然日汇总与图表一致，历史无服务商记录也计入 token，缓存不重复', async () => {
-  const { overview } = await import('../src/admin/reports.js');
-  const { dayLabels } = await import('../src/admin/finance.js');
-  const { overviewPage } = await import('../ui/admin/views.js');
+test('运营报表：同一时区的自然日汇总与图表一致，历史无服务商记录也计入 token，缓存不重复', async () => {
+  const { apiUsagePage } = await import('../ui/admin/pages/api-usage.js');
   const timeZone = 'America/New_York';
   const day = dayLabels(7, timeZone)[0];
   const { rows: [boundary] } = await pool.query('SELECT $1::date::timestamp AT TIME ZONE $2 AS start', [day, timeZone]);
@@ -495,14 +502,16 @@ test('运营首页：同一时区的自然日汇总与图表一致，历史无�
     await pool.query(`INSERT INTO usage_events (user_id, kind, chars, cost_units, status, input_tokens, cached_tokens, output_tokens, cost_micros, created_at)
       VALUES ($1, 'text', 250, 250, 'ok', 400, 100, 200, 12000, $2)`, [user.id, new Date(boundary.start.getTime() + offset)]);
   }
-  const report = await overview(pool, 7, { timeZone });
+  const range = await resolveRange(pool, { key: '7d' }, { timeZone });
+  const report = await apiReport(pool, range);
   assert.equal(report.current.requests, 1);
   assert.equal(report.previous.requests, 1);
-  assert.equal(report.daily[0].requests, 1);
-  assert.equal(report.daily.reduce((sum, day) => sum + day.requests, 0), report.current.requests);
-  assert.deepEqual(report.finance.api.tokens[0], { day, input: 300, cached: 100, output: 200 });
-  assert.equal(report.finance.api.models.length, 0, '没有服务商标记，不伪造模型明细');
-  const page = String(await overviewPage({ admin: { email: 'boss@example.com' }, r: report, geoConfigured: false }));
+  assert.equal(report.series[0].requests, 1);
+  assert.equal(report.series.reduce((sum, row) => sum + row.requests, 0), report.current.requests);
+  const first = report.series[0];
+  assert.deepEqual([first.key, first.input_tokens, first.cached_tokens, first.output_tokens], [day, 300, 100, 200]);
+  assert.equal(report.models.length, 0, '没有服务商标记，不伪造模型明细');
+  const page = String(await apiUsagePage({ admin: { email: 'boss@example.com' }, range, report }));
   assert.match(page, /输入 token[\s\S]*<strong>400<\/strong>[\s\S]*缓存命中 25\.0%/);
   assert.match(page, /输出 token[\s\S]*<strong>200<\/strong>/);
   assert.match(page, /600 token/);
@@ -511,12 +520,11 @@ test('运营首页：同一时区的自然日汇总与图表一致，历史无�
   const codes = ['US', 'JP', 'SG', 'CN', 'IN', 'GB', 'FR', 'DE', 'CA', 'AU', 'BR', 'MX', 'KR', 'TH', 'VN', 'MY', 'ID', 'PH', 'TW', 'HK'];
   await pool.query(`INSERT INTO usage_events (user_id, kind, chars, cost_units, status, country, created_at)
     SELECT $1, 'text', 1, 1, 'ok', code, now() - interval '1 second' FROM unnest($2::text[]) AS code`, [user.id, codes]);
-  const global = await overview(pool, 7, { timeZone });
-  assert.equal(global.countries.usage.length, codes.length, '地图提供全部地区，不被原排行的前 15 条截断');
+  assert.equal((await audienceReport(pool, range)).countries.usage.length, codes.length, '地图与国家表提供全部地区，不截断');
 });
 
 test('支出分摊：一次性记在当天，每月按年 / 365 天分摊，结束日之后不再计入', async () => {
-  const { allocateExpenses, dayLabels, parseExpense } = await import('../src/admin/finance.js');
+  const { allocateExpenses, parseExpense } = await import('../src/admin/finance.js');
   const labels = ['2026-10-01', '2026-10-02', '2026-10-03'];
   const byDay = allocateExpenses([
     { category: 'domain', amount_cents: 1200, recurring: 'none', start_date: '2026-10-02', end_date: null },
@@ -534,7 +542,7 @@ test('支出分摊：一次性记在当天，每月按年 / 365 天分摊，结�
     { category: 'server', recurring: 'monthly', amountCents: 999, startDate: '2026-10-01', endDate: null, note: 'VPS' });
 });
 
-test('运营概览：收入、支出、利润与 API 消耗；录入支出写审计；模型成本可改按账单', async () => {
+test('经营收支：收入、支出、利润与 API 消耗；录入支出写审计；模型成本可改按账单', async () => {
   const config = testConfig({ ADMIN_REQUIRE_2FA: '1' });
   const { app, mailbox, settings } = buildApp({ pool, config });
   const { a } = await adminLogin(app, config, mailbox);
@@ -555,18 +563,22 @@ test('运营概览：收入、支出、利润与 API 消耗；录入支出写审
   assert.deepEqual(expenseRows, [{ category: 'domain', amount_cents: 1200 }], '无效金额不保存');
   assert.match(await a.text('/expenses'), /域名[\s\S]*US\$12\.00[\s\S]*huaci\.app/);
 
-  const page = await a.text('/?days=7');
-  assert.match(page, /经营[\s\S]*净收入[\s\S]*US\$59\.98/);
+  const page = await a.text('/business?range=7d');
+  assert.match(page, /净收入[\s\S]*US\$59\.98/);
   // 支出 = 模型 $1.00 + 手续费 2 × $0.40 + 3.9% × $59.98（$2.34）+ 域名 $12.00 = $16.14；利润 = $43.84
   assert.match(page, /总支出[\s\S]*US\$16\.14/);
   assert.match(page, /利润[\s\S]*US\$43\.84/);
-  assert.match(page, /收入[\s\S]*续费收入[\s\S]*US\$29\.99/);
-  assert.match(page, /API 消耗[\s\S]*输入 token[\s\S]*400[\s\S]*缓存命中 25\.0%/);
-  assert.match(page, /按服务商与模型[\s\S]*DeepSeek 官方[\s\S]*deepseek-flash/);
+  assert.match(page, /续费收入[\s\S]*US\$29\.99/);
+  assert.match(await a.text('/'), /净收入[\s\S]*US\$59\.98/, '首页的净收入与经营页一致');
+  const api = await a.text('/api-usage');
+  assert.match(api, /输入 token[\s\S]*400[\s\S]*缓存命中 25\.0%/);
+  assert.deepEqual(tableRows(api, 'models')[0].slice(0, 3), ['DeepSeek 官方', 'deepseek-flash', '1']);
 
   // 改按账单：没有录入模型 API 账单时，利润表的模型成本为 0
   await settings.set('api_cost_source', 'bills');
-  assert.match(await a.text('/?days=7'), /总支出[\s\S]*US\$15\.14[\s\S]*模型成本按账单/);
+  assert.match(await a.text('/business?range=7d'), /总支出[\s\S]*US\$15\.14[\s\S]*模型成本按账单/);
+  const report = await businessReport(pool, await resolveRange(pool, { key: 'all' }, { timeZone: 'Asia/Shanghai' }), await settings.all());
+  assert.deepEqual([report.finance.previous, Math.round(report.finance.current.net)], [null, 5998], '全部时间没有上一周期');
 
   const { rows: [expense] } = await pool.query('SELECT id FROM expenses');
   await a.post(`/expenses/${expense.id}/delete`, { reason: '录错' });
@@ -606,19 +618,23 @@ test('每位用户的 API 使用都有记录：成功、失败与被拒（点数
   assert.equal((await pool.query('SELECT 1 FROM usage_events')).rowCount, 2, '成功与失败各一条');
 
   const { a } = await adminLogin(app, config, mailbox);
-  const list = await a.text('/api-usage?days=7');
-  assert.match(list, /API 用量[\s\S]*>guest_[a-z0-9]+<\/a>[\s\S]*<td class="num">2<\/td><td class="num">1<\/td><td class="num">2<\/td>/, '请求 2（含失败 1）、被拒 2');
-  assert.match(await a.text('/api-usage?days=7&sort=rejected'), /被拒 ↓/);
+  const list = await a.text('/api-usage/users?range=7d');
+  assert.match(list, />guest_[a-z0-9]+<\/a>/);
+  assert.deepEqual(tableRows(list, 'api-users')[0].slice(1, 5), ['访客', '2', '1', '2'], '请求 2（含失败 1）、被拒 2');
+  assert.match(await a.text('/api-usage/users?sort=-rejected'), /<th class="num" aria-sort="descending"><a href="[^"]*sort=rejected[^"]*">被拒/, '再点一次改为升序');
   const { rows: [g] } = await pool.query(`SELECT id FROM users WHERE kind = 'guest'`);
-  const detail = await a.text(`/users/${g.id}`);
-  assert.match(detail, /API 消耗[\s\S]*近 30 天[\s\S]*全部/);
+  const detail = await a.text(`/users/${g.id}?tab=usage`);
+  assert.match(detail, /请求[\s\S]*<strong>2<\/strong>[\s\S]*失败 1 · 被拒 2/);
   assert.match(detail, /用过的模型[\s\S]*deepseek-flash/);
   assert.match(detail, /被拒绝的请求[\s\S]*点数不足[\s\S]*超过单次字数上限/);
   assert.match(detail, /失败（已返还） <span class="muted" title="timeout">模型响应超时<\/span>/, '错误码显示中文说明，原码放在悬停提示里');
-  const overview = await a.text('/?days=7');
-  assert.match(overview, /<h2 class="section-title">API 消耗[\s\S]*查看每位用户[\s\S]*被拒绝的请求/);
-  assert.ok(overview.indexOf('API 消耗') < overview.indexOf('用户与使用'), 'API 消耗在首页最前面');
-  assert.match(overview, /被拒绝的请求<\/span><span class="delta down">新增/);
+  const summary = await a.text('/api-usage');
+  assert.match(summary, /被拒绝的请求<\/span><span class="delta down">新增/);
+  assert.equal(tableRows(summary, 'rejections').length, 2);
+  const events = await a.text('/events');
+  assert.equal(tableRows(events, 'failures').length, 1);
+  assert.match(events, /模型响应超时<b>1<\/b>/);
+  assert.equal(tableRows(await a.text('/events?result=fallback'), 'failures').length, 0);
 });
 
 test('用户列表：显示扩展版本与最近使用；按类型、浏览器、版本、订阅、使用时间、冻结筛选，可排序与分页', async () => {
@@ -652,12 +668,12 @@ test('用户列表：显示扩展版本与最近使用；按类型、浏览器�
   await ext(guest, CHROME, '2.3.0');
 
   const { rows: [{ username: boss }] } = await pool.query("SELECT username FROM users WHERE email = 'boss@example.com'");
-  const names = async (query) => [...(await a.text(`/users${query}`)).matchAll(/<td><a href="\/users\/[^"]+">([^<]+)<\/a><\/td>/g)].map((m) => m[1]).filter((n) => n !== boss);
+  const names = async (query) => [...(await a.text(`/users${query}`)).matchAll(/<td><a href="\/users\/[^"]+">([^<]+)<\/a>/g)].map((m) => m[1]).filter((n) => n !== boss);
   const list = await a.text('/users');
   assert.match(list, /<td data-versions>Chrome 2\.2\.0 · Edge 2\.10\.0<\/td>/, '版本号按数字比较：2.10.0 比 2.3.0 新，不标旧版');
   assert.match(list, /<td data-versions>Edge 2\.2\.0 <span class="tag warn">旧版<\/span><\/td>/);
   assert.match(list, /<option value="outdated">非最新版（低于 2\.10\.0）<\/option>/);
-  assert.match(list, /扩展版本：<a href="\/users\?version=2\.10\.0">2\.10\.0<\/a> 1 人/);
+  assert.match(list, /<option value="2\.10\.0">2\.10\.0（最新） · 1 人<\/option>/, '版本下拉带人数');
   assert.doesNotMatch(list, /guestuser/, '默认只列注册用户');
 
   assert.deepEqual((await names('?kind=guest')).sort(), ['guestuser']);
@@ -670,23 +686,30 @@ test('用户列表：显示扩展版本与最近使用；按类型、浏览器�
   assert.deepEqual((await names('?active=7')).sort(), ['edgeold', 'newest']);
   assert.deepEqual((await names('?active=idle30')).sort(), ['older', 'unknown']);
   assert.deepEqual(await names('?frozen=1'), ['frozenuser']);
-  assert.equal((await names('?sort=usage'))[0], 'edgeold');
-  assert.deepEqual((await names('?sort=active')).slice(0, 2), ['edgeold', 'newest'], '最近使用取扩展请求与托管请求中较晚的一个');
+  assert.equal((await names('?sort=-usage'))[0], 'edgeold');
+  assert.deepEqual((await names('?sort=user')).slice(0, 2), ['edgeold', 'frozenuser'], '按用户名升序');
+  assert.equal((await names('?sort=-version'))[0], 'older', '版本按数字排序：2.10.0 最新');
+  assert.deepEqual((await names('?sort=-active')).slice(0, 2), ['edgeold', 'newest'], '最近使用取扩展请求与托管请求中较晚的一个');
   assert.deepEqual(await names('?q=older&kind=guest'), []);
   assert.match(await a.text('/users?version=nonsense&sort=bogus&page=-3'), /共 \d+ 位/, '无效参数按未设置处理');
+  // 默认列出全部时间；按注册时间筛选，不受报表的时间范围影响
+  await pool.query("UPDATE users SET created_at = now() - interval '200 days' WHERE id = $1", [older]);
+  await a.get('/?range=7d');
+  assert.ok((await names('')).includes('older'));
+  assert.ok(!(await names('?range=30d')).includes('older'));
   const detail = await a.text(`/users/${older}`);
   assert.match(detail, /<dd data-ext-versions>Chrome <strong dir="ltr">2\.2\.0<\/strong> <span class="tag warn">旧版 · 最新 2\.10\.0<\/span> <span class="muted">记录于 [^<]+<\/span><br>Edge <strong dir="ltr">2\.10\.0<\/strong> <span class="tag ok">最新<\/span>/);
   assert.match(await a.text(`/users/${unknown}`), /<dd data-ext-versions>Chrome <span class="muted">未记录/);
 
   // 分页：每页 100 位
   await pool.query(`INSERT INTO users (kind, email, username) SELECT 'member', 'bulk' || i || '@example.com', 'bulk' || i FROM generate_series(1, 120) AS i`);
-  const first = await a.text('/users?sort=created');
+  const first = await a.text('/users');
   assert.match(first, /共 126 位 · 第 1 \/ 2 页/);
-  assert.match(first, /<a href="\/users\?page=2">下一页 →<\/a>/);
+  assert.match(first, /<a href="\/users\?page=2#table-users">下一页 →<\/a>/);
   const second = await a.text('/users?page=2');
-  assert.match(second, /<a href="\/users">← 上一页<\/a>/);
+  assert.match(second, /<a href="\/users#table-users">← 上一页<\/a>/);
   assert.equal((await names('?page=2')).length + 1, 26, '第二页 26 位（含管理员）');
-  assert.match(await a.text('/users?page=9'), /共 126 位/, '越过最后一页仍显示总数');
+  assert.match(await a.text('/users?page=9'), /共 126 位 · 第 2 \/ 2 页/, '越过最后一页时回到最后一页');
 });
 
 
@@ -713,6 +736,6 @@ test('扩展版本：Firefox 商店修订号（2.x.y.1）与 Chrome/Edge 的 2.x
   assert.match(list, /<option value="outdated">非最新版（低于 9\.4\.0）<\/option>/);
   assert.match(list, /<td data-versions>Chrome 9\.4\.0<\/td>/);
   assert.match(list, /<td data-versions>Edge 9\.3\.0 <span class="tag warn">旧版<\/span><\/td>/);
-  const outdated = [...(await a.text('/users?q=release-&version=outdated')).matchAll(/<td><a href="\/users\/[^"]+">(release-[^<]+)<\/a><\/td>/g)].map((m) => m[1]);
+  const outdated = [...(await a.text('/users?q=release-&version=outdated')).matchAll(/<td><a href="\/users\/[^"]+">(release-[^<]+)<\/a>/g)].map((m) => m[1]);
   assert.deepEqual(outdated, ['release-behind']);
 });

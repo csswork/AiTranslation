@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { after, before, beforeEach, test } from 'node:test';
-import { overview } from '../src/admin/reports.js';
+import { resolveRange } from '../src/admin/range.js';
+import { apiReport } from '../src/admin/reports.js';
 import { handleCreemEvent } from '../src/billing/creem.js';
 import { networkOf } from '../src/guest/index.js';
 import { creditBalance } from '../src/credits/ledger.js';
@@ -251,11 +252,11 @@ test('管理端用户详情列出与账户有关的每次安装：合并、重�
   await pool.query("UPDATE email_codes SET created_at = now() - interval '2 minutes'");
   await a.post('/login', { email });
   await a.post('/login/verify', { code: mailbox.last(email) });
-  const detail = await a.text(`/users/${member.id}`);
+  const detail = await a.text(`/users/${member.id}?tab=installs`);
   assert.match(detail, /data-installs="4"/);
   assert.match(detail, /合并访客 2 个，转入 50\.00 点（1 个未转入/);
   assert.equal((detail.match(/data-relation="/g) || []).length, 4);
-  assert.match(await a.text(`/users/${g4user.id}`), /浏览器已注册 <a href="\/users\//);
+  assert.match(await a.text(`/users/${g4user.id}?tab=installs`), /浏览器已注册 <a href="\/users\//);
   assert.match(await a.text(`/users?q=${encodeURIComponent(email)}`), /<td class="num">4<\/td>/);
 });
 
@@ -516,7 +517,8 @@ test('一次性月付 / 年付：一次性订单开通，按付款先后接续�
     [{ provider_order_id: 'tran_ord_m', status: 'refunded' }, { provider_order_id: 'tran_ord_y', status: 'paid' }], '按交易 ID 记，退款对得上');
 
   // 管理端看板：一次性方案计入有效订阅，订阅用户成本按全部有效人数平摊
-  let report = await overview(pool, 7);
+  const week = await resolveRange(pool, { key: '7d' }, { timeZone: 'Asia/Shanghai' });
+  let report = await apiReport(pool, week);
   assert.deepEqual(report.subs.plans, { month_pass: 0, year_pass: 1 });
   assert.deepEqual([report.subs.active, report.subs.recurring, report.subs.oneTime, report.subs.mrrCents], [1, 0, 1, 0], 'MRR 只算自动续订');
   assert.ok(report.costPerSubscriberMicros > 0);
@@ -527,7 +529,7 @@ test('一次性月付 / 年付：一次性订单开通，按付款先后接续�
   assert.equal((await web.post('/billing/checkout', { plan: 'month_pass' })).headers.get('location'), '/plans');
   assert.equal(creem.calls.length, calls);
   assert.equal((await (await api(app, '/me', { token })).json()).subscription.oneTime, false, '订阅优先');
-  report = await overview(pool, 7);
+  report = await apiReport(pool, week);
   assert.deepEqual([report.subs.active, report.subs.recurring, report.subs.oneTime], [1, 1, 0], '同时有订阅的只按订阅算一次');
 
   // 到期：订阅取消、一次性方案过期后恢复扣点
@@ -627,7 +629,7 @@ test('扩展来源：按扩展 ID 记录 Chrome / Edge，访客合并后并入�
   await a.post('/login/verify', { code: mailbox.last('both@example.com') });
   const detail = await a.text(`/users/${member.id}`);
   assert.match(detail, /<dd data-extensions>Edge <span class="muted">首次 [^<]+<\/span><br>Chrome /);
-  assert.match(detail, /<td>Edge<\/td>\s*<td dir="ltr">[^<]*<\/td>\s*<td>已发放<\/td>/, '安装记录显示浏览器与安装版本');
+  assert.match(await a.text(`/users/${member.id}?tab=installs`), /<td>Edge<\/td>\s*<td dir="ltr">[^<]*<\/td>\s*<td>已发放<\/td>/, '安装记录显示浏览器与安装版本');
   const edgeOnly = await a.text('/users?browser=edge');
   assert.match(edgeOnly, /both@example\.com/);
   assert.match(edgeOnly, /<td data-browsers>Edge · Chrome<\/td>/);
@@ -635,8 +637,8 @@ test('扩展来源：按扩展 ID 记录 Chrome / Edge，访客合并后并入�
   const { rows: [guestUser] } = await pool.query(`SELECT username FROM users WHERE kind = 'guest'`);
   assert.doesNotMatch(await a.text(`/users?q=${guestUser.username}&browser=edge`), new RegExp(guestUser.username + '</a>'), 'Chrome 访客不在 Edge 筛选里');
   assert.match(await a.text(`/users?q=${guestUser.username}&browser=chrome`), new RegExp(guestUser.username + '</a>'));
-  const overview = await a.text('/');
-  const sources = overview.match(/<div data-install-sources>[\s\S]*?<\/section>/)?.[0] || '';
+  const installs = await a.text('/installs');
+  const sources = installs.match(/<div data-install-sources>[\s\S]*?<\/section>/)?.[0] || '';
   assert.match(sources, /Chrome[\s\S]*Edge/, '来源占比按 Chrome、Edge 顺序');
-  assert.match(overview, /<h2>安装来源<\/h2>[\s\S]*?<svg/, '每日安装来源图表');
+  assert.match(installs, /<h2>安装来源<\/h2>[\s\S]*?<svg/, '每日安装来源图表');
 });
